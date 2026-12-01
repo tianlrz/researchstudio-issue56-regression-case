@@ -1,0 +1,2511 @@
+{
+  "title": "Credit Without Recurrence: Terminal-Artifact Counterfactuals for Step-Level Agentic RL",
+  "title_zh": "<TODO[title_zh]: Chinese translation; keep proper nouns and method acronyms in English>",
+  "method_name": "<TODO[method_name]: short handle for the proposed method, e.g. 'Persistent Baseline GRPO (PB-GRPO)'>",
+  "hook": "In state-mutating agentic environments, per-step credit survives exactly where the group-relative advantage dies - but only once the verifier is read at the resolution it already writes at. Because the task's own harness emits a test-EXECUTION trace and not merely a pass/fail vector, removing one step's surviving footprint from the terminal artifact moves a graded readout even on a rollout that resolves nothing: a failed trajectory's graded response spreads across its steps, whereas a successful trajectory's surviving footprint is nearly all load-bearing and therefore nearly tied. So IDR, the identified-and-distinguishing step rate, is predicted HIGHER on R = 0 rollouts than on R = 1 - the opposite sign to VeriGate (arxiv:2605.30451v1), whose construction treats the all-equal-zero group as the dead zone with no usable signal. The reveal is conditioned rather than unqualified, and the condition is the point: at pass/fail resolution the step term is identically zero on the no-movement class and, where it survives an unmoved FAIL_TO_PASS set, sign-restricted to detecting regressions; what turns that dead zone into the densest part of the ledger is the finer readout the harness already writes, with a footprint-free elision channel covering the residual class whose trace never moves at all.",
+  "abstract_draft": "<TODO[abstract_draft]: 150-250 words. Order: problem → bottleneck (cite ≥ 1 Phase 0 paper) → contribution (one sentence) → falsification prediction → expected outcome.>",
+  "motivation": {
+    "problem_framing": "<TODO[motivation.problem_framing]: 2-3 paragraphs framing the user's problem. Reference the bottleneck_statement from Phase 1 and the closest_adjacent papers. NOT a category label.>",
+    "why_now": "<TODO[motivation.why_now]: one paragraph on what makes this gap timely. Cite the most recent Phase 0 papers (within last 4-12 months) that get close but stop short.>",
+    "why_prior_stopped": [
+      {
+        "paper_id": "arxiv:2505.10978v3",
+        "venue_year": "arXiv 2025",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[0].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[0].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[0].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2604.02869v1",
+        "venue_year": "arXiv 2026-04",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[1].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[1].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[1].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2505.20732v1",
+        "venue_year": "arXiv 2025",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[2].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[2].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[2].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2509.21240v3",
+        "venue_year": "arXiv 2025",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[3].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[3].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[3].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2604.15148v1",
+        "venue_year": "arXiv 2026-04",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[4].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[4].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[4].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2605.17877v2",
+        "venue_year": "arXiv 2026",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[5].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[5].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[5].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2605.30451v1",
+        "venue_year": "arXiv 2026-05",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[6].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[6].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[6].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      },
+      {
+        "paper_id": "arxiv:2608.01667v1",
+        "venue_year": "arXiv 2026-08",
+        "what_they_did": "<TODO[motivation.why_prior_stopped[7].what_they_did]: one sentence>",
+        "what_they_did_not_do": "<TODO[motivation.why_prior_stopped[7].what_they_did_not_do]: one sentence — the specific limit being lifted by the candidate>",
+        "structural_reason_they_stopped": "<TODO[motivation.why_prior_stopped[7].structural_reason_they_stopped]: one sentence — missing tool / missing assumption-relaxation / missing mechanism / missing measurement>"
+      }
+    ],
+    "what_changes_when_gap_closes": "<TODO[motivation.what_changes_when_gap_closes]: 2-3 sentences naming downstream consequences. NOT \"better numbers\" — name the specific capability or theoretical statement that becomes available>"
+  },
+  "core_claim": "<TODO[core_claim]: one sentence; should mirror the candidate's hook stripped to its load-bearing assertion>",
+  "sub_claims": "<TODO[sub_claims]: list of {id, statement, supports_which_aspect}; 2-4 entries>",
+  "key_equations": "<TODO[key_equations]: optional 3-6 equations; each {id, linked_step_id, latex, description, description_zh}. Emit [] (literal empty list) for a pure-prose candidate.>",
+  "method_flow": {
+    "high_level_pipeline": "<TODO[method_flow.high_level_pipeline]: 3-5 sentences narrating the method end-to-end as a story: input → key transformation → output>",
+    "steps": "<TODO[method_flow.steps]: derive from candidate.core_mechanism_steps; emit a list where each entry is {step_id, title, what_changes, why_this_step, linked_component, linked_falsification, input, output}. Each step_id MUST be S1, S2, ... in reading order. linked_component ∈ {theory, engineering, both}; linked_falsification ∈ {metric_specification, mechanism_distinguisher, both}.>",
+    "design_reasoning_echo": "<TODO[method_flow.design_reasoning_echo]: one paragraph echoing or condensing candidate.core_mechanism_reasoning>"
+  },
+  "plain_motivation_en": "<TODO[plain_motivation_en]: plain-language English rendering of motivation for a reader outside this subfield. Simplify LANGUAGE only — never drop the load-bearing mechanism. Spell out every abbreviation on first use.>",
+  "plain_motivation_zh": "<TODO[plain_motivation_zh]: Chinese 普通版 counterpart. Same content; keep identifiers/symbols/acronyms in English.>",
+  "plain_method_steps_en": "<TODO[plain_method_steps_en]: list of {step_id, what_to_do, why_this_makes_sense}; SAME step_ids and SAME order as method_flow.steps.>",
+  "plain_method_steps_zh": "<TODO[plain_method_steps_zh]: Chinese 普通版 counterpart; English for identifiers/symbols/acronyms.>",
+  "plain_method_modules_en": "<TODO[plain_method_modules_en]: group the CONTRIBUTION steps into named modules; list of {module_id, purpose_oneline, step_ids}.>",
+  "plain_method_modules_zh": "<TODO[plain_method_modules_zh]: Chinese 普通版 counterpart.>",
+  "falsification_prediction": "Minimal experiment: train Qwen3-4B-Instruct-2507 with a verl-style critic-free GRPO trainer (LoRA, vLLM rollouts, N = 8 rollouts per task) on tau-bench retail+airline train tasks and on SWE-Gym / the non-Verified SWE-bench train instances, and evaluate SWE-bench Verified resolve rate (official harness, pass@1) and tau-bench pass^1, with >= 3 seeds per arm. If the candidate works, both end-task metrics INCREASE relative to the identical outcome-only GRPO baseline, the increase is LARGEST in the all-fail-group ablation where the episode advantage is identically zero for every arm, and the diagnostic shows IDR near zero for the ported GiGPO arm across the entire state-key grid on these two environments while it is substantially positive for ours - with the non-obvious direction that our IDR is HIGHER on R = 0 rollouts than on R = 1 rollouts, because a successful trajectory's surviving footprint is nearly all load-bearing and therefore nearly tied, whereas a failed trajectory's graded readout spreads across its steps. The single load-bearing variable is c_t, the footprint-removal credit; the negative control is PROVENANCE PERMUTATION - recompute every c_t exactly as before, then permute the last-writer attribution within each trajectory so each measured value is assigned to a uniformly random step of the same trajectory, which preserves the step term's magnitude, variance, support and the number of steps it touches while destroying only the step-to-value correspondence. Predicted effect of that control on the DOWNSTREAM task outcome: SWE-bench Verified resolve rate and tau-bench pass^1 fall back to the outcome-only GRPO arm, whereas the unpermuted arm exceeds it - a result that cannot be explained by the term acting as a regularizer or a variance reducer, since the permuted term has the same distribution. Positive control (constructive identification): the kappa = 0 arm, using only effectful-step credit with no epistemic transport, should recover most of the downstream gain if the mechanism claim is right; full-observation oracle: the uncapped-B_ver, no-censoring-fallback run on a 100-task subset upper-bounds the gain and prices the P4 censoring bias. ADDED cheap-alternative comparison arm, which spends no verifier call at all: arm F, the FOOTPRINT-SIZE PROXY, reuses the identical last-writer provenance partition, the identical within-trajectory centering, F_norm normalization, n_min gating and omega, but sets each effectful step's value to its surviving footprint MAGNITUDE - changed lines in the terminal patch for SWE-bench, database keys set plus required-output checks first satisfied for tau-bench - instead of a measured counterfactual, with zero counterfactual harness calls; the prediction is that our measured-credit arm EXCEEDS arm F on both end-task metrics under the same seeds and the same evaluation, since if it does not, then the B_ver counterfactual budget buys nothing over simply counting surviving edits and it is the measurement rather than the partition that fails. Contextual anchors, tagged: the all-equal-zero group covers 78-83% of DAPO-MATH prompts after a full epoch (measured in arxiv:2605.30451v1), and a mis-specified dense per-turn reward costs up to 14 percentage points on tau-bench (measured in arxiv:2604.02869v1); no numeric bar is asserted for our own metrics - the direction plus the permutation control is the falsifier.",
+  "compute_budget": "~55 A100-40GB GPU-days against the user's stated ~60 GPU-day / 2xA100 40GB envelope: tight but feasible, with no headroom for a second full campaign. Breakdown: pilot instrumentation pass with a frozen policy, ~3; five training arms on tau-bench (short trajectories, 4B + LoRA), ~1.5 each = ~8; three arms (A, B, C) on the SWE-bench train split at ~10 each = ~30; omega / F_norm / q_inf sweeps at reduced step counts on tau-bench only, ~8; evaluation passes over SWE-bench Verified (500 instances) and tau-bench for all arms and checkpoints, ~6. In 80GB-class units this is roughly 30-35 GPU-days, i.e. comfortable against the 150 GPU-day default envelope but genuinely tight against the user's own. Model size is bounded by the envelope, not by preference: Qwen3-4B-Instruct-2507 with LoRA is the primary policy (and matches the 4B arm of arxiv:2604.02869v1 for comparability); a 7B run is out of scope, and the absolute SWE-bench Verified numbers will be low - the claim is the delta over the identical outcome-only baseline, not a leaderboard position. SECOND COST LINE, non-GPU and load-bearing: counterfactual verifier calls. The GPU cost of the mechanism is ~1.0x the baseline (the elision passes are K_max = 12 prefills per credited trajectory, comparable to one rollout's generation); the ENVIRONMENT cost is ~1 + B_ver * p_cf = 3x the baseline's harness time. Capped at V_max = 60000 SWE-bench harness calls for the whole campaign, at ~2 minutes each on 32 parallel CPU workers, that is ~60 wall-hours of CPU, run concurrently with GPU training on the same box; tau-bench counterfactuals are pure Python replays of recorded write calls and cost milliseconds. No paid API is required: both benchmarks' verifiers are local, the policy is open-weight, and the tau-bench user simulator can be served by the same local model (if a hosted user simulator is preferred for comparability with published tau-bench numbers, budget ~$1.5k of API for the evaluation passes only, never for training).",
+  "almost_prior_paper_id": "arxiv:2505.10978v3",
+  "almost_prior_venue_year": "arXiv 2025",
+  "what_step_was_missed": "GiGPO defines its step-group membership predicate as equality of the environment state at time t across rollouts (Eq. 4), i.e. a map from a moment in one trajectory to moments in others. What our contribution requires instead is a map in the opposite direction and at the opposite end of the trajectory: a last-writer provenance map from the units of the TERMINAL artifact - the diff hunks the test suite is run against, the database keys the reward function compares - back to the individual steps that set them, together with the observation that removing one such unit is a well-defined edit of an object the verifier already accepts as input. That map converts 'which other rollout visited this state' into 'which part of the graded verdict this step is responsible for', and it is non-empty exactly in the environments where states never recur, which is where GiGPO's Eq. 4 group degenerates to a singleton and Eq. 7's numerator becomes identically zero. GiGPO never constructs it, and its own state-equality key, F_norm, and singleton rule are left unspecified precisely because the paper's environments made the question moot.",
+  "feasibility_validation": {
+    "compute": {
+      "verdict": "tight",
+      "rationale": "GPU line ≈ 60 vs 60 GPU-day (100%) → tight; API line ≈ $1500 vs $10000 (15%) → feasible. Overall (worse line) → tight."
+    },
+    "data": {
+      "verdict": "<TODO[feasibility_validation.data.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.data.rationale]: one sentence: required data sources accessible; if any closed/private, name a public substitute>"
+    },
+    "theoretical": {
+      "verdict": "<TODO[feasibility_validation.theoretical.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no theoretical contribution)>",
+      "rationale": "<TODO[feasibility_validation.theoretical.rationale]: one sentence; if tight, name the missing prerequisite>"
+    },
+    "engineering": {
+      "verdict": "<TODO[feasibility_validation.engineering.verdict]: feasible | tight | infeasible | n/a (only when the candidate has no engineering contribution)>",
+      "rationale": "<TODO[feasibility_validation.engineering.rationale]: one sentence; if tight, name the binding implementation cost>"
+    },
+    "falsification": {
+      "verdict": "<TODO[feasibility_validation.falsification.verdict]: feasible | tight | infeasible>",
+      "rationale": "<TODO[feasibility_validation.falsification.rationale]: one sentence: the falsification_prediction experiment is concrete enough to run with available tooling>"
+    },
+    "overall": "<TODO[feasibility_validation.overall]: feasible | tight | infeasible>"
+  },
+  "differentiation_from_lit": [
+    {
+      "paper_id": "arxiv:2505.10978v3",
+      "venue_year": "arXiv 2025",
+      "delta": "GiGPO constructs its comparison population by exact equality of the environment state at time t across already-collected rollouts and compares discounted returns-to-go inside it, so the population is non-empty only where states literally recur; we construct the comparison from a single trajectory by removing one step's surviving footprint from the TERMINAL artifact and re-querying the verifier, which yields a non-empty, per-step comparison exactly in the environments where no state ever recurs."
+    },
+    {
+      "paper_id": "arxiv:2509.21240v3",
+      "venue_year": "arXiv 2025",
+      "delta": "Tree-GRPO manufactures the missing contrast at an INTERIOR node by re-generating continuations from a sampled prefix, pricing tokens and tool calls but presupposing the world can be returned to that prefix state; we manufacture the contrast at the TERMINAL state by editing the artifact the verifier reads, so the contrast exists for trajectories whose prefixes are physically unreachable and costs one harness call with zero new generation."
+    },
+    {
+      "paper_id": "arxiv:2505.20732v1",
+      "venue_year": "arXiv 2025",
+      "delta": "SPA-RL's per-step contributions are pinned only by an MSE constraint that their sum matches the observed terminal reward, so infinitely many splits fit and the decomposition is unidentified, and recovering usable advantages additionally requires a BC warm start and a GAE critic; each of our per-step values is separately MEASURED by a verifier call on a counterfactual terminal artifact, so the split is not a free parameter, its sum is unconstrained, and no critic, warm start, or new learned parameter is introduced."
+    },
+    {
+      "paper_id": "arxiv:2604.15148v1",
+      "venue_year": "arXiv 2026-04",
+      "delta": "IG-Search's intrinsic signal requires a gold answer token sequence to score against and an observation channel that can be counterfactually swapped without changing the world; we require neither - the counterfactual is a removal of a provenance-attributed WRITE from the terminal artifact, which is precisely the object a pass/fail test suite reads, so no gold token target and no side-effect-free observation swap is needed."
+    },
+    {
+      "paper_id": "arxiv:2605.17877v2",
+      "venue_year": "arXiv 2026",
+      "delta": "PAIR imputes step correctness from the agent's hidden states via a probe plus an offline-supervised attention correction head, so correctness is predicted and its calibration on unseen histories is unmeasured; we impute nothing - each value is the response of the same verifier that defines the terminal reward, and a step whose counterfactual is not evaluable is labelled censored and receives zero step term rather than a predicted score, with the censored fraction reported."
+    },
+    {
+      "paper_id": "arxiv:2605.30451v1",
+      "venue_year": "arXiv 2026-05",
+      "delta": "VeriGate measures and acts on degeneracy at the GROUP level (all rewards equal, hence every GRPO advantage zero) and gates PRM supervision on the all-zero case; we measure degeneracy at the STEP level inside a single trajectory and predict the opposite sign for it - that the all-fail regime VeriGate treats as the dead zone is where our within-trajectory credit vector is MOST differentiated and is the only nonzero gradient source."
+    },
+    {
+      "paper_id": "arxiv:2604.02869v1",
+      "venue_year": "arXiv 2026-04",
+      "delta": "MT-GRPO/GTPO recovers from its own dense per-turn reward's 14-point degradation by Iterative Reward Calibration, a per-task hand procedure with no automatic transfer and no account of why the uncalibrated reward inverts the gradient; our per-step values are differences of the task's OWN verifier evaluated on counterfactual terminal artifacts, so they carry the terminal objective's units and sign by construction and need no per-task calibration, and we supply the missing account - a designed per-turn reward can disagree in direction with the terminal objective, whereas a verifier difference cannot, though this is a statement about the term's units, not a policy-invariance guarantee. [abstract-only inference: this paper is outside the 25-paper fulltext pool]"
+    },
+    {
+      "paper_id": "arxiv:2608.01667v1",
+      "venue_year": "arXiv 2026-08",
+      "delta": "TCPO converts an existing per-turn verifier SCORE into per-turn credit through retrospective, hindsight and fixed-history comparisons; we construct the per-turn value where no per-turn score exists at all, by querying the terminal verifier on a provenance-edited terminal artifact, so the input TCPO presupposes is exactly the object we produce. [abstract-only inference: this paper is outside the 25-paper fulltext pool]"
+    },
+    {
+      "paper_id": "arxiv:2604.10493v1",
+      "venue_year": "arXiv 2026-04",
+      "delta": "SWE-Shepherd derives its step rewards from hand-specified heuristics (successful execution, relevant file access, target file modification, repetition avoidance), discounts them into cumulative labels and distills them into a 1.5B PRM used for inference-time action selection; we compute step values by measuring the terminal test suite's own response to removing that step's surviving footprint, use no heuristic reward and no learned scorer, and insert the values into the RL advantage rather than into a search."
+    }
+  ],
+  "reviewer_concerns_and_responses": [
+    {
+      "attack": "Paper-pointed threat: arxiv:2608.19760v2 (collision_hits). 'Credit Without Ground Truth: Auditing Step-Level Credit Assignment in LLM Agents Against Executed Replay' already builds, publishes and applies the instrument leg B claims is missing. It audits step-level credit signals against a policy-conditional executed-replay ground truth, compares each signal to 'its own marginal-matched shuffled control' - structurally the same device as the candidate's provenance permutation - and reports precisely the coverage statistic IDR is meant to introduce: '30.5% of decision points where it is defined exhibit a nonzero replay contrast at the achieved sampling resolution, and measurability is model-dependent'. That makes gap_closure[1]'s framing claim ('No retrieved leaf reports ... what fraction of the steps it updated on actually received a distinguishing credit value') false as written for the audit literature, and it weakens the novelty of the permutation control that leg B's confound isolation rests on. It does NOT subsume leg A or the candidate as a whole: its ground truth requires re-sampling the policy at a decision point and rolling forward in ALFWorld, i.e. it presupposes exactly the resettable, replayable environment whose absence is the candidate's entire premise; it audits existing signals rather than proposing a credit rule; and its contrast is a policy counterfactual, whereas the candidate's declared estimand is the artifact-level individual effect of removing one step's surviving footprint with the rest of the trajectory held fixed. The candidate stands, but only if it cites this paper, re-scopes leg B's claim to state-mutating environments and to within-trajectory step-level identifiability, and states what IDR measures that a replay-contrast fidelity score cannot.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[0].response]: 2-3 sentences: explain where in the candidate (which field) the defense is anchored; reference the Phase 3.2 verdict_rationale when relevant>",
+      "fields_changed_to_address": [
+        "core_mechanism",
+        "hook",
+        "gap_closure[1].gap",
+        "core_mechanism_steps",
+        "falsification_prediction"
+      ]
+    },
+    {
+      "attack": "Un-retrieved mechanism family flagged by the audit (parametric knowledge, not in the retrieved pool): Input-erasure / occlusion-based context attribution for language models - the older family the epistemic channel's elision intervention (replacing observation o_t with the fixed placeholder and reading the teacher-forced log-probability drop of later actions) plainly belongs to. The collision pool surfaced temporal value transport, causal mediation and delta debugging but not this family. Scoop-check queries: 'leave-one-out context ablation attribution language model' and 'input erasure occlusion saliency prompt segment influence'. — novelty vs this family is UNVERIFIED; run a targeted scoop-check on that vocabulary before investing.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[1].response]: 1-2 sentences: state what a scoop-check on the named family must establish for the candidate's delta to survive (do NOT claim the check already passed)>",
+      "fields_changed_to_address": [
+        "core_mechanism",
+        "hook",
+        "gap_closure[1].gap",
+        "core_mechanism_steps",
+        "falsification_prediction"
+      ]
+    },
+    {
+      "attack": "Gap-closure reject-check borderline on gap 1 (C04 (Decompose for Differentiated Treatment)): Omitting comparison against both the strongest uniform baseline and the obvious cheap alternative (SVD/PCA, structured dropout, a natively trained smaller model) leaves reviewers unable to tell whethe; Bolting together established components (distillation plus pruning plus calibration) without an error bound or artifact specific to the new setting reads as incremental even when the target applicatio",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[2].response]: 2-3 sentences: anchor the defense in a specific candidate field>",
+      "fields_changed_to_address": [
+        "core_mechanism",
+        "hook",
+        "gap_closure[1].gap",
+        "core_mechanism_steps",
+        "falsification_prediction"
+      ]
+    },
+    {
+      "attack": "Gap-closure reject-check borderline on gap 2 (C02 (Design a Confound-Isolating Diagnostic)): A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[3].response]: 2-3 sentences: anchor the defense in a specific candidate field>",
+      "fields_changed_to_address": [
+        "core_mechanism",
+        "hook",
+        "gap_closure[1].gap",
+        "core_mechanism_steps",
+        "falsification_prediction"
+      ]
+    },
+    {
+      "attack": "Anti-pattern matched: audit_decomp_supervisor. Required mitigation: The decomposition criterion must be derivable from observed structure or task-level supervision (not just intuition), AND the manufactured signal must be the *unique* signal the decomposition implies. An ablation that holds the decomposition fixed and varies the signal (or vice versa) must show the two are not conflated.",
+      "severity": "non_blocking",
+      "response": "<TODO[reviewer_concerns_and_responses[4].response]: 2-3 sentences: name how the candidate's core_mechanism delivers the mitigation>",
+      "fields_changed_to_address": [
+        "core_mechanism",
+        "hook",
+        "gap_closure[1].gap",
+        "core_mechanism_steps",
+        "falsification_prediction"
+      ]
+    }
+  ],
+  "domain_landscape": {
+    "n_papers": 92,
+    "pattern_distribution": [
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 33,
+        "share": 0.36,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 20,
+        "share": 0.22,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 20,
+        "share": 0.22,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 20,
+        "share": 0.22,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 19,
+        "share": 0.21,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 14,
+        "share": 0.15,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 12,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 8,
+        "share": 0.09,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 7,
+        "share": 0.08,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 4,
+        "share": 0.04,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 3,
+        "share": 0.03,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 3,
+        "share": 0.03,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 1,
+        "share": 0.01,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      }
+    ],
+    "candidate_uses": [
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "role": "closes Gap 1",
+        "sub_pattern_id": "C04 (Decompose for Differentiated Treatment)",
+        "saturation_in_domain": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "role": "closes Gap 2",
+        "sub_pattern_id": "C02 (Design a Confound-Isolating Diagnostic)",
+        "saturation_in_domain": "mid_frequency"
+      }
+    ],
+    "position_note": "<TODO[domain_landscape.position_note]: one sentence describing how the candidate's chosen patterns sit relative to the area's pattern usage; descriptive, not prescriptive>"
+  },
+  "literature_breakdown": {
+    "summary": {
+      "n_phase0_total": 110,
+      "n_phase0_on_topic": 94,
+      "n_phase0_outside_taxonomy": 16,
+      "n_phase3_collision": 240
+    },
+    "phase0_by_pattern": [
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "pattern_name": "Adapt by Conditioning, Not Retraining",
+        "papers": [
+          {
+            "paper_id": "openreview:GGg2BmcBEp",
+            "title": "One-Shot Style Personalization for RL Agents via Latent Discriminator",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "preference-alignment methods need large-scale data and don't generalize to novel one-shot styles"
+          }
+        ]
+      },
+      {
+        "pattern_id": "adapt_via_conditioning, decompose_and_delegate",
+        "pattern_name": "adapt_via_conditioning, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "openalex:W7166807240",
+            "title": "Reinforcement Learning for Self-Improving Agent with Skill Library",
+            "venue_year": "arXiv 2026-01",
+            "bottleneck_targeted": "inefficiency/forgetting from retraining agents for every new skill"
+          }
+        ]
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification, self_supervised_signal_engineering",
+        "pattern_name": "algebraic_equivalence_unification, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "openalex:W4407174758",
+            "title": "Process Reinforcement through Implicit Rewards",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "prohibitive cost of collecting process-level labels for online PRM training and its vulnerability to reward hacking"
+          },
+          {
+            "paper_id": "openalex:W4405035707",
+            "title": "Free Process Rewards without Process Labels",
+            "venue_year": "arXiv (Cornell University) 2024",
+            "bottleneck_targeted": "infeasibility of collecting step-level annotations for PRM training"
+          },
+          {
+            "paper_id": "arxiv:2509.21240v3",
+            "title": "Tree Search for LLM Agent Reinforcement Learning",
+            "venue_year": "arXiv 2025",
+            "bottleneck_targeted": "sparse outcome-only rewards in long-horizon multi-turn agent RL provide insufficient supervision for intermediate steps"
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "pattern_name": "Substitute the Operator or Representation",
+        "papers": [
+          {
+            "paper_id": "openreview:E9EwDc45f8",
+            "title": "STAR: Efficient Preference-based Reinforcement Learning via Dual Regularization",
+            "venue_year": "NeurIPS 2025 (in review)",
+            "bottleneck_targeted": "scarce preference labels cause reward-model overfitting and TD value overestimation in PbRL"
+          },
+          {
+            "paper_id": "arxiv:2607.24057v1",
+            "title": "Constrained Reinforcement Learning Using Successor Representations",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "constrained RL policies can't adapt quickly to cost-function changes from domain shift or moving obstacles"
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution, generative_process_redesign",
+        "pattern_name": "architectural_operator_substitution, generative_process_redesign",
+        "papers": [
+          {
+            "paper_id": "openalex:W4405903187",
+            "title": "DeepSeek-V3 Technical Report",
+            "venue_year": "arXiv (Cornell University) 2024",
+            "bottleneck_targeted": "training-cost tax of auxiliary-loss-based MoE load balancing and single-token next-token objectives"
+          },
+          {
+            "paper_id": "openalex:W7117078553",
+            "title": "Turn-PPO: Turn-Level Advantage Estimation with PPO for Improved Multi-Turn RL in Agentic LLMs",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "token-level MDP formulation in GRPO gives unstable, coarse credit assignment for long-horizon multi-turn agentic RL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution, heterogeneous_decomposition",
+        "pattern_name": "architectural_operator_substitution, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.09076v3",
+            "title": "Z-Reward: Beyond Scalar Rewards by Internalizing Reasoning into Score Distributions",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "reasoning-based generative reward models are costly to deploy while scalar/pairwise rewards over-compress preference uncertainty"
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution, heterogeneous_decomposition, decompose_and_delegate",
+        "pattern_name": "architectural_operator_substitution, heterogeneous_decomposition, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "openalex:W7120077454",
+            "title": "AT$^2$PO: Agentic Turn-based Policy Optimization via Tree Search",
+            "venue_year": "arXiv (Cornell University) 2026",
+            "bottleneck_targeted": "limited exploration diversity, sparse credit assignment, and misaligned optimization granularity in multi-turn agentic RL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution, self_supervised_signal_engineering",
+        "pattern_name": "architectural_operator_substitution, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.08326v2",
+            "title": "StructReward: Efficient Structured Process Rewards for Self-Correcting Multimodal Reasoning",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "process reward models need costly trained verifiers, CoT annotations, or online LLM judging to give step-level feedback"
+          }
+        ]
+      },
+      {
+        "pattern_id": "architectural_operator_substitution, structural_prior_encoding",
+        "pattern_name": "architectural_operator_substitution, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "arxiv:2605.26012v2",
+            "title": "Learning in Low-Dimensional Subspaces: Orthogonal Bottlenecks for Reinforcement Learning",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "high-dimensional neural representations in deep RL are assumed necessary despite task-relevant structure likely being low-dimensional"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, architectural_operator_substitution",
+        "pattern_name": "assumption_audit_and_pivot, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "openalex:W4411449940",
+            "title": "Demystifying LLM-Based Software Engineering Agents",
+            "venue_year": "Proceedings of the ACM on software engineering. 2025",
+            "bottleneck_targeted": "cost and complexity of autonomous multi-step agent frameworks for SWE issue resolution"
+          },
+          {
+            "paper_id": "arxiv:2605.17570v1",
+            "title": "How Off-Policy Can GRPO Be? Mu-GRPO for Efficient LLM Reinforcement Learning",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "near-on-policy GRPO training is assumed necessary, incurring heavy rollout-optimization switching overhead"
+          },
+          {
+            "paper_id": "arxiv:2607.25123v1",
+            "title": "Endpoint Replay: Compressing the Recency Buffer in Deep Reinforcement Learning",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "DRL experience replay is assumed to require a large, uniformly sampled recency buffer (fixed at one million) to retain performance"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, controlled_diagnostic_design",
+        "pattern_name": "assumption_audit_and_pivot, controlled_diagnostic_design",
+        "papers": [
+          {
+            "paper_id": "openalex:W4417170767",
+            "title": "Reinforcement Learning for Reasoning in Large Language Models with One Training Example",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "assumed need for large-scale RLVR training data to elicit reasoning gains"
+          },
+          {
+            "paper_id": "openreview:2g5cJqX15Y",
+            "title": "Large language models can learn and generalize steganographic chain-of-thought under process supervision",
+            "venue_year": "NeurIPS 2025 (in review)",
+            "bottleneck_targeted": "assumption that penalizing surface strings in CoT removes the underlying undesired reasoning"
+          }
+        ]
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot, self_supervised_signal_engineering",
+        "pattern_name": "assumption_audit_and_pivot, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "openalex:W4414281281",
+            "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+            "venue_year": "Nature 2025",
+            "bottleneck_targeted": "reliance on costly human-annotated CoT demonstrations for reasoning training"
+          }
+        ]
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass, reframe_as_solvable_object",
+        "pattern_name": "characterize_limit_then_surpass, reframe_as_solvable_object",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.29745v1",
+            "title": "ECHO: Learning Epistemically Adaptive Language Agents with Turn-Level Credit",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "aggregate trajectory-level returns cannot identify the per-turn Bayesian advantage needed for epistemically adaptive multi-turn credit assignment"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "pattern_name": "Design a Confound-Isolating Diagnostic",
+        "papers": [
+          {
+            "paper_id": "openalex:W4403363594",
+            "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+            "venue_year": "arXiv (Cornell University) 2024",
+            "bottleneck_targeted": "inflated SWE-bench resolve rates from solution leakage and weak test cases"
+          },
+          {
+            "paper_id": "openalex:W4412945638",
+            "title": "MultiAgentBench : Evaluating the Collaboration and Competition of LLM agents",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "lack of standardized evaluation isolating collaboration vs. competition behavior in multi-agent LLM systems"
+          },
+          {
+            "paper_id": "openreview:Xj7V0wKlE5",
+            "title": "CUARewardBench: A Benchmark for Evaluating Reward Models for Computer-Using Agents",
+            "venue_year": "ICML 2026 (in review)",
+            "bottleneck_targeted": "effectiveness of outcome/process reward models for computer-using-agent evaluation is largely unexplored"
+          },
+          {
+            "paper_id": "openreview:Kkcaz5XlJB",
+            "title": "AgentChangeBench: A Multi-Dimensional Evaluation Framework for Goal-Shift Robustness in Conversational AI",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "no benchmark isolates goal-shift adaptation from static-objective, one-shot tool-use evaluation"
+          },
+          {
+            "paper_id": "arxiv:2603.15401v1",
+            "title": "SWE-Skills-Bench: Do Agent Skills Actually Help in Real-World Software Engineering?",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "the real marginal utility of inference-time agent skills in end-to-end SWE tasks is unclear/overstated"
+          },
+          {
+            "paper_id": "arxiv:2608.19799v1",
+            "title": "SWE-bench Science: Can Coding Agents Resolve Engineering Tasks in Science?",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "existing SWE-agent evaluations emphasize aggregate task success and give little insight into why agents fail on scientific software specifically"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, architectural_operator_substitution",
+        "pattern_name": "controlled_diagnostic_design, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "arxiv:2604.02869v1",
+            "title": "Multi-Turn Reinforcement Learning for Tool-Calling Agents with Iterative Reward Calibration",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "naively designed dense per-turn rewards for tool-calling agents degrade performance due to misalignment between reward discriminativeness and advantage directio"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, decompose_and_delegate",
+        "pattern_name": "controlled_diagnostic_design, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "openreview:4w9HzBBLRk",
+            "title": "Towards Multimodal Understanding, Reasoning, and Tool Usage across Vision, Speech, and Audio in Long Videos",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "lack of long-form, multimodal (vision+speech+audio) diagnostic benchmarks with interpretable rubric evaluation"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, generative_process_redesign",
+        "pattern_name": "controlled_diagnostic_design, generative_process_redesign",
+        "papers": [
+          {
+            "paper_id": "openreview:3oMO1ZQNwT",
+            "title": "On Effectiveness and Efficiency of Agentic Tool-calling and RL Training",
+            "venue_year": "ICML 2026 (in review)",
+            "bottleneck_targeted": "tool-calling evaluation is highly sensitive to undocumented implementation choices; RL training wastes rollouts and compute"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, heterogeneous_decomposition",
+        "pattern_name": "controlled_diagnostic_design, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.21972v1",
+            "title": "Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "no practical recipe exists for scaling RL across reward shaping, model scale, data, algorithm, and environment-stability axes for long-horizon tool agents"
+          },
+          {
+            "paper_id": "arxiv:2607.02869v1",
+            "title": "Reward Granularity in RLVR: Comparing Process and Outcome Reward Structures for Mathematical Reasoning in Small Language Models",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "impact of step-level process supervision versus outcome-only rewards is underexplored for small models that cannot self-correct under sparse feedback"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, self_supervised_signal_engineering",
+        "pattern_name": "controlled_diagnostic_design, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "openalex:W4412888562",
+            "title": "The Lessons of Developing Process Reward Models in Mathematical Reasoning",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "biased/noisy PRM data synthesis (MC estimation) and flawed Best-of-N evaluation methodology"
+          },
+          {
+            "paper_id": "openalex:W7092285489",
+            "title": "GroundedPRM: Tree-Guided and Fidelity-Aware Process Reward Modeling for Step-Level Reasoning",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "noisy, low-fidelity automatic PRM supervision from MC estimation and hallucination-prone self-evaluation"
+          },
+          {
+            "paper_id": "openalex:W7125351920",
+            "title": "Towards Robust Process Reward Modeling via Noise-aware Learning",
+            "venue_year": "arXiv (Cornell University) 2026",
+            "bottleneck_targeted": "policy-dependent label noise (false positives/negatives) in Monte-Carlo-estimation-based process rewards"
+          },
+          {
+            "paper_id": "arxiv:2605.02395v3",
+            "title": "Verifiable Counterfactual Supervision for Process Reward Models",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "PRM training lacks supervision that pinpoints exactly where a reasoning trajectory first becomes unsupported by its prefix"
+          }
+        ]
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design, structural_prior_encoding",
+        "pattern_name": "controlled_diagnostic_design, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.20023v2",
+            "title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "safety-agnostic tool-selection metrics miss privilege-sensitive risk, and general safety alignment doesn't transfer to least-privilege choice"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "pattern_name": "Decompose and Delegate to Solvers",
+        "papers": [
+          {
+            "paper_id": "openalex:W4416035220",
+            "title": "Agent Laboratory: Using LLM Agents as Research Assistants",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "manual effort of running an end-to-end research pipeline (literature review, experimentation, writing)"
+          },
+          {
+            "paper_id": "openalex:W4412888888",
+            "title": "SWE-Fixer: Training Open-Source LLMs for Effective and Efficient GitHub Issue Resolution",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "reliance on proprietary, monolithic LLM pipelines for GitHub issue resolution limits reproducibility"
+          },
+          {
+            "paper_id": "openalex:W4411119406",
+            "title": "MASTER: A Multi-Agent System with LLM Specialized MCTS",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "coordinating multiple specialized LLM agents for complex reasoning without a principled search/delegation mechanism"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, controlled_diagnostic_design",
+        "pattern_name": "decompose_and_delegate, controlled_diagnostic_design",
+        "papers": [
+          {
+            "paper_id": "arxiv:2607.00990v1",
+            "title": "SWE-Doctor: Guiding Software Engineering Agents with Runtime Diagnosis from Multi-Faceted Bug Reproduction Tests",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "bug reproduction tests are unreliable or only partially useful as direct signals for guiding SWE patch generation"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, generative_process_redesign",
+        "pattern_name": "decompose_and_delegate, generative_process_redesign",
+        "papers": [
+          {
+            "paper_id": "openreview:Zyy2wbKd8h",
+            "title": "VIPO-R1: Cultivating Video Reasoning in MLLMs via Verifier-Guided Iterative Policy Optimization",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "outcome-based GRPO has data-preparation bottlenecks and unstable long-CoT quality improvements"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, heterogeneous_decomposition",
+        "pattern_name": "decompose_and_delegate, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.28166v1",
+            "title": "Tandem Reinforcement Learning with Verifiable Rewards",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "RLVR reasoning drifts toward idiosyncratic patterns (poor readability, language mixing) that weaker agents and humans cannot follow"
+          }
+        ]
+      },
+      {
+        "pattern_id": "decompose_and_delegate, self_supervised_signal_engineering",
+        "pattern_name": "decompose_and_delegate, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "openalex:W4416095469",
+            "title": "Reward-SQL: Boosting Text-to-SQL via Stepwise Execution-Aware Reasoning and Process-Supervised Rewards",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "lack of stepwise, execution-grounded supervision for complex Text-to-SQL RL training"
+          }
+        ]
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "pattern_name": "Liberate a Fixed Generative Component",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.04560v2",
+            "title": "Rollout-Level Advantage-Prioritized Experience Replay for GRPO",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "GRPO discards each rollout after one gradient update, causing sample inefficiency; naive replay destabilizes training under policy drift"
+          }
+        ]
+      },
+      {
+        "pattern_id": "generative_process_redesign, adapt_via_conditioning",
+        "pattern_name": "generative_process_redesign, adapt_via_conditioning",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.18079v1",
+            "title": "SLEA-RL: Step-Level Experience Augmented Reinforcement Learning for Multi-Turn Agentic Training",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "static once-per-episode experience retrieval increasingly mismatches evolving observations in long multi-turn agentic RL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "generative_process_redesign, architectural_operator_substitution",
+        "pattern_name": "generative_process_redesign, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "openreview:gNWNtstp3r",
+            "title": "From Player to Master: Enhancing Test-Time Learning of LLM Agents via Reinforcement Learning over Memory",
+            "venue_year": "ICML 2026 (in review)",
+            "bottleneck_targeted": "hand-designed memory-update prompting rules misalign with downstream objectives over multi-step horizons"
+          },
+          {
+            "paper_id": "arxiv:2604.13733v2",
+            "title": "Vision-Language-Action Jump-Starting for Reinforcement Learning Robotic Agents",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "sparse/imperfect rewards cause inefficient exploration and poor credit assignment in long-horizon manipulation RL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "generative_process_redesign, reframe_as_solvable_object",
+        "pattern_name": "generative_process_redesign, reframe_as_solvable_object",
+        "papers": [
+          {
+            "paper_id": "openalex:W4412505633",
+            "title": "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents",
+            "venue_year": "SuperIntelligence - Robotics - Safety & Alignment 2025",
+            "bottleneck_targeted": "original Gödel machine's proof-based self-improvement is practically impossible to construct"
+          },
+          {
+            "paper_id": "openalex:W4415036207",
+            "title": "RRO: LLM Agent Optimization Through Rising Reward Trajectories",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "prohibitive cost of exhaustive per-step trajectory exploration for PRM-based agent training"
+          },
+          {
+            "paper_id": "openalex:W7078545512",
+            "title": "MUA-RL: Multi-turn User-interacting Agent Reinforcement Learning for agentic tool use",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "existing RL for tool use lacks genuinely dynamic, uncertain users inside the training loop"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "pattern_name": "Decompose for Differentiated Treatment",
+        "papers": [
+          {
+            "paper_id": "openalex:W4410313682",
+            "title": "Multi-SWE-bench: A Multilingual Benchmark for Issue Resolving",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "SWE-bench's Python-only scope fails to evaluate LLMs across diverse language ecosystems"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, architectural_operator_substitution",
+        "pattern_name": "heterogeneous_decomposition, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "arxiv:2605.30451v1",
+            "title": "VeriGate: Verifier-Gated Step-Level Supervision for GRPO",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "GRPO advantage collapses to zero when all sampled trajectories receive the same outcome reward, giving no step-level credit"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, assumption_audit_and_pivot",
+        "pattern_name": "heterogeneous_decomposition, assumption_audit_and_pivot",
+        "papers": [
+          {
+            "paper_id": "arxiv:2603.09117v3",
+            "title": "Decoupling Reasoning and Confidence: Resurrecting Calibration in Reinforcement Learning from Verifiable Rewards",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "directly adding a calibration objective to RLVR training is assumed compatible with accuracy optimization, but the two objectives structurally conflict"
+          },
+          {
+            "paper_id": "arxiv:2510.14545v1",
+            "title": "Agentic Entropy-Balanced Policy Optimization",
+            "venue_year": "arXiv 2025",
+            "bottleneck_targeted": "unchecked entropy-guided exploration in agentic RL rollout/update phases causes training collapse"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, generative_process_redesign",
+        "pattern_name": "heterogeneous_decomposition, generative_process_redesign",
+        "papers": [
+          {
+            "paper_id": "openalex:W4417086737",
+            "title": "Efficient Reinforcement Learning with Semantic and Token Entropy for LLM Reasoning",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "entropy collapse in RLVR reduces policy exploration and limits reasoning gains"
+          }
+        ]
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition, self_supervised_signal_engineering",
+        "pattern_name": "heterogeneous_decomposition, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "arxiv:2505.10978v3",
+            "title": "Group-in-Group Policy Optimization for LLM Agent Training",
+            "venue_year": "arXiv 2025",
+            "bottleneck_targeted": "sparse/delayed rewards in multi-turn agent-environment interaction make fine-grained step-level credit assignment hard without auxiliary critics"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "pattern_name": "Reframe as a Solvable Object",
+        "papers": [
+          {
+            "paper_id": "openalex:W4416036564",
+            "title": "Can GRPO Boost Complex Multimodal Table Understanding?",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "lack of an RL training recipe for complex multimodal table reasoning"
+          },
+          {
+            "paper_id": "openalex:W4413801638",
+            "title": "MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents",
+            "venue_year": "NEJM AI 2025",
+            "bottleneck_targeted": "lack of a standardized, realistic benchmark for evaluating LLM agents on clinical EHR tasks"
+          },
+          {
+            "paper_id": "arxiv:2607.19044v1",
+            "title": "Adopting Reinforcement Learning with Verifiable Rewards for Molecular Generation",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "supervised fine-tuning on limited datasets cannot capture complex, multi-objective molecular design goals"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, architectural_operator_substitution",
+        "pattern_name": "reframe_as_solvable_object, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "arxiv:2605.26958v2",
+            "title": "Tournament-GRPO: Group-Wise Tournament Rewards for Reinforcement Learning in Open-Ended Long-Form Generation",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "pointwise LLM-as-judge scoring is hard to calibrate, weakly discriminative, and saturates during RL optimization"
+          },
+          {
+            "paper_id": "arxiv:2603.18444v2",
+            "title": "Discounted Beta-Bernoulli Reward Estimation for Sample-Efficient Reinforcement Learning with Verifiable Rewards",
+            "venue_year": "arXiv 2026-03",
+            "bottleneck_targeted": "group-based RLVR advantage estimation from few rollouts has high variance and suffers variance collapse, wasting generated responses"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, heterogeneous_decomposition",
+        "pattern_name": "reframe_as_solvable_object, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "openreview:Qc0goZbgZT",
+            "title": "Listwise Generalized Preference Optimization with Process-aware Signals for LLM Reasoning",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "pairwise DPO discards ranking information and outcome-only supervision is sparse for multi-step reasoning"
+          },
+          {
+            "paper_id": "arxiv:2608.01667v1",
+            "title": "TCPO: Turn-Level Credit Policy Optimization",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "per-turn verifier scores measure output quality but not how much a turn advances the multi-turn refinement trajectory, giving no true credit signal"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, self_supervised_signal_engineering",
+        "pattern_name": "reframe_as_solvable_object, self_supervised_signal_engineering",
+        "papers": [
+          {
+            "paper_id": "openalex:W4417299315",
+            "title": "RM-R1: Reward Modeling as Reasoning",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "lack of interpretability and reasoning depth in scalar/classifier reward models"
+          },
+          {
+            "paper_id": "openalex:W7078600321",
+            "title": "StepWiser: Stepwise Generative Judges for Wiser Reasoning",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "existing PRMs are unexplained classifiers with limited generalization from static SFT datasets"
+          },
+          {
+            "paper_id": "openreview:Ep6EcExLIY",
+            "title": "Reinforcement Learning for Tool-Calling Agents in Fast Healthcare Interoperability Resources (FHIR)",
+            "venue_year": "ICML 2026 (in review)",
+            "bottleneck_targeted": "tool-augmented agents select wrong resources / violate traversal constraints over structured clinical graphs"
+          },
+          {
+            "paper_id": "arxiv:2604.10493v1",
+            "title": "SWE-Shepherd: Advancing PRMs for Reinforcing Code Agents",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "repository-level code agents lack fine-grained feedback on intermediate decisions, causing inefficient exploration and error propagation"
+          }
+        ]
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object, structural_prior_encoding",
+        "pattern_name": "reframe_as_solvable_object, structural_prior_encoding",
+        "papers": [
+          {
+            "paper_id": "openreview:3a8fm24EQd",
+            "title": "GLARE: Scalable Neuro-Symbolic Reward Shaping for LLM Agents via Group-Level Automata",
+            "venue_year": "ICML 2026 (in review)",
+            "bottleneck_targeted": "sparse/unstable rewards in long-horizon tasks; LLM-as-judge rewards are costly and inconsistent"
+          },
+          {
+            "paper_id": "openreview:Stf5SF4JvR",
+            "title": "Learning When to Act or Refuse: Guarding Agentic Reasoning Models for Safe Multi-Step Tool Use",
+            "venue_year": "ICML 2026 (in review)",
+            "bottleneck_targeted": "existing alignment methods break down under sequential decision-making and adversarial tool feedback"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "pattern_name": "Manufacture the Supervisory Signal",
+        "papers": [
+          {
+            "paper_id": "openalex:W4416036574",
+            "title": "Sycophancy Mitigation Through Reinforcement Learning with Uncertainty-Aware Adaptive Reasoning Trajectories",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "reward-driven sycophancy from misaligned human-preference optimization"
+          },
+          {
+            "paper_id": "openreview:N8aP1JWy03",
+            "title": "SRPO: Self-Reflective Policy Optimization for Long-Horizon Reasoning",
+            "venue_year": "ICML 2026 (in review)",
+            "bottleneck_targeted": "sparse terminal-only outcome supervision limits credit assignment in long-horizon agentic RL"
+          },
+          {
+            "paper_id": "arxiv:2606.11209v1",
+            "title": "ProcessThinker: Enhancing Multi-modal Large Language Models Reasoning via Rollout-based Process Reward",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "sparse outcome-only RLVR rewards can't localize whether an error stems from early or late reasoning steps"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, architectural_operator_substitution",
+        "pattern_name": "self_supervised_signal_engineering, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "openreview:V0w5LmwWoD",
+            "title": "ProofAug+: Boosting Reinforcement Learning for LLM Theorem Provers with Conditioned Proof Repair",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "scarcity of positive reward samples in RLVR for hard formal theorem-proving tasks"
+          },
+          {
+            "paper_id": "arxiv:2604.15148v1",
+            "title": "IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning",
+            "venue_year": "arXiv 2026-04",
+            "bottleneck_targeted": "trajectory-level rewards can't localize which search queries mattered and collapse to zero gradient when every sampled trajectory fails"
+          },
+          {
+            "paper_id": "dblp:journals/corr/abs-2510-14967",
+            "title": "Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn LLM Agents",
+            "venue_year": "arXiv 2025",
+            "bottleneck_targeted": "outcome-only rewards give multi-turn LLM agents no per-turn signal, so credit for individual tool calls cannot be assigned"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, controlled_diagnostic_design",
+        "pattern_name": "self_supervised_signal_engineering, controlled_diagnostic_design",
+        "papers": [
+          {
+            "paper_id": "arxiv:2607.05199v1",
+            "title": "Reason, Reward, Refine: Step-Level Errors Corrections with Structured Feedback for Physics Reasoning in Small Language Models",
+            "venue_year": "arXiv 2026-07",
+            "bottleneck_targeted": "single-step errors in small-model physics reasoning propagate and corrupt downstream inference with no fine-grained correction signal"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, decompose_and_delegate",
+        "pattern_name": "self_supervised_signal_engineering, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "openreview:vJBMYahZY5",
+            "title": "MSearcher: Self-Reflective Search Agent Empowered by Monte Carlo Tree Search Based Data Synthesis",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "RL without an SFT cold start is unstable and reasoning trajectories are costly to annotate"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, generative_process_redesign",
+        "pattern_name": "self_supervised_signal_engineering, generative_process_redesign",
+        "papers": [
+          {
+            "paper_id": "openalex:W4416035553",
+            "title": "ConvSearch-R1: Enhancing Query Reformulation for Conversational Search with Reasoning via Reinforcement Learning",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "costly external supervision and misalignment between query rewriter and downstream retriever"
+          },
+          {
+            "paper_id": "openalex:W4412888747",
+            "title": "SWE-Dev: Building Software Engineering Agents with Training and Inference Scaling",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "lack of high-quality training data and reliable test-time evaluation for SWE agents"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, heterogeneous_decomposition",
+        "pattern_name": "self_supervised_signal_engineering, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "openreview:XFY7kvIFSw",
+            "title": "MediX-R1: Open Ended Medical Reinforcement Learning",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "verifiable/MCQ-only rewards fail for open-ended, free-form clinical answers"
+          },
+          {
+            "paper_id": "arxiv:2605.06200v1",
+            "title": "A2TGPO: Agentic Turn-Group Policy Optimization with Adaptive Turn-level Clipping",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "sparse trajectory-level outcome rewards make it hard to credit individual tool-calls, and prior intrinsic-IG signals distort across turns and drift with depth"
+          },
+          {
+            "paper_id": "arxiv:2605.17877v2",
+            "title": "PAIR: Prefix-Aware Internal Reward Model for Multi-Turn Agent Optimization",
+            "venue_year": "arXiv 2026",
+            "bottleneck_targeted": "dense step-level rewards for GRPO require costly external judges, ground-truth checks, or full rollouts"
+          },
+          {
+            "paper_id": "arxiv:2505.20732v1",
+            "title": "SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution",
+            "venue_year": "arXiv 2025",
+            "bottleneck_targeted": "delayed, task-level-only rewards give insufficient guidance for earlier actions in multi-step agent tasks"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, reframe_as_solvable_object",
+        "pattern_name": "self_supervised_signal_engineering, reframe_as_solvable_object",
+        "papers": [
+          {
+            "paper_id": "openalex:W4415343928",
+            "title": "RLVER: Reinforcement Learning with Verifiable Emotion Rewards for Empathetic Agents",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "absence of verifiable reward signals for subjective/emotional-intelligence dialogue tasks"
+          },
+          {
+            "paper_id": "openalex:W4416037228",
+            "title": "From Problem-Solving to Teaching Problem-Solving: Aligning LLMs with Pedagogy using Reinforcement Learning",
+            "venue_year": "arXiv 2025-01",
+            "bottleneck_targeted": "LLMs optimized for direct QA undermine effective pedagogical behavior (answer-withholding)"
+          },
+          {
+            "paper_id": "openalex:W4405957747",
+            "title": "Training Software Engineering Agents and Verifiers with SWE-Gym",
+            "venue_year": "arXiv (Cornell University) 2024",
+            "bottleneck_targeted": "absence of realistic, executable training environments for SWE agents"
+          },
+          {
+            "paper_id": "openreview:P7wBg0vPTh",
+            "title": "RLVER: Reinforcement Learning with Verifiable Emotion Rewards for Empathetic Agents",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "no verifiable reward signal exists for emotional intelligence/empathy in dialogue RL"
+          }
+        ]
+      },
+      {
+        "pattern_id": "self_supervised_signal_engineering, unify_into_shared_representation",
+        "pattern_name": "self_supervised_signal_engineering, unify_into_shared_representation",
+        "papers": [
+          {
+            "paper_id": "openalex:W4415241275",
+            "title": "Fin-PRM: A Domain-Specialized Process Reward Model for Financial Reasoning in Large Language Models",
+            "venue_year": "arXiv (Cornell University) 2025",
+            "bottleneck_targeted": "general-purpose PRMs fail on structured, fact-sensitive financial reasoning verification"
+          },
+          {
+            "paper_id": "openalex:W4412877046",
+            "title": "Rewarding Graph Reasoning Process makes LLMs more Generalized Reasoners",
+            "venue_year": "arXiv 2025-08",
+            "bottleneck_targeted": "high cost of manual step-level supervision limits PRMs mostly to the math domain"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding, architectural_operator_substitution",
+        "pattern_name": "structural_prior_encoding, architectural_operator_substitution",
+        "papers": [
+          {
+            "paper_id": "arxiv:2605.29697v1",
+            "title": "Beyond Trajectory Rewards: Step-level Credit Assignment for Agentic Search via Graph Modeling",
+            "venue_year": "arXiv 2026-05",
+            "bottleneck_targeted": "trajectory-level outcome rewards can't attribute individual step contributions in agentic search; existing step-level methods need costly tree sampling"
+          }
+        ]
+      },
+      {
+        "pattern_id": "structural_prior_encoding, heterogeneous_decomposition",
+        "pattern_name": "structural_prior_encoding, heterogeneous_decomposition",
+        "papers": [
+          {
+            "paper_id": "openreview:95bwpkVPuR",
+            "title": "Dynamic Role-Graph Reinforcement Learning for Multi-Agent Collaborative Coding Systems",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "static agent-interaction representations in MARL don't match fluid, evolving real-world dev-team dynamics"
+          },
+          {
+            "paper_id": "openreview:U7pWkp90qA",
+            "title": "DyCodeExplainer: Explainable Dynamic Graph Attention for Multi-Agent Reinforcement Learning in Collaborative Coding",
+            "venue_year": "ICLR 2026 (in review)",
+            "bottleneck_targeted": "static communication protocols in MARL lack flexibility and transparency for complex coding tasks"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "pattern_name": "Unify Heterogeneous Inputs into One Space",
+        "papers": [
+          {
+            "paper_id": "arxiv:2608.17195v1",
+            "title": "Graphectory Viewer: A Tool for Process-Centric Analysis of Agentic Software Trajectories",
+            "venue_year": "arXiv 2026-08",
+            "bottleneck_targeted": "heterogeneous raw agentic trajectories across different agent frameworks are hard to compare or analyze beyond final task outcomes"
+          }
+        ]
+      },
+      {
+        "pattern_id": "unify_into_shared_representation, decompose_and_delegate",
+        "pattern_name": "unify_into_shared_representation, decompose_and_delegate",
+        "papers": [
+          {
+            "paper_id": "arxiv:2606.16038v1",
+            "title": "Open-SWE-Traces: Advancing Dual-Mode Multilingual Distillation for Software Engineering Agents",
+            "venue_year": "arXiv 2026-06",
+            "bottleneck_targeted": "severe scarcity of diverse, large-scale agentic trajectory data bottlenecks autonomous SWE agent training"
+          }
+        ]
+      }
+    ],
+    "phase0_outside_taxonomy": [
+      {
+        "paper_id": "openalex:W4411063470",
+        "title": "RLHF Deciphered: A Critical Analysis of Reinforcement Learning from Human Feedback for LLMs",
+        "venue_year": "ACM Computing Surveys 2025",
+        "bottleneck_targeted": "unclear theoretical grounding of RLHF reward-model design choices"
+      },
+      {
+        "paper_id": "openalex:W4415915064",
+        "title": "Multi-Step Reasoning with Large Language Models, a Survey",
+        "venue_year": "ACM Computing Surveys 2025",
+        "bottleneck_targeted": "fragmented understanding of how multi-step reasoning is generated, evaluated, and controlled"
+      },
+      {
+        "paper_id": "openalex:W4415055415",
+        "title": "Agentic Software Engineering: Foundational Pillars and a Research Roadmap",
+        "venue_year": "arXiv (Cornell University) 2025",
+        "bottleneck_targeted": "lack of a conceptual framework for structured human-agent collaboration in software engineering"
+      },
+      {
+        "paper_id": "openalex:W4416037109",
+        "title": "From Generation to Judgment: Opportunities and Challenges of LLM-as-a-judge",
+        "venue_year": "arXiv 2025-01",
+        "bottleneck_targeted": "unclear standardization and reliability of using LLMs as evaluators/judges"
+      },
+      {
+        "paper_id": "arxiv:2608.17605v1",
+        "title": "Multi-turn Conversational AI from Text to Multimodal Interaction: Data, Models, Evaluation, and Open Challenges",
+        "venue_year": "arXiv 2026-08",
+        "bottleneck_targeted": "survey observing that multimodal capability has outpaced systems' ability to sustain coherent memory and grounding across turns"
+      },
+      {
+        "paper_id": "arxiv:2604.01437v1",
+        "title": "Reproducible, Explainable, and Effective Evaluations of Agentic AI for Software Engineering",
+        "venue_year": "arXiv 2026-04",
+        "bottleneck_targeted": "black-box agent evaluations in SE lack reproducibility and explainability due to missing trajectory/interaction data disclosure"
+      },
+      {
+        "paper_id": "openalex:W4393763811",
+        "title": "Survey on Large Language Model-Enhanced Reinforcement Learning: Concept, Taxonomy, and Methods",
+        "venue_year": "IEEE Transactions on Neural Networks and Learning Systems 2024",
+        "bottleneck_targeted": "survey organizing LLM roles (information processor, reward designer, decision-maker, generator) that mitigate specific RL challenges"
+      },
+      {
+        "paper_id": "openalex:W4411700982",
+        "title": "LLM-Based Agents for Tool Learning: A Survey",
+        "venue_year": "Data Science and Engineering 2025",
+        "bottleneck_targeted": "survey of tool retrieval, planning, and execution methods for LLM tool-learning agents"
+      },
+      {
+        "paper_id": "openalex:W4412877164",
+        "title": "Evaluation and Benchmarking of LLM Agents: A Survey",
+        "venue_year": "arXiv 2025-08",
+        "bottleneck_targeted": "LLM agent evaluation practice is fragmented across objectives and processes, with enterprise reliability/compliance needs overlooked"
+      },
+      {
+        "paper_id": "openalex:W4406549374",
+        "title": "Towards Large Reasoning Models: A Survey of Reinforced Reasoning with Large Language Models",
+        "venue_year": "arXiv (Cornell University) 2025",
+        "bottleneck_targeted": "survey of RL-driven \"thought\" generation and test-time scaling methods for building large reasoning models"
+      },
+      {
+        "paper_id": "openalex:W7125273073",
+        "title": "Advances and Frontiers of LLM-based Issue Resolution in Software Engineering: A Comprehensive Survey",
+        "venue_year": "arXiv (Cornell University) 2026",
+        "bottleneck_targeted": "survey of data construction, training-free, and training-based methods for SWE issue-resolution agents"
+      },
+      {
+        "paper_id": "openalex:W4416711932",
+        "title": "The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+        "venue_year": "arXiv (Cornell University) 2025",
+        "bottleneck_targeted": "survey reframing LLM-RL's degenerate single-step MDPs into temporally extended POMDPs for agentic capabilities (planning, tool use, memory, reasoning)"
+      },
+      {
+        "paper_id": "openalex:W4416649973",
+        "title": "From System 1 to System 2: A Survey of Reasoning Large Language Models",
+        "venue_year": "IEEE Transactions on Pattern Analysis and Machine Intelligence 2025",
+        "bottleneck_targeted": "survey tracing the evolution from fast heuristic LLM decisions to deliberate System-2-style reasoning models"
+      },
+      {
+        "paper_id": "openalex:W4416401424",
+        "title": "A Survey of Process Reward Models: From Outcome Signals to Process Supervisions for Large Language Models",
+        "venue_year": "arXiv (Cornell University) 2025",
+        "bottleneck_targeted": "survey of the full PRM loop (data generation, model building, test-time scaling, and RL usage) for process supervision"
+      },
+      {
+        "paper_id": "arxiv:2602.03411v2",
+        "title": "SWE-Master: Unleashing the Potential of Software Engineering Agents via Post-Training",
+        "venue_year": "arXiv 2026",
+        "bottleneck_targeted": "building an open, reproducible long-horizon post-training pipeline (SFT+RL+TTS) for SWE agents from a weak base model"
+      },
+      {
+        "paper_id": "dblp:journals/corr/abs-2604-09459",
+        "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
+        "venue_year": "arXiv 2026",
+        "bottleneck_targeted": "fragmented credit-assignment literature lacks a unified diagnostic linking assumption breaks to identification barriers, estimators, and evaluation controls"
+      }
+    ],
+    "phase3_collision": [
+      {
+        "paper_id": "openalex:W7134861298",
+        "title": "Exact Is Easier: Credit Assignment for Cooperative LLM Agents",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.29476v1",
+        "title": "CRAFT: Counterfactual Credit Assignment from Free Sibling Rollouts for Self-Distilled Agentic Reinforcement Learning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.15359v1",
+        "title": "Ranking-Augmented On-Policy Optimization with Adaptive Advantage-Normalization for Constrained Control",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.00593v2",
+        "title": "SPADER: Step-wise Peer Advantage with Diversity-Aware Exploration Rewards for Multi-Answer Question Answering",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2604.17693v2",
+        "title": "COSAC: Counterfactual Credit Assignment in Sequential Cooperative Teams",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7204211622",
+        "title": "Let Credit Follow Computation: Architecture-Aware Credit Transport for Large Language Model Reinforcement Learning",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7154539741",
+        "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7161091150",
+        "title": "Shepherd: Enabling Programmable Meta-Agents via Reversible Agentic Execution Traces",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openreview:N8aP1JWy03",
+        "title": "SRPO: Self-Reflective Policy Optimization for Long-Horizon Reasoning",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "arxiv:2607.16999v2",
+        "title": "Counterfactual Shapley Credit Assignment",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.21563v5",
+        "title": "Counterfactual Credit Policy Optimization for Multi-Agent Collaboration",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.16302v2",
+        "title": "Reducing Credit Assignment Variance via Counterfactual Reasoning Paths",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7163777305",
+        "title": "Policy-Conditioned Counterfactual Credit for Verifiable Reinforcement Learning of Long-Horizon Language Agents",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7128159528",
+        "title": "Joint Trajectory and Power Optimization for Loosely Coupled Tasks: A Decoupled-Critic MAPPO Approach",
+        "venue_year": "Drones 2026"
+      },
+      {
+        "paper_id": "openalex:W7128745599",
+        "title": "ICA: Information-Aware Credit Assignment for Visually Grounded Long-Horizon Information-Seeking Agents",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openreview:V0eGsz18uZ",
+        "title": "Strat-Reasoner: Reinforcing Strategic Reasoning of LLMs in Multi-Agent Games",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:3a8fm24EQd",
+        "title": "GLARE: Scalable Neuro-Symbolic Reward Shaping for LLM Agents via Group-Level Automata",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "arxiv:2606.17250v1",
+        "title": "Rethinking Groups in Critic-Free RLVR",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.17932v1",
+        "title": "Collective Counterfactual Planning: Coordination, Consent, and Verification under Representational Constraints",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.03215v1",
+        "title": "GROW: Group-Relative Advantage-Weighted On-Policy Reinforcement Learning of Autoregressive-Diffusion Text-to-Speech model",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.19760v2",
+        "title": "Credit Without Ground Truth: Auditing Step-Level Credit Assignment in LLM Agents Against Executed Replay",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.18580v1",
+        "title": "FACET: Preserving Source Intent and Executable State in Terminal Task Synthesis",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.20515v3",
+        "title": "S-Agent: Spatial Tool-Use Elicits Reasoning for Spatial Intelligence",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2601.03823v1",
+        "title": "Step Potential Advantage Estimation: Harnessing Intermediate Confidence and Correctness for Efficient Mathematical Reasoning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.08275v1",
+        "title": "Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7203482710",
+        "title": "Chance-constrained selection of sequential intervention strategies from counterfactual estimates",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7155175084",
+        "title": "A Multi-UAV Cooperative Decision-Making Method in Dynamic Aerial Interaction Environments Based on GA-GAT-PPO",
+        "venue_year": "Drones 2026"
+      },
+      {
+        "paper_id": "openreview:gNWNtstp3r",
+        "title": "From Player to Master: Enhancing Test-Time Learning of LLM Agents via Reinforcement Learning over Memory",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:OEp1J4V2fN",
+        "title": "IOSTOM: Offline Imitation Learning from Observations via State Transition Occupancy Matching",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:TWxFLz7xen",
+        "title": "AlphaRouter: Token-level Routing Between SLM and LLM with Reinforcement Learning and Tree Search",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "arxiv:2604.04522v1",
+        "title": "HDP: A Lightweight Cryptographic Protocol for Human Delegation Provenance in Agentic AI Systems",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.21125v2",
+        "title": "Advantage Collapse in Group Relative Policy Optimization: Diagnosis and Mitigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2511.16912v1",
+        "title": "PepEVOLVE: Position-Aware Dynamic Peptide Optimization via Group-Relative Advantage",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2607.27888v1",
+        "title": "Not All Tokens Deserve Equal Credit: Counterfactual Sensitivity Credit Reallocation for Long-CoT Reasoning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.28707v1",
+        "title": "BV-Blend: Uncertainty-Weighted Historical Baselines for Stable Critic-Free RL with Verifiable Rewards",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.08666v1",
+        "title": "The Cancellation Hypothesis in Critic-Free RL: From Outcome Rewards to Token Credits",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2607.27453v1",
+        "title": "VAmoS Bench: Voice Agent Simulation Bench",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.13258v1",
+        "title": "Your Code Agent Can Grow Alongside You with Structured Memory",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.15621v1",
+        "title": "Re-feeding Is Not Replaying: Measuring Replay Noise in Counterfactual Token-Credit Estimation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2604.26946v2",
+        "title": "Three-Step Nav: A Hierarchical Global-Local Planner for Zero-Shot Vision-and-Language Navigation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W7161451962",
+        "title": "LEMON: Learning Executable Multi-Agent Orchestration via Counterfactual Reinforcement Learning",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7125459477",
+        "title": "Improving Regret Approximation for Unsupervised Dynamic Environment Generation",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7204500157",
+        "title": "Apodex 1.1: Scaling Agentic Intelligence for Complex Work",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7166399683",
+        "title": "Semantic Early-Stopping for Iterative LLM Agent Loops",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4415134348",
+        "title": "End-to-End Optimization of LLM-Driven Multi-Agent Search Systems via Heterogeneous-Group-Based Reinforcement Learning",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W7202230924",
+        "title": "How Much, Then Where: Credit-Conserving Action-to-Token Allocation for Multi-Turn Agent Reinforcement Learning",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openreview:6MgD2sXZmg",
+        "title": "Deep Cognition: A Multi-Agent Framework for Collaborative Research with Real-Time Cognitive Oversight",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:UGaAXvav8S",
+        "title": "Improving Regret Approximation for Unsupervised Dynamic Environment Generation",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:4OLbpaTKJe",
+        "title": "Model-Based Policy Adaptation for Closed-Loop End-to-end Autonomous Driving",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:guZBnsKPsw",
+        "title": "DISCOVER: Automated Curricula for Sparse-Reward Reinforcement Learning",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:5yZAgkjGQ0",
+        "title": "How Far Can LLM Agents Reason with Tables? Benchmarking Multi-Turn Agentic Table Question Answering in the Wild",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:Xj7V0wKlE5",
+        "title": "CUARewardBench: A Benchmark for Evaluating Reward Models for Computer-Using Agents",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:n3iFV0gLMc",
+        "title": "FingerTip 20K: A Benchmark for Proactive and Personalized Mobile LLM Agents",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "arxiv:2512.24445v2",
+        "title": "Adaptive Learning Guided by Bias-Noise-Alignment Diagnostics",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2601.08521v2",
+        "title": "Your Group-Relative Advantage Is Biased",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.04455v1",
+        "title": "The Meta-Agent Challenge: Are Current Agents Capable of Autonomous Agent Development?",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2608.12789v1",
+        "title": "PIPES: Securing Agent Perception with Provenance and Priors",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2605.12701v1",
+        "title": "Do Fair Models Reason Fairly? Counterfactual Explanation Consistency for Procedural Fairness in Credit Decisions",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2602.10604v2",
+        "title": "Step 3.5 Flash: Open Frontier-Level Intelligence with 11B Active Parameters",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W4381252744",
+        "title": "Actor–Critic Model Predictive Control: Differentiable Optimization Meets Reinforcement Learning for Agile Flight",
+        "venue_year": "IEEE Transactions on Robotics 2025"
+      },
+      {
+        "paper_id": "openalex:W7204021391",
+        "title": "A Graph-Based Provenance Model for Human-Agent Software Workflows",
+        "venue_year": "Aaltodoc (Aalto University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4362515116",
+        "title": "A Survey of Large Language Models",
+        "venue_year": "Frontiers of Computer Science 2026"
+      },
+      {
+        "paper_id": "openalex:W7140094036",
+        "title": "MAPRO: Recasting Multi-Agent Prompt Optimization as Maximum a Posteriori Inference",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W7124859606",
+        "title": "Hierarchical Soft Actor–Critic Agent with Automatic Entropy, Twin Critics, and Curriculum Learning for the Autonomy of Rock-Breaking Machinery in Mining Comminution Processes",
+        "venue_year": "Processes 2026"
+      },
+      {
+        "paper_id": "openalex:W7204264693",
+        "title": "Ockhamareto: Pareto-Gated Segment-Level Credit Assignment for Concise Unit-Test Generation with Reinforcement Learning",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7117326144",
+        "title": "A sensor-fused BIM-based ıntelligent control system for energy-efficient ındoor environmental regulation using deep actor-critic reinforcement learning (DACRL)",
+        "venue_year": "Scientific Reports 2025"
+      },
+      {
+        "paper_id": "openalex:W7163777791",
+        "title": "TOKI: A Bitemporal Operator Algebra for Contradiction Resolution in LLM-Agent Persistent Memory",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4416917481",
+        "title": "Greenhouse Irrigation Control Based on Reinforcement Learning",
+        "venue_year": "Agronomy 2025"
+      },
+      {
+        "paper_id": "openalex:W4415999376",
+        "title": "Multi-Agent Deep Reinforcement Learning for Collision-Free Posture Control of Multi-Manipulators in Shared Workspaces",
+        "venue_year": "Sensors 2025"
+      },
+      {
+        "paper_id": "openalex:W7135047102",
+        "title": "Agentic Finance: An Adaptive Inference Framework for Bounded-Rational Investing Agents",
+        "venue_year": "Entropy 2026"
+      },
+      {
+        "paper_id": "openalex:W7165063694",
+        "title": "VeriGraph: Towards Verifiable Data-Analytic Agents",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7204671280",
+        "title": "Safety Does Not Compose: Non-Decaying Loop State for Autonomous LLM Agents",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4414991931",
+        "title": "MuFlex: A scalable, physics-based platform for multi-building flexibility analysis and coordination",
+        "venue_year": "Energy 2026"
+      },
+      {
+        "paper_id": "openalex:W7160458433",
+        "title": "Reinforcement Learning for LLM-based Multi-Agent Systems through Orchestration Traces",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7161452216",
+        "title": "MemLineage: Lineage-Guided Enforcement for LLM Agent Memory",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4416226646",
+        "title": "UAV-Mounted Base Station Coverage and Trajectory Optimization Using LSTM-A2C with Attention",
+        "venue_year": "Drones 2025"
+      },
+      {
+        "paper_id": "openalex:W7170312710",
+        "title": "Modeling Titan’s Planetary Boundary Layer at the Huygens Landing Site: Evidence for the Role of Subsurface Methane Evaporation in Limiting Convective Growth",
+        "venue_year": "The Planetary Science Journal 2026"
+      },
+      {
+        "paper_id": "openreview:cJlgdpEFx9",
+        "title": "Meta-learning how to Share Credit among Macro-Actions",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:kByN4v0M3e",
+        "title": "Recurrent Action Transformer with Memory",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:S9Y89poypx",
+        "title": "Volume Transmission Implements Context Factorization to Target Online Credit Assignment and Enable Compositional Generalization",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:HfiNG4QCFs",
+        "title": "Asymmetric Effects of Self-Corrective Learning on Chain-of-Thought Reasoning for Efficient Policy Adaptation",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:3hnqwOq7iT",
+        "title": "TARFVAE: Efficient One-Step Generative Time Series Forecasting via TARFLOW based VAE",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:JJeZWINFmz",
+        "title": "SAGE Can Quantify Why Two Models Behave Differently",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:9osvTOYbT4",
+        "title": "Segment Policy Optimization: Effective Segment-Level Credit Assignment in RL for Large Language Models",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:0vTONq9Z8j",
+        "title": "StepCodeReasoner: Aligning Code Reasoning with Stepwise Execution Traces via Reinforcement Learning",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:7KaO3EahTO",
+        "title": "POLIA: Policy Optimization with Visual-Object-Level Intrinsic Advantage for Multimodal Reasoning",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:KBXrByWLcb",
+        "title": "SPARC: SURVIVAL PSEUDO-LABEL ADAPTIVE RE- FINEMENT AND CALIBRATION",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:rgajBQxbC7",
+        "title": "ESCORT: Efficient Stein-variational and Sliced Consistency-Optimized Temporal Belief Representation for POMDPs",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:rEzGzILnVC",
+        "title": "Beyond Accuracy: Latent Perturbations for Cognitive-Aware Diagnosis",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:zouCZ6s5Zj",
+        "title": "DynaSchedBench: Calibrated Dynamic Scheduling Benchmarks and Observability Paradox in LLM-based Scheduling Agents",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:r0L9GwlnzP",
+        "title": "Do LLM Agents Know How to Ground,  Recover, and Assess? Evaluating Epistemic Competence in Information-Seeking Agents",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:gmmHn5nFvK",
+        "title": "Improving Language Agents through BREW: Bootstrapping expeRientially-learned Environmental knoWledge",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "arxiv:2512.00082v1",
+        "title": "Exploring Diagnostic Prompting Approach for Multimodal LLM-based Visual Complexity Assessment: A Case Study of Amazon Search Result Pages",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2607.04464v2",
+        "title": "Operator-on-F complements value-equivalence: a planning-time diagnostic for latent world models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2512.24957v2",
+        "title": "AMAP Agentic Planning Technical Report",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2607.29089v1",
+        "title": "The Deployment Wall: A Diagnostic Framework and Instrument for Enterprise AI in the Deployment Era",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.11097v5",
+        "title": "Cross-Environment Diagnostics for New Physics in Proton-Proton and Heavy-Ion Collisions",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2604.11561v1",
+        "title": "A Counterfactual Diagnostic Framework for Explaining KS Deterioration in Credit Risk Model Validation",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2604.20877v1",
+        "title": "When AAA Satisfies Nothing: Impossibility Theorems for Structured Credit Ratings",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.04990v4",
+        "title": "From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2511.18834v1",
+        "title": "FlowSteer: Guiding Few-Step Image Synthesis with Authentic Trajectories",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2608.00077v2",
+        "title": "Beyond Accuracy: Auditing Spatial Provenance in Visual Token Pruning for OCR-Critical MLLM Inference",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.26122v1",
+        "title": "DocArena: Turning Raw Documents into Controllable Training Environments for Document Search Agents",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2603.22998v1",
+        "title": "VQ-Jarvis: Retrieval-Augmented Video Restoration Agent with Sharp Vision and Fast Thought",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.09832v2",
+        "title": "Agentic Social Affordance Framework (ASAF): Agent Identity Design as a Collaboration Interface in Multi-Agent Systems",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W4416720506",
+        "title": "Molecular mechanisms and hotspots of pH sensing in ASIC1a revealed by computational and functional analysis",
+        "venue_year": "Communications Biology 2025"
+      },
+      {
+        "paper_id": "openalex:W7129071609",
+        "title": "Pramana: Fine-Tuning Large Language Models for Epistemic Reasoning through Navya-Nyaya",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4417029057",
+        "title": "Improving accretion diagnostics for young stellar objects with mid-infrared hydrogen lines from JWST/MIRI",
+        "venue_year": "Astronomy and Astrophysics 2025"
+      },
+      {
+        "paper_id": "openalex:W7136464128",
+        "title": "A survey on large language models for software engineering",
+        "venue_year": "Science China Information Sciences 2026"
+      },
+      {
+        "paper_id": "openalex:W4415089230",
+        "title": "Generative AI in Game Development: A Qualitative Research Synthesis",
+        "venue_year": "2026"
+      },
+      {
+        "paper_id": "openalex:W4416917433",
+        "title": "Improved Detection Sensitivity of Spring Viremia of Carp Virus by Substituting a Two-Step with a One-Step Nested Reverse Transcription Polymerase Chain Reaction Method",
+        "venue_year": "Microorganisms 2025"
+      },
+      {
+        "paper_id": "openalex:W7128807933",
+        "title": "Quantum Rate Dynamics for Coherent Electron Transport at Material/Electrolyte Interfaces",
+        "venue_year": "ACS Applied Materials & Interfaces 2026"
+      },
+      {
+        "paper_id": "openalex:W7162893945",
+        "title": "Offloading Score: Measuring AI Reliance Through Counterfactual Workflows",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7125004000",
+        "title": "The 2025 Foundation Model Transparency Index",
+        "venue_year": "SuperIntelligence - Robotics - Safety & Alignment 2026"
+      },
+      {
+        "paper_id": "openalex:W4211177268",
+        "title": "Verdi in Victorian London",
+        "venue_year": "Zenodo (CERN European Organization for Nuclear Research) 2026"
+      },
+      {
+        "paper_id": "openalex:W7154162717",
+        "title": "Observability and Information Bounds in UUV Relative Navigation from Range-Rate",
+        "venue_year": "Applied Sciences 2026"
+      },
+      {
+        "paper_id": "openalex:W7154460472",
+        "title": "Nitric oxide generates a coordinated histone modification signature consistent with chromatin compaction, linked to methyl-modifying enzyme dysregulation and tumor-permissive gene silencing",
+        "venue_year": "Redox Biology 2026"
+      },
+      {
+        "paper_id": "openalex:W7167871515",
+        "title": "Aethic Reasoning in Brief: From a Counterfactual Semantics to the Quantum Measurement Problem",
+        "venue_year": "PhilSci-Archive (University of Pittsburgh) 2026"
+      },
+      {
+        "paper_id": "openalex:W7162149917",
+        "title": "Auto-Dreamer: Learning Offline Memory Consolidation for Language Agents",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W7168410944",
+        "title": "Roadmap for warm dense matter physics",
+        "venue_year": "Warwick Research Archive Portal (University of Warwick) 2026"
+      },
+      {
+        "paper_id": "openalex:W7147310161",
+        "title": "Evaluation of the effecAtiveness of the enchanced greedyand delta-debugging test case optimization algorithms for C++ libraries",
+        "venue_year": "Innovative technologies and scientific solutions for industries 2026"
+      },
+      {
+        "paper_id": "openalex:W7160271972",
+        "title": "Enhancing Delta Debugging via Probabilistic Monotonicity Assessment and Structure-Aware Weighting",
+        "venue_year": "UNSWorks (University of New South Wales, Sydney, Australia) 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.22165v1",
+        "title": "Cumulative Natural Direct and Indirect Effects for Causal Mediation Analysis",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2607.25695v1",
+        "title": "Delta Debugging for Cyber-Physical Systems with Flaky Test Executions",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2306.09656v1",
+        "title": "Temporal Causal Mediation through a Point Process: Direct and Indirect Effects of Healthcare Interventions",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2608.11017v1",
+        "title": "R4DSG: Relative 4D Scene Graph Memory for Object-Centric Question Answering in Long Egocentric Video",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2402.04858v2",
+        "title": "CodeIt: Self-Improving Language Models with Prioritized Hindsight Replay",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "openalex:W4311277378",
+        "title": "An exact regression‐based approach for the estimation of natural direct and indirect effects with a binary outcome and a continuous mediator",
+        "venue_year": "Statistics in Medicine 2022"
+      },
+      {
+        "paper_id": "semanticscholar:9538ea4560a60a19c6b912a472515100480bd6f7",
+        "title": "Prompting Decision Transformers for Zero-Shot Reach-Avoid Policies",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:bfee3dcdf307e782c3726e217f44954a8288d6c3",
+        "title": "Reproducing Failures in Fault Signatures",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "openreview:APawIJjJlP",
+        "title": "Fed-Energy: Federated Reinforcement Learning for Scalable and Energy-Efficient Large-Scale Code Optimization",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "arxiv:2305.17803v2",
+        "title": "Applying and Extending the Delta Debugging Algorithm for Elevator Dispatching Algorithms (Experience Paper)",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2601.04689v1",
+        "title": "Extending Delta Debugging Minimization for Spectrum-Based Fault Localization",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2411.17533v2",
+        "title": "Simplifying Causal Mediation Analysis for Time-to-Event Outcomes using Pseudo-Values",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2503.05024v4",
+        "title": "Kernel-based estimators for functional causal effects",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2402.04623v3",
+        "title": "Validity-Preserving Delta Debugging via Generator Trace Reduction",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2506.03284v1",
+        "title": "Ratio of Mediator Probability Weighting for Estimating Natural Direct and Indirect Effects",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2409.12369v1",
+        "title": "Program Slicing in the Era of Large Language Models",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2303.01620v1",
+        "title": "Estimating Heterogeneous Causal Mediation Effects with Bayesian Decision Tree Ensembles",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2608.30695v1",
+        "title": "Liquid Gated Attention",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2602.13865v1",
+        "title": "Enabling Option Learning in Sparse Rewards with Hindsight Experience Replay",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2505.03172v1",
+        "title": "Null Counterfactual Factor Interactions for Goal-Conditioned Reinforcement Learning",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openalex:W7203679315",
+        "title": "Imagining Recovery: Inference-Time Counterfactual Realignment for Vision-Language-Action Models",
+        "venue_year": "arXiv (Cornell University) 2026"
+      },
+      {
+        "paper_id": "openalex:W4380090392",
+        "title": "Spatial-Temporal Self-Attention Transformer Networks for Battery State of Charge Estimation",
+        "venue_year": "Electronics 2023"
+      },
+      {
+        "paper_id": "openalex:W4392197579",
+        "title": "A comprehensive study of deep learning for soil moisture prediction",
+        "venue_year": "Hydrology and earth system sciences 2024"
+      },
+      {
+        "paper_id": "openalex:W4410788753",
+        "title": "Convex Optimization of Markov Decision Processes Based on Z Transform: A Theoretical Framework for Two-Space Decomposition and Linear Programming Reconstruction",
+        "venue_year": "Mathematics 2025"
+      },
+      {
+        "paper_id": "openalex:W4382237359",
+        "title": "Goal-Conditioned Q-learning as Knowledge Distillation",
+        "venue_year": "Proceedings of the AAAI Conference on Artificial Intelligence 2023"
+      },
+      {
+        "paper_id": "openalex:W7166657930",
+        "title": "Structure-Aware Delta Debugging with Geometric-Information Weights",
+        "venue_year": "Proceedings of the ACM on software engineering. 2026"
+      },
+      {
+        "paper_id": "semanticscholar:836e40b8b624a16f2e998e65f5dcc0164eac75a1",
+        "title": "Dynamic pricing with (extra) seat reservations under the nested logit model",
+        "venue_year": "OR spectrum 2025"
+      },
+      {
+        "paper_id": "semanticscholar:cb3631f12b4465f4396380b61a651f0c74763480",
+        "title": "How Far I'll Go: Offline Goal-Conditioned Reinforcement Learning via f-Advantage Regression",
+        "venue_year": "Neural Information Processing Systems 2022"
+      },
+      {
+        "paper_id": "semanticscholar:a8cd4764e2b41915c95476ac3f2d711c7c15cfca",
+        "title": "Act2Goal: From World Model To General Goal-conditioned Policy",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:c4584f20bba4fbfdf84f7dc5015dac7cf0de365e",
+        "title": "ECSTATIC: An Extensible Framework for Testing and Debugging Configurable Static Analysis",
+        "venue_year": "International Conference on Software Engineering 2023"
+      },
+      {
+        "paper_id": "semanticscholar:df89de5f2c542175987475b299e764c3ccedebcd",
+        "title": "Association Rules Based Fault Localization in Combinatorial Testing",
+        "venue_year": "International Conference on Software Testing, Verification and Validation Workshops 2026"
+      },
+      {
+        "paper_id": "semanticscholar:168827f13e813b768b32cdea23f6e3ea8a42025a",
+        "title": "Autoinjector optimization through cavitation response and severity minimization.",
+        "venue_year": "International journal of pharmaceutics 2024"
+      },
+      {
+        "paper_id": "semanticscholar:75da900353fe44922e2d926684306b51e79a7318",
+        "title": "A data-driven approach for missing well-log prediction using KNN regression",
+        "venue_year": "Frontiers in Environmental Science 2026"
+      },
+      {
+        "paper_id": "semanticscholar:23ad58bfe21a97e32203cdfdf4f203b461970df5",
+        "title": "Cache Optimizations for Test Case Reduction",
+        "venue_year": "International Conference on Software Quality, Reliability and Security 2022"
+      },
+      {
+        "paper_id": "semanticscholar:b8d9ed8a01a3c345a2cb3938f0dac8f3e544c9c2",
+        "title": "Surrogate impulse ground motion for practical simulation of critical nonlinear structural responses",
+        "venue_year": "Frontiers in Built Environment 2026"
+      },
+      {
+        "paper_id": "openreview:JWQtXbVRbs",
+        "title": "Non-Additive Time-Series Forecasting via Cross-Decomposition and Linear Attention",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:Guar1tumDr",
+        "title": "AttentionPredictor: Temporal Patterns Matter for KV Cache Compression",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:4Anq3hEfaO",
+        "title": "Deformba: Vision State Space Model with Adaptive State Fusion",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:gOf2ht5O0d",
+        "title": "Domain-Adaptive Syntax Tree Repair via Cross-Corpus Transfer with Adversarially Aligned Transformers",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "arxiv:2404.18256v3",
+        "title": "Semiparametric causal mediation analysis of cluster-randomized trials for indirect and spillover effects",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2605.20615v2",
+        "title": "Evaluating causal indirect effects when mediators are left-censored by assay limit of quantification",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2607.09042v1",
+        "title": "Learning More from Less: Reinforcement Learning from Hindsight",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2506.11614v1",
+        "title": "Accelerating Delta Debugging through Probabilistic Monotonicity Assessment",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2409.14674v1",
+        "title": "RACER: Rich Language-Guided Failure Recovery Policies for Imitation Learning",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2605.06877v1",
+        "title": "Temporal Attention for Adaptive Control of Euler-Lagrange Systems with Unobservable Memory",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2212.08164v1",
+        "title": "Nonparametric estimators of interventional (transported) direct and indirect effects that accommodate multiple mediators and multiple intermediate confounders",
+        "venue_year": "arXiv 2022"
+      },
+      {
+        "paper_id": "arxiv:2306.16061v2",
+        "title": "MRHER: Model-based Relay Hindsight Experience Replay for Sequential Object Manipulation Tasks with Sparse Rewards",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2507.12482v4",
+        "title": "Kodezi Chronos: A Debugging-First Language Model for Repository-Scale Code Understanding",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2601.00417v4",
+        "title": "Deep Delta Learning",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2303.13850v3",
+        "title": "Towards Learning and Explaining Indirect Causal Effects in Neural Networks",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2505.07323v1",
+        "title": "Causal mediation analysis with one or multiple mediators: a comparative study",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2605.09335v1",
+        "title": "Functional Graphs for Predicting and Explaining Goal Failure in Sparse Goal-Conditioned RL",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "openalex:W4402351843",
+        "title": "MRHER: Model-based Relay Hindsight Experience Replay for Sequential Object Manipulation Tasks with Sparse Rewards",
+        "venue_year": "2024"
+      },
+      {
+        "paper_id": "openalex:W4391065226",
+        "title": "Direct and Indirect Effects of Food and Nutrition Security on Dietary Choice and Healthfulness of Food Choice: Causal Mediation Analysis",
+        "venue_year": "Current Developments in Nutrition 2024"
+      },
+      {
+        "paper_id": "openalex:W4312095289",
+        "title": "Multi-step forecast of PM2.5 and PM10 concentrations using convolutional neural network integrated with spatial–temporal attention and residual learning",
+        "venue_year": "Environment International 2022"
+      },
+      {
+        "paper_id": "openalex:W4307811455",
+        "title": "Simulator-based Explanation and Debugging of Hazard-triggering Events in DNN-based Safety-critical Systems",
+        "venue_year": "ACM Transactions on Software Engineering and Methodology 2022"
+      },
+      {
+        "paper_id": "openalex:W4393132304",
+        "title": "A tool to assess risk of bias in non-randomized follow-up studies of exposure effects (ROBINS-E)",
+        "venue_year": "Environment International 2024"
+      },
+      {
+        "paper_id": "openalex:W4367319708",
+        "title": "CIRS: Bursting Filter Bubbles by Counterfactual Interactive Recommender System",
+        "venue_year": "ACM Transactions on Information Systems 2023"
+      },
+      {
+        "paper_id": "openalex:W4385422838",
+        "title": "An Introduction to Causal Mediation Analysis With a Comparison of 2 R Packages",
+        "venue_year": "Journal of Preventive Medicine and Public Health 2023"
+      },
+      {
+        "paper_id": "openalex:W4389989080",
+        "title": "Learning Complicated Navigation Skills from Limited Experience via Augmenting Offline Datasets",
+        "venue_year": "2023"
+      },
+      {
+        "paper_id": "openalex:W4378713420",
+        "title": "Emergent Agentic Transformer from Chain of Hindsight Experience",
+        "venue_year": "arXiv (Cornell University) 2023"
+      },
+      {
+        "paper_id": "openalex:W4399286910",
+        "title": "Contaminant Transport Modeling and Source Attribution With Attention‐Based Graph Neural Network",
+        "venue_year": "Water Resources Research 2024"
+      },
+      {
+        "paper_id": "openalex:W4396986977",
+        "title": "Testing and Debugging Quantum Programs: The Road to 2030",
+        "venue_year": "arXiv (Cornell University) 2024"
+      },
+      {
+        "paper_id": "openalex:W4406625510",
+        "title": "Heterogeneous foraging swarms can be better",
+        "venue_year": "Frontiers in Robotics and AI 2025"
+      },
+      {
+        "paper_id": "openalex:W4399504148",
+        "title": "Autonomous Soft-Tissue Needle Steering Using Reinforcement Learning Guided by Human Input",
+        "venue_year": "Journal of Medical Robotics Research 2024"
+      },
+      {
+        "paper_id": "openalex:W4319067061",
+        "title": "Review of counterfactual land change modeling for causal inference in land system science",
+        "venue_year": "Journal of Land Use Science 2023"
+      },
+      {
+        "paper_id": "openalex:W4401376416",
+        "title": "Integrating Mendelian randomization with causal mediation analyses for characterizing direct and indirect exposure-to-outcome effects",
+        "venue_year": "The Annals of Applied Statistics 2024"
+      },
+      {
+        "paper_id": "openalex:W4309889628",
+        "title": "Applied causal inference methods for sequential mediators",
+        "venue_year": "BMC Medical Research Methodology 2022"
+      },
+      {
+        "paper_id": "openalex:W4410251856",
+        "title": "A Review on Vibe Coding: Fundamentals, State-of-the-art, Challenges and Future Directions",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "openalex:W4385343305",
+        "title": "Spatio-temporal causal graph attention network for traffic flow prediction in intelligent transportation systems",
+        "venue_year": "PeerJ Computer Science 2023"
+      },
+      {
+        "paper_id": "openalex:W4313563757",
+        "title": "FuzzerAid: Grouping Fuzzed Crashes Based On Fault Signatures",
+        "venue_year": "2022"
+      },
+      {
+        "paper_id": "openalex:W4402736956",
+        "title": "Evaluating Monetary Policy Counterfactuals: (When) Do We Need Structural Models?",
+        "venue_year": "National Bureau of Economic Research 2024"
+      },
+      {
+        "paper_id": "semanticscholar:66f60060257946f44258a8dcc2506fcf0030f906",
+        "title": "An anticipated surprise-hazard framework for risky intertemporal choices",
+        "venue_year": "2025"
+      },
+      {
+        "paper_id": "semanticscholar:3ae153958ab149c80fdc5d522a219b8d1fcc7bfd",
+        "title": "Towards the Isolation of Failure-Inducing Inputs in Cyber-Physical Systems: is Delta Debugging Enough?",
+        "venue_year": "IEEE International Conference on Software Analysis, Evolution, and Reengineering 2022"
+      },
+      {
+        "paper_id": "semanticscholar:417e000de83a1368c0f34b99f239eeb37b60d232",
+        "title": "MaxSAT Fuzzing and Delta Debugging",
+        "venue_year": "Journal of Artificial Intelligence Research 2026"
+      },
+      {
+        "paper_id": "semanticscholar:8499cd08b9dc0c7168e0784c7c50c2fee494cd86",
+        "title": "Generalized Linear Markov Decision Process",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:1966bd6a933a50963511bbc84691c814b3428252",
+        "title": "A Rule-Based Approach for Identifying Failure Inducing Combinations in Combinatorial Testing",
+        "venue_year": "Journal of Information Systems Engineering & Management 2025"
+      },
+      {
+        "paper_id": "semanticscholar:f5faa59f52e648fff665fbd7771483b4b321c6cb",
+        "title": "Toward a Better Understanding of Probabilistic Delta Debugging",
+        "venue_year": "International Conference on Software Engineering 2024"
+      },
+      {
+        "paper_id": "semanticscholar:a5aa2d83b8aa3d28b9dc4d62cd9e6850025e4f45",
+        "title": "Multi-Step Hindsight Experience Replay with Bias Reduction for Efficient Multi-Goal Reinforcement Learning",
+        "venue_year": "2023 International Conference on Frontiers of Robotics and Software Engineering (FRSE) 2023"
+      },
+      {
+        "paper_id": "semanticscholar:e02c372fd1f9e3b1c6189471b3956d6afe47cc01",
+        "title": "Verifiable Deep Quantitative Group Testing",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:d5a2680783cd1bd21557643c026982bbe1f8c38c",
+        "title": "Using Goal-Conditioned Reinforcement Learning With Deep Imitation to Control Robot Arm in Flexible Flat Cable Assembly Task",
+        "venue_year": "IEEE Transactions on Automation Science and Engineering 2024"
+      },
+      {
+        "paper_id": "semanticscholar:9d71b3771f5ad899a8334a430a0d04dfb4b92992",
+        "title": "Adaptive group testing strategy for infectious diseases using social contact graph partitions",
+        "venue_year": "Scientific Reports 2023"
+      },
+      {
+        "paper_id": "semanticscholar:f9973c48165d7793374ed79b24d9af1e55797967",
+        "title": "Input Reduction Enhanced LLM-based Program Repair",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "semanticscholar:5703093c393e4d52771c52916ba1ff82ac243d25",
+        "title": "Novel Decoding Algorithm for Noiseless Non-Adaptive Group Testing",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "semanticscholar:6ea2aa7eb2e11b7c4512d8029d071d2e2a99bb80",
+        "title": "Leveraging Sequentiality in Reinforcement Learning from a Single Demonstration",
+        "venue_year": "IEEE-RAS International Conference on Humanoid Robots 2022"
+      },
+      {
+        "paper_id": "semanticscholar:ec9c9edc81794f886306e57c2639a0dd9af3d301",
+        "title": "ReduJavator: A Tool to Simplify Developer-Written Java Unit Tests",
+        "venue_year": "International Conference on Data and Software Engineering 2024"
+      },
+      {
+        "paper_id": "semanticscholar:57130028c8aa7cf6951ad06884fe1219f58c9b94",
+        "title": "On the Feasibility of Deduplicating Compiler Bugs with Bisection",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "openreview:7ei1uOYUY0",
+        "title": "From Scarcity to Efficiency: Preference-Guided Learning for Sparse-Reward Multi-Agent Reinforcement Learning",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:jaDAFnRQFp",
+        "title": "KV-Prune: Key–Value Similarity for Online Structured Pruning for Large Language Models",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:E9EwDc45f8",
+        "title": "STAR: Efficient Preference-based Reinforcement Learning via Dual Regularization",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:1jXc6SHcUV",
+        "title": "Efficient Fine-Tuning of Quantized Models via Adaptive Rank and Bitwidth",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:60Vj3aBnjw",
+        "title": "Position-Aware Modeling for Next-Token Prediction",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:q7Nhu2Fw11",
+        "title": "The Theoretical Benefits and Limitations of Latent Chain-of-Thought Reasoning",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:LLWIaUZvEu",
+        "title": "VGPO: Fine-Tuning Speech Autoregressive Diffusion Models with Value Guided Policy Optimization",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:YtBJHVbxf8",
+        "title": "HEX: Merging Heavy-Hitters and Expanders for Adaptive KV Cache Optimization in Long-Context Inference",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:ZPtK8LKcvi",
+        "title": "d$^2$p: Structured Soft Attention Is All You Need",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:F4LhOqhxkk",
+        "title": "Non-Stationary Structural Causal Bandits",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:mcJwXaOYrL",
+        "title": "Trading Complexity for Expressivity Through Structured Generalized Linear Token Mixing",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:wPr54hJYuF",
+        "title": "MA-EgoQA: Question Answering over Egocentric Videos  from Multiple Embodied Agents",
+        "venue_year": "ICLR 2026 (in review)"
+      },
+      {
+        "paper_id": "openreview:u8SXX5ITE6",
+        "title": "Doodle to Detect: A Goofy but Powerful Approach to Skeleton-based Hand Gesture Recognition",
+        "venue_year": "NeurIPS 2025 (in review)"
+      },
+      {
+        "paper_id": "openreview:Vr0kjNERRf",
+        "title": "Expected Return Causes Outcome-Level Mode Collapse in Reinforcement Learning and How to Fix It with Inverse Probability Scaling",
+        "venue_year": "ICML 2026 (in review)"
+      },
+      {
+        "paper_id": "arxiv:2608.05863v2",
+        "title": "Runtime Observability for Heterogeneous Attention Memory",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2407.11087v3",
+        "title": "Restore-RWKV: Efficient and Effective Medical Image Restoration with RWKV",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2603.21357v4",
+        "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2502.06902v1",
+        "title": "Emergence of Episodic Memory in Transformers: Characterizing Changes in Temporal Structure of Attention Scores During Training",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2411.19410v2",
+        "title": "WDD: Weighted Delta Debugging",
+        "venue_year": "arXiv 2024"
+      },
+      {
+        "paper_id": "arxiv:2607.00929v1",
+        "title": "Delta Debugging in the Absence of Test Oracles Through Metamorphic Testing",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2507.10984v1",
+        "title": "Causal indirect effect of an HIV curative treatment: mediators subject to an assay limit and measurement error",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2601.13641v1",
+        "title": "Correction of Pooling Matrix Mis-specifications in Compressed Sensing Based Group Testing",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2301.07608v1",
+        "title": "Human-Timescale Adaptation in an Open-Ended Task Space",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2209.15403v1",
+        "title": "Atmospheric retrievals for LIFE and other future space missions: the importance of mitigating systematic effects",
+        "venue_year": "arXiv 2022"
+      },
+      {
+        "paper_id": "arxiv:2304.00571v3",
+        "title": "DropMAE: Learning Representations via Masked Autoencoders with Spatial-Attention Dropout for Temporal Matching Tasks",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2307.09608v2",
+        "title": "Group Testing in Arbitrary Hypergraphs and Related Combinatorial Structures",
+        "venue_year": "arXiv 2023"
+      },
+      {
+        "paper_id": "arxiv:2602.19274v1",
+        "title": "DD-CAM: Minimal Sufficient Explanations for Vision Models Using Delta Debugging",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2505.02349v1",
+        "title": "A Slicing-Based Approach for Detecting and Patching Vulnerable Code Clones",
+        "venue_year": "arXiv 2025"
+      },
+      {
+        "paper_id": "arxiv:2606.03601v1",
+        "title": "DDOR: Delta Debugging for Explainable Overrefusal Testing and Repair",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2606.10740v2",
+        "title": "When the Chain of Thought Knows Better: Failure Modes in Multi-Turn Reasoning Models",
+        "venue_year": "arXiv 2026"
+      },
+      {
+        "paper_id": "arxiv:2306.12599v1",
+        "title": "Constant Memory Attention Block",
+        "venue_year": "arXiv 2023"
+      }
+    ]
+  }
+}

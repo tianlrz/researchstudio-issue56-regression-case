@@ -1,0 +1,23 @@
+{
+ "signature_terms": [
+  "artifact-deletion step contribution ground truth",
+  "fidelity audit of agentic credit rules",
+  "last-writer provenance over terminal artifact",
+  "non-restorable state-mutating RL environments",
+  "verifier readout resolution ladder"
+ ],
+ "alias_terms": [
+  "axiomatic shapley value coalition attribution",
+  "concurrent validity of surrogate endpoint",
+  "controlled direct effect causal mediation",
+  "delta debugging failure-inducing change isolation",
+  "dynamic program slicing patch provenance",
+  "effective sample size overlap diagnostics",
+  "mutation testing suite sensitivity analysis",
+  "negative control outcome placebo test",
+  "rosenbaum bounds e-value sensitivity analysis",
+  "saliency map sanity checks randomization",
+  "semi-mdp option value decomposition",
+  "simulation based calibration planted effects"
+ ]
+}

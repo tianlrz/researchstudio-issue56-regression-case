@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Tree Search for LLM Agent Reinforcement Learning (Tree-GRPO)",
+    "id_hint": "arXiv:2509.21240 (ICLR 2026)",
+    "why": "2025-09, squarely in the under-sampled window: builds step-level process supervision from outcome-only reward via prefix-sharing tree rollouts and proves intra-tree group-relative optimization equals step-level direct preference learning — the nearest competing mechanism to any new step-credit method.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn LLM Agents (IGPO)",
+    "id_hint": "arXiv:2510.14967",
+    "why": "2025-10, missing channel: derives intrinsic turn-level rewards from the policy's own belief update (marginal gain in probability of the correct answer) with no PRM or MC rollouts, and explicitly targets advantage collapse when all rollouts share one outcome reward; the table has IG-Search (2026-04) but not this precursor.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "Agentic Entropy-Balanced Policy Optimization (AEPO)",
+    "id_hint": "arXiv:2510.14545",
+    "why": "2025-10, covers the entropy/token-level advantage-shaping axis for multi-turn tool agents that the corpus only touches via reasoning-domain entropy work (row 28); balances entropy in both rollout branching and advantage estimation.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
+    "id_hint": "arXiv:2604.09459",
+    "why": "2026-04, the only dedicated survey of credit assignment for LLM RL; the corpus carries PRM, agentic-RL and reasoning surveys but nothing that maps this exact problem space, so it is the positioning/taxonomy reference a reviewer will expect.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "PAIR: Prefix-Aware Internal Reward Model for Multi-Turn Agent Optimization",
+    "id_hint": "arXiv:2605.17877",
+    "why": "2026-05, directly attacks the stated failure mode — scoring trajectory prefixes with an internal reward derived from outcome-only labels, i.e. not collectively punishing a correct prefix inside a failed rollout.",
+    "relevance": "core",
+    "source": "websearch"
+  },
+  {
+    "title": "SWE-Master: Unleashing the Potential of Software Engineering Agents via Post-Training",
+    "id_hint": "arXiv:2602.03411",
+    "why": "2026-02, fills the empty 2025-12/2026-02 slice for the query's own evaluation target: RL post-training recipe reporting 61.4% pass@1 on SWE-bench Verified at 32B, the resolve-rate baseline any credit-assignment claim must be measured against.",
+    "relevance": "adjacent",
+    "source": "websearch"
+  },
+  {
+    "title": "Group-in-Group Policy Optimization for LLM Agent Training (GiGPO)",
+    "id_hint": "arXiv:2505.10978 (NeurIPS 2025)",
+    "why": "Older (2025-05) but load-bearing: the canonical critic-free step-level credit baseline (episode-level + anchor-state step-level grouping) that a GRPO-family step-credit proposal is required to beat; the corpus has Turn-PPO and AT^2PO but not the method they both benchmark against.",
+    "relevance": "core",
+    "source": "parametric"
+  },
+  {
+    "title": "SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution",
+    "id_hint": "arXiv:2505.20732",
+    "why": "Older (2025-05) but load-bearing prior art: the reference reward-redistribution framework that decomposes a single delayed terminal reward into per-step progress contributions for LLM agents — the exact operator the candidate would extend, so it is a required baseline and novelty boundary.",
+    "relevance": "core",
+    "source": "parametric"
+  }
+]

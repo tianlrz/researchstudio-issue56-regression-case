@@ -1,0 +1,1 @@
+在 agentic RL 后训练中，长工具调用轨迹（10-50 步）只有终局可验证奖励，中间步骤没有信号，信用分配失效——失败轨迹里正确的前缀被连坐惩罚，成功轨迹里的冗余步骤和侥幸步骤被一并强化。Baseline: outcome-reward RLVR (GRPO 类, binary terminal reward)。评测: SWE-bench Verified + tau-bench。数据: 自采 rollout 轨迹。算力: 2×A100 40G, ~60 GPU-days。

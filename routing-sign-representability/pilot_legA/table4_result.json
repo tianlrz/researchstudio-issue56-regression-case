@@ -1,0 +1,256 @@
+{
+ "IAPO": {
+  "equations": "Eq.(2),(3),(4),(5),(6),(7) implemented verbatim",
+  "cells": 9720,
+  "counter_verdict_events": 0,
+  "min_weight_observed": 1e-12,
+  "max_mass_identity_error": 1.4210854715202004e-14,
+  "coefficient_coverage": "c in {0,.125,.25(def),.5,2,10}; beta+ in {0,.05(def),.1,.3,5,-5}",
+  "algebraic_argument": "Eq.(4) m_i = L*exp(clip(z_i))/sum_j L_j*exp(clip(z_j)); exp>0 and the denominator is a positive sum, so m_i>0 STRICTLY. Eq.(5) multiplies by exp(-beta*psi)>0 and renormalises by a positive sum, so w+_i>0. Eq.(6) w-_i=m-_i>0. Hence A_{i,l}=hatA_tau*w_i has sign(hatA_tau) for EVERY real beta+ and c, not merely the published defaults.",
+  "verdict": "LOCKED -- ALGEBRAIC (holds for all real coefficients, verified + proved)"
+ },
+ "GiGPO": {
+  "equations": "Eq.(3),(5),(7),(8) implemented verbatim",
+  "declared_ranges": "omega in R_{>=0}; gamma in (0,1]; F_norm in {std (default), 1}",
+  "cells": 2940,
+  "by_setting": {
+   "gamma=1.0,F_norm=std": {
+    "counter_verdict_events": 0,
+    "witness": null
+   },
+   "gamma=1.0,F_norm=one": {
+    "counter_verdict_events": 0,
+    "witness": null
+   },
+   "gamma=0.99,F_norm=std": {
+    "counter_verdict_events": 43,
+    "witness": {
+     "R": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "gamma": 0.99,
+     "omega": 2.0,
+     "F_norm": "std",
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 1.0,
+     "A": -1.0
+    }
+   },
+   "gamma=0.99,F_norm=one": {
+    "counter_verdict_events": 5,
+    "witness": {
+     "R": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "T": [
+      1,
+      2,
+      4,
+      8
+     ],
+     "gamma": 0.99,
+     "omega": 20.0,
+     "F_norm": "one",
+     "step": [
+      3,
+      1
+     ],
+     "A_E": 0.25,
+     "A": -0.397598
+    }
+   },
+   "gamma=0.95,F_norm=std": {
+    "counter_verdict_events": 43,
+    "witness": {
+     "R": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "gamma": 0.95,
+     "omega": 2.0,
+     "F_norm": "std",
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 1.0,
+     "A": -1.0
+    }
+   },
+   "gamma=0.95,F_norm=one": {
+    "counter_verdict_events": 16,
+    "witness": {
+     "R": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "gamma": 0.95,
+     "omega": 20.0,
+     "F_norm": "one",
+     "step": [
+      3,
+      2
+     ],
+     "A_E": 0.25,
+     "A": -0.716667
+    }
+   },
+   "gamma=0.9,F_norm=std": {
+    "counter_verdict_events": 51,
+    "witness": {
+     "R": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "gamma": 0.9,
+     "omega": 2.0,
+     "F_norm": "std",
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 1.0,
+     "A": -1.0
+    }
+   },
+   "gamma=0.9,F_norm=one": {
+    "counter_verdict_events": 29,
+    "witness": {
+     "R": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "gamma": 0.9,
+     "omega": 20.0,
+     "F_norm": "one",
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 0.5,
+     "A": -0.5
+    }
+   },
+   "gamma=0.5,F_norm=std": {
+    "counter_verdict_events": 140,
+    "witness": {
+     "R": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "gamma": 0.5,
+     "omega": 2.0,
+     "F_norm": "std",
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 1.0,
+     "A": -1.0
+    }
+   },
+   "gamma=0.5,F_norm=one": {
+    "counter_verdict_events": 116,
+    "witness": {
+     "R": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "gamma": 0.5,
+     "omega": 5.0,
+     "F_norm": "one",
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 0.5,
+     "A": -0.75
+    }
+   }
+  }
+ },
+ "VICT": {
+  "equations": "Eq.(5) sign gate, Eq.(6) q_i-signed displacement, Eq.(7) A^VICT, Eq.(9) final",
+  "blocked": true,
+  "blocking_unknowns": [
+   "delta-hat_{i,j}: the fulltext says only 'the normalized value' using 'a robust group scale defined in Appendix D'. Its SIGN convention -- whether it inherits q_i or is a signed per-atom marginal -- is NOT in the cached intro+method.",
+   "lambda in Eq.(9): UNSTATED in fulltext.",
+   "c in Eq.(9): UNSTATED in fulltext."
+  ],
+  "what_is_determinable": "omega_{i,t,j} = sum of beta_r with beta_r a 'fixed nonnegative relation weight' (default 1), and Z_{i,j} is a total witness weight plus smoothing, so the omega/Z factor is nonnegative. Eq.(9) applies a SYMMETRIC clip(.,-c,c), which is only meaningful if A^VICT can take either sign. Both facts are quoted, but neither pins delta-hat's sign.",
+  "verdict": "UNDETERMINED from available text -- requires Appendix D or the released code"
+ },
+ "Shapley": {
+  "shapley_values": [
+   0.8,
+   0.8,
+   -0.6
+  ],
+  "efficiency_check": 0.0,
+  "grand_coalition_value": 1.0,
+  "verdict": "Efficiency holds exactly (sum of shares == v(N)) while player 2's share is NEGATIVE despite v(N) > 0: a conserving redistribution that assigns credit OPPOSING the collective outcome. Efficiency does NOT imply sign preservation -- classical, cited as background, not a finding."
+ }
+}

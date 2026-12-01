@@ -1,0 +1,368 @@
+[
+ {
+  "title": "Characterizing Finite-Dimensional Posterior Marginals in High-Dimensional GLMs via Leave-One-Out",
+  "title_norm": "characterizing finite dimensional posterior marginals in high dimensional glms v",
+  "abstract": "We investigate Bayes posterior distributions in high-dimensional generalized linear models (GLMs) under the proportional asymptotics regime, where the number of features and samples diverge at a comparable rate. Specifically, we characterize the limiting behavior of finite-dimensional marginals of the posterior. We establish that the posterior does not contract in this setting. Yet, the finite-dimensional posterior marginals converge to Gaussian tilts of the prior, where the mean of the Gaussian depends on the true signal coordinates of interest. Notably, the effect of the prior survives even in the limit of large samples and dimensions. We further characterize the behavior of the posterior mean and demonstrate that the posterior mean can strictly outperform the maximum likelihood estimate in mean-squared error in natural examples. Importantly, our results hold regardless of the sparsity level of the underlying signal. On the technical front, we introduce leave-one-out strategies for studying these marginals that may be of independent interest for analyzing low-dimensional functionals of high-dimensional signals in other Bayesian inference problems.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Manuel Sáenz",
+   "Pragya Sur"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.00091v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.00091v1",
+  "published_iso": "2025-12-31T19:51:21Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ },
+ {
+  "title": "Generalizable VLA Finetuning via Representation Anchoring and Language-Action Alignment",
+  "title_norm": "generalizable vla finetuning via representation anchoring and language action al",
+  "abstract": "Finetuning a pretrained vision-language model (VLM) on robot demonstrations via behavior cloning (BC) has become the standard recipe for vision-language-action (VLA) policies. However, BC finetuning progressively overwrites the pretrained representations that support visual and semantic generalization. Co-training on web image-text data, a common remedy, does not prevent this; it applies language and action losses to separate observations, leaving VLAs with language-action misalignment that standard manipulation benchmarks do not expose. We propose Anchor-Align, which augments BC with two objectives: Vision-Language Anchoring distills layer-wise representations from a frozen VLM copy to prevent this drift, while Language-Action Alignment converts each action target into a discrete motion-direction label and jointly trains language and action prediction on the same robot observation. On a physical xArm7 robot, across two widely used VLA architectures, Anchor-Align improves real-robot success on both (28% to 54% and 37% to 60%). At scale in simulation, we demonstrate consistent improvements on OOD perturbations, perceptual robustness, and long-horizon control across LIBERO-PRO, LIBERO-Plus, and CALVIN, respectively, suggesting that preserving pretrained representations and effective action learning are not fundamentally at odds. Project page: anchoralignvla.github.io",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Dwip Dalal",
+   "Shivansh Patel",
+   "Chahit Jain",
+   "Jeonghwan Kim",
+   "Utkarsh Mishra",
+   "Alex Baratian",
+   "Hyeonjeong Ha",
+   "Heng Ji",
+   "Svetlana Lazebnik",
+   "Unnat Jain"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.13429v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.13429v1",
+  "published_iso": "2026-07-15T04:13:54Z",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "LLM-as-a-Verifier: A General-Purpose Verification Framework",
+  "title_norm": "llm as a verifier a general purpose verification framework",
+  "abstract": "Scaling pre-training, post-training, and test-time compute have become the central paradigms for improving the capabilities of LLMs. In this work, we identify verification, the ability to determine the correctness of a solution, as a new scaling axis. To unlock this and demonstrate its effectiveness, we introduce LLM-as-a-Verifier, a general-purpose verification framework that provides fine-grained feedback for agentic tasks without requiring additional training. Unlike standard LM judges that prompt LLMs to produce discrete scores for candidate solutions, LLM-as-a-Verifier computes the expectation over the distribution of scoring token logits to generate continuous scores. This probabilistic formulation enables verification to scale along multiple dimensions: (1) score granularity, (2) repeated evaluation, and (3) criteria decomposition. In particular, we show that scaling the scoring granularity leads to better separation between positive and negative solutions, resulting in more calibrated comparisons. Moreover, scaling repeated evaluation and criteria decomposition consistently lead to additional gains in verification accuracy through variance and complexity reduction. We further introduce a cost-efficient ranking algorithm for selecting the best solution among candidates using the verifier's continuous scores. LLM-as-a-Verifier achieves state-of-the-art performance on Terminal-Bench V2 (86.5%), SWE-Bench Verified (78.2%), RoboRewardBench (87.4%), and MedAgentBench (73.3%). Beyond verification, the fine-grained signals from LLM-as-a-Verifier can also serve as a proxy for estimating task progress. We build an extension for Claude Code, enabling developers to monitor and improve their own agentic systems. Finally, we show that LLM-as-a-Verifier can provide dense feedback for RL, improving the sample efficiency of SAC and GRPO on robotics and mathematical reasoning benchmarks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jacky Kwok",
+   "Shulu Li",
+   "Pranav Atreya",
+   "Yuejiang Liu",
+   "Yixing Jiang",
+   "Chelsea Finn",
+   "Marco Pavone",
+   "Ion Stoica",
+   "Azalia Mirhoseini"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.05391v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.05391v2",
+  "published_iso": "2026-07-06T17:59:35Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ },
+ {
+  "title": "Property-Level Reconstructability of Agent Decisions: An Anchor-Level Pilot Across Vendor SDK Adapter Regimes",
+  "title_norm": "property level reconstructability of agent decisions an anchor level pilot acros",
+  "abstract": "Agentic AI failures need post-hoc reconstruction: what the agent did, on whose authority, against which policy, and from what reasoning. Cross-regime feasibility remains unmeasured under one property-level schema. We apply the Decision Trace Reconstructor unmodified to pinned worked-example anchors from six public vendor SDK regimes spanning cloud-agent, observability, tool-use, telemetry, and protocol traces, plus two comparator columns. Each Decision Event Schema (DES) property is classified as fully fillable, partially fillable, structurally unfillable, or opaque. Per-property reconstructability of an agent decision already varies between regimes at this anchor scale. Strict-governance-completeness separates into three tiers ranging from 42.9% to 85.7%, yielding one regime-independent gap (reasoning trace), four regime-dependent gaps, and one Mixed property; the pilot is single-annotator, one anchor per cell, descriptive, with outputs checksum-verifiable from a deposited reproducibility package.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Oleg Solozobov"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.12078v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.12078v1",
+  "published_iso": "2026-05-12T13:05:02Z",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Uniform Diffusion Models Revisited: Leave-One-Out Denoiser and Absorbing State Reformulation",
+  "title_norm": "uniform diffusion models revisited leave one out denoiser and absorbing state re",
+  "abstract": "Discrete diffusion models are often trained through clean-data prediction, but the prediction can be used in different ways to define the reverse dynamics. In Masked Diffusion Models (MDM) these choices largely coincide, whereas in Uniform Diffusion Models (UDM) they do not. We show that the standard plug-in bridge parameterization for UDM is not optimized by the denoising posterior, but by a leave-one-out posterior that predicts each clean token without using its own noisy observation. This identifies a mismatch between the plug-in ELBO and the usual cross-entropy denoising objective. We characterize the leave-one-out target and derive exact conversions between the denoiser, the leave-one-out posterior, and the score. These conversions allow us to disentangle parameterization and training objective. Our results also lead to inference improvements without any additional training through an informed predictor-corrector sampler and improved temperature sampling based on the leave-one-out predictor.\n  We further introduce an absorbing-state reformulation of uniform diffusion that preserves the UDM joint law while decomposing it into masked-diffusion-like sampling operations, with simpler denoising posteriors, carry-over unmasking, and a natural remasking mechanism. On language modeling, leave-one-out parameterizations consistently improve UDM generation, while the absorbing construction matches or surpasses masked diffusion. These results suggest that the empirical gap between masked and uniform diffusion is driven less by the choice of marginals themselves than by parameterization and sampling design. The code and models can be found at https://github.com/samsongourevitch/rev_udm.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Samson Gourevitch",
+   "Yazid Janati",
+   "Dario Shariatian",
+   "Umut Simsekli",
+   "Eric Moulines",
+   "Eric P. Xing",
+   "Alain Durmus"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.22765v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.22765v1",
+  "published_iso": "2026-05-21T17:27:19Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ },
+ {
+  "title": "The Exact Replica Threshold for Nonlinear Moments of Quantum States",
+  "title_norm": "the exact replica threshold for nonlinear moments of quantum states",
+  "abstract": "Joint measurements on multiple copies of a quantum state provide access to nonlinear observables such as $\\operatorname{tr}(ρ^t)$, but whether replica number marks a sharp information-theoretic resource boundary has remained unclear. For every fixed order $t\\ge 3$, existing protocols show that $\\lceil t/2\\rceil$ replicas already suffice for polynomial-sample estimation of $\\operatorname{tr}(ρ^t)$, yet it has remained open whether one fewer replica must necessarily incur a sample-complexity barrier growing with the dimension. We prove that this is indeed the case in the sample/copy-access model with replica-limited joint measurements: any protocol restricted to $\\lceil t/2\\rceil-1$ replicas requires dimension-growing sample complexity, while $\\lceil t/2\\rceil$ replicas suffice by prior work. Thus the exact replica threshold for fixed-order pure moments is $\\lceil t/2\\rceil$. Equivalently, for fixed-order pure moments, one additional coherent replica is not merely useful but marks the exact threshold between polynomial-sample estimation and a dimension-growing regime in the replica-limited model. We further show that the same threshold law extends to a broad family of observable-weighted moments $\\operatorname{tr}(Oρ^t)$, including Pauli observables and other observables with bounded operator norm and macroscopic trace norm. Coherent replica number therefore acts as a genuinely discrete resource for nonlinear quantum-state estimation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shuai Zeng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.22627v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.22627v2",
+  "published_iso": "2026-04-24T14:56:59Z",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Accelerating Conformal Prediction via Approximate Leave-One-Out",
+  "title_norm": "accelerating conformal prediction via approximate leave one out",
+  "abstract": "While conformal prediction provides a general framework for uncertainty quantification in predictive inference, its application is often limited by computational cost. Recent methods, including Jackknife+ and Jackknife-minmax, achieve faster computation by trading a slight loss of efficiency relative to full conformal prediction, but still requires computing leave-one-out refits for all observations. In this paper, we further accelerate conformal prediction by incorporating approximate leave-one-out (ALO) estimators, and establish asymptotic coverage and efficiency. While our proof draws on methods developed for analyzing the consistency of ALO cross-validation risk estimators in high-dimensional statistics, it requires adaptations to handle conformal prediction, where leave-$i$-out residuals are needed for predictions at $x_{n+1}$ rather than just at the training covariate $x_i$. Simulation results validate our theoretical findings, showing that the ALO-based methods achieve coverage and efficiency comparable to the exact methods, while significantly reducing the runtime.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiachen Cong",
+   "Jingbo Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.31915v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.31915v1",
+  "published_iso": "2026-06-30T16:21:48Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ },
+ {
+  "title": "Your Group-Relative Advantage Is Biased",
+  "title_norm": "your group relative advantage is biased",
+  "abstract": "Reinforcement Learning from Verifier Rewards (RLVR) has emerged as a widely used approach for post-training large language models on reasoning tasks, with group-based methods such as GRPO and its variants gaining broad adoption. These methods rely on group-relative advantage estimation to avoid learned critics, yet its theoretical properties remain poorly understood.\n  In this work, we uncover a fundamental issue of group-based RL: the group-relative advantage estimator is inherently biased relative to the true (expected) advantage. We provide the first theoretical analysis showing that it systematically underestimates advantages for hard prompts and overestimates them for easy prompts, leading to imbalanced exploration and exploitation. To address this issue, we propose History-Aware Adaptive Difficulty Weighting (HA-DW), an adaptive reweighting scheme that adjusts advantage estimates based on an evolving difficulty anchor and training dynamics. Both theoretical analysis and experiments on five mathematical reasoning benchmarks demonstrate that HA-DW consistently improves performance when integrated into GRPO and its variants. Our results suggest that correcting biased advantage estimation is critical for robust and efficient RLVR training.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Fengkai Yang",
+   "Zherui Chen",
+   "Xiaohan Wang",
+   "Xiaodong Lu",
+   "Jiajun Chai",
+   "Guojun Yin",
+   "Wei Lin",
+   "Shuai Ma",
+   "Fuzhen Zhuang",
+   "Deqing Wang",
+   "Yaodong Yang",
+   "Jianxin Li",
+   "Yikun Ban"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.08521v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.08521v2",
+  "published_iso": "2026-01-13T13:03:15Z",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "A Leave-One-Out Influence Statistic for Density-Based Outlier Detection",
+  "title_norm": "a leave one out influence statistic for density based outlier detection",
+  "abstract": "We propose a density-based leave-one-out influence score for unsupervised outlier detection. The motivation is that outliers are naturally associated with regions of very small probability density, but direct leave-one-out density refitting can be computationally prohibitive. We use the Linear-Blend Frequency Polygon (LBFP) estimator and define a score that compares the full-sample fitted density at an observation with the fitted density obtained after removing that observation, while keeping the grid and bandwidth fixed. The resulting statistic measures a relative density perturbation at the observation's own location. For the LBFP estimator, this score has an exact closed-form update, so the density estimator does not need to be refitted for each observation. This preserves a direct density interpretation while making the method computationally efficient for large samples. We study the score under contamination and show that regular positive-density observations and contamination-driven observations have distinct asymptotic orders. Simulations over a broad range of contamination models illustrate these theoretical regimes, show competitive performance relative to standard benchmarks, and document computing time. A credit-card fraud application with 29 variables illustrates that the method works well on a large real data set.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aurélien Nicosia",
+   "Thierry Duchesne",
+   "Michel Carbon"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.14335v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.14335v1",
+  "published_iso": "2026-07-15T19:59:28Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ },
+ {
+  "title": "Threshold Hierarchy for Packet-Scale Boundary Cancellation of Dirichlet Eigenfunctions",
+  "title_norm": "threshold hierarchy for packet scale boundary cancellation of dirichlet eigenfun",
+  "abstract": "We identify geometry--dependent minimal packet scales required for cancellation of boundary correlations of high--frequency Dirichlet eigenfunctions on smooth strictly convex domains. The main result is a threshold hierarchy: for zero--mean boundary weights, the energy--weighted packet average of boundary correlation coefficients vanishes once the packet length exceeds a scale determined by the vanishing order of curvature moments of the weight. In particular, the threshold $N_k/k^{1-2/d}\\to\\infty$ suffices when $\\int_{\\partialΩ} w,dσ=0$, while a strictly weaker threshold applies when additionally $\\int_{\\partialΩ} H,w,dσ=0$, reducing in dimension $d=3$ to the minimal condition $N_k\\to\\infty$. The thresholds follow from the boundary local Weyl law. As a structural consequence of the Rellich identity alone, the single--mode share of boundary energy within any sublinear spectral packet is of order $1/N_k$. All estimates are independent of eigenvalue monotonicity and remain stable under eigenvalue crossings.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Anton Alexa"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.11605v5",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.11605v5",
+  "published_iso": "2026-01-08T18:32:09Z",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Where the Verifier Fails: A Category-Level Audit of Reward Signals in RLVR",
+  "title_norm": "where the verifier fails a category level audit of reward signals in rlvr",
+  "abstract": "Reinforcement learning with verifiable rewards (RLVR) and standard benchmark evaluation both rely on an automatic verifier that turns a free text answer into a binary reward. Prior work reports that one evaluation harness accepts only about 94% of its own ground truth answers, blaming LaTeX parsing. That is an aggregate: it does not say which answer forms consume the error budget. We supply the decomposition. We apply metamorphic testing to the verifier rather than the model, generating certified equivalent answer variants, that is, rewrites that preserve mathematical meaning by construction, so that any rejection is a provable false negative needing no human adjudication. We then measure rejection per answer category across four widely used verifiers over 307,420 verdicts. We find three things. (1) Self validation ranges from 53.8% to 95.2% on identical inputs, a spread of 41.3 points. The published figure describes one implementation, not the task; two configurations of the same library disagree on 49.9% of pairs. (2) The residual is not spread across parsing categories but concentrated in whitespace and punctuation, which account for 93.0% of in contract failures for the default LaTeX configuration. A trailing period or newline dominates the budget. (3) Separating rejection from execution failure shows that verifiers with similar aggregate error fail for opposite reasons, and that a reference numeric cascade accepts off by one wrong answers as a step function of magnitude, from 0% below 10^4 to 100% at or above, because its relative tolerance is scale invariant.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Esther Xin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.01354v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.01354v1",
+  "published_iso": "2026-09-01T14:57:59Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ },
+ {
+  "title": "When a positive SIMP density floor is not enough: solver admissibility and guarded floor selection in matrix-free 3D topology optimization",
+  "title_norm": "when a positive simp density floor is not enough solver admissibility and guarde",
+  "abstract": "In a matrix-free geometric-multigrid FGMRES solver for three-dimensional SIMP topology optimization, a reported converged solve is not always a converged solve. On four of 102 held-out states, the projected residual used for stopping falls below $10^{-6}$ while a recomputed true residual is 1.35 to 49.5 times the tolerance; in an unguarded optimization trajectory, 22 of 40 state solves reach the iteration cap without raising an error. We formulate floor selection as a verified control problem: probe the frozen state at the original floor, use two residual features to choose the first attempted floor, and accept no solution until $||f-Ku||/||f||\\le10^{-6}$ is recomputed. The two-feature rule matches 98 of 102 reference classifications; the residual guard detects the four missed escalations, and all 102 selected solves satisfy the tolerance. Relative to always using a $10^{-3}$ floor, the policy preserves the original operator on 24 admissible states and avoids mean compliance and gradient changes of 31.0% and 0.340 on those severe random states, and 0.48% and 0.008 on seven optimized designs, at 2.5 times the mean wall time. In a 12-state subset of the held-out states, eight still require escalation at the conventional floor $10^{-6}$. In a nine-state control with the preconditioner's adaptive components disabled, every failure is visible and no false acceptance occurs, tying the stopping-estimate drift to the iterate-dependent preconditioner. The recomputed residual is the correctness safeguard; the probe and floor ladder govern an implementation-specific cost-fidelity tradeoff.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shaoliang Yang",
+   "Jun Wang",
+   "Yunsheng Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.26382v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.26382v1",
+  "published_iso": "2026-07-29T01:35:42Z",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Implementation of Polynomial NP-Complete Algorithms Based on the NP Verifier Simulation Framework",
+  "title_norm": "implementation of polynomial np complete algorithms based on the np verifier sim",
+  "abstract": "While prior work established a verifier-based polynomial-time framework for NP, explicit deterministic machines for concrete NP-complete problems have remained elusive.\n  In this paper, we construct fully specified deterministic certificate-oblivious verifier Turing machines for SAT and Subset-Sum within an improved NP verifier simulation framework. A key contribution of this work is the development of a functional implementation that bridges the gap between theoretical proofs and executable software. Our improved feasible-graph construction yields a theoretical reduction in the asymptotic polynomial degree, while enhanced edge extension mechanisms significantly improve practical execution speed. We show that these machines generate valid witnesses, extending the framework to deterministic FNP computation without increasing complexity. The complete Python implementation behaves in accordance with the predicted polynomial-time bounds, and the source code, along with sample instances, is available in a public online repository.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Changryeol Lee"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.10991v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.10991v4",
+  "published_iso": "2026-02-11T16:17:36Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ },
+ {
+  "title": "Asymptotic Rounding Laws for Optimal Thresholds in Secretary Problems",
+  "title_norm": "asymptotic rounding laws for optimal thresholds in secretary problems",
+  "abstract": "We study second-order asymptotics for optimal thresholds in secretary-type problems. Under a unimodality assumption and a local affine expansion of the discrete payoff increments, we establish a general principle showing that sufficiently accurate rational approximations to the leading threshold proportion yield exact optimal integer thresholds. Continued-fraction convergents provide an immediate application. We also derive an asymptotic rounding law and apply the results to several variants of the secretary problem with fixed and random horizons.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Raúl Sánchez Galán"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.24552v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.24552v2",
+  "published_iso": "2026-08-25T13:37:29Z",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Quantum error correction with the toric code",
+  "title_norm": "quantum error correction with the toric code",
+  "abstract": "Quantum computing platforms based on arrays of tweezer-confined neutral atoms have recently emerged as a competitive modality thanks to a direct path toward high qubit count, rapidly advancing operation fidelities, and their ability to execute circuits with arbitrary qubit connectivity. These features will enable the use of efficient error correction schemes with high encoding-rates, time-efficient decoding, and resource-efficient architectures based on transversal gates. With these goals in mind, recent state of the art neutral atom demonstrations focus on the transition from the use of physical qubits to error-corrected logical qubits, but to date there has been no demonstration of repeated error correction scalable to arbitrary depth. Here, we demonstrate many cycles of syndrome extraction in a toric quantum error correcting code, using mid-circuit measurement and replacement of lost qubits, including reloading of a qubit reservoir for indefinite coherent operation. We characterize the logical error rate after up to 90 cycles, showing that logical information can be preserved through multiple rounds of qubit reloading. Comparing two distances of the code up to 8 rounds of syndrome extraction shows a lower absolute logical error rate for the larger distance code.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Atom Computing",
+   " Collaborators"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.04079v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.04079v1",
+  "published_iso": "2026-06-02T17:50:21Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ },
+ {
+  "title": "Leave-One-Out Learning with Log-Loss",
+  "title_norm": "leave one out learning with log loss",
+  "abstract": "We study batch learning with log-loss in the individual setting, where the outcome sequence is deterministic. Because empirical statistics are not directly applicable in this regime, obtaining regret guarantees for batch learning has long posed a fundamental challenge. We propose a natural criterion based on leave-one-out regret and analyze its minimax value for several hypothesis classes. For the multinomial simplex over $m$ symbols, we show that the minimax regret is $\\frac{m-1}{N} + o\\!\\left(\\frac{1}{N}\\right)$, and compare it to the stochastic realizable case where it is $\\frac{m-1}{2N} + o\\!\\left(\\frac{1}{N}\\right)$. More generally, we prove that every hypothesis class of VC dimension $d$ is learnable in the individual batch-learning problem, with regret at most $\\frac{d\\log(N)}{N} + o\\!\\left(\\frac{\\log(N)}{N}\\right)$, and we establish matching lower bounds for certain classes. We further derive additional upper bounds that depend on structural properties of the hypothesis class. These results establish, for the first time, that universal batch learning with log-loss is possible in the individual setting.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Yaniv Fogel",
+   "Meir Feder"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.12718v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.12718v1",
+  "published_iso": "2025-11-16T18:02:33Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ },
+ {
+  "title": "Partially Correlated Verifier Cascades in LLM Harnesses: Concave Log-Odds, Polynomial Reliability, and Blind-Spot Ceilings",
+  "title_norm": "partially correlated verifier cascades in llm harnesses concave log odds polynom",
+  "abstract": "Serial verification gates are a core reliability primitive in LLM harnesses: a candidate answer is returned only if $k$ verifier calls all accept it. Under conditionally independent gates, the recent Odds Law (arXiv:2606.15712) shows that posterior log-odds grow linearly in $k$, so failure decays exponentially, and states that \"a tight theory of partially correlated verifier cascades remains open.\" This note gives a minimal such theory. Modeling the per-instance false-accept rate on the generator's own errors as a latent variable $α\\sim G$ (de Finetti), the exact cascade posterior is $\\ell_k = \\ell_0 - \\ln m_k$, with $m_k$ the $k$-th moment of $G$. Then: (i) $\\ell_k$ is concave in $k$ for every non-degenerate $G$ -- the Odds Law is its tangent at the first gate and an upper bound; (ii) for Beta$(a,b)$ latents, failure decays polynomially, $1-r_k \\asymp k^{-b}$, with correlation parameter $ρ_v = 1/(a+b+1)$; (iii) a blind-spot atom of mass $1-π$ at $α=1$ caps the evidence extractable from any number of gates at $-\\ln(1-π)$ nats, so reliability saturates below 1; (iv) letting the true-accept rate also vary ($β\\sim H$) yields a trichotomy -- gates eventually always help, plateau, or actively harm -- decided by the upper-tail exponents of $G$ and $H$, with closed-form crossover $k^\\dagger$. The mechanism is survivorship: errors surviving gates are the high-$α$ ones. The theory is measurable: $R$ repeated verdicts per instance identify the first $R$ moments of $G$, so two verdicts identify $ρ_v$; beta-binomial likelihood and NPMLE recover the reliability curve and the ill-posed ceiling. In synthetic tests, independence-based extrapolation underestimates failure by 20x at $k=5$ and ~3000x at $k=10$; the correlated fit at $R=8$ tracks held-out depths. The practical lever is decorrelation -- changing model family, modality, or evidence source -- not adding gates.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiangang Han"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.13918v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.13918v1",
+  "published_iso": "2026-07-15T14:58:37Z",
+  "from_query": [
+   "verifier atom leave-one-out marginal"
+  ]
+ }
+]

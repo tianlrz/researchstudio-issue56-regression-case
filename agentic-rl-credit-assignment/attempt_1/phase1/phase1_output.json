@@ -1,0 +1,449 @@
+{
+  "phase": "1_bottleneck_identification",
+  "lit_grounding_mode": "real",
+  "fulltext_degraded": false,
+
+  "intake": {
+    "domain": "Agentic RL post-training for LLM tool-use agents: long-horizon, multi-turn trajectories (10-50 tool calls) trained with verifiable terminal rewards",
+    "venue": "top-tier ML/NLP conference (ICLR/ICML/NeurIPS/ACL class), 2026-2027 cycle",
+    "time": "single research cycle, ~4-6 months (implied by the ~60 GPU-day total budget)",
+    "data": [
+      "self-collected rollout trajectories (user-stated)",
+      "SWE-bench Verified task instances (evaluation, user-stated)",
+      "tau-bench task instances incl. LLM user simulator (evaluation, user-stated)"
+    ],
+    "compute": "2x A100 40GB, ~60 GPU-days total (user-stated in intake; NOT the canonical default envelope - this is roughly 40% of the standard funded-single-researcher budget and rules out any cure whose per-step signal costs additional full rollouts)",
+    "expertise": "RL post-training practitioner able to modify a GRPO-family trainer (verl / OpenRLHF class) and instrument an agentic rollout harness",
+    "preference": "empirical",
+    "baseline": "outcome-reward RLVR, GRPO-family (group-relative, critic-free), binary terminal reward",
+    "user_direction": "n_a",
+    "excluded_direction": "n_a",
+    "limitation": "With only a binary terminal verifiable reward, one scalar advantage multiplies every step of a 10-50 step trajectory, so there is no within-trajectory differentiation: in failed trajectories the correct prefix is collectively punished, and in successful trajectories redundant steps and lucky steps are reinforced along with the causally decisive ones.",
+    "contribution_type": "method",
+    "_inferred_fields": ["domain", "venue", "time", "expertise", "preference", "contribution_type"],
+    "_inferred_fields_notes": "compute, baseline, data and limitation are user-stated (compute resolved by precedence rule (1): the user's own intake wins, so the canonical default envelope was NOT used). user_direction and excluded_direction are genuinely n_a: the user's query (Chinese, verbatim in phase0/user_query.txt) describes only the failure mode and the experimental setup and names no solution shape, so Phase 2.1 has no stated direction to follow or depart from and must not have one manufactured for it."
+  },
+
+  "bottleneck_statement": "Structural property of a class: every scheme that turns a single terminal verifiable reward into per-step credit falls into one of two families, and each has a precondition that is a property of the ENVIRONMENT, not of the algorithm - the contrast family (a step's contribution is read off an observed outcome difference between rollouts) requires two rollouts of the same task to meet again at a common decision point, and the imputation family (a step's contribution is predicted by a learned scalar) requires a supervision source that the terminal verdict alone does not supply. The primary instance where both preconditions fail is exactly the user's setting: in state-mutating, unbounded-free-text-action environments - SWE-bench Verified, where every edit and shell command permanently mutates the repository, and tau-bench, where tool calls write to a database and a stochastic user simulator advances the dialogue - two rollouts of the same task diverge irreversibly at the first action and never re-enter a common state, so the contrast populations are empty or of size one. GiGPO (arxiv:2505.10978v3) forms its step-level group by exact environment-state equality across rollouts and states its enabling condition outright ('many trajectories within the group encounter the same states multiple times due to ineffective actions or loops, such as revisiting the same webpage, room, or game scene'); Tree-GRPO (arxiv:2509.21240v3) manufactures the contrast by re-extending a shared prefix, which prices only tokens and tool calls and not environment restoration; IG-Search (arxiv:2604.15148v1) independently characterizes the whole prior step-level family as requiring 'either externally annotated intermediate supervision or shared environment states across trajectories', and its own intrinsic signal - the log-probability of the gold answer under real versus randomly substituted retrieval contexts - presupposes both a gold token target and a substitutable observation, neither of which a pass/fail test-suite verdict provides. The failure is silent rather than loud: with a singleton step group the GiGPO step-advantage numerator R_t - mean(group) is identically zero, so the method degenerates to precisely the trajectory-level GRPO the user already runs while still reporting a step-level term, and the imputation alternatives (SPA-RL's sum-constrained progress estimator, arxiv:2505.20732v1; PAIR's internal hidden-state/attention probes, arxiv:2605.17877v2) substitute a scalar whose calibration in this regime is unmeasured. That this is not a hypothetical is shown by the only paper in the corpus that actually ran multi-turn RL on tau-bench (arxiv:2604.02869v1), which found that naively designed dense per-turn rewards DEGRADE success by up to 14 percentage points and needed per-task hand calibration to recover. The concrete gap: the quantity these updates require - how much one step changed the probability of the terminal verdict - is not identified by the data a GRPO-family trainer collects in a state-mutating environment, and no method in the corpus reports a diagnostic that would tell a practitioner it has failed to be identified, so a silently-zero and a genuinely-informative step term are indistinguishable from the end-task number alone.",
+
+  "closest_adjacent": [
+    {
+      "paper_id": "arxiv:2505.10978v3",
+      "is_anchor": true,
+      "summary_and_residue": "GiGPO nests a second group inside GRPO's trajectory group: it retroactively hashes already-collected rollouts by exact environment-state equality into 'anchor state' groups (Eq. 4/6), compares each action's discounted return-to-go against its group mean (Eq. 7), and adds that step advantage to the episode advantage with a scalar weight (Eq. 8) - all critic-free, with no extra rollouts and <0.002% time cost. Its residue is that the step term exists only where states literally recur, an assumption its own key insight names (loops and revisits in ALFWorld/WebShop/QA search) and which state-mutating repository and database environments violate by construction; the method section fixes neither the state-equality key that determines the recurrence rate, nor the normalizer F_norm, nor any rule for a singleton or zero-variance step group, so in the target setting the step advantage can be identically zero while the training loop reports no difference from vanilla GRPO. [residue read from method section, source_used=html_arxiv, method_chars=14576]"
+    },
+    {
+      "paper_id": "arxiv:2604.02869v1",
+      "is_anchor": false,
+      "summary_and_residue": "This is the only work in the corpus that trains multi-turn RL directly on tau-bench (MT-GRPO + GTPO on the airline split, +2.9pp on 4B and +11.5pp on 30B-A3B), and its central empirical finding is negative: naively designed dense per-turn rewards degrade success by up to 14 percentage points because reward discriminativeness and advantage direction become misaligned. Its residue is that the fix - Iterative Reward Calibration - is a per-task procedure derived by hand-inspecting rollout data to check discriminativeness, with no automatic transfer to unseen tool environments and no account of WHY the uncalibrated dense reward inverts the gradient, so it certifies the danger of a step-level term in this exact setting without supplying a condition under which one is safe. [residue is abstract-level: this paper is outside the 25-paper fulltext pool]"
+    },
+    {
+      "paper_id": "arxiv:2505.20732v1",
+      "is_anchor": false,
+      "summary_and_residue": "SPA-RL trains a progress estimator (an MLP head on an LLM encoder) to emit a per-step contribution score whose SUM over the trajectory is regressed by MSE onto the observed terminal reward, then injects those scores plus a binary executability grounding term as dense per-step rewards into PPO with GAE. Its residue is that the sum constraint is the only constraint: infinitely many per-step splits reproduce the same trajectory return, so the decomposition is unidentified rather than estimated, and recovering usable advantages additionally requires a behavior-cloning warm start and the learned critic that the user's GRPO-family baseline deliberately removed - neither of which the user's 2xA100/60-GPU-day envelope comfortably affords."
+    },
+    {
+      "paper_id": "arxiv:2509.21240v3",
+      "is_anchor": false,
+      "summary_and_residue": "Tree-GRPO manufactures the missing contrast by initialize-then-expand tree search over agent-step nodes: it re-generates continuations from a sampled interior node's full root-to-node context, so outcome differences at each branch point become an implicit step-level preference signal, and it budgets this by noting an expansion costs only B/2 in expected tokens and tool calls. Its residue is that this accounting prices generation but not environment restoration - re-extending a prefix presumes the world can be returned to that prefix's state cheaply, which holds for stateless search queries but requires full container re-execution in SWE-bench and is not even well defined against tau-bench's stateful database writes and stochastic user simulator - and the paper itself notes that raising the branching factor narrows exploration because more trajectories share a prefix."
+    },
+    {
+      "paper_id": "arxiv:2604.15148v1",
+      "is_anchor": false,
+      "summary_and_residue": "IG-Search derives a step signal intrinsically as Information Gain - the log-probability of the gold answer under the real retrieval context minus its average under N randomly substituted retrieval contexts - and feeds it back through per-token advantage modulation in GRPO, explicitly positioning itself against prior step-level methods that need 'externally annotated intermediate supervision or shared environment states across trajectories'. Its residue is that it trades one environmental precondition for two others: a gold ANSWER TOKEN SEQUENCE the policy can be scored against, and an observation channel whose content can be counterfactually swapped without changing the world - a pass/fail test-suite verdict supplies no token target, and a shell command's output cannot be replaced by a 'random' one without desynchronizing the repository state."
+    },
+    {
+      "paper_id": "arxiv:2605.17877v2",
+      "is_anchor": false,
+      "summary_and_residue": "PAIR reads step-level correctness off the agent's own internal states, combining a hidden-state belief-consistency probe with an attention-based correction head, and its genuine contribution is the diagnosis of prefix contamination - hidden-state probes encode coherence with a possibly-corrupted prefix rather than grounded correctness, and therefore INVERT the reward at repair turns. Its residue is that the correction head is trained offline against known-correctness supervision on probing data and is validated only for correctness probing, so it relocates rather than removes the supervision requirement, and the authors leave behavior under compounding multi-step contamination open - which is the regime of a 30-50 step SWE trajectory where several early edits are wrong simultaneously."
+    },
+    {
+      "paper_id": "arxiv:2605.30451v1",
+      "is_anchor": false,
+      "summary_and_residue": "VeriGate is the cleanest treatment of the degenerate-group half of the problem: it proves the all-equal-reward case makes every GRPO advantage exactly zero (with degeneracy probability p^G + (1-p)^G), documents that 78-83% of DAPO-MATH prompts remain in that regime after a full epoch, and gates PRM supervision to fire ONLY on all-zero-verifier groups so verifier authority is preserved elsewhere. Its residue is that it treats the group-homogeneity failure and leaves the within-trajectory failure untouched - even when it fires it needs a PRM that can score a step from its prefix alone, a premise it validates on MATH where steps are self-contained, and it offers nothing for the case where the group is heterogeneous but no step inside any trajectory is distinguishable."
+    },
+    {
+      "paper_id": "arxiv:2608.01667v1",
+      "is_anchor": false,
+      "summary_and_residue": "TCPO draws the sharpest available distinction between a per-turn SCORE and per-turn CREDIT - a verifier score measures the quality of the current output, whereas credit must measure how the current turn changed the refinement trajectory - and converts one into the other via retrospective, hindsight, and selective fixed-history counterfactual comparisons, validated on math, code, and AppWorld. Its residue is that the whole construction presupposes a per-turn verifier score already exists to be converted, which is precisely what a single binary terminal test-suite verdict does not provide, and the three credit mechanisms are combined heuristically with no principled weighting or automatic selection. [residue is abstract-level: outside the fulltext pool]"
+    }
+  ],
+
+  "what_phase_0_did_not_address": [
+    "(additive) No retrieved leaf produces a per-step credit signal that stays non-degenerate when the environment state never recurs and the trajectory prefix cannot be cheaply re-entered: GiGPO's step groups (arxiv:2505.10978v3) collapse to singletons whose advantage numerator is identically zero, Tree-GRPO's branching (arxiv:2509.21240v3) prices generation but not environment restoration, and the intrinsic/probe alternatives (arxiv:2604.15148v1, arxiv:2605.17877v2) require a gold token target or offline correctness supervision that a pass/fail test-suite verdict does not supply - stakes: a practitioner with the user's exact envelope (2xA100 40GB, ~60 GPU-days, SWE-bench Verified + tau-bench) can spend the entire budget on a method that has silently reduced to the plain GRPO baseline it was adopted to beat, and will read the null result as 'step-level credit does not help here' rather than 'the step term was never computed'; intellectually, the reported step-level gains of this whole family were measured in loop-rich or stateless environments (ALFWorld, WebShop, QA search) and are therefore not evidence about state-mutating environments at all, so the field's headline claim that step-level credit assignment is solved for agentic RL does not transfer to the setting practitioners most want it for.",
+
+    "(additive) No retrieved leaf reports, for its own method on its own training data, what fraction of the steps it updated on actually received a distinguishing credit value - a non-tied contrast, a non-imputed score - nor how the end-task gain covaries with that fraction; every paper in the step-level family reports only downstream success rates, and even VeriGate (arxiv:2605.30451v1), which does measure degeneracy, measures it at the GROUP level (all-equal rewards) and never at the step level inside a trajectory - stakes: with only end-task success reported, the 14-point degradation that arxiv:2604.02869v1 observed on tau-bench from a mis-specified dense per-turn reward is empirically indistinguishable from a bad learning rate, an unlucky seed, or a weak base model, so each group that ports a step-level method into a state-mutating environment must re-discover the same negative result at full training cost; intellectually, without this measurement no ablation in this literature can separate 'the step signal helped' from 'the extra term acted as a regularizer', which means the causal claim every one of these papers makes about its own mechanism is currently unfalsifiable.",
+
+    "(subtractive) No retrieved paper tests whether the time-indexed step or turn is the unit that credit must attach to at all: every leaf inherits from the step-value ancestor (n1) the assumption that credit is a scalar attached to a position t in one trajectory, and the entire visible debate - anchor-state grouping (arxiv:2505.10978v3), turn-level MDP advantage (openalex:W7117078553), score-to-credit conversion (arxiv:2608.01667v1), turn-group normalization (arxiv:2605.06200v1) - is an argument about HOW to compute the number at that position, never about whether the position is the right carrier - stakes: in a 10-50 step tool trajectory a single indexed step is often a no-op read or a formatting retry while a causally decisive commitment is spread across several turns or repeated in many, so if the unit is wrong then every per-step attribution in this literature estimates a quantity that does not correspond to any causal contribution, and the benchmark comparisons among these methods are comparisons of competing estimators of an ill-posed target - a field-wide measurement error that would invalidate the ranking, not merely the magnitudes, of published step-level results.",
+
+    "(additive) No retrieved leaf establishes any condition under which adding a step-level term to a group-relative advantage is SAFE - i.e. cannot lower end-task success relative to the outcome-only baseline; GiGPO introduces the step term with a free scalar weight omega and no admissibility condition, SPA-RL (arxiv:2505.20732v1) constrains its per-step scores only through their sum, and arxiv:2604.02869v1 demonstrates on tau-bench that the unsafe region is not hypothetical but costs up to 14 points and was escaped only by per-task hand calibration - stakes: practitioners are currently advised to add step-level credit with no way to know in advance whether their instance sits in the helping or the harming regime, which under a 60-GPU-day budget means a single unlucky choice consumes the project; intellectually, the field has an existence proof that the intervention can invert the gradient and no theory of when, which blocks principled design and leaves the whole step-credit literature resting on the untested premise that more signal is monotonically better. NOTE for downstream phases: the classical potential-based reward shaping theorem (lineage node n3) already supplies exactly such a condition at the REWARD level for MDPs with a value function; a cure that re-derives potential-based shaping is a regression to a 1999 result and must be recognized as one - the open part is that no analogue is known for a term added at the ADVANTAGE level in a critic-free group-relative estimator."
+  ],
+
+  "method_lineage": {
+    "line": "per-step credit assignment for policy-gradient RL under a single terminal (outcome-verifiable) reward",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "REINFORCE / trajectory-return policy gradient (Williams)",
+        "move": "root: unbiased gradient estimated from complete-trajectory returns, one scalar multiplying every action in the trajectory",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "no within-trajectory differentiation at all: correct actions inside a failed trajectory are penalized and useless actions inside a successful one are reinforced - this is verbatim the failure the user reports",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n1",
+        "method": "temporal-difference learning and the value/critic baseline (Sutton; actor-critic)",
+        "move": "bootstrap a per-STATE value estimate so that each time-indexed step receives its own baseline and its own advantage - this is the node that installs 'credit is a scalar attached to a time-indexed step' as the unit",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "requires a critic that generalizes over the state space; where states are long unbounded text histories the critic is precisely the object that cannot be reliably learned - and the step-as-unit assumption it introduces is never revisited by any descendant",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n2",
+        "method": "eligibility traces / TD(lambda)",
+        "move": "distribute terminal credit backward over past steps by a recency-weighted decaying trace instead of assigning it only to the final step",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "recency is only a proxy for causality: a decisive early decision receives exponentially discounted credit while incidental late steps receive most of it - any cure that reduces to 'discount credit by distance from the reward' lands here",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n3",
+        "method": "potential-based reward shaping (Ng, Harada & Russell 1999)",
+        "move": "add a dense per-step reward term and prove policy invariance holds if and only if the term is a difference of a potential function over states",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "the safe potential is essentially the unknown value function, so in practice designers use non-potential dense rewards and silently move the optimum - the classical explanation for arxiv:2604.02869v1's 14-point tau-bench degradation; note the theorem is stated for reward-level shaping in an MDP with a value function and has no known analogue for a term added at the advantage level in a critic-free group-relative estimator",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n4",
+        "method": "GAE and PPO (Schulman et al.)",
+        "move": "interpolate n-step advantages with lambda to trade bias against variance on top of a learned value function, with a clipped surrogate for stable large updates",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "the per-step advantage is only as good as the critic; miscalibration of the value function is inherited directly by every step's credit, and the critic doubles memory at LLM scale",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n5",
+        "method": "return decomposition / RUDDER (Arjona-Medina et al. 2019); also IRCR and Randomized Return Decomposition",
+        "move": "train a predictor of the episode return and use its stepwise differences (contribution analysis) as a redistributed dense reward, so per-step values sum to the observed return",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "the decomposition is constrained only by its sum, so infinitely many per-step splits fit the same return - the split is unidentified rather than estimated; any cure of the form 'learn per-step scores that sum to R' lands on this node",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n6",
+        "method": "process reward models trained from step labels (Lightman et al. 'Let's Verify Step by Step' 2023; Math-Shepherd-style MC-estimated step labels)",
+        "move": "bypass the return entirely by training a separate verifier that scores a step from its prefix alone",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "requires a step to be judgeable from its prefix alone plus a supply of step labels; MC-derived labels are policy-dependent and noisy and the resulting scalar is hackable - band is just outside the retrieval window so exact attributions here are approximate",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "n7",
+        "method": "GRPO / group-relative critic-free advantage (Shao et al. DeepSeekMath 2024; RLOO)",
+        "move": "delete the critic and use the mean reward of a group of same-prompt rollouts as the baseline, making the advantage purely relative within the group",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "the advantage is a single constant over the whole trajectory (zero within-trajectory differentiation) and is exactly zero whenever the group's rewards are homogeneous - this is the shared interior node every retrieved frontier leaf descends from and the user's stated baseline; band is just outside the retrieval window",
+        "is_frontier_leaf": false,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L1",
+        "method": "GiGPO - anchor-state group-in-group advantage",
+        "move": "nest a second group inside GRPO's group, formed offline by exact environment-state equality across already-collected rollouts, and compare discounted returns-to-go within it",
+        "parent": "n7",
+        "provenance": "retrieved:arxiv:2505.10978v3",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "the step group is non-empty only where environment states literally recur (loops, revisits); the state-equality key, the normalizer F_norm and the singleton/zero-variance group rule are all unspecified, so in a state-mutating environment the step term can be identically zero with nothing reporting that it is",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L2",
+        "method": "Tree-GRPO - tree-search rollout with intra/inter-tree advantages",
+        "move": "manufacture the missing step-level contrast by re-extending sampled interior nodes of a rollout tree, so outcome differences at branch points become implicit step preferences under the same token budget",
+        "parent": "n7",
+        "provenance": "retrieved:arxiv:2509.21240v3",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "budgets generation only and presumes the world can be cheaply returned to an arbitrary prefix state; increasing branching narrows exploration because more trajectories share a prefix; untested beyond QA-style tasks and much longer horizons",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L3",
+        "method": "SPA-RL - stepwise progress attribution",
+        "move": "train an encoder+MLP progress estimator whose per-step contributions are MSE-constrained to sum to the observed terminal reward, then use them (plus an executability grounding term) as dense PPO rewards",
+        "parent": "n5",
+        "provenance": "retrieved:arxiv:2505.20732v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "inherits n5's identifiability hole (the sum constraint does not pin the split) and additionally requires a BC warm start and a learned critic via GAE, re-introducing exactly the machinery the user's critic-free baseline removed; estimator calibration on unseen histories is untested",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L4",
+        "method": "PAIR - prefix-aware internal reward model",
+        "move": "read step-level correctness from the agent's own hidden states and attention patterns, with an attention-based correction head that repairs the hidden-state probe under contaminated prefixes",
+        "parent": "n6",
+        "provenance": "retrieved:arxiv:2605.17877v2",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "relocates rather than removes the supervision requirement (probes trained offline against known correctness) and is validated for correctness probing only; behavior under compounding multi-step contamination - the normal regime of a long SWE trajectory - is explicitly left open",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L5",
+        "method": "VeriGate - verifier-gated step-level supervision",
+        "move": "fire PRM-based token-level supervision only on groups where every verifier reward is zero, so the trustworthy verifier retains authority everywhere else",
+        "parent": "n7",
+        "provenance": "retrieved:arxiv:2605.30451v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "addresses group homogeneity but not within-trajectory indistinguishability, and when it fires it still needs a PRM able to score a step from its prefix alone - a premise validated on MATH, where steps are self-contained, not on tool trajectories",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L6",
+        "method": "IG-Search - step-level information-gain reward",
+        "move": "derive the step signal from the policy's own probabilities: log p(gold answer | real retrieved docs) minus its average under randomly substituted docs, modulating per-token advantages inside GRPO",
+        "parent": "n7",
+        "provenance": "retrieved:arxiv:2604.15148v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "trades the shared-state precondition for two others - a gold answer token sequence to score against, and an observation channel that can be counterfactually swapped without changing the world - neither of which exists when the ground truth is a test-suite verdict and the observation is a side-effecting shell or API result",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L7",
+        "method": "Turn-PPO - turn-level MDP advantage estimation",
+        "move": "recast the MDP at turn rather than token granularity and run PPO's critic over turns, arguing PPO is more robust than GRPO in multi-turn settings",
+        "parent": "n4",
+        "provenance": "retrieved:openalex:W7117078553",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "re-introduces the learned critic that GRPO removed (a real cost under a 2xA100 40GB envelope) and is validated only on WebShop and Sokoban, so it is unknown whether turn-level advantage survives longer, more heterogeneous horizons",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L8",
+        "method": "TCPO - turn-level credit policy optimization (score-to-credit conversion)",
+        "move": "distinguish a per-turn verifier SCORE from per-turn CREDIT and convert one into the other via retrospective, hindsight-delayed, and selective fixed-history counterfactual reference comparisons",
+        "parent": "n6",
+        "provenance": "retrieved:arxiv:2608.01667v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "presupposes a per-turn verifier score already exists, which is exactly what a binary terminal test-suite verdict does not provide; the three credit mechanisms are combined heuristically with no principled unification or automatic weighting",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L9",
+        "method": "MT-GRPO + GTPO with Iterative Reward Calibration on tau-bench",
+        "move": "design dense per-turn rewards for a tool-calling agent and calibrate them by empirical discriminative analysis of rollout data so that reward discriminativeness and advantage direction stop disagreeing",
+        "parent": "n3",
+        "provenance": "retrieved:arxiv:2604.02869v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "the calibration is per-task and hand-driven with no automatic transfer to unseen tool environments, and it supplies no mechanism-level account of why the uncalibrated dense reward costs up to 14 points - so the field gets an existence proof of the harming regime without a boundary for it",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "L10",
+        "method": "A2TGPO - agentic turn-group policy optimization with adaptive turn-level clipping",
+        "move": "keep information gain as the intrinsic per-turn signal but normalize it within (prompt, turn-index) groups, rescale accumulation by sqrt of terms, and adapt the clip range per turn",
+        "parent": "n7",
+        "provenance": "retrieved:arxiv:2605.06200v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "comparing a turn only against peers at the same interaction DEPTH assumes the turn index is a meaningful alignment key across rollouts, which fails once trajectories of very different lengths solve the task differently; adds several new hyperparameters and is untested at very long or variable-length horizons",
+        "is_frontier_leaf": true,
+        "is_collateral": false
+      },
+      {
+        "node_id": "c1",
+        "method": "difference rewards / Wonderful Life Utility (Wolpert & Tumer); later COMA counterfactual baselines, Shapley-value credit, hindsight counterfactual credit assignment (Mesnard et al. 2021)",
+        "move": "score a component by the change in global outcome when that component is removed or replaced by a default - credit as an explicit counterfactual difference rather than a learned or temporal split",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking the same residual (which element caused the outcome) through counterfactual ablation; requires the counterfactual outcome to be evaluable, which is the cost that transporting it to an agentic setting must pay",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "Hindsight Experience Replay (Andrychowicz et al. 2017)",
+        "move": "relabel the goal of a failed trajectory to the outcome it actually achieved, manufacturing positive learning signal from failure without any per-step estimator",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking the all-rollouts-fail residual by relabeling rather than by attribution; needs a goal space in which relabeling is meaningful",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "state-restoration / resettable-simulation comparison - Go-Explore (Ecoffet et al. 2019) and backtracking-based exploration",
+        "move": "explicitly save and restore environment states so that alternatives can be compared from an identical starting point rather than hoping they coincide",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "collateral family that manufactures comparability by engineering the environment rather than the estimator; the recent credit-assignment survey (dblp:journals/corr/abs-2604-09459) formalizes when such restored-state comparisons identify a causal contrast - any cure that snapshots and replays lands near this node and must be positioned against it",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c4",
+        "method": "temporal abstraction - options / semi-MDP framework (Sutton, Precup & Singh 1999) and MAXQ value decomposition (Dietterich 2000)",
+        "move": "make the unit of decision and of credit a variable-length sub-policy rather than a single time step, decomposing value along the task hierarchy",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking the same residual by changing the UNIT of credit rather than the estimator at a fixed unit; this is the node any cure to the subtractive gap must be positioned against, since 'credit a variable-length segment instead of a step' is a 1999-2000 move and a naive re-derivation is a regression",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c5",
+        "method": "causal/structural attribution - counterfactual off-policy evaluation ('Woulda, Coulda, Shoulda', Buesing et al. 2019) and causal influence detection (Seitzer et al. 2021)",
+        "move": "build a structural model of the environment and query it with interventions, so credit is a model-based causal effect rather than a statistical contrast over observed rollouts",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking the same residual through explicit causal machinery; requires a learned or given transition model, which is the price of admission in a text-history environment",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c6",
+        "method": "memory-based long-range credit - Temporal Value Transport (Hung et al. 2019)",
+        "move": "use an attention/memory mechanism to transport value directly from a distant reward to the earlier step that a memory read identifies as responsible, skipping the intervening steps",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking long-delay credit by direct long-range transport rather than by stepwise propagation; the attention weights used for transport are themselves unvalidated as causal, which is the objection any descendant inherits",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "(1) PROVENANCE DISCIPLINE: nodes L1-L10 carry retrieved:<paper_id> and are grounded, citable prior art. Nodes n0-n7 and c1-c6 are parametric reconstructions from internal knowledge - they are AWARENESS-ONLY, carry no hard novelty claim, and their dates and attributions may be approximate; they must not be cited as retrieved prior art downstream. (2) The 2-4y band (n6 PRMs, n7 GRPO) is the lowest-confidence band because it sits just outside the retrieval window - marked medium. Deep bands (>16y, 8-16y) are textbook-solid. (3) SHARED-ANCESTOR READING (job a): every frontier leaf descends, directly or through n5/n6/n7, from n1 - the node that installed 'credit is a scalar attached to a time-indexed step' as the unit. That is the assumption the subtractive gap opens; it is read off a true ancestry-chain interior node, not off a collateral. Most leaves also share the nearer ancestor n7 (GRPO), whose residual - one constant advantage over a whole trajectory - is the user's stated baseline failure. (4) COLLATERAL NODES c1-c6 are sidelines attached by shared residual_problem, not by descent. They are never gap sites and are never read as the shared ancestor. They exist to make a cure's position visible: specifically, a cure that ablates-and-replays to score a step lands on c1/c3, one that relabels failed trajectories lands on c2, one that credits a variable-length segment instead of a step lands on c4, one that learns a transition model to query interventionally lands on c5, and one that attention-transports value across the gap lands on c6. Landing on one of these is not automatically fatal - it must be positioned against the named ancestor and beat it - but re-deriving one unknowingly is a regression. (5) REGRESSION FLAGS with named prior methods, per the anti-over-conservatism rule: 'learn per-step scores constrained to sum to the terminal return' = n5 RUDDER (1999-2019 line, and SPA-RL already occupies it); 'add a dense hand-designed per-turn reward' = n3 potential-based shaping (1999) plus the tau-bench negative result at L9; 'decay credit by distance from the reward' = n2 eligibility traces; 'add a learned critic over turns' = n1/n4 (Turn-PPO already occupies it at L7). (6) SHALLOWNESS: the 0-2y frontier is dense (ten retrieved leaves) because this line is currently hot; the interior is reconstructed only where I can name a concrete method, and no ancestors were invented to pad the chain."
+  },
+
+  "anchor_rule_pinning": {
+    "paper_id": "arxiv:2505.10978v3",
+    "method_chars": 14576,
+    "pinned": [
+      "Step-group membership predicate: exact environment-state equality. G^S(s_tilde) = {(a_t^(i), r_t^(i)) | s_t^(i) = s_tilde, 1<=i<=N, 1<=t<=T} (Eq. 4), implemented as 'lightweight key-based grouping using hashmaps'.",
+      "Groups are constructed retroactively from already-collected rollouts with no additional sampling: 'this procedure incurs no extra rollouts: it is entirely offline'.",
+      "The quantity compared inside a step group is the discounted return-to-go, R_t^(i) = sum_{k=t}^{T} gamma^(k-t) r_k^(i) (Eq. 5), not the immediate reward.",
+      "Step advantage form: A^S(a_t^(i)) = [R_t^(i) - mean(group returns)] / F_norm(group returns) (Eq. 7).",
+      "Combination rule: A(a_t^(i)) = A^E(tau_i) + omega * A^S(a_t^(i)) - additive, single non-negative scalar weight omega (Eq. 8).",
+      "Update rule: PPO-style clipped surrogate, min(rho*A, clip(rho, 1 +/- eps)*A) summed over i and t and normalized by 1/(NT), minus beta * KL(pi_theta || pi_ref) (Eq. 9); rho is the per-action importance ratio pi_theta(a_t|s_t,x)/pi_theta_old(a_t|s_t,x).",
+      "Rollout population: N complete trajectories per task x under identical initial states, s_1^(1) = s_1^(2) = ... = s_1^(N).",
+      "A step group may draw multiple entries from the SAME trajectory: the index ranges in Eq. 4 permit fixed i with several t, so within-trajectory self-comparison across revisits is explicitly allowed ('and even across time steps within a single trajectory')."
+    ],
+    "unpinned": [
+      "F_norm - the normalizer in Eq. 7 is left as an unnamed function of the group's returns; the fetched method never says whether it is the standard deviation, a constant 1, a mean absolute deviation, or something else.",
+      "Behavior when |G^S(s_tilde)| = 1 (singleton step group): the numerator is then identically zero and F_norm may also be zero, but the method section states no rule for singleton or zero-variance step groups. THIS IS THE LOAD-BEARING OMISSION for the present diagnosis.",
+      "The state-equality key: what exactly is hashed to decide s_t^(i) = s_tilde (raw observation string, canonicalized state object, which fields, what normalization). The recurrence rate - and therefore whether a step term exists at all in a new environment - is entirely determined by this unstated choice.",
+      "omega - numeric value, and whether it is fixed, scheduled, or annealed.",
+      "gamma - only constrained to (0, 1].",
+      "N (trajectory group size), T (max steps), eps (clip range), beta (KL coefficient) - symbols only in the fetched method; numeric values live in the experiments section, which was not fetched.",
+      "Token-level expansion: rho_theta is written per-ACTION, and whether A^S is applied to every token of an action or only some is not fixed.",
+      "Tie-breaking when two actions in the same step group have identical discounted returns."
+    ],
+    "sufficient_for_faithful_generator": false,
+    "why": "A downstream generator that must re-build or simulate GiGPO would have to GUESS the three rules that jointly determine whether GiGPO's step term exists at all in a new environment: the state-equality key (which fixes the recurrence rate and therefore the group sizes), F_norm (which fixes behavior as group variance goes to zero), and the singleton/zero-variance group rule (which fixes whether a degenerate group contributes 0, is skipped, or produces a NaN). Because this entire diagnosis turns on how often the anchor-state group is non-degenerate in a state-mutating environment, guessing any one of these silently manufactures the measured result - a permissive key makes recurrence look common, a strict key makes it look impossible, and no reading of the paper adjudicates between them. Fetch succeeded (source_used=html_arxiv, 14576 method chars, no truncation warning) but fetch success is not fetch sufficiency: these rules are absent from the paper's method section, not from our copy of it."
+  },
+
+  "phase2_hard_constraints": [
+    "MANDATORY (from anchor_rule_pinning.unpinned being non-empty): any claim this run makes about the anchor's behavior - above all the rate at which GiGPO's anchor-state step groups are non-degenerate on SWE-bench Verified / tau-bench trajectories, and the resulting magnitude of its step term - MUST be stated across a GRID over the unpinned parameters, never at a single assumed setting. The grid must at minimum sweep: (a) the state-equality key, from strict (full raw observation + full repo/database state) through intermediate canonicalizations to permissive (e.g. current file or current tool identity only); (b) F_norm in {std, 1, mean-absolute-deviation}; (c) the singleton-group rule in {contribute 0, skip the step, fall back to episode advantage}; and (d) omega and gamma over at least a coarse range. A single-point claim on any of these is indistinguishable from a claim manufactured by choosing that point, and the 2.3 gate will sweep the parameter and find it.",
+    "Any candidate mechanism must be checked against method_lineage before it is committed: if it reduces to n2 (recency-decayed credit), n3 (hand-designed dense per-step reward), n5 (per-step scores constrained only to sum to the return), n1/n4 (a learned critic over turns), or to collateral c1-c6 (counterfactual ablation, goal relabeling, state snapshot-and-replay, variable-length credit units, learned transition model, attention value transport), it must explicitly name that ancestor and argue what it beats - it may not be presented as new."
+  ],
+
+  "domain_pattern_distribution": {
+    "n_total": 109,
+    "n_on_topic": 92,
+    "patterns": [
+      {"pattern_id": "self_supervised_signal_engineering", "count": 33, "share": 0.36, "saturation_band": "mid_frequency"},
+      {"pattern_id": "architectural_operator_substitution", "count": 20, "share": 0.22, "saturation_band": "mid_frequency"},
+      {"pattern_id": "controlled_diagnostic_design", "count": 20, "share": 0.22, "saturation_band": "mid_frequency"},
+      {"pattern_id": "reframe_as_solvable_object", "count": 20, "share": 0.22, "saturation_band": "mid_frequency"},
+      {"pattern_id": "heterogeneous_decomposition", "count": 19, "share": 0.21, "saturation_band": "mid_frequency"},
+      {"pattern_id": "generative_process_redesign", "count": 14, "share": 0.15, "saturation_band": "mid_frequency"},
+      {"pattern_id": "decompose_and_delegate", "count": 12, "share": 0.13, "saturation_band": "mid_frequency"},
+      {"pattern_id": "assumption_audit_and_pivot", "count": 8, "share": 0.09, "saturation_band": "mid_frequency"},
+      {"pattern_id": "structural_prior_encoding", "count": 7, "share": 0.08, "saturation_band": "mid_frequency"},
+      {"pattern_id": "unify_into_shared_representation", "count": 4, "share": 0.04, "saturation_band": "mid_frequency"},
+      {"pattern_id": "algebraic_equivalence_unification", "count": 3, "share": 0.03, "saturation_band": "mid_frequency"},
+      {"pattern_id": "adapt_via_conditioning", "count": 3, "share": 0.03, "saturation_band": "mid_frequency"},
+      {"pattern_id": "characterize_limit_then_surpass", "count": 1, "share": 0.01, "saturation_band": "untested"},
+      {"pattern_id": "targeted_self_supervised_objective", "count": 0, "share": 0.0, "saturation_band": "untested"},
+      {"pattern_id": "relax_discrete_search_to_continuous", "count": 0, "share": 0.0, "saturation_band": "untested"}
+    ],
+    "saturation_threshold_saturated": 0.50,
+    "saturation_threshold_untested_count": 1,
+    "notes": "self_supervised_signal_engineering dominates at 0.36 (33/92) but no pattern is saturated; the shared limitation among the closest_adjacent papers that use it is that each engineers a step-level signal out of some structure that happens to be abundant in its own evaluation environment - repeated states in ALFWorld/WebShop, re-extendable prefixes in QA search, gold answer tokens for information gain, prefix-judgeable steps in MATH - and none reports the coverage of that structure, so the signal's existence is validated only where it was already plentiful. Counting method: 109 total rows minus 16 outside_taxonomy rows minus 1 multi-source duplicate (openalex:W4415343928 RLVER, retrieved via both openalex and openreview) = 92 distinct on-topic papers; no row carried an explicit off-core flag. Primary and secondary tags both count, so the 164 tag instances exceed n_on_topic. characterize_limit_then_surpass appears exactly once (ECHO, arxiv:2606.29745v1, which proves aggregate trajectory returns cannot identify per-turn Bayesian advantage) - informational only, not a generation signal."
+  },
+
+  "retrieval_confidence": {
+    "connector_status": "Semantic Scholar returned zero records (rate-limited); openalex, openreview, arxiv and dblp channels succeeded. 7 papers were recovered through the host-recall / host-web channel to compensate.",
+    "impact_on_this_diagnosis": "MATERIAL and it cuts toward the anchor. The single most load-bearing paper in this diagnosis - GiGPO (arxiv:2505.10978v3), the anchor - was recovered via host_recall, NOT by any automated connector; so were SPA-RL (arxiv:2505.20732v1) and the credit-assignment survey (dblp:journals/corr/abs-2604-09459), and Tree-GRPO (arxiv:2509.21240v3) and PAIR (arxiv:2605.17877v2) came via host_web. Because the failed channel is precisely the one that indexes the 6-24-month PUBLISHED literature, the venue-published slice of this line is thinner than the arxiv slice, and a peer-reviewed method that already measures step-signal degeneracy in state-mutating environments could plausibly be missing from this corpus.",
+    "confidence_by_claim": {
+      "bottleneck exists as diagnosed": "high - it is derived from the anchor's own stated enabling condition and its own equations (a singleton group makes Eq. 7's numerator exactly zero), not from absence of evidence; IG-Search independently characterizes the same precondition for the whole prior family, and arxiv:2604.02869v1 supplies an observed 14-point cost in the exact target benchmark.",
+      "no existing method closes it": "medium - this is the claim the Semantic Scholar outage most endangers. Phase 3's collision check should specifically re-probe the published channel for step-level credit assignment evaluated on SWE-bench / repository-level or database-mutating environments, and for any paper reporting step-signal coverage or degeneracy rates.",
+      "residues of non-fulltext entries": "arxiv:2604.02869v1 and arxiv:2608.01667v1 sit outside the 25-paper fulltext pool, so their residues are abstract-level and flagged inline; all other closest_adjacent residues were written from fetched method sections."
+    }
+  },
+
+  "state": "proceed",
+
+  "ood_reasons": [],
+
+  "remedial_steps": []
+}

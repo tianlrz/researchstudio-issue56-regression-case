@@ -1,0 +1,176 @@
+[
+ {
+  "title": "Beyond the Ground Truth: Enhanced Supervision for Image Restoration",
+  "title_norm": "beyond the ground truth enhanced supervision for image restoration",
+  "abstract": "Deep learning-based image restoration has achieved significant success. However, when addressing real-world degradations, model performance is limited by the quality of groundtruth images in datasets due to practical constraints in data acquisition. To address this limitation, we propose a novel framework that enhances existing ground truth images to provide higher-quality supervision for real-world restoration. Our framework generates perceptually enhanced ground truth images using super-resolution by incorporating adaptive frequency masks, which are learned by a conditional frequency mask generator. These masks guide the optimal fusion of frequency components from the original ground truth and its super-resolved variants, yielding enhanced ground truth images. This frequency-domain mixup preserves the semantic consistency of the original content while selectively enriching perceptual details, preventing hallucinated artifacts that could compromise fidelity. The enhanced ground truth images are used to train a lightweight output refinement network that can be seamlessly integrated with existing restoration models. Extensive experiments demonstrate that our approach improves the quality of restored images. We further validate the effectiveness of both supervision enhancement and output refinement through user studies.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Donghun Ryou",
+   "Inju Ha",
+   "Sanghyeok Chu",
+   "Bohyung Han"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.03932v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.03932v3",
+  "published_iso": "2025-12-03T16:30:32Z",
+  "from_query": [
+   "artifact-deletion step contribution ground truth"
+  ]
+ },
+ {
+  "title": "How to evaluate clustering with ground truth?",
+  "title_norm": "how to evaluate clustering with ground truth",
+  "abstract": "External indexes can be used for cluster evaluation when ground truth is available. We review the most common external validity indexes focusing on set-matching-based measures. We recommend centroid index (CI), because it is an intuitive cluster-level measure with an explainable result. If we need a more fine-tuned, point-level measure, there are more choices. Pair-set index (PSI) provides a normalized score which is not biased by cluster sizes. If all points should matter equally, then clustering accuracy (ACC) or any other set-matching measure is suitable.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Pasi Fränti"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.27061v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.27061v1",
+  "published_iso": "2026-06-25T14:07:17Z",
+  "from_query": [
+   "artifact-deletion step contribution ground truth"
+  ]
+ },
+ {
+  "title": "HiERO-StepG @ Ego4D Step Grounding Challenge: hierarchical activity understanding enables zero-shot step grounding",
+  "title_norm": "hiero stepg ego4d step grounding challenge hierarchical activity understanding e",
+  "abstract": "Procedural activities follow well-defined structures: whether we consider a cooking recipe or a mechanic repairing a car, these activities naturally decompose in a hierarchy of steps and sub-steps. Traditional approaches for step grounding require extensive annotations and scale poorly. Instead, we argue that such hierarchical structure can emerge naturally from uncurated videos of human activities through recurring patterns of co-occurring actions and activities. Our approach builds on HiERO, a weakly-supervised representation learning approach that maps close in the feature space actions that are functionally related to each other, leveraging only fine-grained action-level narrations. In this feature space, procedure steps can be detected by a simple clustering, with no additional task-specific fine-tuning. For the Ego4D Step Grounding challenge, we augment this approach by ensuring fine and coarse level agreement in step assignments, enforcing strict temporal monotonicity of the grounded steps and post-processing the detected steps to reduce the impact of noisy predictions. We call this approach HiERO-StepG and it achieves 56.27 % on the R@1 (IoU = 0.3) metric on the global leaderboard at submission time, ranking second while being completely zero-shot and not requiring procedure-specific annotations. Project page: https://github.com/andreazenotto/HiERO-StepG.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Andrea Zenotto",
+   "Simone Alberto Peirone",
+   "Francesca Pistilli",
+   "Giuseppe Averta"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.31227v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.31227v1",
+  "published_iso": "2026-05-29T12:30:53Z",
+  "from_query": [
+   "artifact-deletion step contribution ground truth"
+  ]
+ },
+ {
+  "title": "Position: Every Ground Truth is a Human Construction, not an Objective Truth",
+  "title_norm": "position every ground truth is a human construction not an objective truth",
+  "abstract": "Ground truth datasets play a fundamental role as reference values in the training and evaluation of machine learning models. This position paper argues that ground truths are not neutral objective measurements that are naturally given, but instead that they are constructed by arrangements of humans and technologies. We argue that the ML community will benefit from articulating and discussing these often invisible or unreported choices and acknowledging that reference data sets are contingent, not universal. Focusing on the situated and context-dependent nature of ground truths can improve reliability by enabling a better informed perspective on where, when, and how the datasets, and the models they have shaped, can best be used. We argue for increasing `situated reliability' which includes articulating the limits and strengths of models and their truth claims. Finally, paying more attention to the construction of ground truths can support transparency, accountability, and interdisciplinary work.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Charlotte Högberg",
+   "Ericka Johnson",
+   "Kiri L. Wagstaff"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.09668v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.09668v1",
+  "published_iso": "2026-05-28T20:10:50Z",
+  "from_query": [
+   "artifact-deletion step contribution ground truth"
+  ]
+ },
+ {
+  "title": "Credit Without Ground Truth: Auditing Step-Level Credit Assignment in LLM Agents Against Executed Replay",
+  "title_norm": "credit without ground truth auditing step level credit assignment in llm agents ",
+  "abstract": "Audited against policy-conditional ground truth from executed replay in a single-agent tool environment (ALFWorld), none of the step-level credit signals we audit -- LLM-judge scores, outcome-conditioned logprob ratios, or the policy's own confidence -- shows reliable incremental fidelity beyond its own marginal-matched shuffled control. Correcting for replay-target reliability leaves implicit fidelity bounded near zero and judge fidelity inconclusive at the achieved target reliability. Existing evaluations grade these signals against annotated step *correctness*; we audit them against step *contribution* -- what re-sampling the policy's own alternatives at each decision point and rolling forward changes about the outcome -- and they come apart. The ground truth is structured: 30.5% of decision points where it is defined exhibit a nonzero replay contrast at the achieved sampling resolution, and measurability is model-dependent -- the fraction of points with no policy-supported counterfactual differs twofold (13.1% vs. 26.8%) between two similar-scale policies. The failure mode is identifiable: implicit credit echoes the policy's fluency (median rank correlation +0.75, replicating at +0.70 in a second family under a corrected instrument), while outcome conditioning adds no causal information (partial correlation -0.004, Qwen). A confidence-only router recovers pivotal steps at chance level, but cuts judge cost by 13.1% per turn (14.0% per trajectory). In a seven-arm pre-registered training experiment, no arm reliably outperforms the untrained policy, and the checkpoints' apparent instrument signature is statistically consistent with mediation by effective training dose in this design -- sparser credit retains fewer examples, an order-of-magnitude spread in optimizer steps -- not credit content. Comparisons of credit rules must match effective sample size, or they measure dose, not credit.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haiyue Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.19760v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.19760v2",
+  "published_iso": "2026-08-20T08:04:00Z",
+  "from_query": [
+   "artifact-deletion step contribution ground truth"
+  ]
+ },
+ {
+  "title": "ScalePRM: Training Process Reward Models by Scaling Verification Compute Without Ground Truth",
+  "title_norm": "scaleprm training process reward models by scaling verification compute without ",
+  "abstract": "Training process reward models (PRMs) requires step-level correctness labels, obtained either through expensive human annotation or by relying on ground-truth answers, limiting the ability to scale process-level supervision. We propose ScalePRM, which scales verification compute as an alternative: given a problem and a candidate solution, we generate multiple independent verifications of each reasoning step and aggregate their judgments to produce synthetic step-level labels without ground truth. We explore two representative inference-time scaling strategies, parallel scaling through self-consistency and sequential scaling through meta-critique, and train generative PRMs on the resulting synthetic data. On ProcessBench, a benchmark for identifying erroneous steps in mathematical reasoning, PRMs trained on step-level self-consistency data achieve 67.5 F1, surpassing reference-guided training with ground-truth access (66.4 F1) and GPT-4o as a critic (61.9 F1). When deployed as reward signals in RL training with Qwen2.5-Math-7B, our best PRM achieves 47.4% average accuracy across six mathematical reasoning benchmarks, outperforming ground-truth-based RLVR (43.9%). We also identify and address reward exploitation patterns unique to generative PRM-based RL. Our results demonstrate that scaling verification compute is a viable alternative to ground-truth supervision for training process reward models.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Salman Rahman",
+   "Sruthi Gorantla",
+   "Arpit Gupta",
+   "Swastik Roy",
+   "Nanyun Peng",
+   "Yang Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.03244v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.03244v2",
+  "published_iso": "2025-12-02T21:30:47Z",
+  "from_query": [
+   "artifact-deletion step contribution ground truth"
+  ]
+ },
+ {
+  "title": "3D Ground Truth Reconstruction from Multi-Camera Annotations Using UKF",
+  "title_norm": "3d ground truth reconstruction from multi camera annotations using ukf",
+  "abstract": "Accurate 3D ground truth estimation is critical for applications such as autonomous navigation, surveillance, and robotics. This paper introduces a novel method that uses an Unscented Kalman Filter (UKF) to fuse 2D bounding box or pose keypoint ground truth annotations from multiple calibrated cameras into accurate 3D ground truth. By leveraging human-annotated ground-truth 2D, our proposed method, a multi-camera single-object tracking algorithm, transforms 2D image coordinates into robust 3D world coordinates through homography-based projection and UKF-based fusion. Our proposed algorithm processes multi-view data to estimate object positions and shapes while effectively handling challenges such as occlusion. We evaluate our method on the CMC, Wildtrack, and Panoptic datasets, demonstrating high accuracy in 3D localization compared to the available 3D ground truth. Unlike existing approaches that provide only ground-plane information, our method also outputs the full 3D shape of each object. Additionally, the algorithm offers a scalable and fully automatic solution for multi-camera systems using only 2D image annotations.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Linh Van Ma",
+   "Unse Fatima",
+   "Tepy Sokun Chriv",
+   "Haroon Imran",
+   "Moongu Jeon"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.17609v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.17609v1",
+  "published_iso": "2025-11-18T08:15:14Z",
+  "from_query": [
+   "artifact-deletion step contribution ground truth"
+  ]
+ },
+ {
+  "title": "Beyond Single Ground Truth: Reference Monism as Epistemic Injustice in ASR Evaluation",
+  "title_norm": "beyond single ground truth reference monism as epistemic injustice in asr evalua",
+  "abstract": "Automatic speech recognition (ASR) evaluation compares system output to ground truth transcripts, with Word Error Rate (WER) quantifying the distance between them. But ground truth transcripts are not discovered - they are produced by human annotators following conventions that encode normative assumptions about which speech features matter. Different conventions (verbatim, non-verbatim, legal) produce different transcripts of identical speech and judge the same ASR output differently. This paper argues that reference monism - enforcing a single transcription convention as ground truth - commits epistemic injustice. Speakers with aphasia, whose speech includes clinically meaningful disfluencies, are systematically disadvantaged when evaluated against \"clean\" references that treat those disfluencies as errors. The harm is not merely differential performance, but that evaluative infrastructure lacks interpretive resources to recognize their contributions as legitimate. We develop a philosophical framework introducing the hermeneutical gap, formalize Epistemic Injustice Distance (EID) to measure reference monism's cost, and demonstrate empirically using AphasiaBank that WER varies depending on which convention defines ground truth. We propose WER-Range: reporting performance across legitimate conventions rather than assuming a single correct answer.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Anna Seo Gyeong Choi",
+   "Maria Teleki",
+   "James Caverlee",
+   "Miguel del Rio",
+   "Corey Miller",
+   "Hoon Choi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.07084v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.07084v1",
+  "published_iso": "2026-05-08T01:08:48Z",
+  "from_query": [
+   "artifact-deletion step contribution ground truth"
+  ]
+ }
+]

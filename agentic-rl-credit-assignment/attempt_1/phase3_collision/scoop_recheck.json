@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "date": "2026-09-02",
+    "candidate": "TACC / Credit Without Recurrence: Terminal-Artifact Counterfactuals for Step-Level Agentic RL",
+    "records_read": 149,
+    "unique_records_after_dedup": 145,
+    "sources": [
+      "<scratchpad>/scoop_ss.json",
+      "<scratchpad>/scoop_arxiv.json"
+    ],
+    "component_labels": {
+      "a": "last-writer provenance map from terminal artifact units back to steps",
+      "b": "artifact-deletion counterfactual: delete the step's surviving footprint and RE-QUERY the same verifier, no agent replay, no env restore",
+      "c": "raised verifier resolution (four-level execution-trace ladder instead of pass/fail)",
+      "d": "elision channel: replace a step's observation with a placeholder, read teacher-forced log-prob drop of later recorded actions"
+    },
+    "note": "arxiv:2608.19760v2 (executed-replay audit) excluded from re-litigation per instruction."
+  },
+
+  "risk_1_input_erasure": {
+    "verdict": "partial",
+    "closest": [
+      {
+        "paper_id": "arxiv:2411.15102 / dblp:conf/iclr/LiuKR25",
+        "title": "AttriBoT: A Bag of Tricks for Efficiently Approximating Leave-One-Out Context Attribution",
+        "overlaps": "(d) exactly as a MEASUREMENT. Quoted: 'The leave-one-out (LOO) error, which measures the change in the likelihood of the LLM's response when a given span of the context is removed, provides a principled way to perform context attribution.' TACC's Xi_t IS the LOO context-attribution error with a fixed placeholder baseline, computed over agent observations instead of retrieval passages, with the 'response' being the trajectory's own later recorded actions. AttriBoT also already solves the cost problem TACC pays K_max prefills for (cached activations, hierarchical attribution, proxy models, >300x speedup).",
+        "does_not_overlap": "(a), (b), (c). No provenance map, no environment artifact, no verifier, no RL. It is an interpretability/efficiency paper, not a credit-assignment method; the LOO score never enters a policy-gradient advantage."
+      },
+      {
+        "paper_id": "dblp:journals/corr/abs-2606-05263 (arxiv:2606.05263)",
+        "title": "Policy-Conditioned Counterfactual Credit for Verifiable Reinforcement Learning of Long-Horizon Language Agents (CVT-RL)",
+        "overlaps": "The CLOSEST threat to (d) in an RL setting, and the only paper found that turns an observation-erasure intervention into a training advantage. Quoted: 'Deletion, semantic substitution, evidence substitution, and tool-output perturbation define separate controlled interventions; continuations are sampled from a frozen reference policy, and a selection-adjusted doubly robust estimator augments the advantage.' Tool-output perturbation on a long-horizon verifiable-reward agent = TACC's elision intervention; 'intervention-validity gating' = TACC's censored/identified bookkeeping.",
+        "does_not_overlap": "Its readout is a POLICY counterfactual (resampled continuations from a frozen reference policy = extra generation, and implicitly a re-enterable prefix), not a teacher-forced log-prob on the already-recorded suffix; TACC's whole cost argument (zero generation, no re-entry) is the difference. Does not touch (a), (b), (c) - no artifact provenance, no artifact deletion, no execution-trace ladder."
+      },
+      {
+        "paper_id": "dblp:journals/corr/abs-2605-26596",
+        "title": "AGORA: Adapter-Grounded Observation-Action Retention for Inference-Free Prompt Compression in LLM Agents",
+        "overlaps": "Trains a 125M relevance scorer 'on counterfactual next-action-change labels' over AGENT STEPS - i.e. it already manufactures, at scale, the exact label TACC's elision channel computes (does removing this observation change the later action?). Same intervention, same unit (step-level agent observation), same open-weight-policy readout.",
+        "does_not_overlap": "Used for prompt compression, never for credit; no verifier, no advantage, no (a)/(b)/(c). Its labels are next-action-CHANGE (discrete), not per-token log-prob drop of a specified downstream effectful action."
+      },
+      {
+        "paper_id": "arxiv:2608.06909",
+        "title": "Long-Horizon Agent Trajectory Attribution: A Unified Benchmark and Fine-Grained Annotation Framework",
+        "overlaps": "Ships 'reference baselines based on incremental trajectory contribution and component-level leave-one-out perturbation' over long-horizon agent trajectories - the diagnostic form of (d) already benchmarked on agent traces (AgentDojo, Agent3Sigma).",
+        "does_not_overlap": "A benchmark for attribution localization/chain recovery, not a training signal; no verifier re-query, no artifact, no RL."
+      },
+      {
+        "paper_id": "doi:10.1109/TASLPRO.2026.3675784",
+        "title": "Alleviating Contextual Misguidance: Response-Aware Prompt Compression for Long-Context QA (LOOC)",
+        "overlaps": "'LOOC quantifies the influence of each prompt segment on the model outputs' - same estimand as Xi_t.",
+        "does_not_overlap": "Prompt compression; no agent, no verifier, no credit."
+      },
+      {
+        "paper_id": "arxiv (2026-06-09) XtrAIn",
+        "title": "XtrAIn: Training-Guided Occlusion for Feature Attribution",
+        "overlaps": "Not a scoop but a direct METHODOLOGICAL THREAT to (d): names 'attribution shift' and shows that occlusion baselines chosen externally 'introduce bias, out-of-distribution samples, and unstable explanations'. TACC's fixed placeholder P_elide = '<tool output elided>' is precisely such an externally-chosen, off-manifold baseline; a reviewer fluent in this literature will ask why Xi_t is not measuring 'the model is confused by an OOD token' rather than 'this observation mattered'.",
+        "does_not_overlap": "Vision/parameter-space method; no agent, no RL, no verifier."
+      },
+      {
+        "paper_id": "arxiv (2026-07-15)",
+        "title": "Ablation-Corrected Evaluation of Attribution Maps in Echocardiographic Ejection-Fraction Models",
+        "overlaps": "Second methodological threat: shows occlusion-based attribution must be scored against a composition-matched surrogate control, and that on 62% of cases neither the attributed nor a control region moves the prediction at all. Directly predicts a large 'inert' fraction and a mis-calibrated Xi_t rank for TACC's un-gated elision channel.",
+        "does_not_overlap": "Medical imaging; nothing else."
+      }
+    ],
+    "reasoning": "The elision channel (d) is NOT a novel measurement. It is a textbook instance of leave-one-out / occlusion context attribution (AttriBoT, LOOC, context-length probing), already applied to agent trajectories as a benchmark baseline (arxiv:2608.06909) and already industrialized as a training label for agent step utility (AGORA). Worse for the candidate, CVT-RL (2606.05263) has already installed an observation-deletion/tool-output-perturbation intervention INSIDE a policy-gradient advantage for long-horizon verifiable-reward agents, which is the exact position (d) occupies in TACC. What is left to TACC in this channel is narrow but real: (i) the readout is a teacher-forced log-prob on the trajectory's OWN already-recorded downstream actions, so it costs prefills only and needs neither generation nor a re-enterable prefix (CVT-RL needs both); (ii) it is rank-centered within trajectory and fused with a verifier-difference channel via kappa/lambda. Consequence for the write-up: the elision channel must be presented as an APPLICATION of a known family with AttriBoT/LOOC/AGORA/CVT-RL cited, must adopt the field's own controls (a composition-matched placeholder control per the echocardiography paper; an OOD-baseline check per XtrAIn), and must NOT be claimed as a contribution. It cannot carry novelty on its own, which matters because R4/class-III coverage makes the direct elision channel the sole signal on flat-trace rollouts."
+  },
+
+  "risk_2_core_mechanism": {
+    "verdict": "partial",
+    "closest": [
+      {
+        "paper_id": "arXiv 2026-08-28 (VICT; no arXiv id in record)",
+        "title": "VICT: Verifier-Instrumented Credit Tracing for Long-Horizon LLM Agent Reinforcement Learning",
+        "overlaps": "THE CLOSEST PAPER IN THE ENTIRE SET, published four days before this adjudication. It pre-empts the candidate's central framing and two of its four components. Overlapping claims, quoted: 'Existing methods typically seek finer credit from the rollout side... Although useful, these approaches still treat the verifier that judged success as a scalar reward, discarding its internal task structure. Our key insight is that many verifiable tasks already encode the relevant checks inside their terminal verifier.' That is verbatim TACC's READOUT-RESOLUTION REPAIR premise (c) and its P7. And: 'a training-time interface that exposes executable or evidence backed atoms and traces them back to actions through dependency-valid proof edges' - that is a provenance map from terminal-verifier units back to the steps that produced them, i.e. the abstract move of (a). It further matches TACC's entire positioning envelope: 'redistributes group-relative advantage only along those edges', 'preserves the original terminal reward', 'abstains when evidence is incomplete or ambiguous' (= TACC's censored/identified bookkeeping), 'changes only the training-time advantage tensor, requiring no learned critic, process labels, branch rollouts, or inference-time verifier access' (= TACC's no-critic / no-extra-rollout / no-state-restoration selling points). Its ablations already 'rule out dense atom rewards, final-commit credit, temporal proximity, and sparsity as sufficient explanations' - which is a large share of the ablation table TACC planned to sell.",
+        "does_not_overlap": "(b) and (d) survive intact. VICT ROUTES an existing group-relative advantage along dependency edges; it never constructs a counterfactual artifact and never re-queries the verifier - no second harness call exists anywhere in its description. So every VICT credit value is a structural/correlational allocation of an already-realized scalar, whereas each TACC c_t is a separately MEASURED individual effect (V(S_T) - V(S_T \\ footprint(t))) whose sum is unconstrained. VICT also has no elision/instrumental channel for read-only steps, no last-writer semantics over a mutable terminal artifact (its edges are proof/evidence edges, not overwrite-aware write provenance, so it has no notion of a write that was later reverted scoring zero), and no execution-trace LADDER below the check granularity (TACC's L2 error-type / L3 collection / L4 patch-applies levels have no counterpart in an 'atoms' framing). Environments are ALFWorld and WebShop, not SWE-bench/tau-bench."
+      },
+      {
+        "paper_id": "arxiv:2608.24588",
+        "title": "IAPO: Influence-Aware Policy Optimization for Credit Assignment in Multi-Turn Service Agents",
+        "overlaps": "Independently kills the anchor gap's universality claim. Quoted: 'a completed rollout already records how information and errors flow between agent actions. We introduce IAPO, which represents each rollout as a typed influence-dependency graph over trainable agent actions... converts support-use and failed-use structure into routing weights that redistribute the same trajectory-level advantage.' Single completed rollout, no state recurrence, no prefix re-entry, no critic, no gold labels - exactly the envelope TACC claims is empty - and it is evaluated on tau^2-Bench, i.e. inside the candidate's own state-mutating target environment.",
+        "does_not_overlap": "Purely structural routing of an existing advantage from the action/observation dependency graph. No verifier re-query, no terminal artifact, no counterfactual of any kind, no raised readout, no elision."
+      },
+      {
+        "paper_id": "arXiv 2026-03-06 (C3)",
+        "title": "Exact Is Easier: Credit Assignment for Cooperative LLM Agents",
+        "overlaps": "Same rhetorical move as TACC one level up ('everyone assumes exact counterfactual evaluation needs privileged environment access; in LLM systems that premise is false'), plus it ships a credit-quality auditing suite - 'three independently computable diagnostics, credit fidelity, within-group variance, and inter-agent influence, constitute the first method-agnostic auditing tool' - which occupies the same slot as TACC's leg-B IDR diagnostic and stakes a first-ness claim there.",
+        "does_not_overlap": "Its exactness argument depends on histories being 'deterministic functions of observable text with no hidden state, so any decision point can be restored exactly' - the multi-agent-text setting. That premise is FALSE for SWE-bench/tau-bench containers, which is TACC's whole reason for existing. C3 restores decision points and resamples actions (generation cost); TACC does neither. No (a)/(b)/(c)/(d)."
+      },
+      {
+        "paper_id": "dblp:journals/corr/abs-2605-25338",
+        "title": "CausalFlow: Causal Attribution and Counterfactual Repair for LLM Agent Failures",
+        "overlaps": "'computes Causal Responsibility Scores (CRS) via step-level counterfactual intervention to identify failure-inducing steps' on code-generation and tool traces - step-level counterfactual credit in a code-artifact-producing setting.",
+        "does_not_overlap": "Intervenes on the STEP and re-executes/repairs (the naive-baseline branch TACC explicitly rejects), produces contrastive pairs for DPO/reward modeling rather than a GRPO advantage term, and does not delete a footprint from a terminal artifact or re-query a verifier on it."
+      },
+      {
+        "paper_id": "dblp:journals/corr/abs-2605-27621",
+        "title": "Agents that Matter: Optimizing Multi-Agent LLMs via Removal-Based Attribution",
+        "overlaps": "Formalizes removal-based credit as a cooperative game parameterized by 'the coalition distribution, removal protocol, and target metric' and shows LOO matches combinatorial methods cheaply - the exact formal frame a reviewer will demand TACC's pooled/B_ver budget allocation be expressed in.",
+        "does_not_overlap": "Removal unit is an AGENT, not a provenance class over a terminal artifact; used for system optimization, not RL advantages."
+      },
+      {
+        "paper_id": "dblp:journals/corr/abs-2604-19606",
+        "title": "AblateCell: A Reproduce-then-Ablate Agent for Virtual Cell Repositories",
+        "overlaps": "Mechanically the nearest non-RL analogue of (b): 'conducts closed-loop ablation by generating a graph of isolated repository mutations and adaptively selecting experiments under' budget - i.e. delete a component from a code artifact, re-run the official evaluation, attribute the delta, under a query budget.",
+        "does_not_overlap": "Scientific-ablation agent for attributing gains in published repos; no agent trajectory, no per-step provenance, no policy, no advantage. Cite as method-lineage, not as a competitor."
+      },
+      {
+        "paper_id": "arxiv:2608.26195",
+        "title": "Cost-Utility Alignment in LLM Agent Trajectories: Profiling, Attribution, Diagnosis, Adaptation, and Evaluation",
+        "overlaps": "A survey that already organizes exactly TACC's design space: 'Utility attribution... organizes contribution methods by evidential strength, from process proxies and information dependency to counterfactual replay'. TACC will be slotted into this taxonomy by reviewers; it must state which rung it occupies (it is a fourth rung: counterfactual WITHOUT replay).",
+        "does_not_overlap": "Survey; no method."
+      }
+    ],
+    "reasoning": "The full four-component mechanism is unpublished: no paper in these 149 records builds a last-writer provenance map over a terminal code/database artifact, deletes one step's surviving footprint from it, and re-queries the SAME verifier without replaying agent or environment. Component (b) is CLEAR, and (a) in its specific overwrite-aware last-writer form is clear (a keyword sweep for last-writer / blame / diff-hunk / write-provenance over all 145 records returns nothing in this space). But the risk-2 probe found real damage in two places. FIRST: VICT (2026-08-28) independently publishes the candidate's headline insight - that the terminal verifier already carries internal structure that step-credit methods throw away - and pairs it with a verifier-side atom-to-action tracing map, GRPO advantage redistribution, an abstain rule, and the identical 'no critic, no process labels, no branch rollouts' framing. Components (a) and (c) are therefore effectively pre-empted at the level of the IDEA, even though TACC's instantiation (last-writer over mutable artifact units; a four-level execution-trace ladder that goes strictly below check granularity into error type, collection completeness, and patch applicability) is distinct and finer. SECOND, and more damaging to the paper's stated gap than any single overlap: the anchor gap sentence - 'No retrieved leaf produces a per-step credit signal that stays non-degenerate when the environment state never recurs and the trajectory prefix cannot be cheaply re-entered' - is now FALSE. VICT, IAPO (on tau^2-Bench, inside the candidate's own environment), and the entire hindsight-logprob family in risk 3 all produce non-degenerate per-step credit from a single completed rollout with no recurrence, no re-entry, no critic and no gold labels. GiGPO's singleton degeneracy is no longer the state of the art it is measured against, and an argument built on it now reads as a straw man. The gap must be re-scoped from 'nothing produces non-degenerate step credit here' to the narrower and still-defensible 'everything that produces step credit here ROUTES an already-realized scalar along a correlational structure; nothing MEASURES a step's individual effect on the verifier's own readout by intervening on the object the verifier reads.' Under that re-scoping the candidate still has a claim - and its own arm F (footprint-size proxy, no verifier call) becomes the decisive experiment, because arm F is a routing method and VICT/IAPO are routing methods, so 'measurement beats routing' is now the entire thesis rather than a side ablation."
+  },
+
+  "risk_3_hindsight": {
+    "verdict": "partial",
+    "closest": [
+      {
+        "paper_id": "dblp:journals/corr/abs-2603-08754",
+        "title": "Hindsight Credit Assignment for Long-Horizon LLM Agents (HCAPO)",
+        "overlaps": "Direct title-and-slot collision: 'the first framework to integrate hindsight credit assignment into LLM agents', targeting the same named failure - 'inaccurate step-level Q-value estimation and misaligned value baselines for intermediate states' in GRPO - and fixing it with a multi-scale advantage mechanism on top of episode advantage. Same problem statement, same insertion point in the trainer.",
+        "does_not_overlap": "Its step values come from 'the LLM itself as a post-hoc critic to refine step-level Q-values through hindsight reasoning' - an imputation, the family TACC differentiates against (PAIR, SWE-Shepherd). No verifier, no artifact, no provenance, no counterfactual. WebShop/ALFWorld only. Must be cited and its 'first' claim addressed."
+      },
+      {
+        "paper_id": "arxiv:2608.04007 (TurnSight), dblp:journals/corr/abs-2605-19447 (SERL), arxiv:2608.00485 (SERL-SQL), arxiv:2608.13179 (CrEST), dblp:journals/corr/abs-2606-16285 (HiMPO)",
+        "title": "The hindsight / privileged-context log-prob-gap family (five papers, Feb-Aug 2026)",
+        "overlaps": "This is the un-cited competitor CLASS, and structurally the mirror image of TACC's channel (d). All five derive per-turn credit from a teacher-forced log-prob comparison between the policy under its real context and the same policy under a modified (privileged/hindsight) context, then use it to modulate GRPO advantages while leaving the terminal reward's direction untouched - TurnSight 'normalized across sibling rollouts and used to adaptively modulate RL advantages while preserving their original optimization direction'; SERL-SQL 'the teacher-student likelihood gap is converted into bounded, masked weights that reweight GRPO advantages'; CrEST 'the teacher's role in policy optimization can be reduced from determining update directions to modulating update magnitudes'. That is TACC's additive-centered-step-term positioning, arrived at from the opposite direction (ADD privileged context vs REMOVE observed context). None requires state recurrence, prefix re-entry, gold tokens, or extra rollouts. HiMPO additionally does the credit-disentanglement TACC claims ('reduces blame leakage from tool-induced errors and improves attribution fidelity of memory updates') via a local-utility comparison under the same pre-write state.",
+        "does_not_overlap": "None touches (a), (b) or (c): no provenance over a terminal artifact, no counterfactual verifier call, no execution-trace ladder. All are LLM-internal log-prob signals; none constructs an external, oracle-scored credit value. TACC's effect channel c_t is outside this family entirely."
+      },
+      {
+        "paper_id": "arXiv 2026-03-22 (AgentHER) and arXiv 2026-07-05 (HSL)",
+        "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling / Spinning Straw into Gold: Relabeling LLM Agent Trajectories in Hindsight",
+        "overlaps": "Both attack the same headline stake as TACC's hook - extracting learning signal from the FAILED rollouts that outcome-only training wastes (AgentHER: failures on WebArena/ToolBench, '+7.6-11.4% over success-only SFT'; HSL: relabels each trajectory with 'all of the natural-language goals the agent actually achieved'). A reviewer will ask why the cheap answer (relabel the failure to a goal it did achieve) is not the baseline for the all-fail-group ablation (step 12).",
+        "does_not_overlap": "Classical HER: they change the GOAL, not the credit. Trajectory-level relabeling into SFT/DPO data; no per-step values, no verifier re-query, no artifact, and both are off-policy data pipelines rather than an advantage term inside GRPO. Neither works where the goal is a fixed test suite that cannot be relabeled - which is TACC's SWE-bench setting and is the clean differentiation."
+      },
+      {
+        "paper_id": "arXiv 2023-06-29 (COCOA), arXiv 2023-07-21 (Hindsight-DICE), arXiv 2022-09-26, arXiv 2022-12-22, arXiv 2026-07-18 (Counterfactual Shapley), arXiv 2024-10-16 (SAC-GLAM), arXiv 2026-06-08 (GS-HER)",
+        "title": "Classical HCA/HER lineage",
+        "overlaps": "Establishes the estimand family TACC's Delta_t sits near. COCOA is the sharpest: 'Would the agent still have reached this reward if it had taken another action?' - and it already warns that measuring contributions w.r.t. rewarding STATES 'results in spurious estimates... causing HCA to degrade towards the high-variance REINFORCE estimator', recommending contributions w.r.t. REWARDS or learned representations of rewarding OBJECTS. TACC attributing to units of the terminal artifact is a rewarding-object attribution and should cite COCOA as the theoretical precedent for that choice.",
+        "does_not_overlap": "All require a learned hindsight/contribution model or density ratio; all are tabular/deep-RL, none has a verifier, an artifact, or an LLM agent. Background lineage, not competition."
+      },
+      {
+        "paper_id": "arXiv 2026-06-28 (CRAFT)",
+        "title": "CRAFT: Counterfactual Credit Assignment from Free Sibling Rollouts for Self-Distilled Agentic Reinforcement Learning",
+        "overlaps": "Explicitly names the same defect TACC's R2 un-gating repair fixes: the scalar teacher-student log-prob gap 'is retrospective, scoring only the realised rollout and never the counterfactual ones, and it is sign-blind'. Its Pillar 1 reuses the G-1 sibling rollouts GRPO already samples to get a counterfactual at zero extra generation cost - the same 'free counterfactual' rhetorical structure as TACC's 'one extra harness call'.",
+        "does_not_overlap": "Depends on a non-degenerate sibling group, so it dies in exactly the all-fail regime TACC's hook targets; no artifact, no verifier re-query."
+      }
+    ],
+    "reasoning": "Nothing in the hindsight family is a scoop of the core mechanism: HER-lineage work relabels goals and HCA-lineage work learns a contribution model, and neither touches (a), (b) or (c). But the alias channel's failure to query this family cost the candidate three things. (i) A title-level collision, HCAPO 'Hindsight Credit Assignment for Long-Horizon LLM Agents' (2026-03), which claims first-ness on the exact slot TACC writes into and must be cited and differentiated. (ii) An entire five-paper competitor class (TurnSight, SERL, SERL-SQL, CrEST, HiMPO) that already achieves 'non-degenerate per-turn credit modulating GRPO advantages, no extra rollouts, no state recurrence, no gold labels' via teacher-forced log-prob gaps under a modified context - which is the same construction as TACC's elision channel with the sign of the context edit flipped, and which independently corroborates the risk-2 finding that the anchor gap is over-claimed. (iii) A missing cheap baseline: AgentHER/HSL make hindsight relabeling the obvious low-cost competitor for the all-fail-group ablation (step 12), which is the candidate's headline experiment; it currently has no arm for it. The genuine differentiation is clean and should be stated explicitly: in SWE-bench the goal IS the test suite, so there is no achievable alternative goal to relabel to, and hindsight relabeling degenerates - which is a second, independent instance of the same 'this family's assumptions do not survive state-mutating verified environments' argument the paper is already making."
+  },
+
+  "overall_assessment": "Not scooped, but materially damaged, and the damage is concentrated in the paper's framing rather than its machinery. The load-bearing mechanism - last-writer provenance over a mutable terminal artifact (a), footprint deletion plus re-query of the SAME verifier with no agent replay and no environment restore (b) - is clear across all 145 unique records; a targeted keyword sweep for last-writer / blame / diff-hunk / write-provenance semantics returns nothing in this space, and no paper anywhere in the set constructs a counterfactual terminal artifact. What does not survive intact is the novelty of the framing and of two supporting components. VICT (arXiv, 2026-08-28, four days before this check) publishes the candidate's central insight almost verbatim - that step-credit methods 'still treat the verifier that judged success as a scalar reward, discarding its internal task structure' - and pairs it with verifier-atom-to-action tracing, GRPO advantage redistribution, an abstain rule, and the same 'no critic, no process labels, no branch rollouts' positioning. That pre-empts (c) as an insight and (a) as an abstract move, leaves (b) and (d) untouched, and makes VICT a mandatory baseline arm rather than a citation. Separately and more structurally, the anchor gap as written is now false: VICT, IAPO (evaluated on tau^2-Bench, inside the candidate's own target environment) and the five-paper hindsight-logprob family all produce non-degenerate per-step credit from a single completed rollout with no state recurrence and no prefix re-entry, so the GiGPO-singleton argument the whole gap rests on is a straw man as of mid-2026. The elision channel (d) meanwhile is a textbook instance of leave-one-out context attribution (AttriBoT, LOOC, AGORA, the trajectory-attribution benchmark), already installed inside an RL advantage by CVT-RL via tool-output perturbation, and must be demoted from contribution to cited application - with the field's own controls (composition-matched placeholder, OOD-baseline check) adopted, since R4 makes it the sole signal on the flat-trace class. RECOMMENDATION ON THE ~60 GPU-DAY SPEND: the experiment is still worth running, but not as currently scoped. Re-scope the claim from 'nothing produces step credit without recurrence' to 'everything that does ROUTES an already-realized scalar along a correlational structure; nothing MEASURES the individual effect on the verifier's own readout by intervening on the object the verifier reads', add VICT and IAPO as baseline arms in place of (or alongside) the now-weak ported-GiGPO arm, and promote arm F (footprint-size proxy, zero counterfactual verifier calls) from ablation to co-headline - because arm F is itself a routing method, and 'measurement beats routing' is now the paper's entire thesis. Do not commit training compute before the step-2 pilot gate: with VICT and IAPO in the field, a pilot showing that TACC's measured c_t does not separate from a pure routing baseline would leave nothing left to publish."
+}

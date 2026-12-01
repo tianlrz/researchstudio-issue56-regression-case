@@ -1,0 +1,1439 @@
+[
+ {
+  "title": "Dynamic Incremental Code Embeddings (DICE):  A Real-Time Communication Protocol for Multi-Agent Reinforcement Learning",
+  "title_norm": "dynamic incremental code embeddings dice a real time communication protocol for ",
+  "abstract": "We propose Dynamic Incremental Code Embeddings (DICE), a real-time communication protocol to address the inefficiency of static or periodically updated embeddings in dynamic coding environments for multi-agent reinforcement learning (MARL) in collaborative code completion. The proposed method combines two novel mechanisms-inside the context encoder is used to represent a code called dynamic semantic drift encoding (DSDE) and a code called dynamic contextual embedding adaptation (DCEA) which allows to retain the code representations that can be updated with lightweight operations and boosted with new local or shared with collaborative inputs from other agents to be adapted. DSDE captures semantic drift with a continuous-time process, i.e., embeddings can be learned to evolve with little calculation cost, and DCEA considers dynamically adaptive pretend with graph attention networks (GATs), which integrates related context of adjacent agents. These various mechanisms are integrated in a single common state-level representation, and embeddings are used in place of traditional static inputs in the policy networks, with the reward function being updated to penalize semantic deviation among systems, which encourages the system to make some of its objectives coincide with the system's unity. Furthermore, the system is also linear in the number of agents with quadratic complexity in full retraining approaches. Empirical results demonstrate a 40\\% reduction in redundant suggestions compared to static embedding baselines, highlighting the practical significance of DICE in real-world collaborative coding scenarios. The framework is realized by fine-tuned GPT-3.5-turbo encoder and 4-head GAT which provide a scalable and efficient solution for MARL in code completion tasks.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Du Qi"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "lFaLBotlag",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=lFaLBotlag",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "realized step-advantage polarity rate"
+  ]
+ },
+ {
+  "title": "‌Navigating the MIL Trade-Off: Flexible Pooling for Whole Slide Image Classification",
+  "title_norm": "navigating the mil trade off flexible pooling for whole slide image classificati",
+  "abstract": "Multiple Instance Learning (MIL) is a standard weakly supervised approach for Whole Slide Image (WSI) classification, where performance hinges on both feature representation and MIL pooling strategies. Recent research has predominantly focused on Transformer-based architectures adapted for WSIs. However, we argue that this trend faces a fundamental limitation: data scarcity. In typical settings, Transformer models yield only marginal gains without access to large-scale datasets—resources that are virtually inaccessible to all but a few well-funded research labs. Motivated by this, we revisit simple, non-attention MIL with unsupervised slide features and analyze temperature-$\\beta$-controlled log-sum-exp (LSE) pooling. For slides partitioned into $N$ patches, we theoretically show that LSE has a smooth transition at a critical $\\beta_{\\mathrm{crit}}=\\mathcal{O}(\\log N)$ threshold, interpolating between mean-like aggregation (stable, better generalization but less sensitive) and max-like aggregation (more sensitive but looser generalization bounds). Grounded in this analysis, we introduce Maxsoft—a novel MIL pooling function that enables flexible control over this trade-off, allowing adaptation to specific tasks and datasets. To further tackle real-world deployment challenges such as specimen heterogeneity, we propose PerPatch augmentation—a simple yet effective technique that enhances model robustness. Empirically, Maxsoft achieves state-of-the-art performance in low-data regimes across four major benchmarks (CAMELYON16, CAMELYON17, TCGA-Lung, and SICAP-MIL), often matching or surpassing large-scale foundation models. When combined with PerPatch augmentation, this performance is further improved through increased robustness. Code is available at \\href{https://github.com/jafarinia/maxsoft}{\\texttt{https://github.com/jafarinia/maxsoft}}",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Hossein Jafarinia",
+   "Danial Hamdi",
+   "Amirhossein Alamdar",
+   "Elahe Zahiri",
+   "Soroush Vafaie Tabar",
+   "Alireza Alipanah"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "RIL1vOuZOC",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=RIL1vOuZOC",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "polarity margin inversion threshold"
+  ]
+ },
+ {
+  "title": "Data-Efficient Generalization and Faster Initial Learning in Quantum Models for Classifying Cellular Activation States",
+  "title_norm": "data efficient generalization and faster initial learning in quantum models for ",
+  "abstract": "Quantum computing is in its infancy. While it promises to solve some of the intractable problems of computing, real world application is scarce. It is mainly challenged by the hardware which are currently limited both in circuit width and depth. Finding a real world application with an advantage compared to classically available solutions is even harder in the current state-of-the-art machines. However, given the vastly different nature of quantum computers, it is possible the advantage may come from unexpected corners when applied to wide range of classical problems. Machine learning using quantum algorithms are of particular interest due to their ease of parameterization and possible resource efficiency. In this work, we apply a quantum machine learning (QML) algorithm to real world data and benchmark some of the well established scaling laws in a resource constraint scenario using both ideal and noisy ion trap quantum computer platform. The real world problem we investigated comes from the accurate identification of cytotoxic CD8+ T cell activation states from high‑dimensional cytometric data. Hand‑engineered features extracted from imaging flow cytometry capture morphological, intensity, texture and shape descriptors that are essential for discriminating between quiescent and stimulated cellular states. Leveraging a dataset of processed blood cell images from three patients, we compare quantum data re‑uploading classifiers (QDRCs) with classical feedforward neural networks (FNNs) for the task of binary classification of cellular activation. The study is driven by three findings: (1) both quantum and classical models achieve high test accuracy ($\\approx99$%) when trained with sufficient data and epochs, and models trained on one patient generalize well to the other two, demonstrating the learnability of the engineered feature space; (2) the generalization error of QDRCs exhibits a predictable power‑law scaling with training size consistent with a $\\sqrt{\\frac{T}{N}}$ bound for T trainable parameters, whereas FNNs lack a comparable scaling relationship; and (3) QDRCs achieve high accuracy in early epochs under low‑data constraints, aligning with a convex kernel interpretation of the re‑uploading model. We further validate a theoretical bound derived from quantum generalization theory and provide an intuitive proof under a convexity assumption. These results indicate that quantum architectures can be competitive with classical baselines while offering faster early generalization and theory-consistent behavior in data‑limited regimes, although our conclusions are restricted to hand‑crafted features and do not imply clinical readiness or broader generalization.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Alex Jin",
+   "Mai Chan Lau",
+   "Manas Mukherjee"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "c4ir92gYjv",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=c4ir92gYjv",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "CL2GEC: A Multi-Discipline Benchmark for Continual Learning in Chinese Literature Grammatical Error Correction",
+  "title_norm": "cl2gec a multi discipline benchmark for continual learning in chinese literature",
+  "abstract": "The growing demand for automated writing assistance in scientific domains highlights the need for robust Chinese Grammatical Error Correction (CGEC) systems that can adapt across disciplines. However, existing CGEC research lacks dedicated benchmarks for academic writing and overlooks continual learning as a solution to handle domain-specific variation. To fill this gap, we introduce CL2 GEC, a Continual Learning benchmark for Chinese Literature Grammatical Error Correction, designed to evaluate adaptive CGEC across multiple academic fields. Our benchmark includes 10,000 human-annotated sentences spanning 10 disciplines, each exhibiting distinct linguistic styles and error patterns. We evaluate large language models under sequential tuning, parameter-efficient adaptation, and representative continual learning strategies, using both standard GEC metrics and continual learning metrics adapted to task-level variation. Experimental results show that regularization-based continual learning methods, such as OGD and GEM, outperform replay-based and sequential approaches in both grammatical accuracy and knowledge retention. These findings underscore the feasibility and importance of integrating continual learning into CGEC and position our benchmark as a foundation for future research on adaptive scientific writing assistance.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Shang Qin",
+   "Jingheng Ye",
+   "Yinghui Li",
+   "Hai-Tao Zheng",
+   "Qi Li",
+   "Jinxiao Shan"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "T7vcbdwHYH",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=T7vcbdwHYH",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "REAL-TIME RISK EVALUATION FOR LLM DECISION- MAKING VIA AN REGRET BOUND",
+  "title_norm": "real time risk evaluation for llm decision making via an regret bound",
+  "abstract": "We study real-time risk certification for large language model (LLM) agents with black-box action selection rules, aiming to upper-bound the per-round regret. We fix a reference policy map $f$ (e.g., a softmax with temperature $T$, whose TV-Lipschitz constant is $C$, though any TV-Lipschitz mapping can be used), which takes a predicted opponent action distribution as input and returns a reference policy. We form the plug-in reference policy $s\\_{\\hat{\\mu}\\_t}=f(\\hat{\\mu}\\_t)$ from the model's predicted opponent distribution $\\hat{\\mu}\\_t$. Our certificate is $r\\_t \\le L(E\\_{pred}+E\\_{pol}+E\\_{mis})$,\nwhere $E\\_{pred}:=\\frac{C}{2}||\\mu\\_t-\\hat\\mu\\_t||\\_1$ (prediction error), $E\\_{pol}:=\\frac{1}{2}||\\pi\\_t^{\\ast}-s\\_{\\mu\\_t}||\\_1$ (policy error), $E\\_{mis}:=\\frac{1}{2}||\\pi\\_t-s\\_{\\hat\\mu\\_t}||\\_1$ (policy mismatch), $L$ is the Lipschitz constant of the instantaneous regret with respect to total variation induced by $Q$ (hence domain-dependent), $C$ is the TV-Lipschitz constant of $f$, $\\pi\\^*\\_t$ denotes the one-hot best response to $\\mu_t$ under $Q\\_t$ (ties broken arbitrarily), and $\\pi_t$ is the agent's policy. We assume access at time $t$ to the realized opponent distribution $\\mu_t$ and the per-round payoffs $Q_t$ (and hence $\\pi^{\\ast}$), so the certificate is fully computable in real time. In this bound, prediction error measures the accuracy of the model's opponent modeling (belief calibration). In contrast, policy error, together with the policy mismatch $\\frac{1}{2}\\|\\pi_t-s_{\\hat{\\mu}_t}\\|_1$, quantifies the precision of the decision side given $\\hat{\\mu}\\_t$. Therefore, this bound enables us to localize the risk of the decision to either prediction or action selection. We applied the certificate to separate, in real time and for black-box policy agents, whether decision risk stems from prediction or from action selection. In the Ultimatum and $2\\times2$ general-sum games, the dominant component is opponent- and game-dependent. This separation does not yield a characterization common to all games and opponents, but under the same game and opponent strategy, it reveals consistent differences between models.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "yuta kimura"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "fa8iL9O7QV",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=fa8iL9O7QV",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "realized step-advantage polarity rate"
+  ]
+ },
+ {
+  "title": "Instance-Level Costs for Nuanced Classifier Evaluation",
+  "title_norm": "instance level costs for nuanced classifier evaluation",
+  "abstract": "Standard classification treats all errors equally, but in applications such as content moderation and medical screening, mistakes on clear-cut cases are more costly than errors on ambiguous ones. From a contextual bandit framework, we propose normalized excess cost (NEC), a metric that weighs classification errors by per-example costs and reduces to standard error rate when costs are uniform. Costs can derive from annotator vote margins, distance from decision thresholds, or confidence ratings. Across text, image, and tabular benchmarks, we find that NEC is often substantially lower than error rate—models with 5% error rate can achieve 1.8% NEC—revealing that most mistakes concentrate on ambiguous, low-cost examples. We also find that the evaluated methods—including cost-aware training, focal loss, and post-hoc thresholding—do not consistently improve NEC across datasets. Our framework provides a practical methodology for deriving and evaluating instance-level misclassification costs. Code and reproducibility artifacts are available at https://github.com/KabirKang/instance-level-costs-paper-icml.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Kabir Kang",
+   "Stephen Mussmann"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "qMI1xD8O3x",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=qMI1xD8O3x",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "polarity margin inversion threshold"
+  ]
+ },
+ {
+  "title": "Improving Language Agents through BREW: Bootstrapping expeRientially-learned Environmental knoWledge",
+  "title_norm": "improving language agents through brew bootstrapping experientially learned envi",
+  "abstract": "Large Language Model (LLM)-based agents are increasingly applied to tasks requiring structured reasoning, tool use, and environmental adaptation, such as data manipulation, multistep planning, and computer-use automation. However, despite their versatility, current training paradigms for model weight optimization methods, like PPO and GRPO, remain relatively impractical with their high computational overhead for rollout convergence. In addition, the resulting agent policies are difficult to interpret, adapt, or incrementally improve. To address this, we investigate creating and refining structured memory of experiential learning of an agent from its environment as an alternative route to agent optimization. We introduce \\textbf{BREW} (Bootstrapping expeRientially-learned Environmental knoWledge), a framework for agent optimization for downstream tasks via KB construction and refinement. In our formulation, we introduce an effective method for partitioning agent memory for more efficient retrieval and refinement. BREW uses task graders and behavior rubrics to learn insights while leveraging state-space search for ensuring robustness from the noise and non-specificity in natural language. Empirical results on real world, domain-grounded benchmarks---OSWorld and $\\tau^2$Bench---show BREW achieves 10--20\\% improvement in task precision, 10--15\\% reduction in API/tool calls leading to faster execution time, all while maintaining computational efficiency on par with base models. Unlike prior work where memory is treated as static context, we establish the KB as a modular and controllable substrate for agent optimization---an explicit lever for shaping behavior in a transparent, interpretable, and extensible manner.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Shashank Kirtania",
+   "Param Biyani",
+   "Priyanshu Gupta",
+   "Yasharth Bajpai",
+   "Roshni Iyer",
+   "Sumit Gulwani"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "gmmHn5nFvK",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=gmmHn5nFvK",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "SuRe: Surprise-Driven Prioritised Replay for Continual LLM Learning",
+  "title_norm": "sure surprise driven prioritised replay for continual llm learning",
+  "abstract": "Continual learning, one's ability to adapt to a sequence of tasks without forgetting previously acquired knowledge, remains a major challenge in machine learning and a key gap between artificial and human intelligence. While regularisation and replay perform well in vision, they lag behind multi-task learning for large language models (LLMs), especially at scale with many tasks. We revisit replay and argue that two failure modes drive this gap: selection (what to rehearse) and integration (how to consolidate new knowledge). To address selection, we propose Surprise-prioritised Replay (SuRe), a simple, architecture-agnostic rule that ranks and stores the most surprising (high Negative Log-Likelihood) sequences. SuRe achieves state-of-the-art performance in the Large Number of Tasks (LNT) setting and delivers the best overall average across both Standard CL and LNT benchmarks. To address integration, we add a dual-learner design with fast and slow LoRA adapters merged via an exponential moving average (EMA), enabling rapid adaptation while stabilising long-term knowledge. Combining SuRe with the dual learner yields further gains, including improvements of up to +5 accuracy points on LNT over prior SOTA. Ablation studies confirm that our proposed method remains robust under reduced replay frequency and small buffer size, demonstrating both effectiveness and sample efficiency. Taken together, our results establish replay as a strong baseline for continual LLM fine-tuning and demonstrate that surprise-based selection and slow-weight consolidation are complementary components for mitigating catastrophic forgetting.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Hugo Hazard",
+   "Zafeirios Fountas",
+   "Martin Benfeghoul",
+   "Adnan Oomerjee",
+   "Jun Wang",
+   "Haitham Bou Ammar"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "IgZWU75BLL",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=IgZWU75BLL",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "When Kernels Multiply, Clusters Unify: Fusing Embeddings with the Kronecker Product",
+  "title_norm": "when kernels multiply clusters unify fusing embeddings with the kronecker produc",
+  "abstract": "State-of-the-art embeddings often capture distinct yet complementary discriminative features: For instance, one image embedding model may excel at distinguishing fine-grained textures, while another focuses on object-level structure. Motivated by this observation, we propose a principled approach to fuse such complementary representations through *kernel multiplication*. Multiplying the kernel similarity functions of two embeddings allows their discriminative structures to interact, producing a fused representation whose kernel encodes the union of the clusters identified by each parent embedding. This formulation also provides a natural way to construct *joint kernels* for paired multi-modal data (e.g., image–text tuples), where the product of modality-specific kernels inherits structure from both domains. We highlight that this kernel product is mathematically realized via the *Kronecker product* of the embedding feature maps, yielding our proposed *KrossFuse* framework for embedding fusion. To address the computational cost of the resulting high-dimensional Kronecker space, we further develop *RP-KrossFuse*, a scalable variant that leverages random projections for efficient approximation. As a key application, we use this framework to bridge the performance gap between cross-modal embeddings (e.g., CLIP, BLIP) and unimodal experts (e.g., DINOv2, E5). Experiments show that RP-KrossFuse effectively integrates these models, enhancing modality-specific performance while preserving cross-modal alignment. The project code is available at https://github.com/yokiwuuu/KrossFuse.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Youqi WU",
+   "Jingwei Zhang",
+   "Farzan Farnia"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "XougXwZAHI",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=XougXwZAHI",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "realized step-advantage polarity rate"
+  ]
+ },
+ {
+  "title": "Clean-Action Backdoor Attacks on Vision-Language-Action Models via Sequential Error Exploitation",
+  "title_norm": "clean action backdoor attacks on vision language action models via sequential er",
+  "abstract": "Vision-Language-Action (VLA) models have emerged as a popular method for general-purpose embodied AI, enabling robots to interpret multimodal inputs and generate temporally coherent actions. Popular imitation learning methods, including diffusion-based and autoregressive approaches, typically rely on human-collected demonstrations, which often contain small execution errors such as pauses or irregular motions even when consisting only of successful trajectories. Because decision-making in robotics is sequential, even small errors can compound over time, eventually leading to task failure. In this work, we exploit this property to introduce a new class of clean-action backdoor attacks, which require only partial poisoning of demonstration trajectories while preserving overall rollouts and apparent task success. Unlike conventional backdoors, our approach is more difficult to detect, since it conceals malicious behaviors within natural error patterns rather than obvious trajectory alterations. We validate our method by backdooring the $\\pi_0$ model and testing on the LIBERO benchmark, where it achieves consistently high attack success rates while evading standard detection and remaining effective under clean-data fine-tuning. These findings highlight the urgent need for VLA-specific defenses that address sequential vulnerabilities in embodied AI systems.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Gang Yang",
+   "Fan Shi",
+   "Ee-Chien Chang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "QQdn8nNqgi",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=QQdn8nNqgi",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Do LLMs Signal When They’re Right?  Evidence from Neuron Agreement",
+  "title_norm": "do llms signal when they re right evidence from neuron agreement",
+  "abstract": "Large language models (LLMs) commonly boost reasoning via sample-evaluate-ensemble decoders (e.g., majority voting), achieving label free gains without ground truth. However, prevailing strategies score candidates using only external outputs such as token probabilities, entropies, or self evaluations, and these signals can be poorly calibrated after post training. We instead analyze internal behavior based on neuron activations and uncover three findings: (1) external signals are low dimensional projections of richer internal dynamics; (2) correct responses activate substantially fewer unique neurons than incorrect ones throughout generation; and (3) activations from correct responses exhibit stronger cross sample agreement, whereas incorrect ones diverge. Motivated by these observations, we propose Neuron Agreement Decoding (NAD), an unsupervised best of N method that selects candidates using activation sparsity and cross sample neuron agreement, operating solely on internal signals and without requiring comparable textual outputs. NAD enables early correctness prediction within the first 32 generated tokens and supports aggressive early stopping. Across math and science benchmarks with verifiable answers, NAD matches majority voting; on open ended coding benchmarks where majority voting is inapplicable, NAD consistently outperforms Avg@64. By pruning unpromising trajectories early, NAD reduces token usage by 99\\% with minimal loss in generation quality, showing that internal signals provide reliable, scalable, and efficient guidance for label free ensemble decoding.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "chenkang",
+   "Yaoning Wang",
+   "Kai Xiong",
+   "Zhuoka Feng",
+   "Wenhe Sun",
+   "Haotian Chen"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "mbu8EEnp3a",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=mbu8EEnp3a",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Incentivizing LLMs to Self-Verify Their Answers",
+  "title_norm": "incentivizing llms to self verify their answers",
+  "abstract": "Large Language Models (LLMs) have demonstrated remarkable progress in complex reasoning tasks through both post-training and test-time scaling laws. While prevalent test-time scaling approaches are often realized by using external reward models to guide the model generation process, we find that only marginal gains can be acquired when scaling a model post-trained on specific reasoning tasks. We identify that the limited improvement stems from distribution discrepancies between the specific post-trained generator and the general reward model. To address this, we propose a framework that incentivizes LLMs to self-verify their own answers. By unifying answer generation and verification within a single reinforcement learning (RL) process, we train models that can effectively assess the correctness of their own solutions. The trained model can further scale its performance at inference time by verifying its generations, without the need for external verifiers. We train our self-verification models based on Qwen2.5-Math-7B and DeepSeek-R1-Distill-Qwen-1.5B, demonstrating their capabilities across varying reasoning context lengths. Experiments on multiple mathematical reasoning benchmarks show that our models can not only improve post-training performance but also enable effective test-time scaling. Our code is available at https://github.com/mansicer/self-verification.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Fuxiang Zhang",
+   "Jiacheng Xu",
+   "Chaojie Wang",
+   "Ce Cui",
+   "Yang Liu",
+   "Bo An"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "MBDWO29Qq6",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=MBDWO29Qq6",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "realized step-advantage polarity rate"
+  ]
+ },
+ {
+  "title": "THE BLACK–WHITE-BOX OPTIMIZATION NETWORK",
+  "title_norm": "the black white box optimization network",
+  "abstract": "We introduce a \\textit{Black--White-Box Optimization Network} and its first instance, \\textit{Tensor-Train Creator (TTC)}, which couples Ising-style solves, a factorization-machine surrogate, and tensor-train (PROTES) search. Typed couplings, lattice realignment, and warm starts cut oracle calls and time-to-target. On black-box benchmarks and Max-Cut, TTC attains better values under the same evaluation budgets.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Hadi Salloum",
+   "Ahmad Sarhan",
+   "Aleksandr Pochtarev",
+   "Kirill Novoselov",
+   "Salman Ahmadi-Asl",
+   "Amer AlBadr"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "JrZMFC6Jgo",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=JrZMFC6Jgo",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "TS-MOF: Two-Stage Multi-Objective Fine-tuning for Long-Tailed Recognition",
+  "title_norm": "ts mof two stage multi objective fine tuning for long tailed recognition",
+  "abstract": "Long-Tailed Recognition (LTR) presents a significant challenge due to extreme class imbalance, where existing methods often struggle to balance performance across head and tail classes. Directly applying multi-objective optimization (MOO) to leverage multiple LTR strategies can be complex and unstable. To address this, we propose TS-MOF (Two-Stage Multi-Objective Fine-tuning), a novel framework that strategically decouples feature learning from classifier adaptation. After standard pre-training, TS-MOF freezes the feature backbone and focuses on an efficient multi-objective fine-tuning of specialized classifier heads. The core of TS-MOF's second stage lies in two innovations: Refined Performance Level Agreement for adaptive task weighting based on real-time per-class performance, and Robust Deterministic Projective Conflict Gradient for stable gradient conflict resolution and constructive fusion. This approach enables effective synergy between diverse LTR strategies, leading to significant and balanced performance improvements. Extensive experiments on CIFAR100-LT, ImageNet-LT, and iNaturalist 2018 demonstrate that TS-MOF achieves state-of-the-art results, particularly enhancing tail class accuracy (e.g., +3.3\\% on CIFAR100-LT IR=100 tail) while improving head class performance, all within a remarkably short fine-tuning period of 20 epochs.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Zhe Zhao",
+   "Zhiheng Gong",
+   "Pengkun Wang",
+   "HaiBin Wen",
+   "Cankun Guo",
+   "Bo Xue"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "S82Afyfbj3",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=S82Afyfbj3",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Structured Multi-modal Graph Disentanglement for Psychiatric Diagnosis",
+  "title_norm": "structured multi modal graph disentanglement for psychiatric diagnosis",
+  "abstract": "Multi-modal neuroimaging-based psychiatric diagnosis must integrate cross-modal agreement with modality-specific complementarity, yet in real multi-site cohorts these signals are frequently entangled with site- and cohort-dependent correlations, yielding shortcut-driven predictions and limited interpretability. We propose Structured Multi-modal Graph Disentanglement (SMGD), which explicitly factorizes multi-modal graph representations into four components with distinct roles: shared diagnostic evidence, complementary diagnostic evidence, incidental cross-modal agreement, and modality-specific non-robust correlations, with the former two forming the diagnostic core and the latter two suppressed as shortcuts. SMGD is realized as geometry-driven structure learning: under a mild distributional assumption, we develop mini-batch estimable surrogate regularizers that shape subspace organization and cross-modal relations, enforcing semantic consistency through relational geometry rather than centroid coincidence while suppressing confounded dependencies. Experiments on large multi-site datasets show improved in-domain diagnosis and more reliable cross-dataset generalization in the presence of a Modality Gap, without relying on expert-crafted diagnostic biomarkers.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Hongyu Shi",
+   "Kaizhong Zheng",
+   "Wensheng Zhai",
+   "Shuai Jiang",
+   "Badong Chen",
+   "Liangjun Chen"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "cX3r7kAqr1",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=cX3r7kAqr1",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "realized step-advantage polarity rate",
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "ERS*: A Bounded, Attribution-Agnostic Metric for Explainable Robustness in Image Recognition",
+  "title_norm": "ers a bounded attribution agnostic metric for explainable robustness in image re",
+  "abstract": "Deep vision models can remain accurate under perturbations while shifting their internal reasoning, which is risky for safety-critical use. We introduce ERS*, a bounded metric (in [0,1]) for explainable robustness that jointly scores (i) normalized performance degradation and (ii) explanation stability between clean and perturbed inputs. Stability is computed across multiple attribution families (Grad-CAM/EigenCAM, attention rollout, LRP, RISE), and we define an ensemble-level attribution via probability-weighted fusion to evaluate ensembles directly. We study ViT-B/16, Swin-T, ResNet-50, and their soft-voting ensemble on a traffic-sign benchmark with ten calibrated physical perturbation suites (fading, dirt splatter, scratches, peeling/rust, etc.), and further demonstrate generality on natural corruption benchmarks beyond traffic signs (CIFAR-C, ImageNet-C). ERS* reveals cases where accuracy stays high but explanations become unstable, with ensembles sometimes achieving strong accuracy yet lower explanation stability than expected. Sensitivity analyses show ERS* rankings are stable across weight choices and attribution methods, and localization metrics plus a small human study indicate that higher ERS* aligns with perceived explanation quality. ERS* complements accuracy and standard robustness metrics (e.g., robust accuracy under corruption) by diagnosing explanation stability, providing a practical post-hoc tool for evaluating reliability and explainability in image recognition.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Syeda Fiza Rubab",
+   "Arslan Abdul Ghaffar",
+   "Sheriff Murtala",
+   "Ingyu Lee",
+   "Gyu Sang Choi"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "zNT60EJgO9",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=zNT60EJgO9",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Fast MRI for All: Bridging Access Gaps by Training without Raw Data",
+  "title_norm": "fast mri for all bridging access gaps by training without raw data",
+  "abstract": "Physics-driven deep learning (PD-DL) approaches have become popular for improved reconstruction of fast magnetic resonance imaging (MRI) scans. Though PD-DL offers higher acceleration rates than existing clinical fast MRI techniques, their use has been limited outside specialized MRI centers. A key challenge is generalization to rare pathologies or different populations, noted in multiple studies, with fine-tuning on target populations suggested for improvement. However, current approaches for PD-DL training require access to raw k-space measurements, which is typically only available at specialized MRI centers that have research agreements for such data access. This is especially an issue for rural and under-resourced areas, where commercial MRI scanners only provide access to a final reconstructed image. To tackle these challenges, we propose Compressibility-inspired Unsupervised Learning via Parallel Imaging Fidelity (CUPID) for high-quality PD-DL training using only routine clinical reconstructed images exported from an MRI scanner. CUPID evaluates output quality with a compressibility-based approach while ensuring that the output stays consistent with the clinical parallel imaging reconstruction through well-designed perturbations. Our results show CUPID achieves similar quality to established PD-DL training that requires k-space data while outperforming compressed sensing (CS) and diffusion-based generative methods. We further demonstrate its effectiveness in a zero-shot training setup for retrospectively and prospectively sub-sampled acquisitions, attesting to its minimal training burden. As an approach that radically deviates from existing strategies, CUPID presents an opportunity to provide broader access to fast MRI for remote and rural populations in an attempt to reduce the obstacles associated with this expensive imaging modality. Code is available at https://github.com/ualcalar17/CUPID.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Yasar Utku Alcalar",
+   "Merve Gulle",
+   "Mehmet Akcakaya"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "ugBmWX3H1R",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=ugBmWX3H1R",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Neural Control: Adjoint Learning Through Equilibrium Constraints",
+  "title_norm": "neural control adjoint learning through equilibrium constraints",
+  "abstract": "Many physical AI tasks require sequential implicit computation: at each step, boundary controls are applied, and the resulting configuration is obtained by solving an equilibrium problem. This setting arises naturally in deformable object manipulation, where even bending a deformable linear object (DLO) to a target shape can be nonlinear and multistable: identical boundary conditions may produce different configurations depending on actuation history. Unlike explicit transition models, the control-to-configuration relation is implicit and history-dependent, making long-horizon learning and control brittle; backpropagating through iterative solves is also memory- and compute-intensive. We propose Neural Control, a boundary-control framework that propagates gradients through branch-dependent sequences of equilibrium solves rather than a single fixed point. Neural Control computes trajectory-dependent proxy gradients by differentiating equilibrium conditions with an adjoint formulation, avoiding solver unrolling while keeping forward rollouts on converged equilibria. Combined with receding-horizon continuation, Neural Control re-anchors optimization to realized equilibria and mitigates basin switching. We validate Neural Control on simulated and real DLO manipulation, compare against SPSA and iCEM, and demonstrate applicability to a learned DEQ-style implicit equilibrium model.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Dezhong Tong",
+   "Jiawen Wang",
+   "Hengyi Zhou",
+   "Yinlong Shen",
+   "Xiaonan Huang",
+   "M. Khalid Jawed"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "SnLgKHi2I9",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=SnLgKHi2I9",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "realized step-advantage polarity rate"
+  ]
+ },
+ {
+  "title": "Parameter-Efficient Fine-Tuning of LLMs with Mixture of Space Experts",
+  "title_norm": "parameter efficient fine tuning of llms with mixture of space experts",
+  "abstract": "Large language models (LLMs) have achieved remarkable progress, with Parameter-Efficient Fine-Tuning (PEFT) emerging as a key technique for downstream task adaptation. However, existing PEFT methods mainly operate in Euclidean space, fundamentally limiting their capacity to capture complex geometric structures inherent in data.  While alternative geometric spaces, such as hyperbolic geometries for hierarchical data and spherical manifolds for circular patterns, offer theoretical advantages, constraining representations to single manifold types fundamentally limits expressiveness, even with learnable curvature parameters.\n\nTo address this, we propose \\textbf{MoS} (Mixture of Space), a unified framework that leverages multiple geometric spaces simultaneously to learn richer, curvature-aware representations. Building on this scheme, we develop \\textbf{MoSELoRA}, which extends Low-Rank Adaptation (LoRA) with heterogeneous geometric experts, enabling models to adaptively select or combine appropriate geometric spaces based on input. \nBesides, to address the computational overhead of frequent manifold mapping, we develop a lightweight projection mechanism. Moreover,\nWe provide empirical insights into how curvature optimization impacts training stability and model performance.\nOur experiments across diverse benchmarks demonstrate that MoSELoRA consistently outperforms strong baselines.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Buze Zhang",
+   "Jinkai Tao",
+   "Zeng Zilang",
+   "Ali Maatouk",
+   "Menglin Yang",
+   "Rex Ying"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "gCkRzjVT7m",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=gCkRzjVT7m",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Off-policy Reinforcement Learning with Model-based Exploration Augmentation",
+  "title_norm": "off policy reinforcement learning with model based exploration augmentation",
+  "abstract": "Exploration is crucial in Reinforcement Learning (RL) as it enables the agent to understand the environment for better decision-making. Existing exploration methods fall into two paradigms: active exploration, which injects stochasticity into the policy but struggles in high-dimensional environments, and passive exploration, which manages the replay buffer to prioritize under-explored regions but lacks sample diversity. To address the limitation in passive exploration, we propose Modelic Generative Exploration (MoGE), which augments exploration through the generation of under-explored critical states and synthesis of dynamics-consistent experiences. MoGE consists of two components: (1) a diffusion generator for critical states under the guidance of entropy and TD error, and (2) a one-step imagination world model for constructing critical transitions for agent learning. Our method is simple to implement and seamlessly integrates with mainstream off-policy RL algorithms without structural modifications. Experiments on OpenAI Gym and DeepMind Control Suite demonstrate that MoGE, as an exploration augmentation, significantly enhances efficiency and performance in complex tasks.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Likun Wang",
+   "Xiangteng Zhang",
+   "Yinuo Wang",
+   "Guojian Zhan",
+   "Wenxuan Wang",
+   "Haoyu Gao"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "JGkZgEEjiM",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=JGkZgEEjiM",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Hierarchical Policy Learning via Spectral Decomposition",
+  "title_norm": "hierarchical policy learning via spectral decomposition",
+  "abstract": "In this paper, we identify a semantic decomposition in robot action sequences, separating task-level motion intent from execution-level refinements.\nBy analyzing actions in the spectral domain using the discrete cosine transform (DCT), we observe that low-frequency components capture global motion trajectories, while high-frequency components encode precise timing, alignment, and contact behaviors.\nMotivated by this structure, we propose Causal Spectral Policy (CSP), which models action generation as a causal coarse-to-fine process: coarse motion is predicted from observation and language, and fine corrections are generated conditionally on the realized trajectory.\nAcross simulation and real-world evaluations, CSP consistently outperforms strong baselines on precision-sensitive manipulation tasks.\nAdditionally, we propose human-inspired teleoperation noise injection as a data augmentation method under which our approach demonstrates strong robustness to noisy demonstrations",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Shuxin Cao",
+   "Liquan Wang",
+   "Walker Byrnes",
+   "Yiye Chen",
+   "Yilun Du",
+   "Animesh Garg"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "hyw7WLPZae",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=hyw7WLPZae",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "realized step-advantage polarity rate"
+  ]
+ },
+ {
+  "title": "Exploring Expert Concentration for Parameter-efficient Fine-tuning of Mixture-of-Expert LLMs",
+  "title_norm": "exploring expert concentration for parameter efficient fine tuning of mixture of",
+  "abstract": "Scaling large language models (LLMs) with the Mixture-of-Experts (MoE) architecture has emerged as a powerful alternative to dense models. However, fine-tuning MoE models for domain- or task-specific adaptation remains challenging: full-model tuning is prohibitively expensive, while existing parameter-efficient fine-tuning (PEFT) methods, mostly adapted from dense models, suffer from unstable optimization due to MoE’s sparse expert activation. In this work, we conduct an empirical study on the fine-tuning dynamics of MoE models. We first introduce the Domain Advantage Score (DAS), a simple yet effective metric for identifying domain-relevant experts. Our findings uncover an expert concentration phenomenon: during domain-specific fine-tuning, the overall DAS of the top experts consistently increases, indicating a progressive enhancement of domain concentration. Building on this, we propose a lightweight two-stage PEFT framework: (1) fine-tuning only the attention and router layers to sharpen expert specialization, and (2) selectively fine-tuning parameters on the identified experts. This approach updates only a small fraction of parameters while achieving performance on par with full fine-tuning, and it effectively preserves the model's general capabilities. Experiments on nine benchmarks show the effectiveness and efficiency of our method. Our code and data will be publicly released.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Yiru Tang",
+   "Kun Zhou",
+   "Xin Zhao",
+   "Jing Sha",
+   "Zhichao Sheng",
+   "Shijin Wang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "zBgjWTWgCh",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=zBgjWTWgCh",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "From Scarcity to Efficiency: Preference-Guided Learning for Sparse-Reward Multi-Agent Reinforcement Learning",
+  "title_norm": "from scarcity to efficiency preference guided learning for sparse reward multi a",
+  "abstract": "We study the problem of online multi-agent reinforcement learning (MARL) in environments with sparse rewards, where reward feedback is not provided at each interaction but only revealed at the end of a trajectory. This setting, though realistic, presents a fundamental challenge: the lack of intermediate rewards hinders standard MARL algorithms from effectively guiding policy learning. To address this issue, we propose a novel framework that integrates online inverse preference learning with multi-agent on-policy optimization into a unified architecture. At its core, our approach introduces an implicit multi-agent reward learning model, built upon a preference-based value-decomposition network, which produces both global and local reward signals. These signals are further used to construct dual advantage streams, enabling differentiated learning targets for the centralized critic and decentralized actors. In addition, we demonstrate how large language models (LLMs) can be leveraged to provide preference labels that enhance the quality of the learned reward model. Empirical evaluations on state-of-the-art benchmarks, including MAMuJoCo and SMACv2, show that our method achieves superior performance compared to existing baselines, highlighting its effectiveness in addressing sparse-reward challenges in online MARL.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "The Viet Bui",
+   "Tien Anh Mai",
+   "Thanh Hong Nguyen"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "7ei1uOYUY0",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=7ei1uOYUY0",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Reinforcement Fine-Tuning Naturally Mitigates Forgetting in Continual Post-Training",
+  "title_norm": "reinforcement fine tuning naturally mitigates forgetting in continual post train",
+  "abstract": "Continual post-training (CPT) is a popular and effective technique for adapting foundation models like multimodal large language models to ever-evolving downstream tasks. While existing research primarily focuses on methods like data replay, model expansion, or parameter regularization, the fundamental role of the learning paradigm remains largely unexplored. This paper presents a comparative analysis of two core post-training paradigms: supervised fine-tuning (SFT) and reinforcement fine-tuning (RFT), investigating their respective impacts on knowledge retention during CPT. Our experiments are conducted across multiple multimodal tasks, utilizing Qwen2.5-VL-7B-Instruct as the base model. The investigation yields two significant findings: (1) When continuously learning on downstream tasks, SFT leads to catastrophic forgetting of previously learned tasks. In contrast, RFT inherently preserves prior knowledge and achieves performance comparable to multi-task training. (2) RFT successfully protects and even enhances the model's general knowledge on standard benchmarks, while SFT degrades general model capabilities severely. Further analysis reveals that this stability is not primarily due to explicit mechanisms like KL penalty or chain-of-thought reasoning. We investigate RFT's learning dynamics and find that its selective update mechanism inherently prevents interference with established knowledge. Based on this insight, we propose a rollout-based instance filtering algorithm (RIF-RFT) that enhances the training efficiency of RFT by focusing on learnable samples. Our comprehensive study demonstrates the superiority of RFT as a robust paradigm for continual post-training.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Song Lai",
+   "Haohan Zhao",
+   "Rong Feng",
+   "Changyi Ma",
+   "Wenzhuo Liu",
+   "Hongbo Zhao"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "nvnkuqWuu3",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=nvnkuqWuu3",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency",
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "RLVER: Reinforcement Learning with Verifiable Emotion Rewards for Empathetic Agents",
+  "title_norm": "rlver reinforcement learning with verifiable emotion rewards for empathetic agen",
+  "abstract": "Large language models (LLMs) excel at logical and algorithmic reasoning, yet their emotional intelligence (EQ) still lags far behind their cognitive prowess.  While reinforcement learning from verifiable rewards (RLVR) has advanced in other domains, its application to dialogue—especially for emotional intelligence—remains underexplored. In this work, we introduce RLVER, the first end-to-end reinforcement learning framework that leverages verifiable emotion rewards from simulated users to cultivate higher-order empathetic abilities in LLMs. Within this framework, self-consistent affective simulated users engage in dialogue rollouts and produce deterministic emotion scores during conversations, serving as reward signals to guide the LLM's learning. Fine-tuning publicly available Qwen2.5-7B-Instruct model with PPO boosts its Sentient-Benchmark score from 13.3 to 79.2 while largely preserving mathematical and coding competence.  Extensive experiments reveal that: (i) RLVER consistently improves multiple dialogue capabilities; (ii) Thinking and non-thinking models show distinct trends—thinking models excel in empathy and insight, while non-thinking models favor action; (iii) GRPO often yields stable gains, while PPO can push certain capabilities to a higher ceiling; (iv) More challenging environments are not always better—moderate ones can yield stronger outcomes. Our results show that RLVER is a practical route toward emotionally intelligent and broadly capable language agents.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Peisong Wang",
+   "Ruotian Ma",
+   "Bang Zhang",
+   "Xingyu Chen",
+   "Zhiwei He",
+   "Kang Luo"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "P7wBg0vPTh",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=P7wBg0vPTh",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Inference-time optimization for experiment-grounded protein ensemble generation",
+  "title_norm": "inference time optimization for experiment grounded protein ensemble generation",
+  "abstract": "Protein function relies on dynamic conformational ensembles, yet current generative models like AlphaFold3 (AF3) often fail to produce ensembles that match experimental data. Recent experiment-guided generators attempt to address this by steering the reverse diffusion process. However, these methods are limited by fixed sampling horizons and sensitivity to initialization, often yielding thermodynamically implausible results.\n\nWe introduce a general inference-time optimization framework to solve these challenges. First, we optimize over latent representations to maximize ensemble log-likelihood, rather than perturbing structures post hoc. This approach eliminates dependence on diffusion length, removes initialization bias, and easily incorporates external constraints. Second, we present novel sampling schemes for drawing Boltzmann-weighted ensembles. By combining structural priors from AF3 with force-field–based priors, we sample from their product distribution while balancing experimental likelihoods.\n\nOur results show that this framework consistently outperforms state-of-the-art guidance, improving diversity, physical energy, and agreement with data in X-ray crystallography and NMR, sometimes fitting the experimental data better than deposited PDB structures. Finally, inference-time optimization experiments maximizing iPTM scores reveal that perturbing MSA embeddings can artificially inflate model confidence. This exposes a vulnerability in current design metrics, whose mitigation could offer a pathway to reduce false discovery rates in binder engineering.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Sai Advaith Maddipatla",
+   "Anar Rzayev",
+   "Marco Pegoraro",
+   "Martin Pacesa",
+   "Paul Schanda",
+   "Ailie Marx"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "kbhIfLokFn",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=kbhIfLokFn",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "When recalling in-context, Transformers are not SSMs",
+  "title_norm": "when recalling in context transformers are not ssms",
+  "abstract": "Despite the advantageous subquadratic complexity of modern recurrent deep learning models -- such as state-space models (SSMs) -- recent studies have highlighted their potential shortcomings compared to transformers on reasoning and memorization tasks. In this paper, we dive deeper into one of such benchmarks: associative recall (AR), which has been shown to correlate well with language modeling performance, and inspect in detail the effects of scaling and optimization issues in recently proposed token mixing strategies. We first demonstrate that, unlike standard transformers, the choice of learning rate plays a critical role in the performance of modern recurrent models: an issue that can severely affect reported performance in previous works and suggests further research is needed to stabilize training. Next, we show that recurrent and attention-based models exhibit contrasting benefits when scaling in width as opposed to depth, with attention being notably unable to solve AR when limited to a single layer. We then further inspect 1-layer transformers, revealing that despite their poor performance, their training dynamics surprisingly resemble the formation of induction heads, a phenomenon previously observed only in their 2-layer counterparts. Finally, through architectural ablations, we study how components affects Transformer and Mamba’s performance and optimization stability.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Destiny Okpekpe",
+   "Antonio Orvieto"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "YtsX7irxbq",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=YtsX7irxbq",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "FairJudge : An Adaptive, Debiased, and Consistent LLM-as-a-Judge",
+  "title_norm": "fairjudge an adaptive debiased and consistent llm as a judge",
+  "abstract": "Existing LLM-as-a-Judge systems suffer from three fundamental limitations: limited adaptivity to task and domain-specific evaluation criteria, systematic biases driven by non-semantic cues such as position, length, format, and model provenance, and evaluation inconsistency that leads to contradictory judgments across different evaluation modes (e.g., pointwise versus pairwise). To address these issues, we propose FairJudge, an adaptive, debiased, and consistent LLM-as-a-Judge. Unlike prior approaches that treat the judge as a static evaluator, FairJudge models judging behavior itself as a learnable and regularized policy. From a data-centric perspective, we construct a high-information-density judging dataset that explicitly injects supervision signals aligned with evaluation behavior. Building on this dataset, we adopt a curriculum-style SFT-DPO-GRPO training paradigm that progressively aligns rubric adherence, bias mitigation, and cross-mode consistency, while avoiding catastrophic forgetting. Experimental results on multiple internal and public benchmarks show that FairJudge improves agreement and F1 across several evaluation settings, reduces selected non-semantic biases, and achieves competitive or stronger performance than larger general-purpose LLMs on judge-oriented tasks.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Bo Yang",
+   "Lanfei Feng",
+   "Yunkui Chen",
+   "Xiao Xu",
+   "Yu Zhang",
+   "Shijian Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "PLB2r0ioYN",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=PLB2r0ioYN",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "PubSub-VFL: Towards Efficient Two-Party Split Learning in Heterogeneous Environments via Publisher/Subscriber Architecture",
+  "title_norm": "pubsub vfl towards efficient two party split learning in heterogeneous environme",
+  "abstract": "With the rapid advancement of the digital economy, data collaboration between organizations has become a well-established business model, driving the growth of various industries. However, privacy concerns make direct data sharing impractical. To address this,  Two-Party Split Learning (a.k.a. Vertical Federated Learning (VFL)) has emerged as a promising solution for secure collaborative learning. Despite its advantages, this architecture still suffers from low computational resource utilization and training efficiency. Specifically, its synchronous dependency design increases training latency, while resource and data heterogeneity among participants further hinder efficient computation. To overcome these challenges, we propose \\texttt{PubSub-VFL}, a novel VFL paradigm with a Publisher/Subscriber architecture optimized for two-party collaborative learning with high computational efficiency. \\texttt{PubSub-VFL} leverages the decoupling capabilities of the Pub/Sub architecture and the data parallelism of the parameter server architecture to design a hierarchical asynchronous mechanism, reducing training latency and improving system efficiency. Additionally, to mitigate the training imbalance caused by resource and data heterogeneity, we formalize an optimization problem based on participants’ system profiles, enabling the selection of optimal hyperparameters while preserving privacy. We conduct a theoretical analysis to demonstrate that \\texttt{PubSub-VFL} achieves stable convergence and is compatible with security protocols such as differential privacy. Extensive case studies on five benchmark datasets further validate its effectiveness, showing that \\texttt{PubSub-VFL} compared to state-of-the-art baselines not only accelerates training by $2 \\sim 7\\times$ without compromising accuracy but also achieves computational resource utilization by up to 91.07\\%.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Yi Liu",
+   "Yang Liu",
+   "Leqian Zheng",
+   "Jue Hong",
+   "Junjie Shi",
+   "Qingyou Yang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "B5mEYUJi85",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=B5mEYUJi85",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "STABLEVAL: Disagreement-Aware and Stable Evaluation of AI Systems",
+  "title_norm": "stableval disagreement aware and stable evaluation of ai systems",
+  "abstract": "Human evaluation remains the primary standard for assessing modern AI systems, yet annotator disagreement, bias, and variability make system rankings fragile under standard majority vote aggregation. Majority vote discards annotator reliability and item-level ambiguity, often yielding unstable comparisons across annotator subsets. We introduce STABLEVAL, a disagreement-aware evaluation framework that models latent item correctness and annotator-specific confusion patterns to produce posterior expected item credit and calibrated agent-level scores. Unlike label-denoising approaches such as Dawid--Skene, STABLEVAL is explicitly designed for stable and uncertainty-aware system evaluation rather than hard label recovery. We formalize ranking stability as a first-class evaluation objective and analyze how aggregation methods preserve or distort underlying annotator behavior. Across controlled synthetic experiments and multiple real-world human-annotated benchmarks, majority vote exhibits increasing score error and ranking instability under annotator heterogeneity and adversarial noise, while STABLEVAL yields more stable and statistically grounded system rankings. These results demonstrate that modeling disagreement is essential for robust and reproducible AI evaluation.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Akash Bonagiri",
+   "Gerard Janno Anderias",
+   "Saee Patil",
+   "Angelina Lai",
+   "Devang Borkar",
+   "Gezheng Kang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "LLMMMRZ4lG",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=LLMMMRZ4lG",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Curse of Slicing: Why Sliced Mutual Information is a Deceptive Measure of Statistical Dependence",
+  "title_norm": "curse of slicing why sliced mutual information is a deceptive measure of statist",
+  "abstract": "Sliced Mutual Information (SMI) is widely used as a scalable alternative to mutual information for measuring non-linear statistical dependence. Despite its advantages, such as faster convergence, robustness to high dimensionality, and nullification only under statistical independence, we demonstrate that SMI is highly susceptible to data manipulation and exhibits counterintuitive behavior. Through extensive benchmarking and theoretical analysis, we show that SMI saturates easily, fails to detect increases in statistical dependence (even under linear transformations designed to enhance the extraction of information), prioritizes redundancy over informative content, and in some cases, performs worse than simpler dependence measures like the correlation coefficient.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Alexander Semenenko",
+   "Ivan Butakov",
+   "Alexey Frolov",
+   "Ivan Oseledets"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "4kT9Jn7LSB",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=4kT9Jn7LSB",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "MutAtlas: A PDB-Wide Energy-Guided Atlas of Protein Mutation Effects",
+  "title_norm": "mutatlas a pdb wide energy guided atlas of protein mutation effects",
+  "abstract": "Protein mutation effect prediction is fundamental to protein engineering and disease variant interpretation, yet experimentally measured mutation data remain accurate but extremely sparse. To provide scalable supplementary mutation signals, we construct a PDB-wide mutation augmentation dataset that exhaustively enumerates single-site substitutions on experimentally resolved protein structures and aligns mutation signals from physics-based energy models, protein language models, and inverse folding models. Large-scale analysis under a unified mutation preference representation reveals substantial differences in the consistency, concentration, and substitution patterns of mutation distributions across models, indicating that disagreement is pervasive and reflects conflicting inductive biases rather than random noise. Motivated by these observations, we propose an unsupervised multi-source mutation preference distillation framework that learns from relative mutation preferences while explicitly modeling cross-source disagreement. Without using any experimental mutation labels during training, our approach achieves the best overall performance among the evaluated zero-shot baselines and naive multi-source fusion strategies on ProteinGym. We release the dataset and evaluation pipeline to support reproducible studies of protein mutation effects.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Ruihan Guo",
+   "Chaoran Cheng",
+   "Zhanghan Ni",
+   "Neil He",
+   "Bangji Yang",
+   "Ge Liu"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "ZcVSBTJj2m",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=ZcVSBTJj2m",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Transformer Key-Value Memories Are Nearly as Interpretable as Sparse Autoencoders",
+  "title_norm": "transformer key value memories are nearly as interpretable as sparse autoencoder",
+  "abstract": "Recent interpretability work on large language models (LLMs) has been increasingly dominated by a feature-discovery approach with the help of proxy modules. Then, the quality of features learned by, e.g., sparse auto-encoders (SAEs), is evaluated.\nThis paradigm naturally raises a critical question: do such learned features have better properties than those already represented within the original model parameters, and unfortunately, only a few studies have made such comparisons systematically so far.\nIn this work, we revisit the interpretability of feature vectors stored in feed-forward (FF) layers, given the perspective of FF as key-value memories, with modern interpretability benchmarks.\nOur extensive evaluation revealed that SAE and FFs exhibits a similar range of interpretability, although SAEs displayed an observable but minimal improvement in some aspects. \nFurthermore, in certain aspects, surprisingly, even vanilla FFs yielded better interpretability than the SAEs, and features discovered in SAEs and FFs diverged.\nThese bring questions about the advantage of SAEs from both perspectives of feature quality and faithfulness, compared to directly interpreting FF feature vectors, and FF key-value parameters serve as a strong baseline in modern interpretability research.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Mengyu Ye",
+   "Jun Suzuki",
+   "Tatsuro Inaba",
+   "Tatsuki Kuribayashi"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "2TKEGTfQBd",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=2TKEGTfQBd",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Synthesizable Molecular Generation via Soft-constrained GFlowNets with Rich Chemical Priors",
+  "title_norm": "synthesizable molecular generation via soft constrained gflownets with rich chem",
+  "abstract": "The application of generative models for experimental drug discovery campaigns is severely limited by the difficulty of designing molecules de novo that can be synthesized in practice.\nPrevious works have leveraged Generative Flow Networks (GFlowNets) to impose hard synthesizability constraints through the design of state and action spaces based on predefined reaction templates and building blocks.\nDespite the promising prospects of this approach, it currently lacks flexibility and scalability.\nAs an alternative, we propose S3-GFN, which generates synthesizable SMILES molecules via simple soft regularization of a sequence-based GFlowNet.\nOur approach leverages rich molecular priors learned from large-scale SMILES corpora to steer molecular generation towards high-reward, synthesizable chemical spaces. \nThe model induces constraints through off-policy replay training with a contrastive learning signal based on separate buffers of synthesizable and unsynthesizable samples.\nOur experiments show that S3-GFN learns to generate synthesizable molecules ($\\geq 95$%) with higher rewards in diverse tasks.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Hyeonah Kim",
+   "Minsu Kim",
+   "Celine Roget",
+   "Dionessa Biton",
+   "Louis Vaillancourt",
+   "Yves V. Brun"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "NoESvlwHHq",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=NoESvlwHHq",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "EvaLearn: Quantifying the Learning Capability and Efficiency of LLMs via Sequential Problem Solving",
+  "title_norm": "evalearn quantifying the learning capability and efficiency of llms via sequenti",
+  "abstract": "We introduce EvaLearn, a pioneering benchmark designed to evaluate large language models (LLMs) on their learning capability and efficiency in challenging tasks, a critical, yet underexplored aspect of model potential. EvaLearn contains 648 challenging problems across six task types, grouped into 182 sequences, each sequence dedicated to one task type. Diverging from most existing benchmarks that evaluate models in parallel, EvaLearn requires models to solve problems sequentially, allowing them to leverage the experience gained from previous solutions. EvaLearn provides five comprehensive automated metrics to evaluate models and quantify their learning capability and efficiency. We extensively benchmark nine frontier models and observe varied performance profiles: some models, such as Claude-3.7-sonnet, start with moderate initial performance but exhibit strong learning ability, while some models struggle to benefit from experience and may even show negative transfer. Moreover, we investigate model performance under two learning settings and find that instance-level rubrics and teacher-model feedback further facilitate model learning. Importantly, we observe that current LLMs with stronger static abilities do not show a clear advantage in learning capability across all tasks, highlighting that EvaLearn evaluates a new dimension of model performance. We hope EvaLearn provides a novel evaluation perspective for assessing LLM potential and understanding the gap between models and human capabilities, promoting the development of deeper and more dynamic evaluation approaches. All datasets, the automatic evaluation framework, and the results studied in this paper are available in the supplementary materials.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Shihan Dou",
+   "Ming Zhang",
+   "Chenhao Huang",
+   "Jiayi Chen",
+   "Feng Chen",
+   "Shichun Liu"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "rRHuBZdDfY",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=rRHuBZdDfY",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "IEC: When Information-Driven Exploration Meets Spectral Consensus via Primal–Dual Reward Regularization in Decentralized Multi-Agent RL",
+  "title_norm": "iec when information driven exploration meets spectral consensus via primal dual",
+  "abstract": "Decentralized multi-agent reinforcement learning  faces a persistent exploration–coordination tension: intrinsic rewards promote exploration under sparse feedback, yet effective cooperation requires agents’ behaviors to remain consistent over a limited communication graph. Existing methods often combine exploration bonuses and coordination regularizers with fixed-weight schedules, making them hard to tune and prone to either fragmented conventions or premature behavioral collapse. We propose the IEC (Isomorphic Exploration-Consensus) framework that couples exploration and coordination through a single constrained objective: maximize task return augmented with two complementary exploration signals, dynamics-based information gain and state-coverage novelty, while constraining graph-induced policy disagreement via a spectral smoothness penalty on neighboring agents, which can be interpreted as a Dirichlet-energy regularizer on the communication graph. IEC optimizes the resulting Lagrangian with a lightweight primal–dual update that adapts the consensus multiplier from observed constraint violations, yielding an automatic shift from diverse exploration to stable cooperative conventions. Across three distinct benchmarks, IEC achieves superior performance.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Xuefeng Du",
+   "Jiajun Wu",
+   "Yuduo Zheng",
+   "Fengqi Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "FsKoSE1xq8",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=FsKoSE1xq8",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "TARFVAE: Efficient One-Step Generative Time Series Forecasting via TARFLOW based VAE",
+  "title_norm": "tarfvae efficient one step generative time series forecasting via tarflow based ",
+  "abstract": "Time series data is ubiquitous, with forecasting applications spanning from finance to healthcare. Beyond popular deterministic methods, generative models are gaining attention due to advancements in areas like image synthesis and video generation, as well as their inherent ability to provide probabilistic predictions. However, existing generative approaches mostly involve recurrent generative operations or repeated denoising steps, making the prediction laborious, particularly for long-term forecasting. Most of them only conduct experiments for relatively short-term forecasting, with limited comparison to deterministic methods in long-term forecasting, leaving their practical advantages unclear. This paper presents TARFVAE, a novel generative framework that combines the Transformer-based autoregressive flow (TARFLOW) and variational autoencoder (VAE) for efficient one-step generative time series forecasting. Inspired by the rethinking that complex architectures for extracting time series representations might not be necessary, we add a flow module, TARFLOW, to VAE to promote spontaneous learning of latent variables that benefit predictions. TARFLOW enhances VAE's posterior estimation by breaking the Gaussian assumption, thereby enabling a more informative latent space. TARFVAE uses only the forward process of TARFLOW, avoiding autoregressive inverse operations and thus ensuring fast generation. During generation, it samples from the prior latent space and directly generates full-horizon forecasts via the VAE decoder. With simple MLP modules, TARFVAE achieves superior performance over state-of-the-art deterministic and generative models across different forecast horizons on benchmark datasets while maintaining efficient prediction speed, demonstrating its effectiveness as an efficient and powerful solution for generative time series forecasting. Our code is available at https://github.com/Gavine77/TARFVAE.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Jiawen Wei",
+   "Lan Jiang",
+   "Pengbo Wei",
+   "Ziwen Ye",
+   "Teng Song",
+   "Chen Chen"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "3hnqwOq7iT",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=3hnqwOq7iT",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Reasoning Models Are Test Exploiters: Rethinking Multiple Choice",
+  "title_norm": "reasoning models are test exploiters rethinking multiple choice",
+  "abstract": "When evaluating Large Language Models (LLMs) in question-answering domains, multiple-choice question answering (MCQA) is widely used because it enables automatic grading. However, MCQA also exposes models to answer options that can be exploited in ways that inflate reasoning ability. We study this phenomenon across $15$ question-answering benchmarks and $27$ LLMs by systematically varying how and when models are exposed to answer options. For non-reasoning LLMs, MCQA can remain a good proxy for free-text performance when any chain-of-thought is produced only before the options are revealed. However, this \"decoupled\" format is not realizable for most reasoning models: they are designed to emit reasoning tokens whenever they are prompted, so if options are present they inevitably \"reason over\" the options. In practice, this makes reasoning models particularly effective at extracting signal from options, and can create large, misleading gains over free-text baselines. To characterize how models exploit MCQA, we introduce diagnostic probes that isolate option-only and question-plus-option exploitation pathways, and we quantify how design choices such as distractor strength and \"none-of-the-above\" answers effect exploitability. Finally, we examined the practice of multiple choice as an error diagnostic: inferring a model's mistake from the wrong option it picks. On benchmarks where reasoning can be expressed as code, we ask models to output code, we then executed it varying the inputs, and compared the resulting input–output behavior, revealing failure modes that MCQA diagnostics obscure. Lastly, we offer practical guidelines when analyzing results from MCQA that better reflect LLMs' genuine reasoning capabilities.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Narun Krishnamurthi Raman",
+   "Taylor Lundy",
+   "Kevin Leyton-Brown"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "IvoZENu6qG",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=IvoZENu6qG",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Diversifying Parallel Ergodic Search: A Signature Kernel Evolution Strategy",
+  "title_norm": "diversifying parallel ergodic search a signature kernel evolution strategy",
+  "abstract": "Effective robotic exploration in continuous domains requires planning trajectories that maximize coverage over a predefined region. A recent development, Stein Variational Ergodic Search (SVES), proposed parallel ergodic exploration (a key approach within the field of robotic exploration), via Stein variational inference that computes a set of candidate trajectories approximating the posterior distribution over the solution space trajectories. While this approach leverages GPU parallelism well, the trajectories in the set might not be distinct enough, leading to a suboptimal set. In this paper, we propose two key methods to diversify the solution set of this approach.\nFirst, we leverage the signature kernel within the SVES framework, introducing a pathwise, sequence-sensitive interaction that preserves the Markovian structure of the trajectories and naturally spreads paths across distinct regions of the search space. Second, we propose a derivative-free evolution-strategy interpretation of SVES that exploits batched, GPU-friendly fitness evaluations and can be paired with approximate gradients whenever analytic gradients of the kernel are unavailable or computationally intractable. The resulting method both retains SVES’s advantages while diversifying the solution set and extending its reach to black-box objectives. Across planar forest search, 3D quadrotor coverage, and model-predictive control benchmarks, our approach consistently reduces ergodic cost and produces markedly richer trajectory sets than SVES without significant extra tuning effort.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Sreevardhan Sirigiri",
+   "Christian Hughes",
+   "Ian Abraham",
+   "Fabio Ramos"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "3XuUnUEI7e",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=3XuUnUEI7e",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Reasoning Models Hallucinate More: Factuality-Aware Reinforcement Learning for Large Reasoning Models",
+  "title_norm": "reasoning models hallucinate more factuality aware reinforcement learning for la",
+  "abstract": "Large language models (LLMs) have significantly advanced in reasoning tasks through reinforcement learning (RL) optimization, achieving impressive capabilities across various challenging benchmarks. However, our empirical analysis reveals a critical drawback: reasoning-oriented RL fine-tuning significantly increases the prevalence of hallucinations. We theoretically analyze the RL training dynamics, identifying high-variance gradient, entropy-induced randomness, and susceptibility to spurious local optima as key factors leading to hallucinations. To address this drawback, we propose Factuality-aware Step-wise Policy Optimization (FSPO), an innovative RL fine-tuning algorithm incorporating explicit factuality verification at each reasoning step. FSPO leverages automated verification against given evidence to dynamically adjust token-level advantage values, incentivizing factual correctness throughout the reasoning process. Experiments across mathematical reasoning and hallucination benchmarks using Qwen2.5 and Llama models demonstrate that FSPO effectively reduces hallucinations while enhancing reasoning accuracy, substantially improving both reliability and performance.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Junyi Li",
+   "Hwee Tou Ng"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "Igq7Dyc3OL",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=Igq7Dyc3OL",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Dynamics-Aligned Latent Imagination in Contextual World Models for Zero-Shot Generalization",
+  "title_norm": "dynamics aligned latent imagination in contextual world models for zero shot gen",
+  "abstract": "Real-world reinforcement learning demands adaptation to unseen environmental conditions without costly retraining. Contextual Markov Decision Processes (cMDP) model this challenge, but existing methods often require explicit context variables (e.g., friction, gravity), limiting their use when contexts are latent or hard to measure. We introduce Dynamics-Aligned Latent Imagination (DALI), a framework integrated within the Dreamer architecture that infers latent context representations from agent-environment interactions. By training a self-supervised encoder to predict forward dynamics, DALI generates actionable representations conditioning the world model and policy, bridging perception and control. We theoretically prove this encoder is essential for efficient context inference and robust generalization. DALI’s latent space enables counterfactual consistency: Perturbing a gravity-encoding dimension alters imagined rollouts in physically plausible ways. On challenging cMDP benchmarks, DALI achieves significant gains over context-unaware baselines, often surpassing context-aware baselines in extrapolation tasks, enabling zero-shot generalization to unseen contextual variations.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Frank Röder",
+   "Jan Benad",
+   "Manfred Eppe",
+   "Pradeep Kr. Banerjee"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "41bIzD5sit",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=41bIzD5sit",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Fully Spiking Neural Networks for Unified Frame-Event Object Tracking",
+  "title_norm": "fully spiking neural networks for unified frame event object tracking",
+  "abstract": "The integration of image and event streams offers a promising approach for achieving robust visual object tracking in complex environments. However, current fusion methods achieve high performance at the cost of significant computational overhead and struggle to efficiently extract the sparse, asynchronous information from event streams, failing to leverage the energy-efficient advantages of event-driven spiking paradigms. To address this challenge, we propose the first fully Spiking Frame-Event Tracking framework called SpikeFET. This network achieves synergistic integration of convolutional local feature extraction and Transformer-based global modeling within the spiking paradigm, effectively fusing frame and event data. To overcome the degradation of translation invariance caused by convolutional padding, we introduce a Random Patchwork Module (RPM) that eliminates positional bias through randomized spatial reorganization and learnable type encoding while preserving residual structures. Furthermore, we propose a  Spatial-Temporal Regularization (STR)  strategy that overcomes similarity metric degradation from asymmetric features by enforcing spatio-temporal consistency among temporal template features in latent space. Extensive experiments across multiple benchmarks demonstrate that the proposed framework achieves superior tracking accuracy over existing methods while significantly reducing power consumption, attaining an optimal balance between performance and efficiency.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Jingjun Yang",
+   "Liangwei Fan",
+   "Jinpu Zhang",
+   "Xiangkai Lian",
+   "Hui Shen",
+   "Dewen Hu"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "FooiwsnEH9",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=FooiwsnEH9",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Behavior Injection: Preparing Language Models for Reinforcement Learning",
+  "title_norm": "behavior injection preparing language models for reinforcement learning",
+  "abstract": "Reinforcement learning (RL) has emerged as a powerful post-training technique to incentivize the reasoning ability of large language models (LLMs). However, LLMs can respond very inconsistently to RL finetuning: some show substantial performance gains, while others plateau or even degrade. To understand this divergence, we analyze the per-step influence of the RL objective and identify two key conditions for effective post-training: (1) RL-informative rollout accuracy, and (2) strong data co-influence, which quantifies how much the training data affects performance on other samples. Guided by these insights, we propose behavior injection, a task-agnostic data augmentation scheme applied prior to RL. Behavior injection enriches the supervised finetuning (SFT) data by seeding exploratory and exploitative behaviors, effectively making the model more RL-ready. We evaluate our method across two reasoning benchmarks with multiple base models. The results demonstrate that our theoretically motivated augmentation can significantly increase the performance gain from RL over the pre-RL model.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Zhepeng Cen",
+   "Yihang Yao",
+   "William Han",
+   "Zuxin Liu",
+   "Ding Zhao"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "mzlwDAQkgJ",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=mzlwDAQkgJ",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Meta-D2AG: Causal Graph Learning with Interventional Dynamic Data",
+  "title_norm": "meta d2ag causal graph learning with interventional dynamic data",
+  "abstract": "Causal discovery in the form of a directed acyclic graph (DAG) for dynamic time series data has been widely studied in various applications. Much of the existing work has focused on observational, offline, and/or stationary settings. In this work, we propose a dynamic DAG discovery algorithm, Meta-D$^2$AG, based on online meta-learning. Meta-D$^2$AG is designed to learn dynamic DAG structures from potentially nonlinear and non-stationary times series datasets, accounting for changes in both parameters and graph structures. Notably, Meta-D$^2$AG explicitly treats data collected at different time points with distribution shifts as distinct domains, which is assumed to occur as a result of external interventions. Moreover, Meta-D$^2$AG contains a new online meta-learning framework to take advantage of the temporal transition among existing domains such that it can quickly adapt to new domains with few measurements. A first-order optimization approach is utilized to efficiently solve the meta-learning framework, and theoretical analysis establishes the identifiability conditions and the convergence of the learning process. We demonstrate the promising performance of our method through better accuracy and sample efficiency on benchmark datasets against state-of-the-art baselines.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Tian Gao",
+   "Songtao Lu",
+   "Junkyu Lee",
+   "Elliot Nelson",
+   "Debarun Bhattacharjya",
+   "Yue Yu"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "YFZOIra4OE",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=YFZOIra4OE",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "FluxNet: Learning Capacity-Constrained Local Transport Operators for Conservative and Bounded PDE Surrogates",
+  "title_norm": "fluxnet learning capacity constrained local transport operators for conservative",
+  "abstract": "Autoregressive learning of time-stepping operators provides an effective approach to data-driven partial differential equation (PDE) simulation, yet for conservation laws, they face a fundamental challenge: learned updates may violate global conservation over long rollouts. For the important subclass of mass-conservation-type equations, the problem is compounded by inherent physical bounds (e.g., nonnegativity or concentrations in [0,1]) whose violation further destabilizes predictions. We introduce FluxNet, which learns cumulative transport amounts representing the total conserved quantity redistributed between each cell and a configurable neighborhood over the full surrogate interval. A conservative update guarantees exact discrete conservation by construction; modular capacity-constrained transport heads (L, U, and D) enforce lower bounds, upper bounds, or near-zero dual-bound violations through architectural design. Unlike flux-rate surrogates that require temporal integration and thus inherit CFL constraints, FluxNet involves no such integration; configurable transport neighborhoods enable large-timestep prediction at full spatial resolution. Ghost cells extend the framework to non-periodic boundaries. Experiments on four benchmarks (1D convection--diffusion, 2D shallow water, 1D traffic flow, 2D Cahn--Hilliard) demonstrate exact conservation, structural bound preservation, architecture modularity, and superior stability over flux-rate surrogates at large temporal strides. The code is publicly available at: https://github.com/Lan-zs/FluxNet.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Zishuo Lan",
+   "Junjie Li",
+   "Lei Wang",
+   "Jincheng Wang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "1KRpajnd6u",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=1KRpajnd6u",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Beyond Additive Decompositions: Interpretability Through Separability",
+  "title_norm": "beyond additive decompositions interpretability through separability",
+  "abstract": "Interpretable machine learning requires models that are accurate and structurally faithful to the data.\n  Existing explainability methods rely heavily on additive representations (e.g., Generalized Additive Models (GAMs), SHapley Additive exPlanations (SHAP), functional ANOVA), which can suffer from signal cancellation and off-support extrapolation in the presence of strong interactions.\n  We propose Tensor Separation Learning (TSL), a regression model that learns a sum of rank-1 products of univariate per-feature functions via a stagewise greedy procedure with orthogonal refitting. By enforcing separability, TSL avoids the information loss inherent in additive projections caused by marginalizing higher-order interactions.\n  The learned TSL model can be fully reconstructed from first-order partial dependence functions, up to constant factors. This stage-wise correspondence ensures that the resulting visualizations are faithful to the fitted components.\n  We establish approximation-rate guarantees for functions with bounded mixed $p$-th order partial derivatives and demonstrate that TSL competes with black-box models on regression benchmarks.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Jinyang Liu",
+   "Munir Hiabu"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "OMk6KBe0WR",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=OMk6KBe0WR",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "POLIA: Policy Optimization with Visual-Object-Level Intrinsic Advantage for Multimodal Reasoning",
+  "title_norm": "polia policy optimization with visual object level intrinsic advantage for multi",
+  "abstract": "Recent advances in group-based reinforcement learning (RL) greatly improve LLMs' ability in text reasoning. Yet, these methods lack sufficient modeling of multimodal information, leading to significant reasoning hallucination. In this work, we propose POLIA, a novel group-based RL method with visual-object-level intrinsic advantage for multimodal reasoning. POLIA introduces two advantage computation stages over candidate answers and visual objects, respectively. The answer-level extrinsic advantages are computed based on the extrinsic rewards of a group of candidate answers. Moreover, we compute an intrinsic advantage for each visual object based on its confidence score and reference relations with final answers. Intuitively, the intrinsic advantage of an object reflects its potential contribution to the correct answer. This two-stage advantage computation ensures an accurate credit assignment mechanism over multimodal reasoning sequences with multiple visual objects. Experimental results on diverse multimodal reasoning benchmarks show that POLIA significantly outperforms open MLLMs and strong baselines.  Code is available at https://github.com/dudu115/POLIAcode.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Yiran Zeng",
+   "Da Chen",
+   "Hangyu Mao",
+   "Yuanxing Zhang",
+   "Pengfei Wan",
+   "Mengchen Zhao"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "7KaO3EahTO",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=7KaO3EahTO",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "SlideSparse: Fast and Flexible (2N-2):2N Structured Sparsity",
+  "title_norm": "slidesparse fast and flexible 2n 2 2n structured sparsity",
+  "abstract": "NVIDIA's 2:4 Sparse Tensor Cores deliver $2\\times$ throughput but demand strict 50% pruning—a ratio that causes severe accuracy loss in LLMs. Milder $(2N-2):2N$ patterns (e.g., 6:8, 25% pruning) preserve accuracy far better—within 0.4–1.8 average points of dense in our Qwen2.5-7B/14B study—yet receive *NO* hardware support and fall back to dense execution. We present **SlideSparse**, the first system to unlock Sparse Tensor Core acceleration for the $(2N-2):2N$ model family on commodity GPUs. Our *Sliding Window Decomposition* rewrites any $(2N-2):2N$ weight block into $N-1$ overlapping 2:4-compliant windows without changing the underlying dot product; in addition, our *Activation Lifting* fuses the corresponding activation rearrangement into per-token quantization at low marginal cost. Integrated into vLLM, **SlideSparse** is evaluated across various GPUs (A100, H100, B200, RTX 4090, RTX 5080, DGX-spark), precisions (FP4, INT8, FP8, BF16, FP16), and model families (Llama, Qwen, BitNet). On compute-bound workloads, the measured speedup ($1.33\\times$) matches the theoretical upper-bound $N/(N-1)=4/3$ at 6:8 weight sparsity in Qwen2.5-7B, establishing $(2N-2):2N$ as a practical path to better accuracy–speedup trade-offs in LLM acceleration. Code available at https://github.com/bcacdwk/vllmbench.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Yingbo Hao",
+   "Hanyong Shao",
+   "Ting Song",
+   "Yan Xia",
+   "Di Zhang",
+   "Shaohan Huang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "GQ17DjsBcq",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=GQ17DjsBcq",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "WBMM: Windowed Batch Matrix Multiplication for Efficient Large Receptive Field Convolution",
+  "title_norm": "wbmm windowed batch matrix multiplication for efficient large receptive field co",
+  "abstract": "Large kernel depthwise convolutions achieve strong performance but suffer from significant degradation as kernel size grows due to irregular memory access from gather-based computation; while Large Kernel Acceleration (LKA) helps on small feature maps, it becomes counterproductive on large feature maps, even slower than non-accelerated implementations. We propose Windowed Batch Matrix Multiplication (WBMM), which *partitions* input into contiguous windows and *indexes* a compact relative position bias table to construct weight matrices, enabling regular memory access via batched matrix multiplication. This yields a unique property: WBMM's throughput improves with larger windows, opposite to depthwise convolutions that degrade with larger kernels. Operator-level benchmarks show WBMM with $14 \\times 14$ windows outperforms $5 \\times 5$ depthwise convolution baselines in speed while providing a $7.8\\times$ larger per-layer receptive field. Combined with inter-block cross-window communication and hierarchical window reparameterization, WBMM achieves comparable or higher accuracy on ImageNet-1K, COCO, and ADE20K with $1.31$–$1.88\\times$ training speedup, and demonstrates consistent advantages across GPU, CPU, and edge devices without requiring specialized acceleration kernels. Our code is available at https://github.com/wansong-s/WBMM.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Wan Song",
+   "Wei Zhou",
+   "Rui Wang",
+   "Jun Yu",
+   "Toru Kurihara",
+   "Jiajia Xu"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "Qg9Jcy788i",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=Qg9Jcy788i",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "ViSurf: Visual Supervised-and-Reinforcement Fine-Tuning for Large Vision-and-Language Models",
+  "title_norm": "visurf visual supervised and reinforcement fine tuning for large vision and lang",
+  "abstract": "Post-training Large Vision-and-Language Models (LVLMs) typically involves Supervised Fine-Tuning (SFT) for knowledge injection or Reinforcement Learning with Verifiable Rewards (RLVR) for performance enhancement. However, SFT often leads to sub-optimal performance, while RLVR remains constrained by the model's internal knowledge base. While a sequential SFT $\\rightarrow$ RLVR pipeline can be used, it introduces significant computational overhead and suffers from catastrophic forgetting. To address these limitations, we propose ViSurf (\\textbf{Vi}sual \\textbf{Su}pervised-and-\\textbf{R}einforcement \\textbf{F}ine-Tuning), a unified, single-stage paradigm that integrates the strengths of both SFT and RLVR. By analyzing their training objectives, we establish a unified framework that injects ground-truth labels directly into RLVR rollouts, facilitating simultaneous external supervision and internal reinforcement. Furthermore, we introduce three novel reward control strategies to ensure training stability and optimization. Extensive experiments demonstrate that ViSurf consistently outperforms standalone SFT, RLVR, and the traditional two-stage pipeline across diverse benchmarks. In-depth analysis corroborates these findings, validating the derivation and design principles of ViSurf.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Yuqi Liu",
+   "Liangyu Chen",
+   "Jiazhen Liu",
+   "Mingkang Zhu",
+   "Zhisheng Zhong",
+   "Bei Yu"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "E88ye5tTF8",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=E88ye5tTF8",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "SRPO: Self-Reflective Policy Optimization for Long-Horizon Reasoning",
+  "title_norm": "srpo self reflective policy optimization for long horizon reasoning",
+  "abstract": "Self-reflection is a powerful mechanism for credit assignment in human learning, \nconverting sparse outcome feedback into actionable guidance. However, its \npotential for post-training Large Language Models (LLMs) remains underexplored. \nWe propose Self-Reflective Policy Optimization (SRPO), a framework that \ninternalizes this capability. SRPO enables LLMs to analyze their own completed \ntrajectories, synthesize errors into concise \"reflection patches,\" and use these \nreflection-conditioned rollouts as high-quality, on-policy distillation targets. \nThis process effectively transforms sparse terminal supervision into dense, \ntoken-level learning signals without requiring external critics, separate \nreward models, or larger teacher models. We demonstrate that SRPO achieves \nstate-of-the-art performance across mathematical reasoning and long-horizon \nagentic benchmarks with exceptional data efficiency. Using a Qwen3-8B base \nmodel, SRPO attains 73.3\\% on AIME’24 using only 8\\% (0.08$\\times$) of the \ntraining FLOPs required by scaled supervised fine-tuning, while significantly \nimproving success rates on WebShop (64.7\\%), ALFWorld (76.8\\%), and \nSWE-Bench-Lite (31.2\\%).",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Jialong Liu",
+   "Yuling Shi",
+   "Ning Yang",
+   "Xiaodong Gu",
+   "Zuchao Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "N8aP1JWy03",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=N8aP1JWy03",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "PS-PPO : Prefix-Sampling PPO for Critic-Free RLHF",
+  "title_norm": "ps ppo prefix sampling ppo for critic free rlhf",
+  "abstract": "Reinforcement Learning from Human Feedback (RLHF) for Large Language Models increasingly relies on critic-free methods as a practical alternative to actor--critic training. Despite their simplicity, existing critic-free approaches propagate a trajectory-level learning signal uniformly across all tokens in a trajectory. This requires full-trajectory policy updates for every rollout, leading to substantial optimization cost for long reasoning traces, even though intermediate prefixes often contain enough information to largely determine the final outcome.\nWe propose Prefix-Sampling Proximal Policy Optimization (PS-PPO), a compute-efficient critic-free method for RLHF that exploits this temporal redundancy. PS-PPO introduces a prompt-conditioned cutoff distribution and samples a cutoff timestep for each trajectory. During the update pass, PS-PPO backpropagates only through the sampled prefix of each trajectory and applies an importance-weighting correction so that the resulting truncated gradient estimator remains unbiased with respect to the full-trajectory objective.\nExperiments on mathematical reasoning and RLHF benchmarks show that PS-PPO achieves large reductions in training compute and peak GPU memory, while maintaining accuracy comparable to strong critic-free baselines.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Doo Hwan Hwang",
+   "Kee-Eung Kim"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "flDa73nyVx",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=flDa73nyVx",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Multi-scale Explainer for Graph Neural Networks",
+  "title_norm": "multi scale explainer for graph neural networks",
+  "abstract": "Explainability for graph neural networks (GNNs) aims to unveil the complex decision logic of learned models by identifying the most influential structures in the input graph, thereby improving transparency and trustworthiness. Existing post-hoc explainers typically extract a sparse key subgraph at a single scale as the explanation. However, a single-scale view often fails to capture multi-level semantics, and the optimization procedure may degenerate into a local search that is sensitive to initialization and noise, leading to unstable explanations and compromising their reliability. To address these issues, we propose MSExplainer, a multi-scale explainer for GNNs. MSExplainer couples multi-scale subgraph consistency guidance with single-scale adaptive subgraph learning under a parameter-sharing design. It simultaneously extracts multi-scale key subgraphs and complementary subgraphs, yielding a hierarchical decomposition of the original graph that covers semantics at different granularities and improves the stability of subgraph extraction. Experiments on six benchmark datasets show that MSExplainer generally outperforms prior methods in explanation accuracy and fidelity. Moreover, we theoretically prove the upper bound advantage of the multi-scale strategy in representation consistency, and derive that it achieves the same-order computational complexity as single-scale methods under the parameter-sharing mechanism, thus ensuring the high fidelity of key subgraphs while maintaining computational efficiency.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Lutong Wu",
+   "Shiying Cheng",
+   "Zhiqiang Wang",
+   "Jianqing Liang",
+   "Peng Song",
+   "Xizhao Luo"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "eiAhEarzHf",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=eiAhEarzHf",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Identifiable Token Correspondence for World Models",
+  "title_norm": "identifiable token correspondence for world models",
+  "abstract": "Token-based transformer world models have shown strong performance in visual reinforcement learning, but often suffer from temporal inconsistency in long-horizon rollouts, including object duplication, disappearance, and transmutation.\nA key reason is that most existing approaches treat next-frame prediction purely as a token generation problem, without considering the persistence of tokens across time.\nWe introduce Identifiable Token Correspondence (ITC), a decoding step for token-based transformer world models that formulates next-frame prediction as a structured assignment problem with latent token correspondence variables: each next-frame token is explained either by copying a token from the previous frame or by generating a new one. ITC leaves the transformer architecture and training procedure unchanged and can be added on top of existing backbones.\nOur experiments show state-of-the-art performance on 4 challenging benchmarks.\nThe proposed method achieves a return of 72.5% and a score of 35.6% on the Craftax-classic benchmark, significantly surpassing the previous best of 67.4% and 27.9%.\nWe release our source code at https://github.com/snu-mllab/Identifiable-Token-Correspondence.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Youngin Kim",
+   "Ray Sun",
+   "Inho Kim",
+   "Bumsoo Park",
+   "Hyun Oh Song"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "6vKlayY1tV",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=6vKlayY1tV",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "From Player to Master: Enhancing Test-Time Learning of LLM Agents via Reinforcement Learning over Memory",
+  "title_norm": "from player to master enhancing test time learning of llm agents via reinforceme",
+  "abstract": "Large language model (LLM) agents are increasingly deployed in long-running settings where improving through experience at test time becomes important. A common approach is to update an explicit memory after each interaction to guide future decisions. However, most existing methods rely on hand-designed prompting rules, making it difficult to align memory updates with downstream objectives over multi-step horizons consistently.  We propose MemoPilot, a plug-in memory copilot that explicitly trains the memory update process to improve a frozen LLM's performance across sequential interactions. We formulate memory updating as a multi-turn decision problem and optimize it end-to-end with multi-turn GRPO. Our training recipe introduces (i) a turn-wise reward signal and (ii) a context-independent, turn-level advantage estimation across rollouts, enabling finer-grained credit assignment and more stable training in multi-turn settings. We evaluate MemoPilot on two testbeds: multi-round Rock-Paper-Scissors (RPS) and Limit Texas Hold'em (LHE). Across both environments, MemoPilot substantially improves test-time learning of a frozen player over strong baselines, ranking first in Elo ratings on both games (1762 on LHE and 1590 on RPS) and outperforming all baseline memory methods and proprietary models, including Deepseek-V3.2. Our code is publicly available.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Yishuo Cai",
+   "Xingyu Guo",
+   "Xuancheng Huang",
+   "Jinhua Du",
+   "can huang",
+   "Wenxuan Huang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "gNWNtstp3r",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=gNWNtstp3r",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Stable Asynchrony: Variance-Controlled Off-Policy RL for LLMs",
+  "title_norm": "stable asynchrony variance controlled off policy rl for llms",
+  "abstract": "Asynchronous reinforcement learning has become increasingly central to scaling LLM post-training, delivering major throughput gains by decoupling rollout generation from policy updates. However, widely used policy-gradient objectives such as REINFORCE and GRPO suffer under high asynchrony: stale rollouts produce heavy-tailed importance weights, so a small number of trajectories dominate updates and the policy-gradient estimator becomes **markedly higher variance**. Through systematic analysis on math, reasoning, and tool-use benchmarks, we establish that this increasing variance is reliably predicted by collapsing effective sample size (ESS), which prior stabilization methods largely fail to address. Motivated by this diagnosis, we introduce **V**ariance **C**ontrolled **P**olicy **O**ptimization (VCPO), a method that (i) dynamically scales the learning rate with ESS to dampen unreliable updates and (ii) applies a closed-form minimum-variance baseline for off-policy settings, without a critic model and adding minimal overhead. Empirically, across math and general reasoning benchmarks, this enables robustly stable asynchronous training compared to previous stabilization and algorithmic methods, even in highly off-policy regimes (128 steps off-policy). In a long-horizon, tool-use task, VCPO matches synchronous performance while delivering a 2.5× speedup in training time. Code is available at: https://github.com/mit-han-lab/vcpo",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Luke J. Huang",
+   "Zhuoyang Zhang",
+   "Qinghao Hu",
+   "Shang Yang",
+   "Song Han"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "kiC03dyH9P",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=kiC03dyH9P",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "WS-GRPO: Weakly-Supervised Group-Relative Policy Optimization for Rollout-Efficient Reasoning",
+  "title_norm": "ws grpo weakly supervised group relative policy optimization for rollout efficie",
+  "abstract": "Group Relative Policy Optimization (GRPO) is effective for training language models on complex reasoning. \nHowever, since the objective is defined relative to a group of sampled trajectories, \nextended deliberation can create more chances to realize relative gains, \nleading to inefficient reasoning and overthinking, and complicating the trade-off between correctness and rollout efficiency. Controlling this behavior is difficult in practice, considering \n(i) Length penalties are hard to calibrate because longer rollouts may reflect harder problems that require longer reasoning, \npenalizing tokens risks truncating useful reasoning along with redundant continuation; \nand (ii) supervision that directly indicates when to continue or stop is typically unavailable beyond final answer correctness.\nWe propose Weakly Supervised GRPO (WS-GRPO), which improves rollout efficiency by converting terminal rewards into correctness-aware guidance over partial trajectories.\nUnlike global length penalties that are hard to calibrate, WS-GRPO trains a preference model from outcome-only correctness to produce prefix-level signals\nthat indicate when additional continuation is beneficial.\nThus, WS-GRPO supplies outcome-derived continue/stop guidance, reducing redundant deliberation while maintaining accuracy.\nWe provide theoretical results and empirically show on reasoning benchmarks that WS-GRPO substantially reduces rollout length while remaining competitive with GRPO baselines.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Gagan Mundada",
+   "Zihan Huang",
+   "Rohan Surana",
+   "Sheldon Yu",
+   "Jennifer Yuntong Zhang",
+   "Xintong Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "KsvEE4OFzR",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=KsvEE4OFzR",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Experience Augmented Policy Optimization for LLM Reasoning",
+  "title_norm": "experience augmented policy optimization for llm reasoning",
+  "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) is a powerful paradigm for improving the reasoning capabilities of large language models (LLMs).\nHowever, existing RLVR methods typically rely on on-policy optimization from scratch, resulting in high sampling costs and inefficient utilization of accumulated experience.\nAs model capabilities and policy behaviors evolve during training, recent attempts to reuse experience via fixed reasoning trajectories further suffer from policy mismatch.\nMotivated by these limitations, we argue that experience in RLVR should not be reused as fixed reasoning trajectories, but instead expressed in a policy-adaptive manner.\nIn this work, we propose Experience-Augmented Policy Optimization (EAPO), which leverages a prior RL-optimized policy as an action-level experience prior and selectively injects experience at critical decision points during rollout.\nTo ensure stable and unbiased learning from experience-augmented rollouts, EAPO further incorporates an adapted importance sampling scheme.\nExperiments on using Qwen-2.5-math 7b and Qwen-3-8B on five different benchmarks demonstrate that EAPO consistently improves reasoning performance over state-of-the-art RLVR methods.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Jinda Lu",
+   "Kexin Huang",
+   "Junkang Wu",
+   "Shuo Yang",
+   "Jinghan Li",
+   "Chiyu Ma"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "QOoQ0Bo2ls",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=QOoQ0Bo2ls",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Rubric Curriculum RL: Exploiting the Generation-Verification Gap in Non-Verifiable Domains",
+  "title_norm": "rubric curriculum rl exploiting the generation verification gap in non verifiabl",
+  "abstract": "Reinforcement learning with verifiable rewards (RLVR) on foundation models has led to significant gains in math and code generation. Extending these gains to open-ended domains remains challenging: ground-truth verification is unavailable, human annotation is expensive, and learned reward models are prone to reward hacking. We introduce Rubric Curriculum RL (RcRL), a general self-improvement method for non-verifiable tasks that requires no new data, human annotations, or stronger teacher models. RcRL exploits the generation-verification gap, where judging good outputs is easier than producing them. We combine pairwise preferences over rollouts with a curriculum over rubric criteria, yielding a more discriminative signal than absolute scoring while reducing reward hacking through a non-stationary objective. Whereas baselines plateau or collapse within a few hundred steps, RcRL preserves output entropy and keeps improving past 1000 steps. On creative writing, RcRL outputs are preferred 70.5% of the time compared to the base model, with consistent gains across multiple creative writing benchmarks and judges. On HealthBench, RcRL improves over the base model by 14.6% (full set) and 25.4% (consensus subset), outperforming all HealthBench training baselines, including instance-specific rubrics.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Tejas Krishnan",
+   "Sumeet Ramesh Motwani",
+   "Charles London",
+   "Suhaas M Bhat",
+   "Huitian Jiao",
+   "Philip Torr"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "LShWfvQzTP",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=LShWfvQzTP",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "CollabBench: Benchmarking and Unleashing Collaborative Ability of LLMs with Diverse Players via Proactive Engagement",
+  "title_norm": "collabbench benchmarking and unleashing collaborative ability of llms with diver",
+  "abstract": "While LLM-based agents excel at individual tasks, effective collaboration with realistic human partners remains challenging. Most of the existing conversation-level collaborative studies lack grounded interaction and behavioral execution, motivating the need for cooperative game environments that enable contextualized and immersive collaboration. To this end, this paper proposes CollabBench, a benchmark for evaluating and training collaborative agents in cooperative games. CollabBench features a Diverse Player Profile Simulation pipeline to model varied players behaviors, and a Collaborative Agentic Training paradigm that unifies reasoning, communication, and action via agentic rollouts, optimized with a hybrid reward balancing task efficiency and affective adaptation. We further extend classic environments to CWAH-MultiPlayer and Cook-MultiPlayer for systematic evaluation under diverse personalities. Experiments with efficiency and affective metrics show that our trained models outperform base models, achieving 19.5% higher efficiency and 24.4% improved affective performance. Further analysis reveals key collaborative limitations of existing models and offers insights for future collaborative training.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Hong Qian",
+   "Yuanhao Liu",
+   "Zihan Zhou",
+   "Zongbao Zhang",
+   "Hanjie Ge",
+   "Haotian Shi"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "mii3Lo7N3W",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=mii3Lo7N3W",
+  "published_iso": "",
+  "_score": 2,
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ }
+]

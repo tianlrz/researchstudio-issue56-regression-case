@@ -1,0 +1,322 @@
+{
+  "title": "Counter-Verdict Credit: Which Step-Credit Maps Can Oppose the Verdict, and What That Costs",
+  "method_name": "Counter-Verdict Certificate and Price (CVC-Price)",
+  "abstract_draft": "Every rule that turns one terminal verifiable reward into per-step credit fixes, by its algebra alone and before any tuning, the set of step-advantage sign patterns it can emit. The corpus never separates that expressive class from mere weighting: GiGPO sweeps its balance coefficient omega against task score only (arxiv:2505.10978v3), VICT calibrates `lambda` and `c` to fix numerical scale (arxiv:2608.28128), and the pool's one per-step causal instrument reports within-trajectory rank fidelity plus a zero/non-zero pivotality split, never carrying the terminal verdict's sign into its per-step table (arxiv:2608.19760). We contribute the counter-verdict certificate `C(M,theta)`: an exact, coefficient-indexed reachable-polarity predicate showing that the locking axiom pair is not conservation and not multiplicativity but zero-sum plus nondecreasing in the same binary terminal return, which holds for GRPO, IAPO, GiGPO at every (gamma, omega) and SPA-RL's attribution layer, with a closed-form admissibility threshold `theta*(k_x,G)` for the one in-family map that escapes; and we quote what that class forgoes as a price against `delta`, an executed-replay lower bound on how often a decision point causally demands the excluded polarity. Falsification: the ported GiGPO tensor emits exactly zero counter-verdict events across the whole omega grid at gamma = 1.0, and `delta_lo` lies strictly above the upper bound of a `k_x`-stratified between-trajectory re-pairing null under Holm correction. Expected outcome: the family's sign-preservation safeguard quoted as a class-level price with two named exceptions, rather than as a per-method number the measurement cannot support.",
+  "core_claim": "Across every published step-credit map in this corpus, what locks a step's credit to the sign of the terminal verdict is neither conservation nor multiplicativity but zero-sum-plus-nondecreasing-in-the-terminal-return, and once that class is certified exactly at every published coefficient, what the class forgoes can be quoted as a price against an execution-grounded lower bound on how often real decision points causally demand the excluded polarity.",
+  "sub_claims": [
+    {
+      "id": "c1",
+      "statement": "Any step-credit term that is zero-sum over its normalizing subset and nondecreasing in the same binary terminal return is a two-point map up to positive per-step rescaling, hence emits `v_i` or 0 and never `-v_i`, at EVERY value of its coefficients; substituting the published formulas places GRPO, IAPO, GiGPO at gamma = 1.0 and SPA-RL's attribution layer in this class, so the corpus's additive-versus-multiplicative taxonomy is not the polarity partition.",
+      "supports_which_aspect": "The half of the bottleneck where nothing in the record separates a map whose algebra makes an opposing-sign step unrepresentable from one whose algebra permits it but whose published coefficients never realize it - the class identity converts that unanswerable distinction into an exact per-map certificate."
+    },
+    {
+      "id": "c2",
+      "statement": "The maps that leave the class leave it exactly by consuming a signal that strictly refines the terminal return, and for VICT the exit is a closed-form threshold rather than a verdict: counter-verdict emission requires `lambda*min(|A^VICT_{i,t}|, c) > theta*(k_x,G)` with `theta*(k_x,G) = sqrt(k_x/(G-k_x))` for a failed rollout under a group-relative anchor, which partitions which (success-count, verdict) cells are admissible at all.",
+      "supports_which_aspect": "The practitioner-facing half of the bottleneck: which credit rule at which coefficient can express what, stated as an offline-checkable predicate rather than as a benchmark curve, so an ablation's gain can be attributed to expressive class or to weighting."
+    },
+    {
+      "id": "c3",
+      "statement": "The counter-verdict demand rate `delta` is bounded from below by executed replay on byte-identical prefixes scored by the benchmark's own checker, and the resulting `delta >= delta_lo` combined with Price = 1 for the entire return-monotone class yields the paper's empirical statement: the family provably forgoes at least `delta_lo` of decision points, on the two probed benchmark families.",
+      "supports_which_aspect": "The anchor gap's measurable half - the family's motivating example (a valuable step inside a failing trajectory) has been asserted in introductions for years, and this supplies a causal, execution-grounded, censoring-bounded lower bound on how often it actually occurs against a specific map's excluded-polarity set."
+    },
+    {
+      "id": "c4",
+      "statement": "The instrument's censoring is not a nuisance to be reported through but a hard limit on what can be concluded: `delta_hi >= w` and `w` carries an irreducible floor of `1 - 1768/2034 = 0.1308` from the replay draw rule alone, so the null branch of the gap's stakes - that counter-verdict demand is near zero - is PERMANENTLY unreachable by this design at any budget, and a small `delta_lo` must be reported as 'this instrument cannot decide' rather than as 'the phenomenon is rare'.",
+      "supports_which_aspect": "The honesty precondition on the anchor gap: the bottleneck's stakes are two-sided, this design can only close one side, and saying so is what separates the claim from a point rate over an instrument-selected subpopulation."
+    }
+  ],
+  "key_equations": [
+    {
+      "id": "E1",
+      "linked_step_id": "S2",
+      "latex": "A^{M}_{i,t} = \\psi_{x,t}(R_i), \\quad \\psi_{x,t}\\ \\text{nondecreasing on}\\ \\{0,1\\},\\ \\ \\sum_{i} \\psi_{x,t}(R_i) = 0 \\ \\Longrightarrow\\ \\psi_{x,t}(0) \\le 0 \\le \\psi_{x,t}(1)",
+      "description": "The two-line identity that carries leg A: a zero-sum function that is nondecreasing on the two-point outcome set must be non-positive at a failure and non-negative at a success, so the sign of the step advantage is the verdict sign v_i or 0 at every coefficient value. All such maps are therefore the same two-point map up to a positive per-step rescaling.",
+      "description_zh": "leg A 的核心两行推导：在 {0,1} 这个两点集上，一个零和且对终局回报单调不减的函数，必然在失败处非正、在成功处非负，因此该步优势的符号只能是 verdict 符号 v_i 或 0，且与系数取值无关。这类映射之间只差一个逐步的正数缩放。"
+    },
+    {
+      "id": "E2",
+      "linked_step_id": "S2",
+      "latex": "A^{\\mathrm{base}}_{i} = \\frac{R_i - \\bar{R}_x}{\\sigma_x(R)} = +\\sqrt{\\tfrac{G-k_x}{k_x}}\\ \\ (R_i = 1), \\qquad -\\sqrt{\\tfrac{k_x}{G-k_x}}\\ \\ (R_i = 0)",
+      "description": "Closed form of the group-relative anchor every audited map builds on, for a mixed group with success count k_x strictly between 0 and G. When the group is outcome-homogeneous the expression is 0/0 and every group-relative map emits 0, which is why polarity-locked means emits v_i or 0 rather than always v_i.",
+      "description_zh": "所有被审计映射共同依赖的组内相对基线的闭式解，适用于成功数 k_x 严格介于 0 与 G 之间的混合组。当组内结果同质时该式为 0/0，所有组相对映射一律输出 0；这正是「符号锁定」意为「输出 v_i 或 0」而非「恒为 v_i」的原因。"
+    },
+    {
+      "id": "E3",
+      "linked_step_id": "S5",
+      "latex": "A_{\\mathrm{replay}}(t) = \\frac{1}{R_{\\mathrm{rep}}}\\sum_{r} y\\big(h_t, a_t^{\\mathrm{fact}}\\big)_r \\; - \\; \\frac{1}{K R_{\\mathrm{rep}}}\\sum_{k}\\sum_{r} y\\big(h_t, a_t^{(k)}\\big)_r",
+      "description": "The executed-replay causal contrast at decision point t: the prefix h_t is restored byte-identically, the factual action is re-executed R_rep times, K distinct admissible alternatives are sampled from the frozen policy and each rolled to terminal R_rep times, and y is the harness's own scorer on the graded per-atom pass fraction. The counter-verdict event fires when this contrast opposes v_i in sign.",
+      "description_zh": "决策点 t 上的执行式重放因果对比：先按字节还原前缀 h_t，把事实动作重跑 R_rep 次，再从冻结策略中采样 K 个互异的可行替代动作、各自推演至终局并重跑 R_rep 次，y 取评测框架自带的打分器在逐原子通过率这一分级尺度上的输出。当该对比的符号与 v_i 相反时，即记为一次 counter-verdict 事件。"
+    },
+    {
+      "id": "E4",
+      "linked_step_id": "S6",
+      "latex": "\\delta \\;\\ge\\; \\delta_{\\mathrm{lo}}, \\qquad \\delta_{\\mathrm{hi}} \\;\\ge\\; w \\;=\\; P(\\text{censored}) + P(\\text{undecided}) \\;\\ge\\; 1 - \\tfrac{1768}{2034} \\;=\\; 0.1308",
+      "description": "The reporting asymmetry stated as arithmetic. Adversarial assignment of censored and undecided rows gives a genuine lower bound on the demand rate, but the upper endpoint is bounded below by the uninformative share w, whose floor comes from the replay draw rule itself and no change of outcome scale removes it - so the near-zero branch is unreachable by this design at any budget.",
+      "description_zh": "把报告上的不对称写成算术。对被删失与未判定的行做对抗性赋值，可以得到需求率的真实下界；但上端点被无信息比例 w 从下方顶住，而 w 的下限来自重放抽取规则本身，换任何结果尺度都消不掉——因此「需求率接近零」这一分支在本设计下无论投入多少预算都无法触及。"
+    },
+    {
+      "id": "E5",
+      "linked_step_id": "S8",
+      "latex": "\\lambda \\cdot \\min\\!\\big(|A^{\\mathrm{VICT}}_{i,t}|,\\, c\\big) \\;>\\; \\theta^{*}(k_x, G), \\qquad \\theta^{*}(k_x,G) = \\sqrt{\\tfrac{k_x}{G-k_x}}\\ \\ (R_i = 0)",
+      "description": "The exact admissibility condition for VICT to emit counter-verdict credit on a failed rollout. Because the clip is piecewise identity, admissibility is NOT a function of the product of lambda and c; the two are swept separately and their product is retained only as the saturated-row necessary condition. At G = 8 the threshold is 0.378 in a one-success group and 2.646 in a seven-success group.",
+      "description_zh": "VICT 在失败 rollout 上能够发出逆 verdict 信号的精确准入条件。由于 clip 是分段恒等的，准入与否并不是 lambda 与 c 之乘积的函数；两者需分别扫描，乘积仅作为饱和行的必要条件保留。在 G = 8 时，阈值在只有一次成功的组内为 0.378，在有七次成功的组内为 2.646。"
+    },
+    {
+      "id": "E6",
+      "linked_step_id": "S8",
+      "latex": "\\mathrm{Price}(M,\\theta) \\;=\\; P\\big[\\, M_\\theta \\ \\text{cannot emit}\\ -v_i \\ \\big|\\ \\text{the decision point demands}\\ -v_i \\,\\big] \\;=\\; 1 \\quad \\text{for all return-monotone}\\ M,\\ \\text{all}\\ \\theta",
+      "description": "The pipeline's output. For the whole return-monotone class this is an analytic consequence of E1 rather than an estimate, so it does not discriminate within the class and is reported as one class-level constant plus the two named exceptions; because its conditioning event is observable only on decided replay rows, it is delivered as the bracket inherited from E4 and never as a point.",
+      "description_zh": "整条流水线的产出。对整个 return-monotone 类而言，这个值是 E1 的解析推论而非估计量，因此它在类内不具区分度，只作为一个类级常数加上两个具名例外来报告；又因为它的条件事件只在已判定的重放行上可观测，它必须继承 E4 的区间形式给出，绝不报成一个点值。"
+    }
+  ],
+  "method_flow": {
+    "high_level_pipeline": "The pipeline has two legs joined by one named object, the counter-verdict certificate `C(M,theta)`. Leg A takes the published formulas of six step-credit maps, re-implements each as a pure function of the group's terminal verdicts, the verifier's atom vector and a coefficient vector, and then runs the substitution as executable algebra: symbolically check the return-monotone predicate, exhaustively enumerate every group outcome pattern and coefficient cell, and emit a per-map verdict of locked-at-all-coefficients or a closed-form admissibility threshold - all on CPU, at zero GPU cost. Leg B collects a small group-structured rollout corpus on tau-bench retail and SWE-bench Verified, restores each sampled decision point byte-identically, re-executes the factual step and rolls sampled alternatives to terminal, and computes the one statistic the source instrument never computed: whether the step's causal contribution opposes its own trajectory's terminal verdict in sign. Because the replay instrument censors itself, the resulting rate is delivered not as a point but as an adversarially assigned partial-identification bracket over a budget-indexed grid, tested against a `k_x`-stratified between-trajectory re-pairing null, and gated by a pre-registered pilot that can declare a cell unable to decide. The two legs then multiply: joining the signed replay table to the certificate yields `Price(M,theta)`, the fraction of counter-verdict-demanding decision points a given map at a given coefficient provably cannot serve. Finally, three dose-matched LoRA arms test whether the one free escape from the locked class - the verifier's own atom marginals, already logged by both harnesses - carries training value, with a within-verdict atom permutation as the negative control.",
+    "steps": [
+      {
+        "step_id": "S1",
+        "title": "Port every published map to one callable signature",
+        "what_changes": "Each audited advantage map is re-implemented as a pure function of (group terminal verdicts `R_{1:G}`, per-rollout verifier atom vector `z_bar`, per-step metadata, coefficient vector theta): GRPO's group-relative anchor, IAPO's positive routing multipliers, GiGPO's episode-plus-anchor-state sum at discount gamma, SPA-RL's attribution layer, VICT's clipped correction, CVT-RL's counterfactual term. Each callable ships with a unit test asserting it reproduces its paper's worked example.",
+        "why_this_step": "The gap is that no quantity in the record separates expressive class from weighting; a common signature is what makes the six maps comparable as objects rather than as benchmark rows, and the worked-example tests are what stop the certificate from being a claim about a paraphrase.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Published formulas and stated coefficient settings from the six source papers.",
+        "output": "One module of six callables plus their reproduction tests, consumed by S2 and S8."
+      },
+      {
+        "step_id": "S2",
+        "title": "Run the substitution proof as executable algebra",
+        "what_changes": "For each map, symbolically substitute a binary `R_i` and check the return-monotone predicate (nondecreasing on the two-point set, zero-sum over the map's own normalizing subset) with a CAS, then exhaustively enumerate all group outcome patterns at G in {4,8}, all anchor subsets, gamma in {1.0, 0.95} and the coefficient grid, counting counter-verdict events in each cell. Two refinements are recorded: at gamma < 1 GiGPO leaves the class only through remaining-length dispersion, and a correct prefix step inside a failed rollout is unrepresentable by GiGPO at every (gamma, omega) because a failed rollout's return-to-go is identically zero.",
+        "why_this_step": "This is the whole of gap 2, closed at zero compute: building a measurement instrument for an expressive-class question would spend GPU-hours rediscovering algebra. The exhaustive enumeration is what makes the certificate auditable rather than asserted, and the gamma = 0.95 re-run (1163/19345 disagreements) is what proves the enumeration is live rather than vacuously zero.",
+        "linked_component": "theory",
+        "linked_falsification": "metric_specification",
+        "input": "The six callables from S1 plus the coefficient grid.",
+        "output": "The certificate table `C(M,theta)` - per map, either locked at all coefficients or a closed-form threshold `theta*(k_x,G)` - plus the executable enumeration backing it."
+      },
+      {
+        "step_id": "S3",
+        "title": "Collect the group-structured corpus with atom vectors",
+        "what_changes": "120 tau-bench retail instances with Qwen2.5-7B-Instruct and 30 SWE-bench Verified instances with Qwen2.5-Coder-7B-Instruct under SWE-agent, G = 8 rollouts per instance at collection temperature 0.7, logging for every rollout the full step transcript, the terminal verdict, the verifier's per-atom vector, the proof-edge relation mapping each step to the atoms its environment effect touches, and a container or database snapshot at every decision point.",
+        "why_this_step": "The atom vector is the one signal that strictly refines the terminal return and is already computed by both harnesses, which is what makes the single non-return-monotone in-family escape free; the proof-edge relation is what maps a per-rollout atom vector to per-step scalars, and it must be logged at collection time or it cannot be recovered.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Public benchmark instances and open-weight policy snapshots.",
+        "output": "The group-structured rollout corpus with snapshots and atom vectors, plus the mixed-group share reported as an Advantage Collapse Rate and credited to prior work rather than claimed."
+      },
+      {
+        "step_id": "S4",
+        "title": "Instrument executed replay at the maximal cell only",
+        "what_changes": "At each sampled decision point the exact prefix is restored (Docker container commit for SWE-agent; database snapshot plus seeded temperature-0 user simulator for tau-bench), the factual action is re-executed R_rep times, K distinct admissible alternatives are drawn from the frozen policy snapshot and each rolled to terminal R_rep times, and every outcome is stored with its atom vector. Draws are collected ONCE at the maximal cell per benchmark and every smaller grid cell is obtained by subsampling the same draws, so the grid costs nothing extra; the grid is stated per benchmark because subsampling cannot manufacture alternatives that were never drawn, and cells with no draws are reported as absent rather than as null results. Prefix-restore determinism is verified by trajectory hash before any number is read.",
+        "why_this_step": "This is the confound-isolating move that closes gap 1: a step's apparent quality is entangled with its prefix and its episode's difficulty, and holding the prefix byte-identical while varying only the step blocks that entanglement structurally, with the benchmark's own checker as an oracle independent of every map under audit.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "The corpus and snapshots from S3.",
+        "output": "Raw replay draws at the maximal cell per benchmark, with a determinism check receipt."
+      },
+      {
+        "step_id": "S5",
+        "title": "Compute the signed replay table on the graded scale",
+        "what_changes": "`A_replay(t)` is computed with the GRADED per-atom pass fraction as the PRIMARY outcome scale and the binary verdict retained only as the secondary grid axis, under both admissibility predicates (parse-valid; environment-accepted); the counter-verdict indicator is emitted against the RAW binary verdict sign `v_i = 2R_i - 1`, which is never re-scaled and never group-z-scored; and every turn records its censoring reason (fewer than K distinct admissible alternatives / undecided zero / decided).",
+        "why_this_step": "On the binary scale the family's own motivating example has every replayed continuation scored zero, so `A_replay(t) = 0` by construction and the uninformative rows and the rows of interest are literally the same rows - the graded scale is not a cheaper proxy but the only scale on which the target event is observable at all. Keeping `v_i` raw is what preserves the signed contrast the entire mechanism is built on. The lattice spacing of `A_replay` also makes the float tolerance a guard rather than a grid axis, and it is recorded that a single-draw lattice jitter counts as an event, so resolution is carried by the per-cell replica bound in S6.",
+        "linked_component": "engineering",
+        "linked_falsification": "metric_specification",
+        "input": "Raw replay draws from S4 and the stored atom vectors from S3.",
+        "output": "The signed replay table, one row per (turn, grid cell), with a censoring reason on every row."
+      },
+      {
+        "step_id": "S6",
+        "title": "Bracket the demand rate and gate the spend on a pilot",
+        "what_changes": "`delta_lo` assigns every censored and undecided row to non-opposing, `delta_hi` assigns them to opposing, and the decided-only conditional is reported alongside but never substituted for the full-population estimand; the per-cell replica resolution bound is attached, a minimum of 30 DECIDED turns per reported cell is enforced, and bracket width is plotted against the per-turn inference budget rather than quoted at one operating point. A pre-registered feasibility gate runs FIRST on at most 40 tau-bench turns carved out of the S4 draws: if the achieved uninformative share reaches 0.5 in a cell, that cell is declared UNABLE TO DECIDE and reported as such, never as a null result and never as evidence the demand rate is low.",
+        "why_this_step": "The naive version of this measurement silently assumes the replayed turns are a representative sample, which is false in both directions at once - the instrument deletes exactly the turns where the policy is most committed, and its exclusions concentrate on the failed trajectories the motivating example is about. The gate is a genuine pre-registered risk, not a formality: the graded-scale uninformative share is UNMEASURED in the corpus, and the instrument's own censoring share of 0.1308 is an irreducible floor on it that no change of outcome scale removes.",
+        "linked_component": "theory",
+        "linked_falsification": "metric_specification",
+        "input": "The signed replay table from S5.",
+        "output": "The budget-indexed bracket frontier for `delta`, delivered as a one-sided lower bound `delta >= delta_lo` with the unreachable null branch stated wherever it is reported."
+      },
+      {
+        "step_id": "S7",
+        "title": "Test against a between-trajectory stratified null",
+        "what_changes": "The counter-verdict rate is recomputed under a `k_x`-STRATIFIED BETWEEN-TRAJECTORY RE-PAIRING of the same replay table: within strata of the group success count, whole replay columns are re-paired with verdicts drawn from the corpus's verdict marginal. The comparison reported is `delta_lo` against that null's upper bound under Holm correction.",
+        "why_this_step": "A within-trajectory marginal-preserving shuffle - the control the source instrument published - is a permutation invariant of the very statistic it would test here, because the comparison target `v_i` is trajectory-constant, so no within-trajectory operation can destroy an association to it. Stratifying on the success count keeps the null from being confounded with per-trajectory difficulty, and the whole thing runs on already-stored outcomes at zero additional GPU cost.",
+        "linked_component": "theory",
+        "linked_falsification": "metric_specification",
+        "input": "The signed replay table from S5 and the bracket from S6.",
+        "output": "The stratified null's upper bound and the Holm-corrected comparison that the falsification prediction turns on."
+      },
+      {
+        "step_id": "S8",
+        "title": "Join certificate to replay table and read off the price",
+        "what_changes": "The signed replay table is joined to the certificate on (task, rollout, step), and for every opposing-demand row the question is whether map M at coefficient theta could have emitted that polarity: identically no for every return-monotone map, and for VICT by checking proof-edge support, a same-signed non-zero core marginal, and the exact admissibility condition evaluated with lambda and c SEPARATELY rather than through their product. The price is reported as one class-level constant plus the two named exceptions - never as a per-method, per-coefficient number for the locked maps - and as a bracket inherited from S6, since its conditioning event is observable only on decided rows.",
+        "why_this_step": "This is where the two legs multiply and the safeguard is finally quoted in the units of the signal it forgoes. Reporting it as a class constant is a deliberate honesty constraint: the price is 1 for plain GRPO, which redistributes nothing at all, and trivially 1 on every outcome-homogeneous group, so it does not discriminate WITHIN the class and must not be dressed up as though it does.",
+        "linked_component": "theory",
+        "linked_falsification": "metric_specification",
+        "input": "The certificate from S2 and the bracketed signed table from S6.",
+        "output": "`Price(M,theta)` per map over the published coefficient grid plus the corpus's realized threshold distribution, all computed on CPU from already-logged artifacts."
+      },
+      {
+        "step_id": "S9",
+        "title": "Cash the identity as a coefficient-selection rule",
+        "what_changes": "The pair (lambda, c) is set so that the saturated-row bound sits at a multiple kappa of the threshold evaluated at the median success count over mixed groups, with kappa swept jointly against c. This changes only the scalar multiplying VICT's already-computed correction; it adds no module and no new signal.",
+        "why_this_step": "This is what makes the identity cashed rather than relabelled - the pattern's success condition is that a proved equivalence must yield concrete leverage, and here the leverage is that the coefficient rule changes which (success-count, verdict) cells the map can serve, making the family's motivating example representable at all.",
+        "linked_component": "theory",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "The threshold distribution from S8.",
+        "output": "The calibrated coefficient pair consumed by the training arm in S10."
+      },
+      {
+        "step_id": "S10",
+        "title": "Train three dose-matched arms with a permutation control",
+        "what_changes": "Three LoRA arms on tau-bench retail with identical batch composition, identical rollout budget, identical optimizer dose and identical correction sparsity: A1 outcome-only GRPO; A2 the verifier-atom correction at the S9 calibration, computed from the TRUE logged atom vectors; A3 the negative control, the identical pipeline with each rollout's atom vector permuted among rollouts in the same task group that SHARE its verdict.",
+        "why_this_step": "A3 preserves the terminal verdict, the group anchor, the number of non-zero corrections and their magnitude distribution exactly, and destroys ONLY the action-to-atom refinement, which isolates the single load-bearing variable: that leaving the return-monotone class requires a signal strictly refining the terminal return and that the verifier's own atom vector is such a signal at zero collection cost. The intervention reaches the task output because permuted atoms change which actions receive a non-zero correction, hence which tokens are re-weighted, hence the policy being evaluated.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "The corpus from S3 and the calibration from S9.",
+        "output": "Three trained policies differing only in the refinement content of the correction signal."
+      },
+      {
+        "step_id": "S11",
+        "title": "Evaluate the arms under one fixed harness",
+        "what_changes": "All arms are evaluated on held-out tau-bench retail pass-at-1 and SWE-bench Verified resolve rate under identical harness and decoding settings, with the user simulator held fixed across arms, and per-arm intervals reported over seeds.",
+        "why_this_step": "The predicted pattern is directional and specific: A2 above A1, and A3 falling back to A1 with overlapping intervals. Holding the simulator fixed is what keeps the declared deviation from a proprietary simulator from becoming a between-arm confound.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "The three policies from S10.",
+        "output": "Per-arm task metrics with seed intervals - the third named direction in the falsification prediction."
+      },
+      {
+        "step_id": "S12",
+        "title": "Run the oracle ceiling only if budget remains",
+        "what_changes": "An optional arm whose correction signs are set directly from measured `A_replay` on the replay-covered subset, reported explicitly as a full-observation oracle ceiling and NOT as a proposed credit operator.",
+        "why_this_step": "Executed replay is a counterfactual-rollout construction and therefore adjacent to lineage nodes the design deliberately avoids; keeping it a measurement instrument throughout is what stops the contribution from regressing onto the difference-reward and counterfactual-rollout family the audit flagged. It is also the first item scoped out under the hard budget cap.",
+        "linked_component": "engineering",
+        "linked_falsification": "mechanism_distinguisher",
+        "input": "The signed replay table from S5 and the corpus from S3.",
+        "output": "An upper-bound reference number for how much of the gap a full-observation signal could close."
+      }
+    ],
+    "design_reasoning_echo": "The design's governing observation is that the two gaps share a corpus and a verdict column but not their machinery, and the evidence for the split is that one of them costs nothing: the expressive-class question is settled by substituting a binary reward into published formulas, exactly and for all coefficients, so building a measurement instrument for it would spend GPU-hours rediscovering algebra, while the demand rate cannot be reached by any amount of formula reading and needs the replay instrument, the censoring bracket and the grid. That asymmetry is why leg A is CPU-only and leg B carries the entire GPU line. The naive runnable version of leg B - a few hundred replayed turns and a point rate of sign disagreement - was audited and rejected because it silently assumes the replayed turns represent the decision points a credit map acts on, and that assumption is false in both directions at once: the instrument deletes exactly the turns where the policy is most committed, and roughly seven in ten surviving turns on the binary scale return a zero meaning 'indistinguishable at the achieved resolution', with both deletions concentrated on the failed trajectories the motivating example is about. Worst-case partial identification under non-random missingness is itself a textbook tool, so the contribution cannot be the bound; what makes this instance non-generic is that the missingness mechanism and the estimand share a parameter (the censoring indicator is a deterministic functional of the same policy whose credit is priced), that the bracket width is purchasable under a fixed per-turn inference budget and so is delivered as a frontier, and that the bound only becomes informative once intersected with the certificate - that coupling of a partial-identification bound to an exact representability predicate is what turns a rate into a price. Alternatives were rejected on budget and on lineage: constructing a new polarity-free credit operator and comparing it in a multi-arm GRPO campaign is over the hard cap and lands directly on flagged lineage nodes; measuring each map's realized counter-verdict emission rate as the headline is worthless as a measurement precisely because leg A proves it is an algebraic constant for four of six maps; and promoting the graded outcome scale for LEG A was rejected because it would change the object under audit, since the published methods train on the binary verdict - a ground that governs what leg A audits and not what leg B measures, which is why the same scale is promoted to primary on leg B. Two positioning constraints are honoured rather than argued: that efficiency does not imply sign preservation is classical background and never presented as a discovery, IAPO's Proposition 3 being a one-line consequence of its multiplicative-positive form; and the prior act of deriving a structural limit from an advantage-side constraint belongs to the token-level rank-collapse result, which this work extends to the step level over operators that do redistribute rather than claiming first."
+  },
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Rewrite each of the six published credit-assignment rules (GRPO, IAPO, GiGPO, SPA-RL's attribution layer, VICT, CVT-RL) as a plain function taking the same four inputs — the group's pass/fail verdicts, the benchmark's own per-check outcome vector, per-step metadata, and the method's tunable coefficients — and returning a step-level credit value. Attach a unit test to each function that reproduces the worked example from its original paper.",
+      "why_this_makes_sense": "Putting every method behind one common interface makes them comparable as mathematical objects instead of separate benchmark numbers, and the reproduction tests guarantee that the certificate built in the next step is about the real published formula, not a paraphrase of it."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "For each of the six credit functions, algebraically substitute a binary pass/fail outcome and check with a computer algebra system whether the function is 'zero-sum' (its step credits always add to zero within a group) and 'nondecreasing' in the verdict (never gives less credit to a success than to a failure). Then exhaustively enumerate every possible group outcome pattern, discount setting, and coefficient value on a grid, and count how often each rule could ever assign credit that opposes the group's verdict.",
+      "why_this_makes_sense": "This settles, at zero GPU cost, the central question no benchmark run can answer: which sign patterns a rule's algebra can produce at all. Running the check exhaustively — including a lower-discount setting that does show some sign-flips — proves this is a checked property, not an assumption that happens to always come out zero."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "Collect a corpus of rollouts on two benchmarks (120 retail-agent task instances and 30 coding-agent task instances), sampling 8 independent attempts per task with an open-weight model. For each attempt, log the full step-by-step transcript, the final pass/fail verdict, the benchmark's own detailed per-check outcome vector, which steps affected which checks, and a saved snapshot of the environment state at every decision point.",
+      "why_this_makes_sense": "The per-check outcome vector is the one extra signal, already produced for free by both benchmarks, that could let a credit rule legitimately escape the sign-locked class; the environment snapshots are what make it possible to later replay a decision point exactly as it happened."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "At each sampled decision point, restore the exact saved environment state, re-run the action the model actually took several times, and also sample several different alternative actions from the same (frozen) model and roll each one forward to the end of the task, all scored by the benchmark's own grader. Do this once at the largest planned sample size per benchmark, then get every smaller setting for free by taking subsets of the same draws. Verify the restored state is byte-identical before trusting any result.",
+      "why_this_makes_sense": "Re-running from an identical starting point while changing only the one step isolates that step's real causal contribution from the difficulty of its situation, using the benchmark's own grader as an independent judge; collecting once at the largest scale avoids paying for the same data twice."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Compute, for each replayed decision point, the difference between the score of the actual action and the average score of the alternative actions — using the fine-grained, per-check outcome scale as the main number, and the plain pass/fail verdict only as a side label that is never rescaled. Record why any point could not be scored (too few valid alternatives, a genuine tie, or a usable result).",
+      "why_this_makes_sense": "On the plain pass/fail scale, the very steps this work cares about — a good step in a failing episode — often score as an exact zero and become indistinguishable from truly uninformative steps, so the fine-grained scale is the only one where the event of interest can be seen at all."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "Turn the raw sign-comparison counts into a range rather than a single number: one estimate assumes every unclear or unscored point does NOT show a sign conflict (a floor), and another assumes every unclear point DOES show one (a ceiling), with the floor as the number actually claimed. Before spending the full budget, run a small pilot check first: if too large a share of points come back unscored in a test batch, declare that setting 'unable to decide' instead of reporting a low number as if it meant the disagreement is rare.",
+      "why_this_makes_sense": "Assuming the replayed points are a fair, representative sample would be wrong in a predictable direction, because the replay procedure itself tends to fail exactly on the cases the model is most confident about; reporting a floor-to-ceiling range, and refusing to conclude past what the pilot supports, keeps the measurement honest instead of accidentally precise."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "Re-test the measured sign-disagreement rate against a randomized control: keep each decision point's replay results attached to its original situation, but reassign which trajectory's overall verdict it is compared against, drawing new verdicts at random from trajectories with the same group success count. Compare the real floor estimate to the upper end of this randomized control, adjusting for running multiple such tests (Holm correction).",
+      "why_this_makes_sense": "A control that only shuffles data within the same trajectory can never break the comparison being tested here, because the thing compared against — the trajectory's own verdict — doesn't change no matter how you shuffle inside that trajectory; reassigning it to a different, matched trajectory is the only version of the control that is a real test, and it costs nothing extra since it reuses already-collected data."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "Match the measured, sign-labeled replay results with the theoretical certificate from step 2, decision point by decision point. For every case where the replay shows the real world actually demanded a credit that opposes the verdict, ask whether the given credit rule, at its actual coefficient setting, could ever have produced that: the answer is a flat 'no' for every sign-locked rule, and a specific check (a proof-tracing condition plus an exact numeric threshold) for the one rule that can sometimes escape. Report the resulting 'price' — the fraction of such cases a rule provably cannot serve — as one number for the whole locked class plus its two named exceptions, never broken out per method, and always as a range rather than a single point.",
+      "why_this_makes_sense": "This is where the two halves of the work combine: the theoretical certificate and the measured demand rate together produce a number stated in the actual currency of what is being given up. Reporting one class-level number rather than per-method is a deliberate honesty choice, since the number is mathematically forced to its maximum for any rule that redistributes nothing, so treating it as if it distinguished between methods within the locked class would be misleading."
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "For the one rule that can escape the locked class, set its two correction-strength settings so that its maximum possible correction sits at a fixed multiple of the exact threshold computed at the typical group composition, sweeping that multiple jointly with one of the two settings. This changes only a number already used by the rule — no new mechanism is added.",
+      "why_this_makes_sense": "Turning the exact threshold from step 2 into an actual coefficient-setting rule makes the theoretical result usable in practice rather than only descriptive: the new setting changes which specific situations the rule is actually able to serve, including the motivating example this line of work keeps citing."
+    },
+    {
+      "step_id": "S10",
+      "what_to_do": "Train three versions of the same model with identical data, identical rollout budget, and identical training settings, differing only in one thing: version 1 uses the plain outcome-only credit rule; version 2 adds the calibrated correction from step 9, computed from the real logged per-check outcome vectors; version 3 is a control that runs the identical pipeline as version 2 but scrambles which outcome vector goes with which rollout, only among rollouts that already share the same verdict.",
+      "why_this_makes_sense": "Version 3 is built to keep everything else about the setup identical to version 2 — the verdict, the group baseline, how many corrections are applied and how large they are — while destroying only the one link (which action produced which specific outcome vector) that the whole mechanism depends on, isolating whether that specific link, and not just having more numbers, is what matters."
+    },
+    {
+      "step_id": "S11",
+      "what_to_do": "Evaluate all three trained versions on held-out tasks from both benchmarks under identical settings, keeping the simulated user (used for one of the benchmarks) fixed across all three versions, and report results with uncertainty ranges over multiple random seeds.",
+      "why_this_makes_sense": "The prediction being tested is specific and directional: version 2 should beat version 1, while version 3 should fall back toward version 1's performance; keeping every other setting, including the simulated user, identical prevents an unrelated difference from being mistaken for the effect of interest."
+    },
+    {
+      "step_id": "S12",
+      "what_to_do": "If time and budget remain, run one more, optional version of the model where the correction signs are taken directly from the measured replay results (rather than the calibrated rule), only on the subset of data where replay was actually run, and report this only as a best-case reference ceiling, not as a proposed training method.",
+      "why_this_makes_sense": "This step is deliberately kept as a measurement reference, not a new method, because building an actual training rule out of counterfactual replay would edge into a different family of methods this work is deliberately avoiding; it is also the first item dropped if the compute budget runs tight."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "把六种已发表的信用分配规则（GRPO、IAPO、GiGPO、SPA-RL 的信用分配层、VICT、CVT-RL）统一改写成同一种函数形式：输入都是同一组内所有轨迹的通过/失败判决、评测环境自带的逐项检查结果向量、每一步的元信息，以及该方法自己的可调系数，输出都是该步的信用值。给每个函数都配一个单元测试，验证它能复现原论文里给出的算例。",
+      "why_this_makes_sense": "把六种方法统一放到同一个接口下，才能把它们当作可以互相比较的数学对象，而不是各自独立的评测数字；复现算例的测试保证下一步做出的证书，针对的是真实发表的公式，而不是一个转述版本。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "对每一种信用函数，代数上代入一个二值（通过/失败）结果，用计算机代数系统检验它是否满足'零和'（同一组内所有步骤的信用加起来为零）并且对判决结果'单调不减'（成功情形得到的信用永远不低于失败情形）。然后穷举所有可能的组内结果组合、折扣系数取值和系数网格，统计每种规则在每种情况下有多大机会给出与整体判决相反的信用。",
+      "why_this_makes_sense": "这一步用零 GPU 成本回答了任何评测跑分都回答不了的核心数学问题：一条规则的代数形式到底能不能产生某种正负号模式。用穷举而不是抽样去检验（其中包括一个较低折扣系数下确实出现符号翻转的设置），证明这个结论是被真正检验过的性质，而不是碰巧一直算出零的巧合。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "收集一批 rollout 语料：在两个评测环境（120 个零售场景的智能体任务，以及 30 个代码智能体任务）上，用一个开源权重模型对每个任务独立采样 8 次尝试。对每次尝试都记录完整的逐步操作记录、最终的通过/失败判决、评测环境自带的详细逐项检查结果向量、哪一步影响了哪些检查项，以及每个决策点上环境状态的快照。",
+      "why_this_makes_sense": "逐项检查结果向量是两个评测环境本来就免费产出的额外信号，正是它有可能让某个信用规则合法地跳出'符号被锁死'的这一类；环境快照则是后面能够把某个决策点原样重放出来的前提条件。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "在每个被抽到的决策点上，把环境状态精确还原回原样，把模型当时实际执行的动作重新跑几次，同时从同一个（冻结不变的）模型里再采样几个不同的备选动作，各自推演到任务结束，全部用评测环境自带的打分器打分。这个过程只在每个评测集里按最大规模跑一次，更小规模的设置直接从这批已采集的数据里取子集即可。在采信任何结果之前，先核实还原出来的状态和原始记录逐字节一致。",
+      "why_this_makes_sense": "从完全相同的起点出发、只改变这一步动作，才能把这一步本身的真实因果贡献和它所处情境的难度剥离开，并且用评测环境自己的打分器作为一个独立于所有被审计规则的裁判；只在最大规模上采集一次数据，也避免了为同一批数据重复付出算力。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "对每个被重放的决策点，计算实际动作得分与各备选动作平均得分之间的差值——主要用更精细的逐项检查通过比例这个尺度来算，而普通的通过/失败判决只作为一个不参与缩放的辅助标签保留下来。同时记录每个点没能打出分数的原因（备选动作数量不够、结果本身就打平，还是确实得到了可用的结果）。",
+      "why_this_makes_sense": "如果只用通过/失败这种粗尺度，这项工作真正关心的那类情况——失败任务里其实有一步做得不错——往往会被打成刚好为零，跟真正没有信息量的点混在一起分不出来；只有用更精细的尺度，才有可能真正看见这个现象。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "把原始的符号对比结果转换成一个区间而不是一个单一数字：一个估计假设所有没打出分数或结果不明确的点都'没有'出现符号冲突（下界），另一个假设它们全都'出现了'符号冲突（上界），论文实际使用并声称成立的结论以下界为准。在真正投入完整预算之前，先做一次小规模试点：如果试点批次里打不出分数的比例已经太高，就把这个设置直接标记为'无法判断'，而不是把一个偏低的数字当作'冲突很少见'来报告。",
+      "why_this_makes_sense": "如果假设被重放到的这些点是有代表性的样本，会朝一个可预见的方向出错，因为重放这个测量手段本身，恰好更容易在模型最有把握的那些情况下测不出结果；报告一个上下界区间，并且在试点数据支持不了的地方主动拒绝下结论，这才是让这个测量保持诚实、而不是意外显得很精确的做法。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "用一个随机化对照重新检验测得的符号冲突比例：保留每个决策点自己的重放结果不变，但把它对照的'整体判决'换成从相同组内成功数的其他轨迹里随机抽来的判决。把真实的下界估计和这个随机对照的上界做比较，并对多重比较做校正（Holm 校正）。",
+      "why_this_makes_sense": "如果只在同一条轨迹内部打乱数据，永远不可能破坏这里要检验的这种关联，因为被比较的对象——这条轨迹自己的判决——不管怎么在轨迹内部打乱都不会变；只有把它换成另一条（成功数匹配的）轨迹的判决，才是一个真正有效的对照，而且这个对照完全复用已经采集好的数据，不需要额外算力。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "把带符号标签的重放结果，和第 2 步得到的证书按（任务、轨迹、步骤）一一对应起来。对每一个重放结果显示现实中确实需要相反符号信用的决策点，检查对应的信用规则在它实际的系数设置下，是否有可能给出这个符号：对所有'符号被锁死'的规则，答案永远是'不可能'；对唯一能逃逸的 VICT，则要具体检查一个证明路径条件、一个同号非零的核心边际值，以及一个精确的数值门槛。最终把这个'代价'报告成一个针对整个锁死类别的统一数字，外加两个具名例外，绝不按方法逐一拆分，并且始终以区间而不是单点数字给出。",
+      "why_this_makes_sense": "这一步是理论证书和实测需求率真正结合的地方，把整条方法论最终要付出的代价，用它本来的单位表达出来。之所以坚持只报告一个类别级别的统一数字，是因为对任何完全不做重新分配的规则来说，这个代价在数学上必然等于最大值，如果把它包装成好像能区分同一类别内部不同方法的样子，就会造成误导。"
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "对唯一能逃出锁死类别的 VICT，重新设定它两个纠正强度参数，使得它能达到的最大纠正幅度，等于在典型组内成功数下算出的那个精确门槛的某个固定倍数，并让这个倍数和其中一个参数联合扫描确定。这只是改变了该规则本来就在用的一个数值，没有加入任何新的机制。",
+      "why_this_makes_sense": "把第 2 步算出的精确门槛，变成一条真正可以拿来设定系数的规则，这才是把理论结果'兑现'成实际可用的东西，而不只是停留在描述层面——新的设定方式，直接改变了这条规则实际能够服务哪些具体情况，包括这条研究线一直挂在嘴边的那个典型例子。"
+    },
+    {
+      "step_id": "S10",
+      "what_to_do": "用完全相同的数据、相同的 rollout 预算、相同的训练设置，训练三个版本的模型，唯一的差别是：版本一只用普通的、只看最终结果的信用规则；版本二在此基础上加上第 9 步校准好的纠正项，用的是真实记录下来的逐项检查结果向量；版本三是一个对照组，用和版本二完全一样的流程，但把每条 rollout 的检查结果向量，仅在判决结果相同的 rollout 之间随机打乱重新分配。",
+      "why_this_makes_sense": "版本三被设计成和版本二在判决结果、组内基线、纠正项出现的次数和大小上都完全保持一致，唯一被破坏的是'哪个动作对应哪个具体检查结果向量'这一条关联；这样才能单独验证，真正起作用的是不是这条具体的对应关系本身，而不是单纯多了一些数字。"
+    },
+    {
+      "step_id": "S11",
+      "what_to_do": "在两个评测环境的留出任务上，用完全相同的设置评测这三个训练出来的版本，其中一个环境用到的模拟用户在三个版本之间保持完全固定，并且用多个随机种子给出带不确定性区间的结果。",
+      "why_this_makes_sense": "这里要检验的预测是具体且有方向性的：版本二应该优于版本一，而版本三应该回落到接近版本一的水平；把包括模拟用户在内的其他一切都保持一致，才能避免把某个无关的差异，误认为是这里真正关心的效应。"
+    },
+    {
+      "step_id": "S12",
+      "what_to_do": "如果时间和预算允许，再额外训练一个可选版本，它的纠正项符号直接取自第 5 步实测得到的重放结果（而不是第 9 步校准出的规则），只在真正做过重放的那部分数据上进行，并且明确把这个版本报告为一个'理想上限参考'，而不是一种建议使用的训练方法。",
+      "why_this_makes_sense": "这一步被有意保留为一个测量参考，而不是一种新方法，因为如果真的用反事实重放结果去构造一条训练规则，就会滑向这项工作特意要避开的另一类方法；它也是预算紧张时第一个被砍掉的部分。"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "selected_gaps": [
+    {
+      "gap": "No retrieved leaf reports, for the advantage tensor it actually trains on, how the credit it assigns to a step composes in sign with that trajectory's terminal verdict — so the corpus cannot distinguish a method whose algebra makes an opposing-sign step unrepresentable (IAPO's positive cone) from one whose algebra permits it but whose published coefficients never realize it (GiGPO's omega, VICT's lambda and c), and 'we redistribute credit more finely' is a claim about weighting and expressive class at once, with no quantity in the record separating the two. — stakes: a practitioner with a 200 GPU-hour budget picking one credit rule over another is choosing between algorithms whose difference in reachable behaviour is unknown, so the ablation they run cannot attribute a gain to the mechanism the paper credits it to; intellectually, IAPO's sign-preservation safeguard is being cited as a justification the redistribution family shares while half the family (GiGPO, VICT, CVT-RL, SPA-RL) does not have it, which means published comparisons within 'the family' are comparing objects from two different expressive classes without saying so, and any conclusion of the form 'finer credit helps' inherits that confound.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": ["assumption_audit_and_pivot"],
+      "companion_pattern": "heterogeneous_decomposition",
+      "companion_rationale": "Step 2a CHAIN. A = controlled_diagnostic_design: hold the rollout corpus, policy snapshot, group size and terminal verifier fixed and vary ONLY the advantage map, which yields O = the POLARITY TABLE — one row per decision point carrying the terminal verdict sign v, the episode-relative scalar, and the signed per-step advantage each published method's map assigns at each point of its own coefficient grid, over one common group-structured corpus. B = heterogeneous_decomposition operating on O: partition the rows by the discriminating algebraic property (multiplicative-positive gate vs additive offset), derive the per-form polarity-margin predicate that decides inversion (analytically identically false for the multiplicative form; a computable margin |offset| - |anchor| for the additive form), and give each partition its own tailored read — a structural zero for one class, a threshold-crossing curve for the other. The demanded deliverable, an empirical reveal about where each PUBLISHED configuration actually sits, is produced by B's differentiated partition of A's table, not by either move alone.",
+      "selection_rationale": "This gap is the load-bearing one for the bottleneck because the bottleneck is precisely that no quantity in the record separates expressive class from weighting granularity, and every downstream comparison inside 'the redistribution family' inherits that confound; closing it is also what makes the other two gaps interpretable rather than free-floating. controlled_diagnostic_design's move closes it by naming that exact confound (benchmark score conflates the two axes) and constructing the controlled instance set that blocks it — one fixed corpus, one fixed verdict oracle, only the advantage map varying — so the measured divergence between apparent class (algebraic form) and realized class (emitted polarity) IS the headline. OCCUPIED-SOURCE CONSTRAINT inherited to Phase 2.2: the mechanism may add no learned value baseline (n1/n3), no potential/telescoping shaping term (n2), no trained contribution regressor (n4/L6), no hindsight or outcome-conditioned likelihood scorer (c3, already falsified by L7), no likelihood-ratio reweighting (c4, sign-locked by construction), and no default-action counterfactual credit rule (c2/L5); the instrument must be built from the published maps themselves plus L7's existing replay reference, and it must NOT claim to be the first structural limit result in this area (dblp:journals/corr/abs-2606-29238 owns that act) nor re-derive IAPO Proposition 3 as a finding."
+    },
+    {
+      "gap": "No retrieved leaf establishes whether steps whose causal contribution to the terminal verdict runs opposite to that verdict exist at a non-negligible rate in real long-horizon tool trajectories — the motivating example the whole family invokes (a correct prefix step inside a failed trajectory, a harmful step inside a successful one) is asserted in intros and never counted. The corpus's one per-step causal instrument (arxiv:2608.19760) computes A_replay(t) but reports only rank fidelity and a zero/non-zero pivotality split, and excludes anchor-state return-based estimators from its audited set. — stakes: if the rate is near zero at achievable measurement resolution, the entire redistribution family is optimizing an expressive capacity that real trajectories never demand, and the field's investment in step-level credit rests on a phenomenon nobody has shown occurs — a foundational cost, since every paper in this line motivates itself on that example; if the rate is substantial, then the sign-locked sub-family is provably leaving that fraction of the available signal on the table, which is a concrete per-method loss a practitioner can trade against the compute a sign-free alternative costs.",
+      "chosen_pattern_id": "controlled_diagnostic_design",
+      "anchor_alternates": [],
+      "companion_pattern": null,
+      "companion_rationale": "",
+      "selection_rationale": "Under coherence_thread_type shared_object, this sibling writes the second signed column into the SAME polarity table the anchor builds: the anchor supplies sign(A_M(t)) per method and coefficient, this leg supplies sign(A_replay(t)) relative to the same terminal verdict on the same decision points, and the two columns are only comparable because they index one corpus. It is ADMITTED on the removal test under criteria (ii) and (iii): without it the anchor reports that every published configuration occupies one polarity class and immediately meets the obvious reviewer objection 'so what — perhaps real trajectories never demand the opposing sign', which no other quantity in the anchor can answer, and the anchor's cost claim (what the class forgoes) loses verifiability entirely. controlled_diagnostic_design's move closes it because the confound here is that a step's apparent quality is entangled with its prefix and with episode difficulty: re-executing at a fixed decision point holds the prefix constant and varies only the step, and the terminal verifier that scores the continuations is independent of every method under test, so the measured opposing-demand rate is a de-confounded quantity rather than a scoring artifact."
+    }
+  ],
+
+  "coherence_thread_type": "shared_object",
+
+  "deliverable_coverage": "empirical_reveal — anchor gap: the load-bearing measured artifact (the realized opposing-polarity emission rate of each published configuration, and the divergence between algebraic class and realized class) is delivered by the anchor's chosen_pattern_id controlled_diagnostic_design, which builds the fixed-corpus polarity table; the Step 2a chain companion heterogeneous_decomposition converts that table into the class partition and the per-form inversion-threshold curve that makes the reveal a statement about the family rather than about one method.",
+
+  "user_direction_disposition": {
+    "verdict": "adopted",
+    "user_wanted": "因此本工作的形状必须是**给这条约束定价**，而不是证明它存在。三个真正的贡献点：(a) **族的范围**——正性约束在这一族里是否普遍且承重，还是 IAPO 一家的实现选择；(b) **反号步骤真实存在且不罕见**；(c) **代价的量化**——这条约束让该族放弃了多少可获得的信用信号。",
+    "chosen": "All three axes are retained, with the scope repair Phase 1 forced. (a) is answered not as 'universal vs IAPO-only' but as a form-level partition with a sharp dividing line — multiplicative-positive gates are sign-locked by construction, additive offsets are not — carried by the anchor's chain companion. (b) is the admitted sibling gap and remains the falsifiable core, measured as the opposing-demand rate on executed-replay decision points with the censoring and resolution bounds carried explicitly. (c) becomes a cost measured against a REALIZED-polarity baseline rather than a hypothetical one: the attainable sign-agreement ceiling of a positive-cone map is analytically one minus the opposing-demand rate, so the price is stated in the units of the corpus's own audit instrument.",
+    "why_departed": ""
+  },
+
+  "composition_note": "",
+
+  "pattern_saturation": {
+    "controlled_diagnostic_design": {
+      "share": 0.23,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    },
+    "heterogeneous_decomposition": {
+      "share": 0.20,
+      "saturation_band": "mid_frequency",
+      "selection_note": ""
+    }
+  },
+
+  "deferred_gaps": [
+    {
+      "gap": "No retrieved paper tests whether the trajectory-level terminal verdict must be the anchor that each step's credit is expressed relative to at all — every frontier leaf, sign-locked or not, descends from the group-relative/output-only ancestor and takes the rollout-level scalar (Â_tau, A^E, A_base, or a critic's estimate of it) as the given quantity that its per-step machinery multiplies, offsets, or clips, so the question of whether per-step credit could be constituted without that scalar as its origin is never posed. — stakes: this is the assumption that makes both the sign question and the mass-conservation 'safeguard' meaningful in the first place, so if it is not necessary, every conservation and sign-preservation proposition in the family (IAPO Prop. 1 and Prop. 3; the Shapley-style efficiency axiom in arxiv:2607.16999v2) is a theorem about a design choice rather than about credit assignment, and the field's shared standard for 'not breaking the original objective' would be resting on an unexamined premise; practically, it is also the assumption that forces every method into the same failure mode on the exact trajectories (mixed-quality long rollouts) that agentic RLVR is deployed on.",
+      "reason": "fails removal test — anchor stands without it; its honest closure demands a NEW credit operator constituted without the rollout scalar (its own machinery, a full multi-arm training comparison, and a direct collision with the n1/n2/n4 regression flags), which is a second paper and out of the 200 GPU-hour envelope"
+    }
+  ]
+}

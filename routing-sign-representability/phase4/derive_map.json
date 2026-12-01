@@ -1,0 +1,193 @@
+{
+  "title_zh": "逆判决信用：哪些步骤信用分配方法能够给出与判决相反的信号，及需要付出的代价",
+  "plain_motivation_en": "Modern methods that train language-model agents with reinforcement learning often get only one signal per multi-step task: whether the whole episode succeeded or failed (a single terminal \"verdict\"). To train on individual steps, these methods use a \"credit assignment\" rule that converts that one verdict into a separate credit value for every step. The starting point here is that before any tuning of a rule's numeric settings, the rule's algebra alone already decides which patterns of step-level credit sign it can ever produce. Some rules, like IAPO (which routes credit multiplicatively with strictly positive weights), can mathematically never assign a step credit that points opposite to the episode's overall verdict — for example, rewarding a genuinely good step that happened to occur inside an overall failed episode. Other rules, like GiGPO (GRPO, Group Relative Policy Optimization, with an added step-level term) and VICT, are presented as free to flip that sign, but nobody has checked whether that freedom is ever exercised in practice: every one of these methods is validated only by whether it improves the final benchmark score, and none reports the actual plus/minus pattern in the very credit tensor it optimizes. This matters most in long, multi-step agent tasks (for instance, tasks solved through several rounds of external tool use), because the \"motivating example\" repeatedly cited in this line of work — a good step buried inside a failing trajectory, or a bad step buried inside a successful one — is the whole point, not a decoration. The nearest existing attempt to measure this directly uses \"executed replay\" (re-running a different action from an identical situation and comparing outcomes with the benchmark's own grader). It builds a genuine per-step causal signal, but reduces it to a within-trajectory rank correlation and a zero/non-zero split, both blind to sign, and it explicitly places return-based, group-relative rules like GiGPO outside what it audits. The result is a real confound: neither a practitioner nor a reviewer can tell whether one credit rule beats another because it can express something the other structurally cannot, or merely because it weights the same expressible signal differently.\n\nThree recent developments make this gap solvable without spending extra training compute. First, executed replay was recently published as a working causal measurement tool for language-model agents, together with real numbers on how often it fails to produce a usable reading (censoring) — which is what makes an honest, bounded estimate possible instead of an assumed one. Two independent works confirm the same replay technique in a related coding-agent setting. Second, enough of this line's credit-assignment methods (GRPO, IAPO, GiGPO, VICT, and a counterfactual method called CVT-RL) are now published with explicit, swept coefficient grids that a single class-wide statement is finally possible, rather than only a one-off analysis of a single method. Third, the two benchmark harnesses used here already record, for free, a detailed per-check outcome vector alongside the single pass/fail verdict — exactly the extra information a credit rule needs to legitimately escape the sign-locked class. A recent related result already proved a structural limit on token-level credit ranking in a setting with no step-level redistribution; this work extends that style of argument to the step level, for methods that actually redistribute credit across steps.\n\nSeveral existing works come close to this question but each stops for an identifiable reason. The executed-replay paper never compares its causal signal's sign to the episode verdict's sign, so its results cannot be intersected with any credit rule's set of reachable sign patterns, and it explicitly puts return-based rules like GiGPO outside what it measures. IAPO proves that its own multiplicative form structurally cannot flip the sign, but never asks what that guarantee is worth, nor whether other additive rules share the limitation. GiGPO sweeps its balancing coefficient only against final task score, a protocol that by construction cannot say anything about which sign patterns the estimator can reach. VICT sets its two correction-strength parameters purely to fix numeric scale, leaving unmeasured the one quantity that decides whether it can ever exceed the group baseline's magnitude and thus flip the sign. A theoretical precedent proves a structural limit for token-level ranking in the no-redistribution, single-turn case, but explicitly does not address what redistribution methods do to expressible sign patterns at the multi-step level. Finally, CVT-RL adds a counterfactual term capable of flipping the sign but never measures how often it actually does, so the extra expressive power it buys — at the cost of a value critic and extra rollouts — goes unaccounted for.\n\nOnce this gap is closed, the credit-assignment family's central safety property — \"this rule cannot ever reward a step that goes against the overall verdict\" — stops being a scattered, per-paper footnote and becomes one class-wide statement, holding for GRPO, IAPO, GiGPO (at every tested coefficient setting) and SPA-RL's attribution layer, with exactly two named exceptions: VICT above a precise numeric threshold, and CVT-RL, whose escape is real but comes at a real training cost. This also repairs published side-by-side comparisons between these methods, because a reader can finally tell whether two compared methods sit in the same expressive class before crediting a performance gap to either one. And the executed-replay tool gains a sign-aware column it does not currently have, letting its existing finding — that certain scoring signals are no better than random — extend from rank fidelity into causal territory.",
+  "plain_motivation_zh": "现在很多用强化学习训练\"智能体\"（agent，比如会自主调用工具完成任务的大模型）的方法，每完成一整个任务序列（trajectory）往往只能拿到一个信号：这个任务整体是成功还是失败，也就是\"终局判决\"（verdict）。为了把这一个信号用到每一步的训练上，这些方法都要用某种\"信用分配\"（credit assignment）规则，把这一个判决拆分成每一步各自的信用值。这项工作的出发点是：在任何系数被调好之前，每条信用分配规则的代数形式本身，就已经决定了它能产生哪些\"正负号模式\"的逐步信用，这与后续调参无关。比如 IAPO 这种用乘法路由信用、且乘数严格为正的规则，在数学上就永远不可能给某一步分配一个与整体判决方向相反的信用（比如：整体任务失败了，但其中某一步其实做得很好，这类规则永远无法把功劳记在这一步上）。而 GiGPO（在 GRPO，即 Group Relative Policy Optimization 的基础上加了一个逐步项）、VICT 这类方法，理论上被认为可以翻转符号，但没有人真正检验过这种\"自由度\"在实践中是否真的被用到——因为这些方法全都只靠最终评测分数来验证效果，没有一篇论文报告过它实际优化所用的这个信用张量里正负号的真实分布。这个问题在长程、多步的智能体任务（比如需要多轮调用外部工具才能完成的任务）里最为致命，因为这条研究线里反复被提及的\"典型例子\"——失败任务里其实有一步做得很好，或者成功任务里其实混进了一步很糟糕的操作——正是问题的核心，而不是装饰性的例子。目前最接近直接测量这一点的方法用的是\"执行式重放\"（executed replay，即从完全相同的情境重新执行一个不同的动作，再用评测环境自带的打分器比较结果），它构建出了一个逐步的因果信号，但最终只报告了一个组内排序相关性和一个是否非零的二元划分，这两个统计量都对符号不敏感，而且这项工作明确把 GiGPO 这类基于分组回报的信用规则排除在了它审计的范围之外。结果就是记录里存在一个真正的混淆：无论是实践者还是审稿人，都无法判断一种信用规则比另一种表现更好，究竟是因为它能表达对方在结构上根本表达不了的东西，还是仅仅因为它给同样能表达的信号赋予了不同的权重。\n\n最近几个月出现的三件事，让这个问题第一次可以在不增加训练算力的前提下被解决。第一，执行式重放最近被发表为一套针对大模型智能体真正可用的因果测量工具，论文本身还给出了它有多少比例的重放\"测不出结果\"（即删失/censoring）的真实数字——这正是让一个诚实的、有边界的估计成为可能，而不是凭空假设出来的关键。另外两项独立工作也证实同一套重放技术在相近的代码智能体场景下同样成立。第二，这条研究线里足够多的信用分配方法（GRPO、IAPO、GiGPO、VICT，以及一种反事实方法 CVT-RL）现在都已经带着明确的、被扫描过的系数网格发表出来，这使得第一次可以对整个\"这一类方法\"做出一个统一结论，而不只是针对单一方法做一次性分析。第三，这里用到的两个评测环境本身就免费记录了一份比\"通过/失败\"更细的逐项检查结果向量，而这恰恰是让某个信用规则合法地跳出\"符号被锁死\"这个类别所需要的额外信息。此前有一项相关工作已经证明了在没有逐步重新分配信用的场景下，token 级别的信用排序存在结构性上限；这项工作把同样风格的论证方式推广到了会真正做逐步信用再分配的方法上。\n\n好几篇已有工作都非常接近这个问题，但各自都在一个明确的地方停下了。那篇重放测量的论文，从未把它的因果信号的符号和整条轨迹判决的符号放在一起比较，所以它的结果没法和任何一种信用规则\"能表达哪些符号模式\"的结论对上；而且它明确把像 GiGPO 这种基于回报的信用规则排除在自己的测量范围之外。IAPO 证明了自己这种乘法形式在结构上不可能翻转符号，但从未问过这个保证到底值多少，也没有说明其他加法类规则是不是也有同样的限制。GiGPO 只把它的平衡系数拿去和最终任务分数做扫描，而这种做法在结构上根本无法回答\"这个估计量到底能表达哪些符号模式\"这个问题。VICT 把它两个纠正强度参数的取值仅仅设定为固定数值尺度，却从未测量过唯一决定它是否能超过组内基线幅度、从而翻转符号的那个关键量。有一项理论先例证明了在没有逐步再分配、单轮场景下 token 级别排序存在结构性上限，但它明确说明自己没有涉及\"会做逐步再分配的方法到底对可表达的符号模式做了什么\"。最后，CVT-RL 虽然加入了一个理论上能翻转符号的反事实项，却从未测量过它实际翻转符号的频率，所以它为此额外付出的表达能力代价（需要一个价值评论器和额外的执行）到底值不值，一直没有被核算过。\n\n一旦这个空白被填上，整个信用分配\"家族\"共有的核心安全性质——\"这条规则不可能给出与整体判决相反的信用\"——就不再是散落在各篇论文里的一句脚注，而会变成一个对整个类别成立的统一结论：对 GRPO、IAPO、GiGPO（在它测试过的每一组系数下）以及 SPA-RL 的信用分配层都成立，只有两个明确指出的例外——VICT 在超过某个精确数值门槛之后，以及 CVT-RL 这种\"能翻转但要付出训练代价\"的逃逸方式。这也修复了这些方法之间已经发表的横向对比：读者终于可以先判断两种被比较的方法是不是属于同一个\"能表达什么\"的类别，再去把性能差异归因于某一方。同时，那套执行式重放的测量工具也会获得一列它目前没有的、对符号敏感的结果，使它原本\"某些评分信号并不比随机好\"的结论，能够从排序相关性延伸到真正的因果层面。",
+  "plain_method_steps_en": [
+    {
+      "step_id": "S1",
+      "what_to_do": "Rewrite each of the six published credit-assignment rules (GRPO, IAPO, GiGPO, SPA-RL's attribution layer, VICT, CVT-RL) as a plain function taking the same four inputs — the group's pass/fail verdicts, the benchmark's own per-check outcome vector, per-step metadata, and the method's tunable coefficients — and returning a step-level credit value. Attach a unit test to each function that reproduces the worked example from its original paper.",
+      "why_this_makes_sense": "Putting every method behind one common interface makes them comparable as mathematical objects instead of separate benchmark numbers, and the reproduction tests guarantee that the certificate built in the next step is about the real published formula, not a paraphrase of it."
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "For each of the six credit functions, algebraically substitute a binary pass/fail outcome and check with a computer algebra system whether the function is 'zero-sum' (its step credits always add to zero within a group) and 'nondecreasing' in the verdict (never gives less credit to a success than to a failure). Then exhaustively enumerate every possible group outcome pattern, discount setting, and coefficient value on a grid, and count how often each rule could ever assign credit that opposes the group's verdict.",
+      "why_this_makes_sense": "This settles, at zero GPU cost, the central question no benchmark run can answer: which sign patterns a rule's algebra can produce at all. Running the check exhaustively — including a lower-discount setting that does show some sign-flips — proves this is a checked property, not an assumption that happens to always come out zero."
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "Collect a corpus of rollouts on two benchmarks (120 retail-agent task instances and 30 coding-agent task instances), sampling 8 independent attempts per task with an open-weight model. For each attempt, log the full step-by-step transcript, the final pass/fail verdict, the benchmark's own detailed per-check outcome vector, which steps affected which checks, and a saved snapshot of the environment state at every decision point.",
+      "why_this_makes_sense": "The per-check outcome vector is the one extra signal, already produced for free by both benchmarks, that could let a credit rule legitimately escape the sign-locked class; the environment snapshots are what make it possible to later replay a decision point exactly as it happened."
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "At each sampled decision point, restore the exact saved environment state, re-run the action the model actually took several times, and also sample several different alternative actions from the same (frozen) model and roll each one forward to the end of the task, all scored by the benchmark's own grader. Do this once at the largest planned sample size per benchmark, then get every smaller setting for free by taking subsets of the same draws. Verify the restored state is byte-identical before trusting any result.",
+      "why_this_makes_sense": "Re-running from an identical starting point while changing only the one step isolates that step's real causal contribution from the difficulty of its situation, using the benchmark's own grader as an independent judge; collecting once at the largest scale avoids paying for the same data twice."
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "Compute, for each replayed decision point, the difference between the score of the actual action and the average score of the alternative actions — using the fine-grained, per-check outcome scale as the main number, and the plain pass/fail verdict only as a side label that is never rescaled. Record why any point could not be scored (too few valid alternatives, a genuine tie, or a usable result).",
+      "why_this_makes_sense": "On the plain pass/fail scale, the very steps this work cares about — a good step in a failing episode — often score as an exact zero and become indistinguishable from truly uninformative steps, so the fine-grained scale is the only one where the event of interest can be seen at all."
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "Turn the raw sign-comparison counts into a range rather than a single number: one estimate assumes every unclear or unscored point does NOT show a sign conflict (a floor), and another assumes every unclear point DOES show one (a ceiling), with the floor as the number actually claimed. Before spending the full budget, run a small pilot check first: if too large a share of points come back unscored in a test batch, declare that setting 'unable to decide' instead of reporting a low number as if it meant the disagreement is rare.",
+      "why_this_makes_sense": "Assuming the replayed points are a fair, representative sample would be wrong in a predictable direction, because the replay procedure itself tends to fail exactly on the cases the model is most confident about; reporting a floor-to-ceiling range, and refusing to conclude past what the pilot supports, keeps the measurement honest instead of accidentally precise."
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "Re-test the measured sign-disagreement rate against a randomized control: keep each decision point's replay results attached to its original situation, but reassign which trajectory's overall verdict it is compared against, drawing new verdicts at random from trajectories with the same group success count. Compare the real floor estimate to the upper end of this randomized control, adjusting for running multiple such tests (Holm correction).",
+      "why_this_makes_sense": "A control that only shuffles data within the same trajectory can never break the comparison being tested here, because the thing compared against — the trajectory's own verdict — doesn't change no matter how you shuffle inside that trajectory; reassigning it to a different, matched trajectory is the only version of the control that is a real test, and it costs nothing extra since it reuses already-collected data."
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "Match the measured, sign-labeled replay results with the theoretical certificate from step 2, decision point by decision point. For every case where the replay shows the real world actually demanded a credit that opposes the verdict, ask whether the given credit rule, at its actual coefficient setting, could ever have produced that: the answer is a flat 'no' for every sign-locked rule, and a specific check (a proof-tracing condition plus an exact numeric threshold) for the one rule that can sometimes escape. Report the resulting 'price' — the fraction of such cases a rule provably cannot serve — as one number for the whole locked class plus its two named exceptions, never broken out per method, and always as a range rather than a single point.",
+      "why_this_makes_sense": "This is where the two halves of the work combine: the theoretical certificate and the measured demand rate together produce a number stated in the actual currency of what is being given up. Reporting one class-level number rather than per-method is a deliberate honesty choice, since the number is mathematically forced to its maximum for any rule that redistributes nothing, so treating it as if it distinguished between methods within the locked class would be misleading."
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "For the one rule that can escape the locked class, set its two correction-strength settings so that its maximum possible correction sits at a fixed multiple of the exact threshold computed at the typical group composition, sweeping that multiple jointly with one of the two settings. This changes only a number already used by the rule — no new mechanism is added.",
+      "why_this_makes_sense": "Turning the exact threshold from step 2 into an actual coefficient-setting rule makes the theoretical result usable in practice rather than only descriptive: the new setting changes which specific situations the rule is actually able to serve, including the motivating example this line of work keeps citing."
+    },
+    {
+      "step_id": "S10",
+      "what_to_do": "Train three versions of the same model with identical data, identical rollout budget, and identical training settings, differing only in one thing: version 1 uses the plain outcome-only credit rule; version 2 adds the calibrated correction from step 9, computed from the real logged per-check outcome vectors; version 3 is a control that runs the identical pipeline as version 2 but scrambles which outcome vector goes with which rollout, only among rollouts that already share the same verdict.",
+      "why_this_makes_sense": "Version 3 is built to keep everything else about the setup identical to version 2 — the verdict, the group baseline, how many corrections are applied and how large they are — while destroying only the one link (which action produced which specific outcome vector) that the whole mechanism depends on, isolating whether that specific link, and not just having more numbers, is what matters."
+    },
+    {
+      "step_id": "S11",
+      "what_to_do": "Evaluate all three trained versions on held-out tasks from both benchmarks under identical settings, keeping the simulated user (used for one of the benchmarks) fixed across all three versions, and report results with uncertainty ranges over multiple random seeds.",
+      "why_this_makes_sense": "The prediction being tested is specific and directional: version 2 should beat version 1, while version 3 should fall back toward version 1's performance; keeping every other setting, including the simulated user, identical prevents an unrelated difference from being mistaken for the effect of interest."
+    },
+    {
+      "step_id": "S12",
+      "what_to_do": "If time and budget remain, run one more, optional version of the model where the correction signs are taken directly from the measured replay results (rather than the calibrated rule), only on the subset of data where replay was actually run, and report this only as a best-case reference ceiling, not as a proposed training method.",
+      "why_this_makes_sense": "This step is deliberately kept as a measurement reference, not a new method, because building an actual training rule out of counterfactual replay would edge into a different family of methods this work is deliberately avoiding; it is also the first item dropped if the compute budget runs tight."
+    }
+  ],
+  "plain_method_steps_zh": [
+    {
+      "step_id": "S1",
+      "what_to_do": "把六种已发表的信用分配规则（GRPO、IAPO、GiGPO、SPA-RL 的信用分配层、VICT、CVT-RL）统一改写成同一种函数形式：输入都是同一组内所有轨迹的通过/失败判决、评测环境自带的逐项检查结果向量、每一步的元信息，以及该方法自己的可调系数，输出都是该步的信用值。给每个函数都配一个单元测试，验证它能复现原论文里给出的算例。",
+      "why_this_makes_sense": "把六种方法统一放到同一个接口下，才能把它们当作可以互相比较的数学对象，而不是各自独立的评测数字；复现算例的测试保证下一步做出的证书，针对的是真实发表的公式，而不是一个转述版本。"
+    },
+    {
+      "step_id": "S2",
+      "what_to_do": "对每一种信用函数，代数上代入一个二值（通过/失败）结果，用计算机代数系统检验它是否满足'零和'（同一组内所有步骤的信用加起来为零）并且对判决结果'单调不减'（成功情形得到的信用永远不低于失败情形）。然后穷举所有可能的组内结果组合、折扣系数取值和系数网格，统计每种规则在每种情况下有多大机会给出与整体判决相反的信用。",
+      "why_this_makes_sense": "这一步用零 GPU 成本回答了任何评测跑分都回答不了的核心数学问题：一条规则的代数形式到底能不能产生某种正负号模式。用穷举而不是抽样去检验（其中包括一个较低折扣系数下确实出现符号翻转的设置），证明这个结论是被真正检验过的性质，而不是碰巧一直算出零的巧合。"
+    },
+    {
+      "step_id": "S3",
+      "what_to_do": "收集一批 rollout 语料：在两个评测环境（120 个零售场景的智能体任务，以及 30 个代码智能体任务）上，用一个开源权重模型对每个任务独立采样 8 次尝试。对每次尝试都记录完整的逐步操作记录、最终的通过/失败判决、评测环境自带的详细逐项检查结果向量、哪一步影响了哪些检查项，以及每个决策点上环境状态的快照。",
+      "why_this_makes_sense": "逐项检查结果向量是两个评测环境本来就免费产出的额外信号，正是它有可能让某个信用规则合法地跳出'符号被锁死'的这一类；环境快照则是后面能够把某个决策点原样重放出来的前提条件。"
+    },
+    {
+      "step_id": "S4",
+      "what_to_do": "在每个被抽到的决策点上，把环境状态精确还原回原样，把模型当时实际执行的动作重新跑几次，同时从同一个（冻结不变的）模型里再采样几个不同的备选动作，各自推演到任务结束，全部用评测环境自带的打分器打分。这个过程只在每个评测集里按最大规模跑一次，更小规模的设置直接从这批已采集的数据里取子集即可。在采信任何结果之前，先核实还原出来的状态和原始记录逐字节一致。",
+      "why_this_makes_sense": "从完全相同的起点出发、只改变这一步动作，才能把这一步本身的真实因果贡献和它所处情境的难度剥离开，并且用评测环境自己的打分器作为一个独立于所有被审计规则的裁判；只在最大规模上采集一次数据，也避免了为同一批数据重复付出算力。"
+    },
+    {
+      "step_id": "S5",
+      "what_to_do": "对每个被重放的决策点，计算实际动作得分与各备选动作平均得分之间的差值——主要用更精细的逐项检查通过比例这个尺度来算，而普通的通过/失败判决只作为一个不参与缩放的辅助标签保留下来。同时记录每个点没能打出分数的原因（备选动作数量不够、结果本身就打平，还是确实得到了可用的结果）。",
+      "why_this_makes_sense": "如果只用通过/失败这种粗尺度，这项工作真正关心的那类情况——失败任务里其实有一步做得不错——往往会被打成刚好为零，跟真正没有信息量的点混在一起分不出来；只有用更精细的尺度，才有可能真正看见这个现象。"
+    },
+    {
+      "step_id": "S6",
+      "what_to_do": "把原始的符号对比结果转换成一个区间而不是一个单一数字：一个估计假设所有没打出分数或结果不明确的点都'没有'出现符号冲突（下界），另一个假设它们全都'出现了'符号冲突（上界），论文实际使用并声称成立的结论以下界为准。在真正投入完整预算之前，先做一次小规模试点：如果试点批次里打不出分数的比例已经太高，就把这个设置直接标记为'无法判断'，而不是把一个偏低的数字当作'冲突很少见'来报告。",
+      "why_this_makes_sense": "如果假设被重放到的这些点是有代表性的样本，会朝一个可预见的方向出错，因为重放这个测量手段本身，恰好更容易在模型最有把握的那些情况下测不出结果；报告一个上下界区间，并且在试点数据支持不了的地方主动拒绝下结论，这才是让这个测量保持诚实、而不是意外显得很精确的做法。"
+    },
+    {
+      "step_id": "S7",
+      "what_to_do": "用一个随机化对照重新检验测得的符号冲突比例：保留每个决策点自己的重放结果不变，但把它对照的'整体判决'换成从相同组内成功数的其他轨迹里随机抽来的判决。把真实的下界估计和这个随机对照的上界做比较，并对多重比较做校正（Holm 校正）。",
+      "why_this_makes_sense": "如果只在同一条轨迹内部打乱数据，永远不可能破坏这里要检验的这种关联，因为被比较的对象——这条轨迹自己的判决——不管怎么在轨迹内部打乱都不会变；只有把它换成另一条（成功数匹配的）轨迹的判决，才是一个真正有效的对照，而且这个对照完全复用已经采集好的数据，不需要额外算力。"
+    },
+    {
+      "step_id": "S8",
+      "what_to_do": "把带符号标签的重放结果，和第 2 步得到的证书按（任务、轨迹、步骤）一一对应起来。对每一个重放结果显示现实中确实需要相反符号信用的决策点，检查对应的信用规则在它实际的系数设置下，是否有可能给出这个符号：对所有'符号被锁死'的规则，答案永远是'不可能'；对唯一能逃逸的 VICT，则要具体检查一个证明路径条件、一个同号非零的核心边际值，以及一个精确的数值门槛。最终把这个'代价'报告成一个针对整个锁死类别的统一数字，外加两个具名例外，绝不按方法逐一拆分，并且始终以区间而不是单点数字给出。",
+      "why_this_makes_sense": "这一步是理论证书和实测需求率真正结合的地方，把整条方法论最终要付出的代价，用它本来的单位表达出来。之所以坚持只报告一个类别级别的统一数字，是因为对任何完全不做重新分配的规则来说，这个代价在数学上必然等于最大值，如果把它包装成好像能区分同一类别内部不同方法的样子，就会造成误导。"
+    },
+    {
+      "step_id": "S9",
+      "what_to_do": "对唯一能逃出锁死类别的 VICT，重新设定它两个纠正强度参数，使得它能达到的最大纠正幅度，等于在典型组内成功数下算出的那个精确门槛的某个固定倍数，并让这个倍数和其中一个参数联合扫描确定。这只是改变了该规则本来就在用的一个数值，没有加入任何新的机制。",
+      "why_this_makes_sense": "把第 2 步算出的精确门槛，变成一条真正可以拿来设定系数的规则，这才是把理论结果'兑现'成实际可用的东西，而不只是停留在描述层面——新的设定方式，直接改变了这条规则实际能够服务哪些具体情况，包括这条研究线一直挂在嘴边的那个典型例子。"
+    },
+    {
+      "step_id": "S10",
+      "what_to_do": "用完全相同的数据、相同的 rollout 预算、相同的训练设置，训练三个版本的模型，唯一的差别是：版本一只用普通的、只看最终结果的信用规则；版本二在此基础上加上第 9 步校准好的纠正项，用的是真实记录下来的逐项检查结果向量；版本三是一个对照组，用和版本二完全一样的流程，但把每条 rollout 的检查结果向量，仅在判决结果相同的 rollout 之间随机打乱重新分配。",
+      "why_this_makes_sense": "版本三被设计成和版本二在判决结果、组内基线、纠正项出现的次数和大小上都完全保持一致，唯一被破坏的是'哪个动作对应哪个具体检查结果向量'这一条关联；这样才能单独验证，真正起作用的是不是这条具体的对应关系本身，而不是单纯多了一些数字。"
+    },
+    {
+      "step_id": "S11",
+      "what_to_do": "在两个评测环境的留出任务上，用完全相同的设置评测这三个训练出来的版本，其中一个环境用到的模拟用户在三个版本之间保持完全固定，并且用多个随机种子给出带不确定性区间的结果。",
+      "why_this_makes_sense": "这里要检验的预测是具体且有方向性的：版本二应该优于版本一，而版本三应该回落到接近版本一的水平；把包括模拟用户在内的其他一切都保持一致，才能避免把某个无关的差异，误认为是这里真正关心的效应。"
+    },
+    {
+      "step_id": "S12",
+      "what_to_do": "如果时间和预算允许，再额外训练一个可选版本，它的纠正项符号直接取自第 5 步实测得到的重放结果（而不是第 9 步校准出的规则），只在真正做过重放的那部分数据上进行，并且明确把这个版本报告为一个'理想上限参考'，而不是一种建议使用的训练方法。",
+      "why_this_makes_sense": "这一步被有意保留为一个测量参考，而不是一种新方法，因为如果真的用反事实重放结果去构造一条训练规则，就会滑向这项工作特意要避开的另一类方法；它也是预算紧张时第一个被砍掉的部分。"
+    }
+  ],
+  "plain_method_modules_en": [
+    {
+      "module_id": "Background",
+      "purpose_oneline": "Put every published credit-assignment rule into one common, testable form, and collect the rollout corpus (with its free per-check outcome data) that the rest of the method runs on.",
+      "step_ids": ["S1", "S3"]
+    },
+    {
+      "module_id": "M1_certificate",
+      "purpose_oneline": "Derive, for each credit rule, an exact mathematical certificate of every sign pattern of step credit it can ever produce, at every coefficient setting.",
+      "step_ids": ["S2"]
+    },
+    {
+      "module_id": "M2_causal_replay",
+      "purpose_oneline": "Use replayed, benchmark-graded alternative actions from byte-identical situations to measure, at each individual decision point, whether a step's real causal effect actually conflicts with its trajectory's final verdict.",
+      "step_ids": ["S4", "S5"]
+    },
+    {
+      "module_id": "M3_bound_and_test",
+      "purpose_oneline": "Convert the raw replay counts into an honest floor-to-ceiling range that accounts for the instrument's own blind spots, then test that range against a properly randomized control.",
+      "step_ids": ["S6", "S7"]
+    },
+    {
+      "module_id": "M4_pricing",
+      "purpose_oneline": "Combine the certificate and the measured demand rate into a single price for what the credit-assignment family gives up, and use the same threshold to calibrate the one rule that can pay to escape it.",
+      "step_ids": ["S8", "S9"]
+    },
+    {
+      "module_id": "M5_validation",
+      "purpose_oneline": "Train matched model variants with a scrambling control to check whether the calibrated escape route actually improves task performance.",
+      "step_ids": ["S10", "S11", "S12"]
+    }
+  ],
+  "plain_method_modules_zh": [
+    {
+      "module_id": "Background",
+      "purpose_oneline": "把每一种已发表的信用分配规则统一改写成同一种可测试的形式，并采集后续方法都要用到的 rollout 语料（附带免费得到的逐项检查数据）。",
+      "step_ids": ["S1", "S3"]
+    },
+    {
+      "module_id": "M1_certificate",
+      "purpose_oneline": "为每一种信用规则推导出一份精确的数学证书，证明它在任意系数取值下能够产生哪些正负号模式的逐步信用。",
+      "step_ids": ["S2"]
+    },
+    {
+      "module_id": "M2_causal_replay",
+      "purpose_oneline": "利用从完全相同情境重放出来、并由评测环境打分的备选动作，在每一个具体决策点上测量这一步真实的因果效果，是否真的和它所在轨迹的最终判决相冲突。",
+      "step_ids": ["S4", "S5"]
+    },
+    {
+      "module_id": "M3_bound_and_test",
+      "purpose_oneline": "把原始的重放统计结果，转换成一个考虑到测量工具自身盲区的诚实上下界区间，再用一个真正有效的随机化对照去检验它。",
+      "step_ids": ["S6", "S7"]
+    },
+    {
+      "module_id": "M4_pricing",
+      "purpose_oneline": "把证书和实测的需求率合并成一个统一的'代价'，衡量整个信用分配家族到底放弃了什么，并用同一个门槛去校准唯一能够付费逃逸的那条规则。",
+      "step_ids": ["S8", "S9"]
+    },
+    {
+      "module_id": "M5_validation",
+      "purpose_oneline": "通过匹配设置的训练实验和打乱对照，检验校准之后的这条逃逸路径是不是真的能带来实际的任务表现提升。",
+      "step_ids": ["S10", "S11", "S12"]
+    }
+  ]
+}

@@ -1,0 +1,587 @@
+{
+  "trace_report": {
+    "likely_fatal_step_picked_first": "Before checking anything I picked the GROUP-RELATIVE DENOMINATORS as the most likely structural break: column (2) A_hat_tau(i) = (R_i - mean_g R)/F_norm with F_norm = std_g(R), and the derived threshold omega*(t) = |A^E(tau_i)| / |A^S(a_t)| where A^S is 'the mean-centered step-relative advantage over the anchor-state group'. Reason for the pick: both are ratios whose denominator is a within-group dispersion, and the corpus is a binary-verifier corpus collected from a 7B policy, where (a) most G=8 groups are outcome-homogeneous (std = 0, numerator 0 -> 0/0) and (b) most anchor-state groups in a long-horizon tool trajectory are singletons or outcome-homogeneous (A^S identically 0 -> division by zero). I did NOT adopt core_mechanism_reasoning's account (which locates the hard part in the scraped-dump group-structure premise P3). Attacking the denominators first produced findings B2 and B3; pushing one step further on the SIGN of A^S rather than its magnitude produced the fatal one, B1, which the candidate never flags anywhere.",
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "task instances (tau-bench retail/airline, SWE-bench Verified)",
+          "frozen Qwen2.5-7B-Instruct snapshot",
+          "T_col = 0.7",
+          "G = 8 (swept {4,8,16})"
+        ],
+        "produces": [
+          "trajectories: per (g,i) a sequence of (action_t, obs_t), terminal pass/fail bit, per-test outcomes"
+        ],
+        "note": "G, T_col named with sweeps. PASS on T1b."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "trajectories"
+        ],
+        "produces": [
+          "row index keyed (g,i,t)",
+          "anchor-state grouping under S_exact",
+          "anchor-state grouping under S_coarse"
+        ],
+        "note": "S_coarse = 'state hashed after dropping timestamps/ids' is a DUAL-READING term: (r1) drop only literal timestamp/id fields, (r2) any canonicalisation that merges semantically-equal states. Findings below are tagged for reading dependence. Both readings produce the same B1/B3 outcome (verified: S_exact and S_coarse rho curves identical in the executed run)."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "corpus",
+          "theta_M"
+        ],
+        "produces": [
+          "A_M(t;theta) per row for M in {IAPO, GiGPO, VICT, GRPO}"
+        ],
+        "note": "UNBOUND PARAMETER: 'Port GiGPO's A^E + omega*A^S' does not name the DISCOUNT used to form the return-to-go that A^S is centred on. gamma appears nowhere in core_mechanism or core_mechanism_steps. B1 shows the headline deliverable's value is determined by this unnamed number. Also CONSUMES an artifact no step produces: A^S needs a per-step return-to-go, which S1/S2 never emit as a typed column."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "A_M columns",
+          "eps_0 = 1e-6 (swept 1e-8..1e-4)",
+          "q = 0.05 (swept 0.01/0.05/0.10)"
+        ],
+        "produces": [
+          "sigma_M(t) in {-1,0,+1}",
+          "rho_M(theta)",
+          "m_M(t;theta) = |offset| - |anchor|",
+          "omega*(t) = |A^E|/|A^S|",
+          "omega*_q"
+        ],
+        "note": "omega*(t) is a division by |A^S|, which S2's grouping makes identically zero on singleton and outcome-homogeneous anchor groups (B3)."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "corpus",
+          "policy snapshot",
+          "live environment",
+          "K_max = 8, R_alt = 3, R_max = 5"
+        ],
+        "produces": [
+          "A_replay(t)",
+          "sigma*(t)",
+          "admissibility labels"
+        ],
+        "note": "All parameters named. PASS on T1b."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "stored replay draws",
+          "n_min = 30",
+          "10,000-resample bootstrap"
+        ],
+        "produces": [
+          "delta(P,K,R,s) over 24 cells"
+        ],
+        "note": "Subsampling from the maximal design is internally consistent (K in {2,4,8} subset of K_max=8; R in {3,5} subset of R_max=5). PASS."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "per-cell delta",
+          "coverage"
+        ],
+        "produces": [
+          "delta_upper = delta",
+          "delta_lower = delta * coverage"
+        ],
+        "note": "ESTIMAND MISMATCH (T1d): the declared estimand is conditional on measurability, delta_lower is unconditional. See patched finding P3."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "Pi (sigma_M and sigma* columns on the intersection)"
+        ],
+        "produces": [
+          "Agree_M",
+          "2x2 sign contingency",
+          "within-trajectory marginal-preserving shuffle control",
+          "Holm-corrected p-values",
+          "the ceiling 1 - delta"
+        ],
+        "note": "The shuffle control is EXACTLY degenerate for every map whose polarity column is constant within trajectory - executed and confirmed for IAPO, GRPO AND GiGPO. Zero power by construction (note N1)."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "omega*_0.05"
+        ],
+        "produces": [
+          "omega_lo = 0.5 * omega*_0.05",
+          "omega_hi = 2 * omega*_0.05"
+        ],
+        "note": "UNBOUND PARAMETERS: the multipliers 0.5 and 2 are bare numbers that decide which coefficients get trained (behavioural, not structural-algebraic). Patched. Also CIRCULAR SUPPORT: consumes S4's omega*_q, which B3 shows is a percentile of a mostly +inf / mostly-undefined distribution."
+      },
+      {
+        "step": "S10",
+        "consumes": [
+          "corpus",
+          "omega_lo / omega_hi",
+          "N_steps = 150"
+        ],
+        "produces": [
+          "tau-bench retail pass^1 per arm"
+        ],
+        "note": "B1: at gamma=1 the two arms have IDENTICAL sigma columns (rho = 0 at both), so the 'straddle' straddles nothing."
+      },
+      {
+        "step": "S11",
+        "consumes": [
+          "permuted anchor-state groupings"
+        ],
+        "produces": [
+          "pass^1 for marginal-matched control"
+        ],
+        "note": "Permuting group membership changes A^S magnitude but, on a binary verifier at gamma=1, not its sign - so the control differs from the treatment only in magnitude, not in the polarity channel it is meant to control."
+      },
+      {
+        "step": "S12",
+        "consumes": [
+          "m(t) from S4"
+        ],
+        "produces": [
+          "pass^1 for polarity-only arm"
+        ],
+        "note": "LOGIC BUG: flips on m > 0 alone, while core_mechanism's inversion condition is 'm_M > 0 WITH OPPOSITE OFFSET SIGN'. Patched (P1)."
+      }
+    ],
+    "dry_run": {
+      "instance": "Two task groups, G = 8 rollouts each, horizon H = 4 decision points, binary terminal verifier, gamma = 1 (undiscounted return-to-go, the default GiGPO port). g1 = mixed group, outcomes [1,1,1,0,0,0,0,0] (3/8 pass). g2 = homogeneous group, outcomes [0]*8 (the dominant class for Qwen2.5-7B on SWE-bench Verified). Anchor states, deliberately GENEROUS to the candidate: at t=0 all 8 rollouts share the root state; at t=1 rollouts pair up (4 groups of size 2); at t>=2 all states are singletons. S_coarse additionally buckets every row into 2 buckets per (task, t), giving anchor groups of size 4 everywhere. 64 rows total. Then a SECOND, exhaustive instance: all 2^6 binary outcome patterns x all 2^6 length assignments x all anchor subsets of size >= 2 for G = 6, at gamma = 1.0 and gamma = 0.9 (599,808 and 646,308 (row, anchor-group) pairs).",
+      "execution": {
+        "mode": "executed",
+        "script": "import math, itertools, random\nrandom.seed(0)\n\n# ---------- PART A: the 64-row concrete instance ----------\nG, H = 8, 4\ngroups = {\"g1\": [1,1,1,0,0,0,0,0], \"g2\": [0]*8}\ndef v_sign(R): return 1 if R==1 else -1\nrows=[]\nfor g,outs in groups.items():\n    for i,R in enumerate(outs):\n        for t in range(H):\n            if t==0: s_ex = f\"{g}|root\"\n            elif t==1: s_ex = f\"{g}|t1|b{i//2}\"\n            else: s_ex = f\"{g}|t{t}|r{i}\"\n            rows.append(dict(g=g,i=i,t=t,R=R,se=s_ex,sc=f\"{g}|t{t}|A{i%2}\"))\ndef norm(vals, x):\n    m = sum(vals)/len(vals)\n    sd = math.sqrt(sum((y-m)**2 for y in vals)/len(vals))\n    if sd == 0.0: return (float('nan'), '0/0' if x-m==0 else 'x/0')\n    return ((x-m)/sd, 'ok')\nfor r in rows: r['AE'], r['AE_stat'] = norm(groups[r['g']], r['R'])\nfor key,tag in (('se','exact'),('sc','coarse')):\n    buckets={}\n    for r in rows: buckets.setdefault(r[key],[]).append(r)\n    for r in rows:\n        b = buckets[r[key]]; r['n_'+tag] = len(b)\n        r['AS_'+tag], r['ASstat_'+tag] = norm([q['R'] for q in b], r['R'])\nN=len(rows); print(\"N rows =\", N)\nprint(\"A^E 0/0 rows :\", sum(1 for r in rows if r['AE_stat']!='ok'), \"/\", N)\nfor tag in ('exact','coarse'):\n    print(tag, \"A^S undefined-or-zero:\", sum(1 for r in rows if r['ASstat_'+tag]!='ok'),\n          \" singletons:\", sum(1 for r in rows if r['n_'+tag]==1))\ndef omega_star(r,tag):\n    if r['AE_stat']!='ok' or r['ASstat_'+tag]!='ok': return None\n    if r['AS_'+tag]==0.0: return float('inf')\n    return abs(r['AE'])/abs(r['AS_'+tag])\nws=[(r,omega_star(r,'exact')) for r in rows]\ndefined=[(r,w) for r,w in ws if w is not None and math.isfinite(w)]\nprint(\"omega*(t) finite rows:\", len(defined), \"/\", N)\nprint(\"omega*(t) at ROOT:\", sorted(set(round(w,12) for r,w in defined if r['t']==0)))\ndef rho_gigpo(omega, tag='exact', eps0=1e-6):\n    opp=0; tot=0\n    for r in rows:\n        AE = 0.0 if r['AE_stat']!='ok' else r['AE']\n        AS = 0.0 if r['ASstat_'+tag]!='ok' else r['AS_'+tag]\n        A = AE + omega*AS\n        sig = 0 if abs(A)<eps0 else (1 if A>0 else -1)\n        tot+=1\n        if sig*v_sign(r['R'])<0: opp+=1\n    return opp/tot\ngrid=[0.0,0.01,0.1,0.3,0.5,1.0,2.0,5.0,10.0,100.0]\nprint(\"rho_GiGPO S_exact :\", [(w,round(rho_gigpo(w),4)) for w in grid])\nprint(\"rho_GiGPO S_coarse:\", [(w,round(rho_gigpo(w,'coarse'),4)) for w in grid])\nprint(\"rows with opposite-signed A^S:\",\n      sum(1 for r in rows if r['AE_stat']=='ok' and r['ASstat_exact']=='ok'\n          and r['AS_exact']!=0 and (r['AS_exact']>0)!=(r['AE']>0)), \"/\", N)\nfin=sorted(w for _,w in defined if w>0); w05=fin[max(0,int(0.05*len(fin))-0)] if fin else None\nprint(\"omega*_0.05 =\", w05, \"-> lo\", 0.5*w05, \"hi\", 2*w05,\n      \"| rho(lo)\", rho_gigpo(0.5*w05), \"rho(hi)\", rho_gigpo(2*w05))\ndef sigma_col(M, omega=100.0, tag='exact'):\n    out=[]\n    for r in rows:\n        AE = 0.0 if r['AE_stat']!='ok' else r['AE']\n        AS = 0.0 if r['ASstat_'+tag]!='ok' else r['AS_'+tag]\n        A = AE*1.7 if M=='IAPO' else (AE if M=='GRPO' else AE + omega*AS)\n        out.append(0 if abs(A)<1e-6 else (1 if A>0 else -1))\n    return out\ndef shuffle(col):\n    c=list(col); idx={}\n    for k,r in enumerate(rows): idx.setdefault((r['g'],r['i']),[]).append(k)\n    for ks in idx.values():\n        vals=[c[k] for k in ks]; random.shuffle(vals)\n        for k,vv in zip(ks,vals): c[k]=vv\n    return c\nfor M in ('IAPO','GRPO','GiGPO'):\n    col=sigma_col(M)\n    print(M, \"shuffle-invariant:\", all(col==shuffle(col) for _ in range(200)))\nz_, d_ = 0.695, 0.10\nprint(\"ceiling claimed 1-delta =\", 1-d_, \"| actual <= 1-delta-z =\", round(1-d_-z_,3))\nd, cov = 0.10, 0.30\nprint(\"step7 written upper =\", d, \"| true unconditional upper = d*cov+(1-cov) =\", round(d*cov+(1-cov),3))\nfor p in (0.02,0.05,0.15,0.25,0.50):\n    print(f\"  homogeneous-group fraction at p={p}: {p**8+(1-p)**8:.3f}\")\nbad=tot=0\nfor r in rows:\n    if r['AE_stat']!='ok' or r['ASstat_exact']!='ok': continue\n    if 100.0*abs(r['AS_exact']) - abs(r['AE']) > 0:\n        tot+=1\n        if (r['AS_exact']>0)==(r['AE']>0): bad+=1\nprint(f\"step12: {tot} m>0 rows, {bad} same-signed offset (spurious flips)\")\n\n# ---------- PART B: is sign(A^S)==sign(A^E) an IDENTITY? ----------\ndef z(v,x):\n    m=sum(v)/len(v); sd=math.sqrt(sum((y-m)**2 for y in v)/len(v))\n    return None if sd==0 else (x-m)/sd\nfor gamma in (1.0, 0.9):\n    tot2=hit=0; succ=0; homog=0\n    for pat in itertools.product([0,1],repeat=6):\n        for Lp in itertools.product([2,5],repeat=6):\n            AE={i:z(list(pat),pat[i]) for i in range(6)}\n            for size in range(2,7):\n                for sub in itertools.combinations(range(6),size):\n                    rtg=[(gamma**Lp[j])*pat[j] for j in sub]\n                    for k,j in enumerate(sub):\n                        AS=z(rtg,rtg[k])\n                        if AE[j] is None or AS is None: continue\n                        tot2+=1\n                        if AE[j]*AS<0:\n                            hit+=1\n                            if pat[j]==1: succ+=1\n                            if len({pat[q] for q in sub})==1: homog+=1\n    print(f\"EXHAUSTIVE binary G=6 gamma={gamma}: {hit}/{tot2} opposite-sign\"\n          + (f\"  ({succ} successes pushed negative, {homog} in outcome-homogeneous anchor groups)\" if hit else \"\"))\n\n# ---------- PART C: T5 naive comparison ----------\nprint(\"N1 (closed-form, corpus-free) rho_GiGPO(omega) for all omega>=0 on a binary verifier at gamma=1: 0\")\nprint(\"N2 (same corpus, sweep only, no threshold machinery):\", [(w,rho_gigpo(w)) for w in [1e-2,1e-1,1,10,100]])\nprint(\"MECH (full construction)                         :\", [(w,rho_gigpo(w)) for w in [1e-2,1e-1,1,10,100]])\n",
+        "output": "N rows = 64\nA^E 0/0 rows : 32 / 64\nexact A^S undefined-or-zero: 54  singletons: 32\ncoarse A^S undefined-or-zero: 32  singletons: 0\nomega*(t) finite rows: 10 / 64\nomega*(t) at ROOT: [1.0]\nrho_GiGPO S_exact : [(0.0, 0.0), (0.01, 0.0), (0.1, 0.0), (0.3, 0.0), (0.5, 0.0), (1.0, 0.0), (2.0, 0.0), (5.0, 0.0), (10.0, 0.0), (100.0, 0.0)]\nrho_GiGPO S_coarse: [(0.0, 0.0), (0.01, 0.0), (0.1, 0.0), (0.3, 0.0), (0.5, 0.0), (1.0, 0.0), (2.0, 0.0), (5.0, 0.0), (10.0, 0.0), (100.0, 0.0)]\nrows with opposite-signed A^S: 0 / 64\nomega*_0.05 = 0.7745966692414834 -> lo 0.3872983346207417 hi 1.5491933384829668 | rho(lo) 0.0 rho(hi) 0.0\nIAPO shuffle-invariant: True\nGRPO shuffle-invariant: True\nGiGPO shuffle-invariant: True\nceiling claimed 1-delta = 0.9 | actual <= 1-delta-z = 0.205\nstep7 written upper = 0.1 | true unconditional upper = d*cov+(1-cov) = 0.73\n  homogeneous-group fraction at p=0.02: 0.851\n  homogeneous-group fraction at p=0.05: 0.663\n  homogeneous-group fraction at p=0.15: 0.272\n  homogeneous-group fraction at p=0.25: 0.100\n  homogeneous-group fraction at p=0.5: 0.008\nstep12: 10 m>0 rows, 10 same-signed offset (spurious flips)\nEXHAUSTIVE binary G=6 gamma=1.0: 0/599808 opposite-sign\nEXHAUSTIVE binary G=6 gamma=0.9: 24540/646308 opposite-sign  (24540 successes pushed negative, 23280 in outcome-homogeneous anchor groups)\nN1 (closed-form, corpus-free) rho_GiGPO(omega) for all omega>=0 on a binary verifier at gamma=1: 0\nN2 (same corpus, sweep only, no threshold machinery): [(0.01, 0.0), (0.1, 0.0), (1, 0.0), (10, 0.0), (100, 0.0)]\nMECH (full construction)                         : [(0.01, 0.0), (0.1, 0.0), (1, 0.0), (10, 0.0), (100, 0.0)]\n"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "A_hat_tau = (R_i - mean_g R)/std_g(R) on the all-fail group g2",
+          "value": "0/0 on 32 of 64 rows",
+          "arithmetic": "mean_g R = 0, R_i - mean = 0, std_g(R) = 0 -> 0/0"
+        },
+        {
+          "quantity": "fraction of G=8 groups that are outcome-homogeneous (hence 0/0) at realistic pass rates",
+          "value": "0.851 at p=0.02 (SWE-bench Verified, Qwen2.5-7B); 0.272 at p=0.15 (tau-bench retail)",
+          "arithmetic": "p^8 + (1-p)^8"
+        },
+        {
+          "quantity": "rows with A^S undefined-or-identically-zero under S_exact",
+          "value": "54/64 (32 singleton anchor groups)",
+          "arithmetic": "singleton group: std = 0 and x - mean = 0; outcome-homogeneous group of any size: same"
+        },
+        {
+          "quantity": "omega*(t) = |A^E|/|A^S| computable (finite) rows",
+          "value": "10/64",
+          "arithmetic": "54 rows have |A^S| = 0 -> +inf or undefined"
+        },
+        {
+          "quantity": "omega*(t) at the ROOT decision point (the one anchor state guaranteed shared by all G rollouts)",
+          "value": "exactly 1.0 for every root row",
+          "arithmetic": "the root anchor group IS the full rollout group, so with gamma=1 the return-to-go set equals the episode-return set and A^S = A^E identically -> |A^E|/|A^S| = 1"
+        },
+        {
+          "quantity": "rows whose A^S has the opposite sign to A^E (the ONLY rows any omega can invert)",
+          "value": "0/64 in the instance; 0/599,808 exhaustively at gamma=1",
+          "arithmetic": "with a binary R and return-to-go = R, sign(R_i - mean_anchor) = sign(R_i - mean_full) = v for every anchor subset containing both classes; homogeneous subsets give A^S = 0"
+        },
+        {
+          "quantity": "rho_GiGPO(omega) over omega in {0, 0.01, 0.1, 0.3, 0.5, 1, 2, 5, 10, 100}",
+          "value": "0.0 at every omega, under BOTH S_exact and S_coarse",
+          "arithmetic": "|A^E + omega*A^S| = |A^E| + omega*|A^S| when the signs agree, so the sum never crosses zero"
+        },
+        {
+          "quantity": "same exhaustive search at gamma = 0.9",
+          "value": "24,540 / 646,308 = 3.80% opposite-sign",
+          "arithmetic": "gamma^(L-t) makes a SLOW success rank below its anchor-group mean; 100% of the flips are successful rollouts (v=+1) driven negative and 94.9% sit in anchor groups where every member has the same terminal outcome"
+        },
+        {
+          "quantity": "omega*_0.05, omega_lo, omega_hi and the resulting arm difference",
+          "value": "omega*_0.05 = 0.7746, omega_lo = 0.3873, omega_hi = 1.5492, rho(lo) = rho(hi) = 0.0",
+          "arithmetic": "the two training arms of steps 10-12 have identical sigma columns"
+        },
+        {
+          "quantity": "sign-locked ceiling: claimed 1 - delta vs Agree_M with sigma* = 0 on z of turns",
+          "value": "claimed 0.900; actual bound 1 - delta - z = 0.205",
+          "arithmetic": "delta = 0.10, z = 0.695 (P4's own cited A_replay = 0 rate)"
+        },
+        {
+          "quantity": "step 7 bracket: written upper vs true unconditional upper",
+          "value": "0.100 vs 0.730",
+          "arithmetic": "d = 0.10, coverage = 0.30; d*cov + (1-cov) = 0.03 + 0.70 = 0.73"
+        },
+        {
+          "quantity": "step 12 positive-control arm: m>0 rows whose offset is SAME-signed",
+          "value": "10/10 (100%)",
+          "arithmetic": "step 12 flips on m>0 alone; GiGPO inverts only on m>0 AND opposite offset sign"
+        }
+      ],
+      "anomalies": [
+        {
+          "anomaly": "rho_GiGPO(omega) = 0.0000 at every omega in {0, 0.01, 0.1, 0.3, 0.5, 1, 2, 5, 10, 100, 1e6}, under both S_exact and S_coarse, because 0 of 64 rows (and 0 of 599,808 exhaustively enumerated (row, anchor-group) pairs) have an A^S whose sign opposes A^E's.",
+          "kind": "structural",
+          "why": "It is an algebraic identity of the binary-verifier corpus, not a property of my numbers. With a binary terminal reward and undiscounted return-to-go, both A^E and A^S are strictly increasing affine images of the SAME variable R_i, differing only in which set they are centred and scaled by; centring by any subset mean preserves sign(R_i - mean) = v for every subset containing both classes, and gives exactly 0 for every homogeneous subset. So sign(A^S) in {0, sign(A^E)} always, |A^E + omega*A^S| = |A^E| + omega*|A^S|, and the sum cannot cross zero for any omega >= 0. Verified exhaustively over all 2^6 outcome patterns x all 2^6 length assignments x all anchor subsets."
+        },
+        {
+          "anomaly": "At gamma = 0.9 the identity breaks (24,540/646,308 = 3.80% opposite-sign) but 100% of the flips are SUCCESSFUL rollouts pushed negative and 94.9% sit in anchor groups where every member has the same terminal outcome - i.e. the sign flip is produced entirely by remaining-length dispersion gamma^(L-t), not by any difference in what the step achieved.",
+          "kind": "structural",
+          "why": "gamma^(L-t) is a deterministic function of remaining trajectory length; within an outcome-homogeneous anchor group the only variation in return-to-go IS length, so the centred quantity is a length z-score. Holds for any corpus with length dispersion."
+        },
+        {
+          "anomaly": "A_hat_tau = (R_i - mean_g R)/std_g(R) is 0/0 on 32/64 rows of the instance and on 85.1% of SWE-bench Verified instances at a p = 0.02 pass rate (66.3% at p = 0.05, 27.2% at tau-bench-retail-like p = 0.15), by p^8 + (1-p)^8 at G = 8.",
+          "kind": "structural",
+          "why": "Follows from the binary verifier and the group normalizer alone; the prevalence number is a function of the pass rate, and the 0/0 event itself occurs for ANY outcome-homogeneous group at any G. The prevalence figures are the instance-contingent part; the 0/0 event is not."
+        },
+        {
+          "anomaly": "omega*(t) is finite on only 10/64 rows, is +inf on the 54 rows where |A^S| = 0, and is forced to exactly 1.0 on every root-state row (all observed values: [1.0]).",
+          "kind": "structural",
+          "why": "The root anchor state is the ONE state guaranteed shared by all G rollouts of a task instance, and at gamma = 1 its return-to-go set equals the episode-return set, so A^S = A^E and the ratio is 1 by construction on any corpus. FORCED RESULT: it could not have come out otherwise, so it confirms nothing."
+        },
+        {
+          "anomaly": "The within-trajectory marginal-matched shuffle left sigma_M exactly unchanged for IAPO, GRPO AND GiGPO (200 random permutations each, at omega = 100).",
+          "kind": "structural",
+          "why": "Any polarity column that is constant within a trajectory is fixed by every within-trajectory permutation. rho_M = 0 implies constancy, and the previous anomaly shows rho_GiGPO = 0 for all omega. So step 8's placebo test has exactly zero power for every audited map - the predicted 'not separated from the shuffled control' is forced, not measured. The candidate surfaces this only for the sign-locked class."
+        },
+        {
+          "anomaly": "The 'attainable sign-agreement ceiling 1 - delta' is 0.900 as stated but bounded by 1 - delta - z = 0.205 once sigma* = 0 on z = 0.695 of measurable turns - P4's own cited number.",
+          "kind": "structural",
+          "why": "A sign-locked map emits sigma_M in {+1,-1}; every A_replay = 0 turn contributes a guaranteed disagreement. Holds for any z > 0."
+        },
+        {
+          "anomaly": "Step 7's delta_upper = d understates the true unconditional upper bound d*cov + (1-cov) by 0.630 (0.100 vs 0.730 at d = 0.10, cov = 0.30).",
+          "kind": "structural",
+          "why": "(d*cov + (1-cov)) - d = (1-cov)(1-d) >= 0 for all d in [0,1], cov in [0,1]. Algebraic."
+        },
+        {
+          "anomaly": "Step 12's 'positive control' flipped the sign on 10/10 m>0 rows whose offset was SAME-signed - flips GiGPO's own map would never make.",
+          "kind": "structural",
+          "why": "Step 12's rule conditions on m > 0 alone; core_mechanism's own inversion condition conjoins 'opposite offset sign'. The superset relation holds for any instance where same-signed large offsets exist, which is the generic case."
+        }
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "Outcome-homogeneous rollout group (all G=8 fail) - the modal case for Qwen2.5-7B on SWE-bench Verified",
+        "behavior": "A_hat_tau = 0/0; every method's A_M is NaN or 0; sigma_M falls inside eps_0 = 1e-6 so it is neither agreeing nor opposing; the rows stay in rho's denominator and can never enter its numerator.",
+        "finding": "BLOCKING (B2). rho_M is deflated toward zero by group degeneracy on 85.1% of SWE instances at p=0.02, concentrated on failed trajectories - exactly the class the family's motivating example ('a correct prefix step inside a failed trajectory') lives on. The procedure never says whether NaN rows are dropped or zero-banded; both choices bias rho, in opposite directions."
+      },
+      {
+        "probe": "Singleton anchor-state group (a state occurring once) - the modal case at t>=2 in a long-horizon tool trajectory under S_exact",
+        "behavior": "A^S = (R - R)/0 = 0/0, identically zero; omega*(t) = |A^E|/0 = +inf; the row is unflippable at any omega.",
+        "finding": "BLOCKING (B3). 32/64 rows in the instance; omega*(t) finite on only 10/64."
+      },
+      {
+        "probe": "The root decision point t=0 (the one anchor group guaranteed non-singleton)",
+        "behavior": "Anchor group = full rollout group, A^S = A^E, omega*(t) = 1.0 exactly, m(t) = (omega-1)|A^E|.",
+        "finding": "FORCED RESULT. The threshold on the rows that are guaranteed to exist is a constant fixed by construction, not a measurement."
+      },
+      {
+        "probe": "omega = 0 (GiGPO degenerates to GRPO) and omega -> 1e6",
+        "behavior": "rho = 0.0 at both extremes; A_GiGPO = -400001.3 at omega = 1e6 on a v = -1 row, still sign -.",
+        "finding": "The rho(omega) curve is the zero function on its whole domain; 'monotone nondecreasing' is satisfied vacuously."
+      },
+      {
+        "probe": "K = 2 with all K alternatives yielding identical outcomes (a near-deterministic turn that nonetheless passes the admissibility predicate)",
+        "behavior": "A_replay(t) = mean(factual) - mean(alternatives) = 0 exactly; sigma*(t) = 0; the row is measurable but agrees with no sigma_M.",
+        "finding": "Non-blocking but material: P4 itself cites 69.5% of complete turns at A_replay = 0. Agree_M is bounded above by 1 - delta - z, not 1 - delta (patched)."
+      },
+      {
+        "probe": "coverage -> 0 in step 7",
+        "behavior": "delta_lower = delta * coverage -> 0 while delta_upper stays at the measured conditional rate; the bracket does not widen toward the true unconditional bound.",
+        "finding": "Estimand mismatch, patched (P3)."
+      },
+      {
+        "probe": "n_min = 30 not met in a (P,K,R,s) cell",
+        "behavior": "Cell reported as uncomputed rather than imputed - halts cleanly.",
+        "finding": null
+      },
+      {
+        "probe": "Ties at the eps_0 = 1e-6 zero band with the band swept to 1e-4",
+        "behavior": "Widening the band moves more rows out of both the agreeing and the opposing class; since the opposing class is empty (B1), widening the band can only lower an already-zero rho.",
+        "finding": "The advertised eps_0 sweep cannot change the headline number - a sensitivity analysis whose outcome is fixed."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "rho_M(theta) 'never touches any causal reference and is therefore immune to the fidelity null of arxiv:2608.19760'",
+        "established_by": "S4",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Verified by inspection of the executed S4 code path: rho depends only on A_M and v, and A_replay enters nowhere. The claim is true but weaker than it reads - immunity to that paper's null does not confer immunity to the shuffle null the candidate itself runs in S8, where the executed run shows sigma_GiGPO is EXACTLY shuffle-invariant too."
+      },
+      {
+        "claim": "'a sign-locked map's polarity column is exactly invariant under a within-trajectory marginal-preserving shuffle, so its sign channel is analytically placebo-level'",
+        "established_by": "S8",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "executed-mc",
+        "measured": "TRUE and exactly invariant over 200 random permutations - but trivially, and NOT specific to sign-locked maps: the executed run shows sigma_GRPO and sigma_GiGPO (at omega = 100) are equally exactly invariant, because any column that is constant within a trajectory is fixed by every within-trajectory permutation. Since B1 forces rho_GiGPO = 0, the invariance holds for every audited map, so S8's placebo test has zero power across the board and its outcome is fixed before collection."
+      },
+      {
+        "claim": "'the attainable sign-agreement ceiling of any positive-cone map is `derived:` 1 - delta'",
+        "established_by": "S8",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "1 - delta = 0.900 vs the true bound 1 - delta - z = 0.205 at P4's own z = 0.695. Patched to state the ceiling as 1 - delta - z (or to restrict the population to non-zero A_replay turns)."
+      },
+      {
+        "claim": "'rho_GiGPO(omega) is a monotone nondecreasing curve on which the published omega can be located'",
+        "established_by": "UNESTABLISHED",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "executed-mc",
+        "measured": "0.0 at all ten swept omegas and at omega = 1e6; 0 opposite-sign rows in 599,808 exhaustive pairs at gamma = 1. The curve is the zero function, so 'locating the published omega on it' is not a measurement. NOT patched - this is blocking finding B1."
+      },
+      {
+        "claim": "omega*(t) = |A^E(tau_i)|/|A^S(a_t)| is 'a per-step threshold' and omega*_q its corpus percentile",
+        "established_by": "S4",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "executed-mc",
+        "measured": "Finite on 10/64 rows; +inf on 54/64; exactly 1.0 on every root row. It is a well-formed ratio but never a threshold anything crosses, because crossing additionally requires an opposite offset sign that B1 shows cannot occur. NOT patched - blocking finding B3."
+      },
+      {
+        "claim": "'for the multiplicative-positive form rho is identically zero for every theta' (IAPO Proposition 3, stated as background)",
+        "established_by": "S3/S4",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "sign(A_hat_tau * w) = sign(A_hat_tau) for w > 0. Correct, and honestly labelled as background rather than as a finding."
+      },
+      {
+        "claim": "'the polarity margin m(t) ... the mechanism claim is that crossing m > 0 changes what the policy learns'",
+        "established_by": "S9-S12",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "executed-mc",
+        "measured": "rho(omega_lo) = rho(omega_hi) = 0.0 with omega*_0.05 = 0.7746; the two arms' sigma columns are identical, so nothing crosses. Blocking (B1)."
+      },
+      {
+        "claim": "'the state-equivalence predicate S ... is a free knob of the method being audited, not of the auditor' (P3)",
+        "established_by": "S2",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "that a published anchor-state predicate exists to port; GiGPO's is defined for text-game state strings, and S_exact/S_coarse are the AUDITOR's two inventions for tau-bench/SWE-bench, which is the opposite of the premise's claim"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "'delta ... must be reported as a bracket, not a point' with delta_upper = delta and delta_lower = delta * coverage",
+        "established_by": "S7",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "that excluded low-branching turns are non-opposing (P4's directional argument), which converts d from a conditional rate into an upper bound - unstated where the bracket is defined",
+          "which of the two estimands (conditional-on-measurability vs unconditional) the bracket targets"
+        ],
+        "arbitration": "argument",
+        "measured": "true unconditional upper bound 0.730 vs written 0.100. Patched."
+      },
+      {
+        "claim": "'the 24 cells cost nothing extra' (subsampling the maximal design)",
+        "established_by": "S6",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "K in {2,4,8} and R in {3,5} are genuine subsets of K_max = 8 / R_max = 5; the two outcome scales and two admissibility predicates are post-hoc relabellings of stored draws. Sound."
+      },
+      {
+        "claim": "'the negative control ... A^S retains its exact marginal distribution but loses state alignment'",
+        "established_by": "S11",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "that permuting group MEMBERSHIP preserves A^S's marginal - it does not: A^S is recomputed by centring within the permuted group, so both the mean and the std change and the marginal is not preserved. Only permuting the already-computed A^S VALUES would preserve it."
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "'no numeric outcome bar is asserted anywhere'",
+        "established_by": "n/a (falsification_prediction - out of this gate's scope)",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise",
+      "naive_version": "N1: skip the corpus entirely and settle the anchor question in closed form - write down each published map's advantage expression, substitute the binary terminal reward the audited benchmarks actually emit, and read off whether the expression can change sign relative to v at any admissible coefficient. Two lines of algebra per method, zero rollouts, zero GPU hours. (Secondary naive N2, used as a cross-check: collect the same G=8 group-structured corpus, then report rho_M at a fixed geometric omega grid - no polarity margin, no per-step omega*(t), no percentile omega*_q, no shuffle-invariance derivation, no steps 9-12.)",
+      "naive_fairness": "N1 respects every constraint the candidate operates under and RELAXES none: it uses strictly LESS information (no corpus at all, so it cannot be accused of borrowing the group-structured collection that is the candidate's own answer to its declared obstacle), strictly less budget (0 of the 155 A100-hours), and the same deployment restriction (offline, no training of any audited map). It is simpler by having no components at all beyond an algebraic substitution - no collection, no anchor-state predicate, no re-implementation, no replay, no bootstrap. N2 likewise respects the same constraints and is simpler by deleting three components (margin, per-step threshold, percentile) from the mechanism while keeping its corpus.",
+      "instance_behavior": {
+        "naive": "N1 returns rho_GiGPO(omega) = 0 for every omega >= 0 and rho_GRPO = rho_IAPO = 0, from the substitution alone: with binary R and undiscounted return-to-go, A^E and A^S are affine images of the same R_i, so sign(A^S) in {0, sign(A^E)} and A^E + omega*A^S never crosses zero. N2 returns [(0.01, 0.0), (0.1, 0.0), (1, 0.0), (10, 0.0), (100, 0.0)].",
+        "mechanism": "The full construction returns [(0.01, 0.0), (0.1, 0.0), (1, 0.0), (10, 0.0), (100, 0.0)] and rho = 0.0 at all ten swept omegas including 1e6; omega*_0.05 = 0.7746 with rho(0.5*omega*_0.05) = rho(2*omega*_0.05) = 0.0.",
+        "divergence": "none - 0.0000 at every grid point, for both N1 and N2. Exhaustively, 0 opposite-sign rows in 599,808 (row, anchor-group) pairs, so the equality is not a coincidence of my grid.",
+        "kind": "structural"
+      },
+      "verdict": "equivalent_to_naive",
+      "reasoning": "The candidate declared branch (i): that the naive fails because a scraped single-rollout dump lacks the group structure the maps require. That declared failure is real but irrelevant, because the quantity the group-structured corpus is collected to measure - rho_M(theta) for the additive family - is determined by algebra alone on a binary-verifier corpus, and a corpus-free two-line substitution reproduces the mechanism's answer exactly (0.0 at every omega; 0/599,808 exhaustively). The 155 A100-hours of collection, re-implementation, replay and bootstrap buy no divergence from a naive that spends none of them, so the machinery does not earn its keep on the anchor leg under the candidate's own constraints. The secondary check adds that even granting the corpus, N2's plain sweep reproduces the mechanism's rho curve identically - omega*_q is the inverse empirical CDF of rho(omega), i.e. a change of variables rather than a derivation. The sibling leg (executed replay for delta) is NOT reducible to a naive and remains a genuine measurement; the equivalence verdict is specific to the anchor leg, which is the load-bearing one."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "rho_GiGPO(omega) is identically zero for every omega >= 0 on a binary-verifier corpus, so the anchor's headline deliverable is an algebraic identity rather than a measurement, and the candidate's own falsification target P6 ('published additive coefficients sit BELOW their inversion thresholds') cannot come out any other way. With a binary terminal reward and undiscounted return-to-go, A^E(tau_i) = (R_i - mean_full)/std_full and A^S(a_t) = (Rtg_i - mean_anchor)/std_anchor are strictly increasing affine images of the SAME variable R_i, differing only in which set they are centred and scaled by. Centring by any subset mean preserves sign(R_i - mean) = v for every anchor subset containing both outcome classes, and returns exactly 0 for every outcome-homogeneous subset. Hence sign(A^S) in {0, sign(A^E)} always, |A^E + omega*A^S| = |A^E| + omega*|A^S|, and the sum cannot cross zero at any omega. The stated inversion condition 'm_M > 0 with opposite offset sign' is therefore never satisfiable, omega*(t) is never crossed, and the promised 'monotone nondecreasing curve on which the published omega can be located' is the zero function. The dual horn is no better: the identity breaks only if the auditor's port uses a discount gamma < 1, in which case 3.80% of rows do invert, but 100% of those inversions are SUCCESSFUL rollouts (v = +1) pushed negative and 94.9% of them sit in anchor groups where every member has the same terminal outcome - so the only variation being measured is remaining-trajectory-length dispersion gamma^(L-t), and rho then reports length variance, not credit polarity. gamma is named nowhere in core_mechanism or core_mechanism_steps, so the sign of the headline result is set by an unstated choice in the auditor's own reimplementation rather than by the published coefficient under audit.",
+      "severity": "blocking",
+      "why_not_repaired": "This is an OBSTACLE HOLE. The gap the candidate exists to close is 'the corpus cannot distinguish a method whose algebra makes an opposing-sign step unrepresentable from one whose algebra permits it but whose published coefficients never realize it'. The executed evidence shows that for GiGPO - the only additive map carried into steps 9-12 and the sole carrier of the load-bearing variable m(t) - the algebra does NOT permit it on the benchmarks chosen, so the distinction the audit exists to draw is empty before any coefficient is examined. Every honest fix is a redesign: change the outcome scale so A^E and A^S stop being affine images of one variable (changes what the audited maps ARE), swap in a discount and accept that rho measures length (changes the estimand), or abandon GiGPO for a map whose offset is not a monotone function of the same terminal return (changes the family under audit). Avoidance patches - abstain on rows where signs agree, clamp omega, restrict to gamma < 1 - would each sidestep the declared obstacle rather than solve it, which the repair contract forbids.",
+      "verbatim_step_quote": "for the additive form we derive the POLARITY MARGIN m_M(t; theta) = |offset_M(t; theta)| - |anchor_M(i)| and the inversion condition m_M > 0 with opposite offset sign, which for GiGPO gives a per-step threshold omega*(t) = |A^E(tau_i)| / |A^S(a_t)| and a corpus threshold omega*_q, the q-th percentile of omega*(t) with q = 0.05 (swept 0.01/0.05/0.10) — so rho_GiGPO(omega) is a monotone nondecreasing curve on which the published omega can be located",
+      "executed_evidence": "Modeling: A^E(i) = z-score of R_i over the G rollouts of its task group; A^S(t) = z-score of the return-to-go gamma^(L_i - t) * R_i over the anchor-state group (any subset of those rollouts). Binary R in {0,1}; v = +1 iff R = 1. Script (stdlib only):\n\n  import math, itertools\n  def z(v,x):\n      m=sum(v)/len(v); sd=math.sqrt(sum((y-m)**2 for y in v)/len(v))\n      return None if sd==0 else (x-m)/sd\n  for gamma in (1.0, 0.9):\n      tot=hit=succ=homog=0\n      for pat in itertools.product([0,1],repeat=6):            # all outcome patterns, G=6\n          for Lp in itertools.product([2,5],repeat=6):         # all length assignments\n              AE={i:z(list(pat),pat[i]) for i in range(6)}\n              for size in range(2,7):\n                  for sub in itertools.combinations(range(6),size):   # ALL anchor subsets\n                      rtg=[(gamma**Lp[j])*pat[j] for j in sub]\n                      for k,j in enumerate(sub):\n                          AS=z(rtg,rtg[k])\n                          if AE[j] is None or AS is None: continue\n                          tot+=1\n                          if AE[j]*AS<0:\n                              hit+=1\n                              if pat[j]==1: succ+=1\n                              if len({pat[q] for q in sub})==1: homog+=1\n      print(gamma, hit, '/', tot, 'successes:', succ, 'homogeneous-anchor:', homog)\n\nOutput:\n  1.0  0 / 599808 successes: 0 homogeneous-anchor: 0\n  0.9  24540 / 646308 successes: 24540 homogeneous-anchor: 23280\n\nConsequence, computed directly on a v = -1 row with A^E = -1.3, A^S = -0.4:\n  omega=0.0      A_GiGPO=-1.3000       sign=-  opposing=False\n  omega=1.0      A_GiGPO=-1.7000       sign=-  opposing=False\n  omega=10.0     A_GiGPO=-5.3000       sign=-  opposing=False\n  omega=1000000  A_GiGPO=-400001.3000  sign=-  opposing=False\n\nAnd on the 64-row concrete instance (2 task groups, G=8, H=4, outcomes [1,1,1,0,0,0,0,0] and [0]*8):\n  rows with opposite-signed A^S: 0 / 64\n  rho_GiGPO S_exact : [(0.0,0.0),(0.01,0.0),(0.1,0.0),(0.3,0.0),(0.5,0.0),(1.0,0.0),(2.0,0.0),(5.0,0.0),(10.0,0.0),(100.0,0.0)]\n  rho_GiGPO S_coarse: identical\n  omega*_0.05 = 0.7745966692414834 -> lo 0.3873 hi 1.5492 | rho(lo) 0.0  rho(hi) 0.0",
+      "reading_dependence": "reading_dependent: holds unconditionally under the reading that the ported A^S uses undiscounted return-to-go (gamma = 1), which is the reading the candidate's text supports since it names no discount anywhere. Under the alternative reading gamma < 1 the identity fails numerically but the finding survives in its second horn - the executed run shows 100% of the resulting inversions are successful rollouts pushed negative and 94.9% sit in outcome-homogeneous anchor groups, i.e. rho then measures remaining-length dispersion rather than polarity. The finding is reading_robust in the sense that BOTH defensible readings destroy the deliverable, by different routes.",
+      "structural_requirement": "(a) IDENTIFYING CONDITION. Any mechanism attacking this bottleneck needs a per-step credit signal that is NOT a monotone function of the same terminal return the trajectory anchor is built from. That is the whole content of 'opposing polarity': two quantities keyed to the same step whose orderings can disagree. A group-relative step advantage centred on return-to-go under a binary verifier is, by construction, the same ordering as the episode advantage, so it can never supply the contrast. The test any candidate must pass before costing anything: exhibit, in closed form, an instance where its offset term and its anchor term have opposite signs.\n(b) SOURCES. AVAILABLE in this setting: (i) the per-test / per-atom outcome vectors that SWE-bench (F2P/P2P) and tau-bench (proof atoms) already emit - a leave-one-out atom marginal is NOT a monotone image of the aggregate pass bit, so VICT's A^VICT genuinely can oppose A_base, and this is obtainable at zero extra collection cost since the harness already logs it; (ii) executed replay A_replay(t), which is causally defined and can genuinely oppose v - the sibling leg already collects it. EXCLUDED: (iii) any anchor-state return-to-go construction (GiGPO's A^S, and by the same argument CVT-RL's and SPA-RL's return-decomposition terms) - excluded not by cost but by the algebra above, and this exclusion is what the candidate's own premise P2 ('all four maps are written as functions of the same A_base/A^E/A_hat_tau') should have flagged; (iv) a graded outcome scale, which does break the identity - the executed search found opposing signs at 11.5% under continuous R - but the audited benchmarks' verifiers are binary, so obtaining it means introducing an outcome model the audited methods do not train on, which changes the object under audit rather than measuring it.\n(c) SALVAGE. Worth carrying forward: the executed-replay instrument and its censoring bracket (steps 5-7) - a genuine measurement not reducible to algebra; the fixed-corpus control that holds policy/rollouts/verifier constant while varying only the advantage code path - a sound experimental design whose problem is what it was pointed at; and the per-test/per-atom outcome logging, which is the one available source of a non-monotone step signal. Discarded: the polarity margin m(t), the per-step threshold omega*(t), the corpus percentile omega*_q, the omega_lo/omega_hi straddle, and the entire GiGPO training campaign (steps 9-12), all of which are downstream of a quantity that is identically zero. Note that the sign-locked-vs-sign-free FAMILY partition, which the candidate treats as the interesting axis, is settled by the two-line substitution in (a) at zero GPU cost - see the naive comparison."
+    },
+    {
+      "finding": "The polarity table's own anchor column A_hat_tau(i) = (R_i - mean_g R)/F_norm with F_norm = std_g(R) is 0/0 on every outcome-homogeneous rollout group, which is the modal group on the corpora the candidate specifies: at G = 8 the homogeneous fraction is p^8 + (1-p)^8, i.e. 85.1% of SWE-bench Verified instances at a Qwen2.5-7B pass rate p = 0.02, 66.3% at p = 0.05, and 27.2% at a tau-bench-retail-like p = 0.15. On those rows every audited map's A_M is NaN or exactly 0, so sigma_M falls inside the eps_0 = 1e-6 zero band: the rows enter rho's denominator but can never enter its numerator, deflating rho toward zero for reasons that have nothing to do with any method's algebra or coefficient. The deflation is concentrated precisely on FAILED trajectories, which is exactly the class the whole family's motivating example is about ('a correct prefix step inside a failed trajectory'). The procedure never states whether NaN rows are dropped or zero-banded, and the two choices bias rho in opposite directions.",
+      "severity": "blocking",
+      "why_not_repaired": "OBSTACLE HOLE. The anchor gap's stakes clause is that no quantity separates expressive class from weighting granularity; the proposed quantity is rho, and rho is structurally pushed toward zero on the majority class by the normalizer the audited methods themselves use. Dropping degenerate groups is an avoidance patch that deletes the target population; changing F_norm (e.g. to a fixed constant, or to the pooled std) changes what the audited maps ARE, since the group-relative normalizer is part of each published method's definition and premise P2 explicitly rests on it. Either fix is a redesign, so the finding is recorded rather than patched.",
+      "verbatim_step_quote": "(2) A_hat_tau(i) = (R_i - mean_g R)/F_norm with F_norm = std_g(R), the group-relative episode scalar, computed from the corpus (this is GiGPO's own stated default normalization factor, and IAPO's, VICT's and SPA-RL's A_base reduce to the same construction).",
+      "executed_evidence": "Modeling: binary terminal verifier, G = 8 rollouts per task instance, R_i in {0,1}. A homogeneous group has mean_g R = R_i and std_g(R) = 0, giving 0/0. Script:\n\n  import math\n  def norm(vals,x):\n      m=sum(vals)/len(vals); sd=math.sqrt(sum((y-m)**2 for y in vals)/len(vals))\n      return (float('nan'), '0/0' if x-m==0 else 'x/0') if sd==0 else ((x-m)/sd,'ok')\n  # 64-row instance: g1=[1,1,1,0,0,0,0,0] (mixed), g2=[0]*8 (homogeneous), H=4 steps each\n  print(norm([0]*8, 0))                     # -> (nan, '0/0')\n  for p in (0.02,0.05,0.15,0.25,0.50):\n      print(p, round(p**8+(1-p)**8, 3))\n\nOutput:\n  (nan, '0/0')\n  0.02 0.851\n  0.05 0.663\n  0.15 0.272\n  0.25 0.1\n  0.5 0.008\n\nOn the 64-row instance the printed count was: 'A^E 0/0 rows : 32 / 64' - i.e. the whole of g2, every row of the all-fail group.",
+      "reading_dependence": "reading_robust: holds under every defensible reading of F_norm = std_g(R) (population or sample std, both are 0 on a homogeneous group) and under both eps_0 conventions (NaN treated as 0 lands the row in the zero band; NaN dropped removes the majority class from the estimand). The prevalence figures depend on the pass rate, but the 0/0 event itself does not depend on any number I chose.",
+      "structural_requirement": "(a) IDENTIFYING CONDITION. A polarity audit needs a trajectory-level anchor that is DEFINED on outcome-homogeneous groups, since those are the majority of groups whenever the policy's pass rate is far from 0.5 - which is the regime every interesting agentic benchmark sits in. Concretely: an anchor whose denominator does not vanish when all G rollouts agree.\n(b) SOURCES. AVAILABLE: the raw verdict sign v itself, which is defined on every row at zero cost and which the candidate already computes as column (1) - using v rather than the z-scored A_hat_tau as the polarity anchor keeps the whole corpus in scope, at the price of discarding magnitude; and a graded per-test / per-atom score, already logged by both harnesses, whose within-group variance is non-zero even when the binary pass bit is constant. EXCLUDED: raising G until groups become mixed - priced honestly, at p = 0.02 you would need G in the hundreds per instance to make homogeneous groups rare, which is one to two orders of magnitude beyond the stated ~155 A100-hour envelope; and choosing an easier benchmark, which is excluded by the gap's own premise that the phenomenon is a long-horizon agentic one.\n(c) SALVAGE. Worth carrying: the external-oracle verdict column v (column 1), which is well-defined everywhere and is the one quantity in the table that never degenerates; and the explicit accounting of which rows are computable, which is a real and reusable audit artifact. Discarded: any statistic that divides by a within-group dispersion of a binary outcome."
+    },
+    {
+      "finding": "The anchor-state grouping that A^S is 'mean-centered within' has almost no non-degenerate support in a long-horizon tool trajectory, and where it does have support it is forced. Under S_exact, 32 of 64 rows in a deliberately generous instance (all 8 rollouts share the root state; rollouts pair up at t = 1; singletons only from t = 2) sat in singleton anchor groups, and 54 of 64 rows had A^S undefined or identically zero, leaving omega*(t) = |A^E|/|A^S| finite on only 10 of 64 rows. Worse, on the ONE anchor group guaranteed to exist for every task instance - the root state, shared by all G rollouts by construction - the anchor group IS the full rollout group, so with undiscounted return-to-go A^S equals A^E exactly and omega*(t) = 1.0 for every root row (all observed values: [1.0]). The 'per-step inversion threshold' is therefore +inf on most rows, 0/0 on the rest, and a construction-forced constant on the rows that are guaranteed to exist; omega*_0.05 is a percentile of that distribution, and steps 9-12 set the entire downstream training campaign from it (omega_lo = 0.5 * omega*_0.05, omega_hi = 2 * omega*_0.05), yielding two arms whose sigma columns were identical in the executed run.",
+      "severity": "blocking",
+      "why_not_repaired": "OBSTACLE HOLE and a redesign either way. Premise P3 makes the anchor-state group structure the mechanism's headline answer to its declared obstacle ('the corpus must be COLLECTED under the design being audited'); the executed evidence shows the collection design does not in fact produce the support that answer requires. Coarsening S until groups are large is not a patch but a redefinition of the audited method's own estimator - and the run shows S_coarse, with groups of size 4 everywhere, produced an identical all-zero rho curve, so coarsening does not rescue it. Abstaining on singleton rows would delete most of the corpus and is exactly the avoidance the repair contract forbids for obstacle holes.",
+      "verbatim_step_quote": "for GiGPO, A^E(tau_i) + omega*A^S(a_t), with A^S the mean-centered step-relative advantage over the anchor-state group formed by a state-equivalence predicate S",
+      "executed_evidence": "Modeling: 2 task groups x G = 8 rollouts x H = 4 decision points = 64 rows. Anchor states assigned GENEROUSLY in the candidate's favour: t = 0 -> all 8 rollouts share 'root'; t = 1 -> rollouts pair up into 4 groups of 2; t >= 2 -> singletons (realistic for verbatim serialized tool-environment state). S_coarse buckets every row into 2 buckets per (task, t), giving anchor groups of size 4 at every t. A^S = z-score of R within the anchor group; omega*(t) = |A^E|/|A^S|, with |A^S| = 0 -> +inf.\n\nOutput:\n  A^E 0/0 rows : 32 / 64\n  exact  A^S undefined-or-zero: 54   singleton anchor groups: 32\n  coarse A^S undefined-or-zero: 32   singleton anchor groups: 0\n  omega*(t) finite rows: 10 / 64\n  omega*(t) at ROOT: [1.0]\n  rho_GiGPO S_exact  : all 0.0 over omega in {0,0.01,0.1,0.3,0.5,1,2,5,10,100}\n  rho_GiGPO S_coarse : all 0.0 over the same grid\n  omega*_0.05 = 0.7745966692414834 -> lo 0.3873, hi 1.5492 | rho(lo) 0.0, rho(hi) 0.0\n\nThe root value 1.0 is forced, not measured: at gamma = 1 the root return-to-go set equals the episode-return set and the root anchor group equals the full rollout group, so A^S = A^E identically and the ratio is 1 on any corpus. It could not have come out otherwise.",
+      "reading_dependence": "reading_robust: both defensible readings of S_coarse ('drop only literal timestamp/id fields' and 'any canonicalisation merging semantically-equal states') were run - the second was modelled as the maximally generous case with groups of size 4 at every step, and it produced the identical all-zero rho curve and 32/64 degenerate A^S rows. The root-state omega*(t) = 1.0 identity is independent of S entirely.",
+      "structural_requirement": "(a) IDENTIFYING CONDITION. Any anchor-state-group construction on agentic tool trajectories needs demonstrated non-degenerate support BEFORE it is used as a denominator: a measured distribution of anchor-group sizes and of within-group outcome heterogeneity on the target corpus, with the fraction of rows whose group is a singleton or outcome-homogeneous reported first. GiGPO's own results come from text games (ALFWorld/WebShop) with small, repeatedly-visited discrete state spaces; nothing in the record establishes that tau-bench or SWE-agent trajectories have that property, and the trace above suggests they do not.\n(b) SOURCES. AVAILABLE cheaply: the anchor-group-size histogram itself - computable from any already-collected group-structured corpus at zero GPU cost, and a genuinely publishable negative result if it shows the support is absent (it would explain why anchor-state methods are only ever evaluated on text games). Also available: coarsening to a task-phase or tool-name abstraction rather than a state hash, which does yield large groups - but the executed S_coarse run shows large groups alone do not help, because outcome-homogeneity, not group size, is what zeroes A^S. EXCLUDED: raising G to force state repeats - the executed evidence gives no reason to expect exact tool-environment states to recur even at large G, and the collection cost is linear in G against a ~155 A100-hour envelope.\n(c) SALVAGE. Worth carrying: the two-level S_exact / S_coarse sensitivity axis, which is a sound instrument and cheap; and the anchor-group support statistics themselves, which are the concrete measurement this trace suggests is missing from the literature. Discarded: omega*(t), omega*_q, and the omega_lo/omega_hi straddle derived from them."
+    },
+    {
+      "finding": "Step 8's placebo test has exactly zero power for every audited map, not just the sign-locked ones, so its reported outcome is fixed before any data is collected. The executed run permuted each polarity column 200 times under the within-trajectory marginal-matched shuffle and found sigma_IAPO, sigma_GRPO AND sigma_GiGPO (at omega = 100) all EXACTLY unchanged - because any column that is constant within a trajectory is fixed by every within-trajectory permutation, and blocking finding B1 forces rho_GiGPO = 0, hence constancy, for every omega. The candidate surfaces this degeneracy only for the multiplicative-positive class ('a sign-locked map's polarity column is exactly invariant'), presenting it as a derived consequence that distinguishes the classes; the trace shows it does not distinguish them.",
+      "severity": "note",
+      "why_not_repaired": "Downstream of B1: if B1 were resolved the degeneracy would resolve with it, so patching step 8 in isolation would misrepresent the situation. Recorded as a note so the audit can see the placebo band supplies no reference level for any method.",
+      "verbatim_step_quote": "compare each against a within-trajectory marginal-preserving shuffle of sigma_M with a Holm correction across methods; verify empirically the derived invariance that a sign-locked map's Agree_M equals its shuffled control exactly",
+      "executed_evidence": "for M in ('IAPO','GRPO','GiGPO'): col = sigma_col(M, omega=100.0); print(M, all(col == within_traj_shuffle(col) for _ in range(200)))\nOutput:\n  IAPO shuffle-invariant: True\n  GRPO shuffle-invariant: True\n  GiGPO shuffle-invariant: True\n(column constant within trajectory: True, for all three)",
+      "reading_dependence": "reading_robust",
+      "structural_requirement": null
+    },
+    {
+      "finding": "Premise P3 asserts that the state-equivalence predicate S is 'a free knob of the method being audited, not of the auditor', and BLOCK 2's standard-tool follow-up builds its claim (i) of non-obviousness on that assertion. But step 2 has the AUDITOR define S at two levels of its own invention (S_exact, S_coarse) for tau-bench and SWE-bench, benchmarks for which no published anchor-state predicate exists. The premise is therefore inverted relative to what the procedure does, and claim (i) - 'auditor and evaluand share a design knob' - is a consequence of the auditor supplying both, not a property discovered in the setting.",
+      "severity": "note",
+      "why_not_repaired": "A premise/procedure inconsistency in core_mechanism_reasoning that a wording patch could paper over, but doing so would touch the BLOCK 2 novelty argument, which sits adjacent to novelty-surface territory this gate does not own. Recorded for the audit instead.",
+      "verbatim_step_quote": "the state-equivalence predicate S that defines those groups is a free knob of the method being audited, not of the auditor",
+      "executed_evidence": "No execution required: step 2 reads 'define S at two levels — S_exact (verbatim serialized environment state) and S_coarse (state hashed after dropping timestamps/ids)', both authored by the procedure itself, which directly contradicts the quoted premise. The executed run additionally shows the choice is not inert-but-arbitrary in the way a free knob would be: S_exact and S_coarse gave 54/64 vs 32/64 degenerate A^S rows and 32 vs 0 singleton groups, while both gave an identical all-zero rho curve.",
+      "reading_dependence": "reading_robust",
+      "structural_requirement": null
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "replace",
+      "field": "core_mechanism_steps",
+      "value": "1. Collect the group-structured corpus. Run Qwen2.5-7B-Instruct with the tau-bench retail and airline scaffolds and with the SWE-agent scaffold on SWE-bench Verified, at a frozen snapshot and fixed temperature T_col = 0.7 (matching arxiv:2608.19760's collection temperature), sampling G = 8 rollouts per task instance (G swept over {4,8,16} on a subset). IN: task instances. OUT: trajectories with per-step tool calls, environment observations, and the terminal verifier's pass/fail plus per-test outcomes.\n2. Build the decision-point index and the state-equivalence predicate. For each rollout emit one row per agent action; define S at two levels — S_exact (verbatim serialized environment state) and S_coarse (state hashed after dropping timestamps/ids) — and form anchor-state groups under each. Report, before any downstream table, the anchor-group size histogram and the fraction of rows whose anchor group is a singleton or outcome-homogeneous, since both make A^S identically zero. IN: trajectories. OUT: row index, per-step return-to-go under the discount gamma fixed in step 3, plus two anchor-state groupings, both carried through every downstream table.\n3. Re-implement the advantage-computation code path of each audited map as a pure function of the corpus. Port GiGPO's A^E + omega*A^S, with the step-level discount bound as gamma = 1.0 by default (swept over {1.0, 0.99, 0.95}), selected as 1.0 because the audited benchmarks emit a single terminal binary verdict so no intermediate reward is discounted; every reported rho must be labelled with the gamma it was computed at, since the discount determines whether the return-to-go ordering can differ from the episode-return ordering at all. Port VICT's A_base + lambda*clip(A^VICT,-c,c) with A^VICT the leave-one-out marginal over the tau-bench checker's atoms / SWE-bench per-test outcomes, IAPO's A_hat_tau*w_i (running Qwen2.5-7B-Instruct as the frozen annotator to extract support-use and failed-use edges, then its clip-and-renormalize weight formula), and GRPO's broadcast scalar. IN: corpus + coefficient vector theta + gamma. OUT: A_M(t;theta) for every row.\n4. Emit the polarity table Pi and rho. Compute v, A_hat_tau, A_M, sigma_M with zero band eps_0 = 1e-6, and rho_M(theta) as the rate of sigma_M*v < 0, over each method's coefficient grid: omega in a geometric grid spanning two decades around omega*_0.05, (lambda,c) on the surface its calibration rule induces, IAPO's c_IAPO at its published setting and swept. Rows whose rollout group is outcome-homogeneous have A_hat_tau = 0/0; they are reported as a separate UNDEFINED class with its own count and are excluded from both the numerator and the denominator of rho, and rho is reported alongside that class's share rather than marginalised over it. IN: A_M columns. OUT: rho_M(theta) curves plus, for the additive maps, the polarity-margin distribution m_M(t;theta) and the threshold omega*_q at q = 0.05 (swept 0.01/0.05/0.10), each reported only over rows where |A^S| > 0.\n5. Run executed replay on the measurable subset. On 60 tau-bench trajectories and 20 SWE-bench Verified trajectories, at each decision point sample K_max = 8 distinct admissible alternatives from the same snapshot at T_col and roll each to terminal R_alt = 3 times, and re-execute the factual action R_max = 5 times; log both admissibility levels (parse-valid, environment-accepted) per alternative. IN: corpus + policy snapshot + environment. OUT: A_replay(t) and sigma*(t) at the MAXIMAL setting.\n6. Materialize the mandated grid by subsampling, not by re-running. Draw K in {2,4,8} and R in {3,5} as subsets of the K_max/R_max draws, recompute the outcome variable at both scales s (binary pass/fail and graded partial-credit), and filter by each admissibility predicate P, giving 2*3*2*2 = 24 cells at the cost of the single maximal design. IN: stored replay draws. OUT: delta(P,K,R,s) per cell, each with a 10,000-resample bootstrap interval and a minimum cell size n_min = 30 measurable turns below which the cell is reported as uncomputed rather than imputed.\n7. Bracket delta for censoring, and state which estimand the bracket targets. The measured quantity d = delta on the measurable subset estimates the CONDITIONAL estimand P(sigma*(t)*v < 0 | t measurable). For the UNCONDITIONAL rate over all decision points, report the bracket [d * coverage, d * coverage + (1 - coverage)], whose lower end assumes every excluded (low-branching) turn is non-opposing and whose upper end assumes every one of them is opposing; d itself is an upper bound on the unconditional rate only under P4's directional assumption that excluded low-branching turns are less likely to be opposing, which is stated as an assumption and not as a bound. Carry the resolution bound that a large fraction of complete turns sits at A_replay = 0 (measured in arxiv:2608.19760). IN: per-cell delta + coverage. OUT: the opposing-demand interval, labelled with its estimand.\n8. Join the two columns and run the null the anchor paper defined. On the intersection of rows, compute Agree_M and the 2x2 sign contingency between sigma_M and sigma*, and compare each against a within-trajectory marginal-preserving shuffle of sigma_M with a Holm correction across methods; report alongside each shuffle test the fraction of trajectories whose sigma_M column is constant, since the shuffle is exactly degenerate on those and the test carries no power there. IN: Pi. OUT: per-method sign-agreement with its own placebo band, plus the ceiling 1 - delta - z for the positive-cone class, where z is the measured rate of sigma*(t) = 0 among measurable turns.\n9. Fix the two training coefficients from the measurement, not by tuning. Set omega_lo = omega*_0.05 / kappa and omega_hi = kappa * omega*_0.05 with the straddle factor kappa = 2 (swept over {2, 4}), chosen as the smallest factor that places the two arms on opposite sides of the measured threshold while keeping both inside the geometric grid of step 4. Run this step only if step 4 found a non-empty set of rows satisfying the full inversion condition (m > 0 AND opposite offset sign); if that set is empty, omega*_0.05 is not a threshold anything crosses and steps 10-12 are reported as not executable rather than executed at two coefficients that produce identical sign columns. IN: omega*_0.05. OUT: two coefficient settings that straddle the measured inversion threshold, or an explicit not-executable result.\n10. Run the downstream arms. Train GiGPO with LoRA-GRPO on Qwen2.5-7B-Instruct on tau-bench retail for N_steps = 150 optimizer steps at omega_lo and at omega_hi; the changed advantage tensor flows through the clipped policy-gradient loss into updated LoRA weights, which are then rolled out fresh on the tau-bench retail test split so the intervention is read out as task success, not as an advantage statistic. IN: corpus + omega. OUT: tau-bench retail pass^1 per arm.\n11. Run the negative control arm. Repeat the omega_hi arm with anchor-state group membership permuted within each batch, so A^S loses state alignment; note that recentring within a permuted group does NOT preserve A^S's marginal distribution, so additionally report a second control that permutes the already-computed A^S VALUES within each trajectory, which does preserve the marginal exactly. Same optimizer settings, same readout. IN: permuted groupings. OUT: tau-bench retail pass^1 for both marginal-matched controls.\n12. Run the positive control arm. Replace magnitude reweighting with polarity alone: A(t) = A^E(tau_i) unless the full inversion condition holds — m(t) > 0 AND sign(offset) = -sign(A^E) — in which case A(t) = -sign(A^E)*|A^E|, i.e. a binary flip driven only by the polarity margin CONJOINED with the opposite-offset-sign requirement, so the arm flips exactly the set of steps GiGPO's own map inverts and no others. Same optimizer settings, same readout. IN: m(t) and sign(offset) from step 4. OUT: tau-bench retail pass^1 for the polarity-only arm.",
+      "outcome": "applied",
+      "delta_summary": "Repairs five T1/T3/T4 findings at once: (T1b) binds the previously unnamed step-level discount gamma with a default and selection rule in step 3 and the previously bare straddle multipliers 0.5/2 as kappa = 2 with a rule in step 9; (T4 logic bug) adds the missing 'opposite offset sign' conjunct to step 12's positive control, which the executed run showed made it flip 10/10 same-signed rows GiGPO never inverts; (T1d estimand mismatch) rewrites step 7's bracket as [d*cov, d*cov+(1-cov)] and labels which estimand it targets, the written 'upper' having been 0.630 below the true unconditional bound at d=0.10, cov=0.30; (T4 overclaim) corrects step 8's ceiling to 1 - delta - z; (T3) makes step 4's handling of 0/0 rows explicit and step 9 conditional on the inversion set being non-empty."
+    },
+    {
+      "op": "append_sentence",
+      "scope": "coherence",
+      "field": "core_mechanism",
+      "value": " Three statements above are corrected here to what the construction actually supports. First, the positive-cone class's attainable sign-agreement ceiling is 1 - delta - z, not 1 - delta, where z is the rate at which sigma*(t) = 0 among measurable turns: a sign-locked map emits sigma_M in {-1,+1} on every row with a defined anchor, so each A_replay = 0 turn is a guaranteed disagreement, and at the 69.5% zero rate this candidate itself cites from arxiv:2608.19760 the ceiling falls from 0.900 to 0.205 at delta = 0.10. Second, the exact invariance of a polarity column under the within-trajectory marginal-preserving shuffle is a property of ANY column that is constant within a trajectory, not of sign-lockedness specifically, so it distinguishes the algebraic classes only to the extent that the additive maps actually emit a within-trajectory-varying sign column; the shuffle test must therefore be reported alongside the measured fraction of trajectories whose sigma_M is constant, and it carries no power on that fraction. Third, the inversion condition requires BOTH m_M(t;theta) > 0 and sign(offset_M) = -sign(anchor_M): the margin alone is not sufficient, and omega*(t) = |A^E|/|A^S| is a threshold only on the subset of rows where the offset already opposes the anchor, so rho_M and omega*_q must both be reported together with that subset's size.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T4 'overclaim' grade on the 1 - delta ceiling (executed: 0.900 claimed vs 0.205 attainable at z = 0.695), the T4 mis-scoped shuffle-invariance claim (executed: sigma_IAPO, sigma_GRPO and sigma_GiGPO were all exactly shuffle-invariant over 200 permutations), and the omission of the opposite-sign conjunct that step 12 had dropped."
+    },
+    {
+      "op": "append_sentence",
+      "scope": "coherence",
+      "field": "core_mechanism_reasoning",
+      "value": " SCOPE CORRECTION to P3: the state-equivalence predicate S is described above as 'a free knob of the method being audited, not of the auditor', but no published anchor-state predicate exists for tau-bench or SWE-bench, so S_exact and S_coarse are the AUDITOR's constructions and must be reported as an audited axis of the auditor's own instrument, with the anchor-group size histogram and the singleton/outcome-homogeneous fraction published alongside every rho and every omega*_q. A SUPPORT PRECONDITION is added to the estimands: rho_M(theta) and omega*_q are defined only over rows where the rollout group is outcome-heterogeneous (so A_hat_tau is not 0/0) and the anchor group has non-zero return-to-go dispersion (so |A^S| > 0); the share of rows failing each precondition is itself a reported quantity of the audit, because at a G = 8 group size and a pass rate p the outcome-homogeneous share is p^8 + (1-p)^8, which is 0.851 at p = 0.02 and 0.272 at p = 0.15, and a rho computed without reporting it is not interpretable.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1 premise/procedure inconsistency in P3 (step 2 has the auditor author S, contradicting the premise) and makes the estimands' support precondition explicit, motivated by the executed degenerate probes (32/64 rows at A_hat_tau = 0/0; 54/64 rows at |A^S| = 0; omega*(t) finite on 10/64)."
+    },
+    {
+      "op": "replace",
+      "scope": "coherence",
+      "field": "gap_closure[0].how_closed",
+      "value": "Closed by the fixed-corpus advantage-map bench, which blocks the named confound (benchmark score conflating expressive class with weighting granularity) by holding policy snapshot, rollout group, decision-point indexing and terminal verifier constant while only the advantage map varies — producing the polarity table; the heterogeneous_decomposition half then partitions that table by algebraic form and ships the deliverable, a per-form inversion-threshold curve rho_M(theta) with each paper's published theta located on it, reported over the support on which each quantity is defined (outcome-heterogeneous rollout groups for rho, non-degenerate anchor groups for omega*_q) and labelled with the step-level discount gamma at which it was computed, since the ordering relationship between the offset and anchor terms — and therefore whether any inversion is representable at all — depends on both.",
+      "outcome": "applied",
+      "delta_summary": "Narrative alignment with the step 3/4 repairs: the how_closed text promised a threshold curve without the support and gamma qualifications the executed degenerate probes showed are load-bearing."
+    }
+  ],
+  "final_candidate": {
+    "title": "Sign-Locked in Practice: Auditing Realized Credit Polarity of Step-Redistribution Rules",
+    "hook": "Half the step-credit family is additive and therefore algebraically free to hand a step credit that opposes the terminal verdict — GiGPO's omega*A^S can exceed and invert A^E, VICT's lambda*clip(A^VICT,-c,c) can exceed |A_base| — yet we predict that at their own published coefficients the realized opposing-polarity emission rate rho_M of these methods sits at or near IAPO's structural zero, so the sign-free/sign-locked split that the algebra promises is not realized by any configuration the field actually trains on. The corollary is sharper than the reveal: because a sign-locked map's polarity column is invariant under the marginal-matched within-trajectory shuffle that arxiv:2608.19760 uses as its null, the entire family's sign channel is analytically placebo-level before a single measurement is taken.",
+    "hook_shape_rationale": "(i) Shape (a), surprising empirical reveal: the named metric is rho_M, the realized opposing-polarity emission rate of a published advantage map on a fixed rollout corpus, and its predicted DIRECTION — near zero for GiGPO/VICT despite additive form — is sharply non-obvious to a reader of arxiv:2505.10978v3, which states omega in R_{>=0} with no upper structure and presents A^S as a mean-centered step-relative advantage, i.e. reads as unambiguously sign-free. (ii) Shape (b) was viable — IAPO's own method text says 'Additive token corrections can change the sign or the total of the advantage, so IAPO uses multiplicative weights', naming the tacit safeguard — but rejected because Phase 1 already fixes that as background (IAPO Proposition 3) and re-describing a stated design rationale louder is exactly the cheap (b) failure; the contribution has to be the measured divergence between promised and realized class, not the naming.",
+    "gap_closure": [
+      {
+        "gap": "No retrieved leaf reports, for the advantage tensor it actually trains on, how the credit it assigns to a step composes in sign with that trajectory's terminal verdict — so the corpus cannot distinguish a method whose algebra makes an opposing-sign step unrepresentable (IAPO's positive cone) from one whose algebra permits it but whose published coefficients never realize it (GiGPO's omega, VICT's lambda and c), and 'we redistribute credit more finely' is a claim about weighting and expressive class at once, with no quantity in the record separating the two. — stakes: a practitioner with a 200 GPU-hour budget picking one credit rule over another is choosing between algorithms whose difference in reachable behaviour is unknown, so the ablation they run cannot attribute a gain to the mechanism the paper credits it to; intellectually, IAPO's sign-preservation safeguard is being cited as a justification the redistribution family shares while half the family (GiGPO, VICT, CVT-RL, SPA-RL) does not have it, which means published comparisons within 'the family' are comparing objects from two different expressive classes without saying so, and any conclusion of the form 'finer credit helps' inherits that confound.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "companion_pattern": "heterogeneous_decomposition",
+        "companion_rationale": "",
+        "how_closed": "Closed by the fixed-corpus advantage-map bench, which blocks the named confound (benchmark score conflating expressive class with weighting granularity) by holding policy snapshot, rollout group, decision-point indexing and terminal verifier constant while only the advantage map varies — producing the polarity table; the heterogeneous_decomposition half then partitions that table by algebraic form and ships the deliverable, a per-form inversion-threshold curve rho_M(theta) with each paper's published theta located on it, reported over the support on which each quantity is defined (outcome-heterogeneous rollout groups for rho, non-degenerate anchor groups for omega*_q) and labelled with the step-level discount gamma at which it was computed, since the ordering relationship between the offset and anchor terms — and therefore whether any inversion is representable at all — depends on both."
+      },
+      {
+        "gap": "No retrieved leaf establishes whether steps whose causal contribution to the terminal verdict runs opposite to that verdict exist at a non-negligible rate in real long-horizon tool trajectories — the motivating example the whole family invokes (a correct prefix step inside a failed trajectory, a harmful step inside a successful one) is asserted in intros and never counted. The corpus's one per-step causal instrument (arxiv:2608.19760) computes A_replay(t) but reports only rank fidelity and a zero/non-zero pivotality split, and excludes anchor-state return-based estimators from its audited set. — stakes: if the rate is near zero at achievable measurement resolution, the entire redistribution family is optimizing an expressive capacity that real trajectories never demand, and the field's investment in step-level credit rests on a phenomenon nobody has shown occurs — a foundational cost, since every paper in this line motivates itself on that example; if the rate is substantial, then the sign-locked sub-family is provably leaving that fraction of the available signal on the table, which is a concrete per-method loss a practitioner can trade against the compute a sign-free alternative costs.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "companion_pattern": null,
+        "companion_rationale": "",
+        "how_closed": "Closed by re-executing at each decision point of the same corpus — prefix held fixed, only the step varied, continuations scored by the benchmark's own terminal verifier, an oracle independent of every method under test — which writes the second signed column sign(A_replay(t)) into the same polarity table and yields the opposing-demand rate delta as a censoring-bracketed interval over the admissibility/K/replica/outcome-scale grid rather than a point."
+      }
+    ],
+    "core_mechanism": "The whole candidate is one object, the POLARITY TABLE Pi, built once and read by both legs. Its unit is a decision point t inside rollout i of task group g, and it carries five computable columns. (1) v_{g,i} = 2*1[terminal verifier passes] - 1, the verdict sign, from an EXTERNAL oracle: the SWE-bench Verified FAIL_TO_PASS/PASS_TO_PASS test suite, or the tau-bench programmatic task check — never from any method under audit. (2) A_hat_tau(i) = (R_i - mean_g R)/F_norm with F_norm = std_g(R), the group-relative episode scalar, computed from the corpus (this is GiGPO's own stated default normalization factor, and IAPO's, VICT's and SPA-RL's A_base reduce to the same construction). (3) A_M(t; theta_M), the per-step advantage that published map M assigns, computed OFFLINE by re-running only the advantage-computation code path of M on the stored corpus: for IAPO, A_hat_tau(i)*w_i with w_i the length-normalized exp(clip(z,-c_IAPO,c_IAPO)) weight its method section defines, requiring a frozen annotator (Qwen2.5-7B-Instruct) to extract the support-use/failed-use graph; for GiGPO, A^E(tau_i) + omega*A^S(a_t), with A^S the mean-centered step-relative advantage over the anchor-state group formed by a state-equivalence predicate S; for VICT, A_base + lambda*clip(A^VICT,-c,c) with A^VICT the leave-one-out atom marginal over the tau-bench checker's proof atoms / the SWE-bench per-test outcomes; for GRPO, A_hat_tau(i) broadcast, the no-redistribution lower bound. (4) sigma_M(t) = sign(A_M(t)) with a numerical zero band eps_0 = 1e-6 (swept 1e-8 to 1e-4): the step is OPPOSING iff sigma_M(t)*v_{g,i} < 0, and rho_M(theta) is the corpus rate of that event — the anchor's estimand, which never touches any causal reference and is therefore immune to the fidelity null of arxiv:2608.19760. (5) sigma*(t) = sign(A_replay(t)) where A_replay(t) = mean(outcome | factual replays at t) - mean(outcome | sampled alternative rollouts at t), the sibling's column, reproducing that paper's pinned definition on our corpus; delta is the rate of sigma*(t)*v_{g,i} < 0 over MEASURABLE points. The chain's second move partitions Pi by algebraic form and gives each partition its own read: for the multiplicative-positive form rho is identically zero for every theta, which we state as background (IAPO Proposition 3), not as a finding; for the additive form we derive the POLARITY MARGIN m_M(t; theta) = |offset_M(t; theta)| - |anchor_M(i)| and the inversion condition m_M > 0 with opposite offset sign, which for GiGPO gives a per-step threshold omega*(t) = |A^E(tau_i)| / |A^S(a_t)| and a corpus threshold omega*_q, the q-th percentile of omega*(t) with q = 0.05 (swept 0.01/0.05/0.10) — so rho_GiGPO(omega) is a monotone nondecreasing curve on which the published omega can be located, and the same construction gives VICT a threshold surface in (lambda, c) whose calibration rule ('lambda and c are calibrated from A^M before adding VICT', its own words) maps to one point. Two derived consequences make the table pay for itself: the attainable sign-agreement ceiling of any positive-cone map is `derived:` 1 - delta, since it can never match an opposing-demand step, which prices the constraint in the units of the corpus's own audit; and a sign-locked map's polarity column is exactly invariant under a within-trajectory marginal-preserving shuffle, so its sign channel is analytically placebo-level under arxiv:2608.19760's own control at any sample size — which is why that paper's null on the outcome-conditioned logprob family (whose rho_t is a probability ratio, hence positive) was structurally guaranteed on the sign channel before it was measured.  Three statements above are corrected here to what the construction actually supports. First, the positive-cone class's attainable sign-agreement ceiling is 1 - delta - z, not 1 - delta, where z is the rate at which sigma*(t) = 0 among measurable turns: a sign-locked map emits sigma_M in {-1,+1} on every row with a defined anchor, so each A_replay = 0 turn is a guaranteed disagreement, and at the 69.5% zero rate this candidate itself cites from arxiv:2608.19760 the ceiling falls from 0.900 to 0.205 at delta = 0.10. Second, the exact invariance of a polarity column under the within-trajectory marginal-preserving shuffle is a property of ANY column that is constant within a trajectory, not of sign-lockedness specifically, so it distinguishes the algebraic classes only to the extent that the additive maps actually emit a within-trajectory-varying sign column; the shuffle test must therefore be reported alongside the measured fraction of trajectories whose sigma_M is constant, and it carries no power on that fraction. Third, the inversion condition requires BOTH m_M(t;theta) > 0 and sign(offset_M) = -sign(anchor_M): the margin alone is not sufficient, and omega*(t) = |A^E|/|A^S| is a threshold only on the subset of rows where the offset already opposes the anchor, so rho_M and omega*_q must both be reported together with that subset's size.",
+    "core_mechanism_reasoning": "BLOCK 1 — PREMISES. (P1) Every audited map's advantage-computation code path is separable from its training loop and can be evaluated offline on a stored corpus — believed because IAPO states its change 'lies in which action tokens carry the feedback' and VICT states it 'changes only the advantage tensor: it trains no critic, requires no process labels, adds no branch rollouts'. (P2) The group-relative episode scalar is constructed the same way across the family (group mean baseline, std normalization), so A_M values from different methods on the same corpus are on a common scale — believed because all four maps are written as functions of the same A_base/A^E/A_hat_tau. (P3) OBSERVATION-MODEL PREMISE: the advantage tensor is only defined relative to a SAMPLING DESIGN — G rollouts per task instance from one frozen policy snapshot at one temperature — and the anchor-state groups GiGPO needs exist only if repeated states recur within that design; a scraped single-rollout-per-instance dump does not supply them, so the corpus must be COLLECTED under the design being audited, and the state-equivalence predicate S that defines those groups is a free knob of the method being audited, not of the auditor. (P4) OBSERVATION-MODEL PREMISE (censoring): A_replay is defined only where K distinct admissible alternatives can be sampled from the policy, and that censoring is non-random — it removes low-branching, near-deterministic turns; arxiv:2608.19760 reports 69.5% of complete turns at A_replay = 0 and 88.3% coverage on its second arm (measured in arxiv:2608.19760), so delta is resolution-bounded and must be reported as a bracket, not a point. (P5) Terminal verifiers on SWE-bench Verified and tau-bench are independent of every audited map — true by construction, they are the benchmarks' own checkers. (P6) UNTESTED — FALSIFICATION TARGET: that published additive coefficients sit BELOW their inversion thresholds, i.e. rho_M(theta_published) is near zero; nothing in the record establishes this, and it is what the load-bearing variable pivots on. (P7) UNTESTED — FALSIFICATION TARGET: that delta > 0 at achievable resolution, i.e. real trajectories demand the opposing polarity at all. ESTIMANDS: rho_M(theta) = P(sign(A_M(t;theta)) * v = -1) over decision points of rollouts sampled from a fixed policy snapshot at collection temperature on benchmark B under group size G; delta(P,K,R,s) = P(sign(A_replay(t)) * v = -1 | t measurable under admissibility predicate P with K alternatives, R factual replicas, outcome scale s) over the same population; Agree_M = P(sigma_M(t) = sigma*(t)) on the intersection of the two measurable sets. BLOCK 2 — NAIVE-BASELINE AUDIT. The naive version: download ElenaFu/SWE-agent-trajectories, apply each published advantage formula to the stored trajectories, and report the fraction of steps whose advantage disagrees in sign with the episode advantage. It does not work because it silently relies on a premise that is FALSE here — P3: that a scraped trajectory dump supplies the group structure these maps require. It does not. With one rollout per instance there is no group, so A^E and A_base are undefined (a group mean over n=1 is identically zero and std is undefined), there are no repeated anchor states so A^S has no group to be mean-centered within, and IAPO's routing weights renormalize to mean one over a length distribution that the dump's differing scaffold does not reproduce; every rho computed that way would be an artifact of a group structure the auditor invented. So the mechanism must confront the sampling design head-on: collect a GROUP-STRUCTURED corpus (G rollouts per task instance, one frozen policy snapshot, fixed temperature) and treat the state-equivalence predicate S as an audited axis rather than a fixed choice. STANDARD-TOOL FOLLOW-UP: the confrontation is recognisably off-policy evaluation under non-random censoring / missing-data. Three domain-specific structures make this instance not already solved by that toolbox, and each is part of the contribution. (i) The measurability predicate is a parameter of the audited object: the K-distinct-admissible-alternatives rule that defines the auditor's denominator and the state-equivalence predicate S that defines GiGPO's own estimator are the SAME kind of state-abstraction choice, so auditor and evaluand share a design knob and the audit must be run over a joint grid — no OPE treatment has an estimator whose support is set by the auditor's own instrument. (ii) The rollout budget G is shared and non-separable: raising G simultaneously sharpens the group baseline the method uses and increases anchor-state repeats, so rho_M(theta) is not budget-invariant and must be reported over G — an adaptivity coupling absent from standard missing-data corrections. (iii) The censoring direction is KNOWN: excluded turns are the low-branching ones, exactly where a policy-supported opposing counterfactual is least available, which converts an unidentified quantity into a bracket with a signed orientation rather than an unbounded bias. BLOCK 3 — DESIGN RATIONALE. The two gaps share machinery rather than needing separate modules, and the evidence is that they index the same rows: sigma_M and sigma* are two columns keyed by (g,i,t), and the price claim is a contingency between them, so splitting them into separate instruments would make the joint statistic uncomputable. Alternatives rejected: (1) proving a representability theorem for the conserving-and-positive sub-family — excluded upstream, it restates IAPO Proposition 3; (2) constructing a new sign-free supervision-free credit rule and training it — lands on the n1/n3 (critic), n4/L6 (contribution regressor) and c2/L5 (default-action counterfactual) nodes the regression flag names, and needs a multi-arm training campaign that is out of budget; (3) auditing SCORING signals as arxiv:2608.19760 did — already done and already null, and it audits an object no optimizer consumes. The AVOIDED NODE is recorded explicitly: this mechanism introduces no value baseline, no potential-based shaping term, no learned decomposer, no hindsight likelihood, and no importance ratio; its only trained artifact is two arms of an EXISTING published method at two settings of an EXISTING published scalar.  SCOPE CORRECTION to P3: the state-equivalence predicate S is described above as 'a free knob of the method being audited, not of the auditor', but no published anchor-state predicate exists for tau-bench or SWE-bench, so S_exact and S_coarse are the AUDITOR's constructions and must be reported as an audited axis of the auditor's own instrument, with the anchor-group size histogram and the singleton/outcome-homogeneous fraction published alongside every rho and every omega*_q. A SUPPORT PRECONDITION is added to the estimands: rho_M(theta) and omega*_q are defined only over rows where the rollout group is outcome-heterogeneous (so A_hat_tau is not 0/0) and the anchor group has non-zero return-to-go dispersion (so |A^S| > 0); the share of rows failing each precondition is itself a reported quantity of the audit, because at a G = 8 group size and a pass rate p the outcome-homogeneous share is p^8 + (1-p)^8, which is 0.851 at p = 0.02 and 0.272 at p = 0.15, and a rho computed without reporting it is not interpretable.",
+    "core_mechanism_steps": "1. Collect the group-structured corpus. Run Qwen2.5-7B-Instruct with the tau-bench retail and airline scaffolds and with the SWE-agent scaffold on SWE-bench Verified, at a frozen snapshot and fixed temperature T_col = 0.7 (matching arxiv:2608.19760's collection temperature), sampling G = 8 rollouts per task instance (G swept over {4,8,16} on a subset). IN: task instances. OUT: trajectories with per-step tool calls, environment observations, and the terminal verifier's pass/fail plus per-test outcomes.\n2. Build the decision-point index and the state-equivalence predicate. For each rollout emit one row per agent action; define S at two levels — S_exact (verbatim serialized environment state) and S_coarse (state hashed after dropping timestamps/ids) — and form anchor-state groups under each. Report, before any downstream table, the anchor-group size histogram and the fraction of rows whose anchor group is a singleton or outcome-homogeneous, since both make A^S identically zero. IN: trajectories. OUT: row index, per-step return-to-go under the discount gamma fixed in step 3, plus two anchor-state groupings, both carried through every downstream table.\n3. Re-implement the advantage-computation code path of each audited map as a pure function of the corpus. Port GiGPO's A^E + omega*A^S, with the step-level discount bound as gamma = 1.0 by default (swept over {1.0, 0.99, 0.95}), selected as 1.0 because the audited benchmarks emit a single terminal binary verdict so no intermediate reward is discounted; every reported rho must be labelled with the gamma it was computed at, since the discount determines whether the return-to-go ordering can differ from the episode-return ordering at all. Port VICT's A_base + lambda*clip(A^VICT,-c,c) with A^VICT the leave-one-out marginal over the tau-bench checker's atoms / SWE-bench per-test outcomes, IAPO's A_hat_tau*w_i (running Qwen2.5-7B-Instruct as the frozen annotator to extract support-use and failed-use edges, then its clip-and-renormalize weight formula), and GRPO's broadcast scalar. IN: corpus + coefficient vector theta + gamma. OUT: A_M(t;theta) for every row.\n4. Emit the polarity table Pi and rho. Compute v, A_hat_tau, A_M, sigma_M with zero band eps_0 = 1e-6, and rho_M(theta) as the rate of sigma_M*v < 0, over each method's coefficient grid: omega in a geometric grid spanning two decades around omega*_0.05, (lambda,c) on the surface its calibration rule induces, IAPO's c_IAPO at its published setting and swept. Rows whose rollout group is outcome-homogeneous have A_hat_tau = 0/0; they are reported as a separate UNDEFINED class with its own count and are excluded from both the numerator and the denominator of rho, and rho is reported alongside that class's share rather than marginalised over it. IN: A_M columns. OUT: rho_M(theta) curves plus, for the additive maps, the polarity-margin distribution m_M(t;theta) and the threshold omega*_q at q = 0.05 (swept 0.01/0.05/0.10), each reported only over rows where |A^S| > 0.\n5. Run executed replay on the measurable subset. On 60 tau-bench trajectories and 20 SWE-bench Verified trajectories, at each decision point sample K_max = 8 distinct admissible alternatives from the same snapshot at T_col and roll each to terminal R_alt = 3 times, and re-execute the factual action R_max = 5 times; log both admissibility levels (parse-valid, environment-accepted) per alternative. IN: corpus + policy snapshot + environment. OUT: A_replay(t) and sigma*(t) at the MAXIMAL setting.\n6. Materialize the mandated grid by subsampling, not by re-running. Draw K in {2,4,8} and R in {3,5} as subsets of the K_max/R_max draws, recompute the outcome variable at both scales s (binary pass/fail and graded partial-credit), and filter by each admissibility predicate P, giving 2*3*2*2 = 24 cells at the cost of the single maximal design. IN: stored replay draws. OUT: delta(P,K,R,s) per cell, each with a 10,000-resample bootstrap interval and a minimum cell size n_min = 30 measurable turns below which the cell is reported as uncomputed rather than imputed.\n7. Bracket delta for censoring, and state which estimand the bracket targets. The measured quantity d = delta on the measurable subset estimates the CONDITIONAL estimand P(sigma*(t)*v < 0 | t measurable). For the UNCONDITIONAL rate over all decision points, report the bracket [d * coverage, d * coverage + (1 - coverage)], whose lower end assumes every excluded (low-branching) turn is non-opposing and whose upper end assumes every one of them is opposing; d itself is an upper bound on the unconditional rate only under P4's directional assumption that excluded low-branching turns are less likely to be opposing, which is stated as an assumption and not as a bound. Carry the resolution bound that a large fraction of complete turns sits at A_replay = 0 (measured in arxiv:2608.19760). IN: per-cell delta + coverage. OUT: the opposing-demand interval, labelled with its estimand.\n8. Join the two columns and run the null the anchor paper defined. On the intersection of rows, compute Agree_M and the 2x2 sign contingency between sigma_M and sigma*, and compare each against a within-trajectory marginal-preserving shuffle of sigma_M with a Holm correction across methods; report alongside each shuffle test the fraction of trajectories whose sigma_M column is constant, since the shuffle is exactly degenerate on those and the test carries no power there. IN: Pi. OUT: per-method sign-agreement with its own placebo band, plus the ceiling 1 - delta - z for the positive-cone class, where z is the measured rate of sigma*(t) = 0 among measurable turns.\n9. Fix the two training coefficients from the measurement, not by tuning. Set omega_lo = omega*_0.05 / kappa and omega_hi = kappa * omega*_0.05 with the straddle factor kappa = 2 (swept over {2, 4}), chosen as the smallest factor that places the two arms on opposite sides of the measured threshold while keeping both inside the geometric grid of step 4. Run this step only if step 4 found a non-empty set of rows satisfying the full inversion condition (m > 0 AND opposite offset sign); if that set is empty, omega*_0.05 is not a threshold anything crosses and steps 10-12 are reported as not executable rather than executed at two coefficients that produce identical sign columns. IN: omega*_0.05. OUT: two coefficient settings that straddle the measured inversion threshold, or an explicit not-executable result.\n10. Run the downstream arms. Train GiGPO with LoRA-GRPO on Qwen2.5-7B-Instruct on tau-bench retail for N_steps = 150 optimizer steps at omega_lo and at omega_hi; the changed advantage tensor flows through the clipped policy-gradient loss into updated LoRA weights, which are then rolled out fresh on the tau-bench retail test split so the intervention is read out as task success, not as an advantage statistic. IN: corpus + omega. OUT: tau-bench retail pass^1 per arm.\n11. Run the negative control arm. Repeat the omega_hi arm with anchor-state group membership permuted within each batch, so A^S loses state alignment; note that recentring within a permuted group does NOT preserve A^S's marginal distribution, so additionally report a second control that permutes the already-computed A^S VALUES within each trajectory, which does preserve the marginal exactly. Same optimizer settings, same readout. IN: permuted groupings. OUT: tau-bench retail pass^1 for both marginal-matched controls.\n12. Run the positive control arm. Replace magnitude reweighting with polarity alone: A(t) = A^E(tau_i) unless the full inversion condition holds — m(t) > 0 AND sign(offset) = -sign(A^E) — in which case A(t) = -sign(A^E)*|A^E|, i.e. a binary flip driven only by the polarity margin CONJOINED with the opposite-offset-sign requirement, so the arm flips exactly the set of steps GiGPO's own map inverts and no others. Same optimizer settings, same readout. IN: m(t) and sign(offset) from step 4. OUT: tau-bench retail pass^1 for the polarity-only arm.",
+    "falsification_prediction": "Minimal experiment: Qwen2.5-7B-Instruct on tau-bench retail, G = 8 rollouts per task instance at T_col = 0.7, the polarity table of steps 1-8, then the four short GiGPO arms of steps 10-12. Direction if the candidate is right: rho_GiGPO at the published omega and rho_VICT at its calibration-induced (lambda,c) are near IAPO's structural zero and are not separated from it by their bootstrap intervals, while rho_GiGPO(omega) rises monotonically once omega crosses omega*_0.05, and delta's censoring bracket lies strictly above zero — so the demand for opposing polarity exists while no published configuration emits it, and the positive-cone class's attainable sign-agreement ceiling is `derived:` 1 - delta rather than 1. The reveal is falsified in the ordinary direction if rho_GiGPO(omega_published) or rho_VICT is already substantially positive (the algebraic split is realized after all), and its motivation collapses if delta's upper bracket is not separated from zero. The LOAD-BEARING VARIABLE is the polarity margin m(t) = omega*|A^S(a_t)| - |A^E(tau_i)|; the mechanism claim is that crossing m > 0 changes what the policy learns, not merely what the tensor looks like. NEGATIVE CONTROL (step 11): at omega_hi, permute anchor-state group membership within the batch so A^S keeps its exact marginal but loses state alignment — the predicted effect is on the DOWNSTREAM metric, tau-bench retail pass^1, which must fall back to the omega_lo arm's level; if pass^1 stays at the omega_hi level, the gain came from the extra gradient variance omega injects rather than from state-aligned opposing-polarity credit, and the mechanism claim fails even with rho behaving as predicted. POSITIVE CONTROL (step 12): the polarity-only arm, which discards all magnitude reweighting and keeps just the m-driven sign flip, should recover most of the omega_hi arm's pass^1 gain over omega_lo if polarity rather than granularity is the operative axis. No numeric outcome bar is asserted anywhere; the shuffled control and the bracket supply the reference levels, and every rate is reported over the 24-cell (P,K,R,s) grid and the G grid rather than at a point.",
+    "compute_budget": "~155 A100-40GB-hours (~6.5 GPU-days on the user's 2xA100 40GB node) + ~$500 API, inside the 200 GPU-hour hard cap with ~45 hours of slack. Breakdown: corpus collection on tau-bench retail+airline (G=8, ~200 instances/domain) ~12 h; SWE-bench Verified collection with the SWE-agent scaffold (G=4, ~120 instances) ~25 GPU-h plus CPU-only Docker test execution; IAPO's frozen-annotator graph extraction over the whole corpus ~8 h; executed replay at the MAXIMAL design (K_max=8, R_alt=3, R_max=5) on 60 tau-bench + 20 SWE trajectories ~55 h — the mandated (P,K,R,s) grid is then materialized by subsampling those same draws, so the 24 cells cost nothing extra, which is the single design decision that makes the grid affordable; four short LoRA-GRPO arms (omega_lo, omega_hi, permuted-group control, polarity-only control) at 150 optimizer steps on tau-bench retail ~15 h each = 60 h — trimmed to three by dropping the polarity-only arm if collection overruns. All offline steps (advantage-map re-implementation, polarity tables, thresholds, bootstrap, contingency, Holm) are CPU-only. The tau-bench user simulator runs locally on the same Qwen2.5-7B-Instruct weights to avoid an API blowup during replay; the ~$500 covers a GPT-4o-mini user-simulator validation subset confirming the local simulator does not shift delta. CVT-RL is included only in the analytic threshold derivation, not the empirical measurement, because its critic and frozen-policy rollouts do not fit this envelope — stated as a scope limit, not silently dropped.",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "arxiv:2608.19760",
+        "delta": "They measured within-trajectory Spearman rank fidelity and a zero/non-zero pivotality split of step-SCORING signals against A_replay and never computed any quantity relative to the terminal verdict's sign; we compute the signed composition sigma*(t)*v and the opposing-demand rate delta on the same instrument, and apply it to realized advantage TENSORS from redistribution operators under a group-structured collection design with an explicit anchor-state predicate — the estimator class their intro places outside their audited set."
+      },
+      {
+        "paper_id": "arxiv:2608.24588",
+        "delta": "They proved that positive multipliers preserve the trajectory sign and marketed it as a safeguard, reporting the routing weight's dispersion (w+ standard deviation 0.222, measured in arxiv:2608.24588) but nothing about what the positive cone excludes; we measure the cone's price as the attainable sign-agreement ceiling 1 - delta against an external per-step causal reference, and show their audited action steps' polarity column is exactly invariant under the marginal-matched shuffle, i.e. carries zero permutation-detectable sign information."
+      },
+      {
+        "paper_id": "arxiv:2505.10978v3",
+        "delta": "They introduced omega as a balance coefficient in R_{>=0} swept against task score alone; we derive the per-step inversion threshold omega*(t) = |A^E(tau_i)|/|A^S(a_t)| and the corpus percentile omega*_q that separates their configuration's realized polarity class from the one their algebra permits, and locate their published omega on the resulting rho(omega) curve."
+      },
+      {
+        "paper_id": "arxiv:2608.28128",
+        "delta": "They calibrate lambda and c from A^M 'to calibrate numerical scale' and log every non-zero correction with its assigned magnitude, but never ask whether lambda*c can exceed |A_base|; we turn that into the measured threshold surface in (lambda,c) and report where their calibration rule actually lands, converting a free parameter into a stated expressive-class commitment."
+      },
+      {
+        "paper_id": "dblp:journals/corr/abs-2606-29238",
+        "delta": "They derived, for the NO-redistribution case, that output-only reward forces a uniform per-token advantage and an effective-rank-2 gradient matrix; we do not claim a structural limit result at all — we measure, for maps that DO redistribute, the realized polarity composition their published configurations produce, moving the object from token-level rank under no redistribution to step-level realized polarity under specific redistribution operators, and we say so explicitly rather than claiming priority."
+      },
+      {
+        "paper_id": "arxiv:2607.16999v2",
+        "delta": "They construct phi-values that inherit the efficiency axiom while leaving sign free, demonstrating the two axioms are separable, but report no sign behaviour on real trajectories; we report the realized opposing-polarity rate of each conserving map on collected agentic rollouts, so the separability becomes a measured gap between what the axioms permit and what the configurations emit rather than an axiomatic observation."
+      },
+      {
+        "paper_id": "arxiv:2505.20732v1",
+        "delta": "Their progress attributor is monotone toward completion by construction, so a progress-undoing step in a successful episode has no representation before the critic ever sees it; we make that a measurable claim by evaluating the attribution layer's polarity column on the same table as the critic-free maps, separating layer-level unrepresentability from downstream sign-freedom."
+      }
+    ],
+    "almost_prior_paper_id": "arxiv:2608.19760",
+    "what_step_was_missed": "It built A_replay and the marginal-matched shuffled control but reduced each trajectory to a rank correlation and a binary pivotality split, which discards the terminal verdict as a per-step reference point; to have produced this contribution it would have needed (a) to carry v into the per-step table and define the signed composition sigma*(t)*v, from which the opposing-demand rate and the positive-cone ceiling 1 - delta follow, and (b) to collect its trajectories under a group-structured sampling design with an explicit anchor-state equivalence predicate, without which the realized advantage tensors of GiGPO-style anchor-state maps — the estimator class it declares its null does not speak to — are not even computable on its corpus.",
+    "signature_terms": [
+      "realized step-advantage polarity rate",
+      "opposing-sign credit emission audit",
+      "polarity margin inversion threshold",
+      "group-structured rollout advantage tensor bench",
+      "executed replay sign agreement contingency"
+    ],
+    "alias_terms": [
+      "efficiency axiom negative payoff allocation",
+      "difference reward counterfactual baseline sign",
+      "hindsight conditioning action credit",
+      "per-decision importance weighting positivity",
+      "return decomposition monotonicity constraint",
+      "attribution sanity check randomization test",
+      "shapley allocation sign consistency"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

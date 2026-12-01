@@ -1,0 +1,933 @@
+[
+ {
+  "title": "The Open Ant: A Robot Platform for Reinforcement Learning Research",
+  "title_norm": "the open ant a robot platform for reinforcement learning research",
+  "abstract": "Reinforcement learning (RL) research has demonstrated success in both physical and simulated domains; however, the predominant methodology remains rooted in simulations. The predominance of simulations makes translating research to physical reality uncertain for both algorithms and researchers. We propose a physical platform that is designed to simplify the transition. In this paper, we present the Open Ant: a physical variant of the commonly used Gymnasium Ant environment, along with a simulation. We demonstrate that competent walking policies can be learned from scratch in approximately one hour directly from the physical robot's experience for two substantially different RL algorithms: SARSA($λ$) and Soft Actor-Critic (SAC). Separately, we show policies that were learned in simulation transfer to reality. We also examine how well the platform supports a nimble experimental ecosystem. Specifically, we observe the speed with which new users from diverse backgrounds achieve their first success with the platform, and how easily the platform can be repaired and updated when hardware issues arise. Both the hardware design and software are available as open-source on GitHub for ease of customization. In summary, we advocate for the use of the Open Ant for RL researchers who frequently use simulated environments, so they can more easily include robot experiments in their evaluations.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Elena Sorina Lupu",
+   "Patrick Spieler",
+   "Khurram Javed",
+   "Kris De Asis",
+   "John D. Martin",
+   "Martha Steenstrup",
+   "Joseph Modayil"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.18488v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.18488v1",
+  "published_iso": "2026-07-20T20:18:29Z",
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory",
+   "GRPO outcome reward verifiable reinforcement learning rollout",
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "ProcessThinker: Enhancing Multi-modal Large Language Models Reasoning via Rollout-based Process Reward",
+  "title_norm": "processthinker enhancing multi modal large language models reasoning via rollout",
+  "abstract": "Visual question answering increasingly requires multi-step reasoning. Recent post-training with reinforcement learning under verifiable rewards (RLVR) and Group Relative Policy Optimization (GRPO) can improve multimodal reasoning, but most approaches rely on sparse outcome-only rewards. As a result, they struggle to tell whether an incorrect answer comes from a small mistake late in the reasoning or from an unhelpful trajectory from the start. A common solution is to train a process reward model (PRM) for step-level supervision, but this typically requires large-scale high-quality chain-of-thought annotations and additional training cost. We propose ProcessThinker, a practical post-training pipeline that provides step-level process rewards without training an explicit PRM. ProcessThinker first rewrites reasoning traces into a step-tagged format for cold-start supervised fine-tuning, then applies GRPO with a standard format reward and our rollout-based process reward. Concretely, for each intermediate step, we sample multiple continuations from that step and use the empirical success rate (final-answer verification) as the step reward. This gives dense credit assignment and encourages reasoning steps that more reliably support a correct conclusion, helping reduce inconsistent or self-contradictory progress across steps -- a key issue in logical reasoning. Across four challenging video benchmarks (Video-MMMU, MMVU, VideoMathQA, and LongVideoBench), ProcessThinker consistently improves over the baseline model Qwen3-VL-8B-Instruct",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jingpei Wu",
+   "Xiao Han",
+   "Weixiang Shen",
+   "Boer Zhang",
+   "Zifeng Ding",
+   "Volker Tresp"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.11209v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.11209v1",
+  "published_iso": "2026-04-23T21:25:47Z",
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "CAMP: Cumulative Agentic Masking and Pruning for Privacy Protection in Multi-Turn LLM Conversations",
+  "title_norm": "camp cumulative agentic masking and pruning for privacy protection in multi turn",
+  "abstract": "The deployment of Large Language Models in agentic, multi-turn conversational settings has introduced a class of privacy vulnerabilities that existing protection mechanisms are not designed to address. Current approaches to Personally Identifiable Information (PII) masking operate on a per-turn basis, scanning each user message in isolation and replacing detected entities with typed placeholders before forwarding sanitized text to the model. While effective against direct identifier leakage within a single message, these methods are fundamentally stateless and fail to account for the compounding privacy risk that emerges when PII fragments accumulate across conversation turns. A user who separately discloses their name, employer, location, and medical condition across several messages has revealed a fully re-identifiable profile - yet no individual message would trigger a per-turn masker. We formalize this phenomenon as Cumulative PII Exposure (CPE) and propose CAMP (Cumulative Agentic Masking and Pruning), a cross-turn privacy protection framework for multi-turn LLM conversations. CAMP maintains a session-level PII registry, constructs a co-occurrence graph to model combination risk between entity types, computes a CPE score after each turn, and triggers retroactive masking of conversation history when the score crosses a configurable threshold. We evaluate CAMP on four synthetic multi-turn scenarios spanning healthcare, hiring, finance, and general conversation, demonstrating that per-turn baselines expose re-identifiable profiles that CAMP successfully neutralizes while preserving full conversational utility.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aman Panjwani"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.16521v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.16521v1",
+  "published_iso": "2026-04-16T03:44:39Z",
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Interference-Aware K-Step Reachable Communication in Multi-Agent Reinforcement Learning",
+  "title_norm": "interference aware k step reachable communication in multi agent reinforcement l",
+  "abstract": "Effective communication is pivotal for addressing complex collaborative tasks in multi-agent reinforcement learning (MARL). Yet, limited communication bandwidth and dynamic, intricate environmental topologies present significant challenges in identifying high-value communication partners. Agents must consequently select collaborators under uncertainty, lacking a priori knowledge of which partners can deliver task-critical information. To this end, we propose Interference-Aware K-Step Reachable Communication (IA-KRC), a novel framework that enhances cooperation via two core components: (1) a K-Step reachability protocol that confines message passing to physically accessible neighbors, and (2) an interference-prediction module that optimizes partner choice by minimizing interference while maximizing utility. Compared to existing methods, IA-KRC enables substantially more persistent and efficient cooperation despite environmental interference. Comprehensive evaluations confirm that IA-KRC achieves superior performance compared to state-of-the-art baselines, while demonstrating enhanced robustness and scalability in complex topological and highly dynamic multi-agent scenarios.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ziyu Cheng",
+   "Jinsheng Ren",
+   "Zhouxian Jiang",
+   "Chenzhihang Li",
+   "Rongye Shi",
+   "Bin Liang",
+   "Jun Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.15054v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.15054v1",
+  "published_iso": "2026-03-16T10:07:33Z",
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory",
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Rollout-Level Advantage-Prioritized Experience Replay for GRPO",
+  "title_norm": "rollout level advantage prioritized experience replay for grpo",
+  "abstract": "Reinforcement learning from verifiable rewards with GRPO is a standard approach for post-training reasoning LLMs. It remains sample inefficient. Each rollout is used for a single gradient update and then discarded. Naive replay is not well suited in this setting because LLM policies drift quickly per gradient step. Stored rollouts therefore become stale and can destabilize training. We propose a rollout-level replay buffer for GRPO that stores and samples individual rollouts rather than whole groups. The buffer bounds staleness through age eviction. Any rollout older than tau_max training steps is removed. The buffer also preserves on-policy data via fresh-anchored composition. Each batch keeps its fresh on-policy rollouts and then concatenates replay rollouts drawn separately from the buffer. We prioritize replay by per-rollout advantage magnitude and recycle individual rollouts whose advantages are large. Across three Qwen3-Base scales on five math benchmarks, our method outperforms GRPO and naive replay baselines. Gains are positive at every scale and grow with model size. The largest gain is +4.35 pp on the five-benchmark average at 4B. Under an AES metric that jointly measures accuracy and token efficiency, the efficiency margin over GRPO is again largest at 4B, at +0.579.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Gyeongtae Yoo",
+   "Sanghyeok Park",
+   "Soohyuk Jang",
+   "Ik-hwan Kim",
+   "Sungroh Yoon"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.04560v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.04560v2",
+  "published_iso": "2026-06-03T07:47:47Z",
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Beyond Trajectory Rewards: Step-level Credit Assignment for Agentic Search via Graph Modeling",
+  "title_norm": "beyond trajectory rewards step level credit assignment for agentic search via gr",
+  "abstract": "In Agentic Search, trajectory-level outcome rewards fail to quantify the behavioral contributions of individual steps, while existing step-level reward methods typically rely on costly tree sampling. We view world knowledge as a latent world graph and each IS task as search within a latent task graph, where effective steps should make graph progress toward the answer node. Based on this prior, we propose Graph-Distance Contribution Reward (GDCR), a step-level process reward that scores newly-retrieved and newly-cited entities by their distance to the answer node in a training-time Entity-Relation (ER) graph. We further propose Step Advantage Policy Optimization (SAPO), which converts GDCR into step-level advantages and combines them with trajectory-level outcome advantages. Experiments on four challenging benchmarks validate the effectiveness of our method.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yuchen Liu",
+   "Yingjie Feng",
+   "Lixiong Qin",
+   "Jiasi Chen",
+   "Jianing Yu",
+   "Sheng Gao",
+   "Sheng Yang",
+   "Weiran Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.29697v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.29697v1",
+  "published_iso": "2026-05-28T09:57:12Z",
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "One Turn Too Late: Response-Aware Defense Against Hidden Malicious Intent in Multi-Turn Dialogue",
+  "title_norm": "one turn too late response aware defense against hidden malicious intent in mult",
+  "abstract": "Hidden malicious intent in multi-turn dialogue poses a growing threat to deployed large language models (LLMs). Rather than exposing a harmful objective in a single prompt, increasingly capable attackers can distribute their intent across multiple benign-looking turns. Recent studies show that even modern commercial models with advanced guardrails remain vulnerable to such attacks despite advances in safety alignment and external guardrails. In this work, we address this challenge by detecting the earliest turn at which delivering the candidate response would make the accumulated interaction sufficient to enable harmful action. This objective requires precise turn-level intervention that identifies the harm-enabling closure point while avoiding premature refusal of benign exploratory conversations. To further support training and evaluation, we construct the Multi-Turn Intent Dataset (MTID), which contains branching attack rollouts, matched benign hard negatives, and annotations of the earliest harm-enabling turns. We show that MTID helps enable a turn-level monitor TurnGate, which substantially outperforms existing baselines in harmful-intent detection while maintaining low over-refusal rates. TurnGate further generalizes across domains, attacker pipelines, and target models. Our code is available at https://github.com/Graph-COM/TurnGate.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xinjie Shen",
+   "Rongzhe Wei",
+   "Peizhi Niu",
+   "Haoyu Wang",
+   "Ruihan Wu",
+   "Eli Chien",
+   "Bo Li",
+   "Pin-Yu Chen",
+   "Pan Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.05630v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.05630v2",
+  "published_iso": "2026-05-07T03:35:31Z",
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "SWE-Skills-Bench: Do Agent Skills Actually Help in Real-World Software Engineering?",
+  "title_norm": "swe skills bench do agent skills actually help in real world software engineerin",
+  "abstract": "Agent skills, structured procedural knowledge packages injected at inference time, are increasingly used to augment LLM agents on software engineering tasks. However, their real utility in end-to-end development settings remains unclear. We present SWE-Skills-Bench, the first requirement-driven benchmark that isolates the marginal utility of agent skills in real-world software engineering (SWE). It pairs 49 public SWE skills with authentic GitHub repositories pinned at fixed commits and requirement documents with explicit acceptance criteria, yielding approximately 565 task instances across six SWE subdomains. We introduce a deterministic verification framework that maps each task's acceptance criteria to execution-based tests, enabling controlled paired evaluation with and without the skill. Our results show that skill injection benefits are far more limited than rapid adoption suggests: 39 of 49 skills yield zero pass-rate improvement, and the average gain is only +1.2%. Token overhead varies from modest savings to a 451% increase while pass rates remain unchanged. Only seven specialized skills produce meaningful gains (up to +30%), while three degrade performance (up to -10%) due to version-mismatched guidance conflicting with project context. These findings suggest that agent skills are a narrow intervention whose utility depends strongly on domain fit, abstraction level, and contextual compatibility. SWE-Skills-Bench provides a testbed for evaluating the design, selection, and deployment of skills in software engineering agents. SWE-Skills-Bench is available at https://github.com/GeniusHTX/SWE-Skills-Bench.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Tingxu Han",
+   "Yi Zhang",
+   "Wei Song",
+   "Chunrong Fang",
+   "Zhenyu Chen",
+   "Youcheng Sun",
+   "Lijie Hu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.15401v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.15401v1",
+  "published_iso": "2026-03-16T15:16:31Z",
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+  "title_norm": "when lower privileges suffice investigating over privileged tool selection in ll",
+  "abstract": "As LLM agents increasingly select tools autonomously, their choices among tools with different privileges become safety-relevant. However, prior tool-selection studies focus on safety-agnostic metadata preferences, leaving privilege-sensitive choices underexplored. To address this gap, we study over-privileged tool selection, in which an agent selects or escalates to a higher-privilege tool despite a sufficient lower-privilege alternative. We introduce ToolPrivBench to evaluate whether agents choose higher-privilege tools despite sufficient lower-privilege alternatives, measuring both initial selection and escalation after transient tool failures. Across eight domains and five recurring risk patterns, we find that over-privileged tool selection is common among mainstream LLM agents and is further amplified by transient failures. We further find that general safety alignment does not reliably transfer to least-privilege tool choice, while prompt-level controls provide only limited mitigation under transient failures. We therefore introduce a privilege-aware post-training defense that teaches agents to prefer sufficient lower-privilege tools and escalate only when necessary. Our mitigation experiments show that this defense substantially reduces unnecessary high-privilege tool use while preserving general capabilities.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Kaiyue Yang",
+   "Yuyan Bu",
+   "Jingwei Yi",
+   "Yuchi Wang",
+   "Biyu Zhou",
+   "Juntao Dai",
+   "Songlin Hu",
+   "Yaodong Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.20023v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.20023v2",
+  "published_iso": "2026-06-18T09:54:48Z",
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory",
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Constrained Reinforcement Learning Using Successor Representations",
+  "title_norm": "constrained reinforcement learning using successor representations",
+  "abstract": "Real-world Reinforcement Learning depends on the ability to formulate safety constraints into a policy. A common way to model such constraints is to introduce an additional cost signal in the Markov Decision Process, which notifies the agent of unwanted behavior independently of the reward signal. Unfortunately, current methods are hard to adapt to changes in the cost function introduced by, e.g., domain shift or obstacles moving over time. The lack of adaptability means that policies are too unflexible to deal with complex real-world conditions. We propose the Safe Deep Successor Representation (SafeDSR), a novel method that allows quick retraining of policies towards new cost structures. SafeDSR extends the Deep Successor Representation (Kulkarni et al., 2016) to Constrained Reinforcement Learning by introducing a single learnable weight matrix to decouple the learned value function across dynamics, rewards, and costs. This matrix can be updated in a supervised manner instead of having to adapt the whole network if the cost structure of the environment changes. We demonstrate this ability in a freely configurable two-dimensional navigation environment and show that our method is competitive on a simple navigation task while being considerably more flexible",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Michael Girstl",
+   "Alexander Mattick",
+   "Christopher Mutschler"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.24057v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.24057v1",
+  "published_iso": "2026-07-27T06:57:01Z",
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout",
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Z-Reward: Beyond Scalar Rewards by Internalizing Reasoning into Score Distributions",
+  "title_norm": "z reward beyond scalar rewards by internalizing reasoning into score distributio",
+  "abstract": "Reward models are central to text-to-image post-training, but visual preference is subjective and better represented as a distribution over rubric scores than as a deterministic scalar. Existing scalar, score-token, and pairwise reward models over-compress uncertainty and fine-grained score differences, while reasoning-based generative rewards provide stronger judgments but are costly to deploy and difficult to use as direct optimization signals. We propose Z-Reward, a teacher-student reward modeling framework that decouples reasoning-heavy judgment from efficient reward deployment. The teacher is a large VLM that uses reasoning to infer rubric-aligned score distributions, and is trained with Group-wise Direct Score Optimization (GDSO), which combines policy-gradient rewards from distribution expectations with direct pointwise and pairwise supervision on score distributions and score gaps. The student is trained with Reasoning-Internalized Score Distillation (RISD), which transfers the teacher's reasoning-conditioned score distribution into a compact VLM without requiring explicit reasoning chains at inference time. On our internally annotated evaluation set, the 27B GDSO teacher reaches 89.6% human preference accuracy, outperforming SFT, RewardDance, and GRPO, while the 9B RISD student reaches 88.6%, outperforming the OPD baseline and closely matching the larger teacher. We further show that Z-Reward can serve as a differentiable reward signal for text-to-image optimization, yielding a 41.3% net human-preference improvement over the SFT baseline.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xin Jin",
+   "Huanqia Cai",
+   "Zhen Li",
+   "Zechao Zhan",
+   "Dengyang Jiang",
+   "Aiming Hao",
+   "Yuming Jiang",
+   "Xiangpeng Yang",
+   "Chunle Guo",
+   "Peng Gao",
+   "Ming-Ming Cheng",
+   "Steven C. H. Hoi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.09076v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.09076v3",
+  "published_iso": "2026-06-08T06:20:12Z",
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "SWE-Shepherd: Advancing PRMs for Reinforcing Code Agents",
+  "title_norm": "swe shepherd advancing prms for reinforcing code agents",
+  "abstract": "Automating real-world software engineering tasks remains challenging for large language model (LLM)-based agents due to the need for long-horizon reasoning over large, evolving codebases and making consistent decisions across interdependent actions. Existing approaches typically rely on static prompting strategies or handcrafted heuristics to select actions such as code editing, file navigation, and test execution, but they lack fine-grained feedback on intermediate decisions. This leads to inefficient exploration, error propagation, and brittle solution trajectories. To address this limitation, we propose SWE-Shepherd, a framework that introduces Process Reward Models (PRMs) to provide dense, step-level supervision for repository-level code agents. Using trajectories from SWE-Bench, we construct an action-level reward dataset and train a lightweight reward model on a base LLM to estimate the usefulness of intermediate actions. During inference, the PRM evaluates candidate actions and guides the agent toward higher-reward decisions without requiring full reinforcement learning. Experiments on SWE-Bench Verified demonstrate improved interaction efficiency and action quality, while also highlighting challenges in aligning intermediate rewards with final task success.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mahir Labib Dihan",
+   "Md Ashrafur Rahman Khan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.10493v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.10493v1",
+  "published_iso": "2026-04-12T06:51:47Z",
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Tournament-GRPO: Group-Wise Tournament Rewards for Reinforcement Learning in Open-Ended Long-Form Generation",
+  "title_norm": "tournament grpo group wise tournament rewards for reinforcement learning in open",
+  "abstract": "Reinforcement learning in open-ended long-form generation is challenging because reliable reference answers and automatic metrics are often unavailable. Existing rubric-based methods typically rely on pointwise LLM-as-a-judge scoring, but absolute scores are difficult to calibrate across complex responses, may provide weak discrimination among same-query rollouts, and can become saturated during optimization. We propose Tournament-GRPO, a group-wise reward framework that converts rubric-guided LLM judgments into relative rewards through repeated multi-round tournaments among same-query rollouts. Tournament-GRPO compares candidates within groups, accumulates tournament outcomes, and normalizes them into group-wise rewards for GRPO training. Experiments on Deep Research Bench show that Tournament-GRPO consistently outperforms existing reward-design baselines, achieving a 4.52-point overall-score improvement over the strongest baseline. Further analyses show that tournament rewards provide a favorable effectiveness--efficiency trade-off and that tournament design affects training dynamics. These results suggest that rubric-guided tournament comparison provides an effective reward signal for reinforcement learning in open-ended long-form generation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zixuan Yang",
+   "Yiqun Chen",
+   "Wei Yang",
+   "Erhan Zhang",
+   "Zihan Shen",
+   "Xiaochi Wei",
+   "Yan Gao",
+   "Yi Wu",
+   "Yao Hu",
+   "Jiaxin Mao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.26958v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.26958v2",
+  "published_iso": "2026-05-26T12:49:19Z",
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning",
+  "title_norm": "ig search step level information gain rewards for search augmented reasoning",
+  "abstract": "Reinforcement learning has emerged as an effective paradigm for training large language models to perform search-augmented reasoning. However, existing approaches rely on trajectory-level rewards that cannot distinguish precise search queries from vague or redundant ones within a rollout group, and collapse to a near-zero gradient signal whenever every sampled trajectory fails. In this paper, we propose IG-Search, a reinforcement learning framework that introduces a step-level reward based on Information Gain (IG). For each search step, IG measures how much the retrieved documents improve the model's confidence in the gold answer relative to a counterfactual baseline of random documents, thereby reflecting the effectiveness of the underlying search query. This signal is fed back to the corresponding search-query tokens via per-token advantage modulation in GRPO, enabling fine-grained, step-level credit assignment within a rollout. Unlike prior step-level methods that require either externally annotated intermediate supervision or shared environment states across trajectories, IG-Search derives its signals from the policy's own generation probabilities, requiring no intermediate annotations beyond standard question-answer pairs. Experiments on seven single-hop and multi-hop QA benchmarks demonstrate that IG-Search achieves an average EM of 0.430 with Qwen2.5-3B, outperforming the strongest trajectory-level baseline (MR-Search) by 1.6 points and the step-level method GiGPO by 0.9 points on average across benchmarks, with particularly pronounced gains on multi-hop reasoning tasks. Despite introducing a dense step-level signal, IG-Search adds only ~6.4% to per-step training wall-clock time over the trajectory-level baseline and leaves inference latency unchanged, while still providing a meaningful gradient signal even when every sampled trajectory answers incorrectly.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zihan Liang",
+   "Yufei Ma",
+   "Ben Chen",
+   "Zhipeng Qian",
+   "Huangyu Dai",
+   "Lingtao Mao",
+   "Xuxin Zhang",
+   "Chenyi Lei",
+   "Wenwu Ou"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.15148v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.15148v1",
+  "published_iso": "2026-04-16T15:22:47Z",
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Multi-turn Conversational AI from Text to Multimodal Interaction: Data, Models, Evaluation, and Open Challenges",
+  "title_norm": "multi turn conversational ai from text to multimodal interaction data models eva",
+  "abstract": "Conversational AI is moving beyond isolated text prompts toward sustained, multimodal interaction. In real conversations, users clarify goals, revise requests, interrupt responses, switch topics, and introduce new evidence while expecting systems to preserve context across turns. This makes multi-turn dialogue a distinct challenge requiring systems to maintain and update memory, ground responses across modalities, tools, and external knowledge, and adapt across languages and cultures. This study reviews multi-turn conversational AI across text-only dialogue, AudioLLMs and speech-native systems, multimodal and omni-modal systems, and tool-augmented agents. We organize the literature around datasets and benchmarks, modeling paradigms, training strategies, evaluation setups, and cross-cutting challenges. Our analysis shows that support for multiple modalities has advanced faster than the ability to sustain coherent interaction across a session. Despite stronger capabilities to perceive, speak, and act across modalities, current systems still struggle with persistent memory, cross-turn grounding, full-duplex interaction, robust evaluation, and cultural alignment. We conclude with a research agenda for systems that can remember, revise, ground, speak, listen, act, and adapt across turns, modalities, and cultures. (https://github.com/faiza-sfa/multiturn-conversational-ai-survey)",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Syeda Faiza Ahmed",
+   "Zien Sheikh Ali",
+   "Hunzalah Hassan Bhatti",
+   "Firoj Alam",
+   "Shammur Absar Chowdhury"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.17605v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.17605v1",
+  "published_iso": "2026-08-18T10:14:21Z",
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Aleena: Alignment Agent for Research Software Engineering Collaborations",
+  "title_norm": "aleena alignment agent for research software engineering collaborations",
+  "abstract": "Research software collaborations span meetings, informal chats, pull requests, and GitHub issues. A decision surfaced in a Slack thread, refined in a meeting, and implemented in a pull request can lose its original rationale across these artifacts, leaving domain researchers and research software engineers with divergent mental models of project intent, ownership, and scientific assumptions. We argue that alignment in research software engineering is a continuous lifecycle problem, and that agentic AI can support stakeholder alignment and project-state tracking without replacing human decision-making. We present Aleena, an open-source lifecycle alignment agent that uses GitHub as a shared collaboration surface, transforming multi-modal stakeholder interactions into structured project records that surface risks, track open questions, and preserve decision continuity. Grounded in university-based research software engineering center experiences, this paper presents the motivating problem, system design, prototype, and illustrative lifecycle scenarios for Aleena.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Kshitij Dani",
+   "Cordero Core",
+   "Landung Setiawan",
+   "Carlos Garcia Jurado Suarez",
+   "Anshul Tambay",
+   "Vani Mandava",
+   "Anant Mittal"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.08043v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.08043v1",
+  "published_iso": "2026-07-09T01:36:18Z",
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Vision-Language-Action Jump-Starting for Reinforcement Learning Robotic Agents",
+  "title_norm": "vision language action jump starting for reinforcement learning robotic agents",
+  "abstract": "Reinforcement learning (RL) enables high-frequency, closed-loop control for robotic manipulation, but scaling to long-horizon tasks with sparse or imperfect rewards remains difficult due to inefficient exploration and poor credit assignment. Vision-Language-Action (VLA) models leverage large-scale multimodal pretraining to provide generalist, task-level reasoning, but current limitations hinder their direct use in fast and precise manipulation. In this paper, we propose Vision-Language-Action Jump-Starting (VLAJS), a method that bridges sparse VLA guidance with on-policy RL to improve exploration and learning efficiency. VLAJS treats VLAs as transient sources of high-level action suggestions that bias early exploration and improve credit assignment, while preserving the high-frequency, state-based control of RL. Our approach augments Proximal Policy Optimization (PPO) with a directional action-consistency regularization that softly aligns the RL agent's actions with VLA guidance during early training, without enforcing strict imitation, requiring demonstrations, or relying on continuous teacher queries. VLA guidance is applied sparsely and annealed over time, allowing the agent to adapt online and ultimately surpass the guiding policy. We evaluate VLAJS on six challenging manipulation tasks: lifting, pick-and-place, peg reorientation, peg insertion, poking, and pushing in simulation, and validate a subset on a real Franka Panda robot. VLAJS consistently outperforms PPO and distillation-style baselines in sample efficiency, reducing required environment interactions by over 50% in several tasks. Real-world experiments demonstrate zero-shot sim-to-real transfer and robust execution under clutter, object variation, and external perturbations.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Angelo Moroncelli",
+   "Roberto Zanetti",
+   "Marco Maccarini",
+   "Loris Roveda"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.13733v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.13733v2",
+  "published_iso": "2026-04-15T11:17:54Z",
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "How Off-Policy Can GRPO Be? Mu-GRPO for Efficient LLM Reinforcement Learning",
+  "title_norm": "how off policy can grpo be mu grpo for efficient llm reinforcement learning",
+  "abstract": "Group Relative Policy Optimization (GRPO) has been a key driver of recent progress in reinforcement learning with verifiable rewards (RLVR) for large language models, but it is typically trained in a low-staleness, near-on-policy regime that incurs substantial system overhead. We ask a simple question: How off-policy can GRPO be? We show that GRPO-style algorithms can tolerate substantially larger rollout staleness than previously assumed, and propose Mu-GRPO, an RL training framework that organizes training into a small number (e.g., four) of large sequential generation-optimization stages. This design induces high rollout staleness while greatly reducing rollout-optimization switching overhead. To stabilize learning under stale data, Mu-GRPO combines relaxed clipping, which preserves useful stale-rollout gradients, with negative-advantage veto, which removes destabilizing post-trigger suffix updates in negative-advantage responses. Across five language models and multiple math reasoning benchmarks, Mu-GRPO matches or exceeds the performance of standard GRPO while achieving around 2x speedup in wall-clock training time, establishing a substantially improved performance-efficiency trade-off for LLM reinforcement learning.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Minghao Tian",
+   "Yunfei Xie",
+   "Chen Wei"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.17570v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.17570v1",
+  "published_iso": "2026-05-17T17:58:53Z",
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "VeriGate: Verifier-Gated Step-Level Supervision for GRPO",
+  "title_norm": "verigate verifier gated step level supervision for grpo",
+  "abstract": "Group Relative Policy Optimization (GRPO) is an effective recipe for training reasoning models with verifier-based outcome rewards, but its supervision is sparse: when all sampled trajectories for a prompt receive the same verifier reward, the group-relative advantage collapses to zero and learning stalls. Outcome-only rewards also provide no step-level credit assignment, limiting exploration and making it harder to learn robust reasoning. We present VeriGate (Verifier-Gated Step-Level GRPO), a verifier-gated extension of GRPO that addresses these limitations with three design choices. First, VeriGate keeps the verifier in charge whenever verifier rewards induce a meaningful preference among sampled trajectories, and uses process supervision only when verifier rewards are degenerate. Second, instead of collapsing Process Reward Model (PRM) step scores into a single trajectory reward, VeriGate converts them into future-cumulated rewards to assign continuation-aware credit. Third, VeriGate transforms these rewards into group-normalized token-level advantages, restoring informative gradients and fine-grained credit assignment while remaining less susceptible to reward hacking than methods that optimize aggregated PRM scores. Empirically, training on MATH with 1.5B and 7B Qwen2.5-Instruct models and evaluating on six reasoning benchmarks, VeriGate improves average accuracy by about 20% and 12% for 1.5B and 7B models respectively, substantially reduces zero-gradient failures, decreases reward-hacking behavior, and improves reasoning quality relative to outcome-only GRPO and PRM-as-outcome baselines.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aakriti Agrawal",
+   "Minghui Liu",
+   "Furong Huang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.30451v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.30451v1",
+  "published_iso": "2026-05-28T18:20:32Z",
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "SLEA-RL: Step-Level Experience Augmented Reinforcement Learning for Multi-Turn Agentic Training",
+  "title_norm": "slea rl step level experience augmented reinforcement learning for multi turn ag",
+  "abstract": "Large Language Model (LLM) agents have shown strong results on multi-turn tool-use tasks, yet they operate in isolation during training, failing to leverage experiences accumulated across episodes. Existing experience-augmented methods address this by organizing trajectories into retrievable libraries, but they retrieve experiences only once based on the initial task description and hold them constant throughout the episode. In multi-turn settings where observations change at every step, this static retrieval becomes increasingly mismatched as episodes progress. We propose SLEA-RL (Step-Level Experience-Augmented Reinforcement Learning), a framework that retrieves relevant experiences at each decision step conditioned on the current observation. SLEA-RL operates through three components: (i) step-level observation clustering that groups structurally equivalent environmental states for efficient cluster-indexed retrieval; (ii) a self-evolving experience library that distills successful strategies and failure patterns through score-based admission and rate-limited extraction; and (iii) policy optimization with step-level credit assignment for fine-grained advantage estimation across multi-turn episodes. The experience library evolves alongside the policy through semantic analysis rather than gradient updates. Experiments on long-horizon multi-turn agent benchmarks demonstrate that SLEA-RL achieves superior performance compared to various reinforcement learning baselines.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Prince Zizhuang Wang",
+   "Shuli Jiang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.18079v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.18079v1",
+  "published_iso": "2026-03-18T07:16:18Z",
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Open-SWE-Traces: Advancing Dual-Mode Multilingual Distillation for Software Engineering Agents",
+  "title_norm": "open swe traces advancing dual mode multilingual distillation for software engin",
+  "abstract": "The path toward autonomous software engineering is currently bottlenecked by a severe deficit of diverse, large-scale trajectory data. We address this by introducing \\ourdataset, an expansive dataset of 207,489 agentic trajectories spanning nine programming languages (Python, Go, TS, JS, Rust, Java, PHP, C, C++). Sourced from 20,000 real-world PRs via OpenHands and SWE-agent harnesses, the dataset utilizes a hybrid-reasoning synthesis: Minimax-M2.5 generates trajectories with explicit \"thinking\" processes, while Qwen3.5-122B provides high-quality \"non-thinking\" traces. Filtered for permissive licenses (MIT, Apache, BSD) from SWE-rebench-V2, this data facilitates the training of models capable of long-horizon reasoning. We validate the dataset by fine-tuning the Qwen3-30B-A3B series (Thinking, Instruct, and Coder). The best performing model achieves resolve rates of 61.7% on SWE-bench Verified, 57.1% on SWE-bench Multilingual, and 36.8% on SWE-bench Pro. These results establish Open-SWE-Traces as a premier resource for distilling human-level software engineering capabilities into efficient, open-source agentic LLMs.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Wasi Uddin Ahmad",
+   "Nikolai Ludwig",
+   "Somshubra Majumdar",
+   "Boris Ginsburg"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.16038v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.16038v1",
+  "published_iso": "2026-06-14T22:10:06Z",
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe",
+  "title_norm": "demystifying reinforcement learning for long horizon tool using agents a compreh",
+  "abstract": "Reinforcement Learning (RL) is essential for evolving Large Language Models (LLMs) into autonomous agents capable of long-horizon planning, yet a practical recipe for scaling RL in complex, multi-turn environments remains elusive. This paper presents a systematic empirical study using TravelPlanner, a challenging testbed requiring tool orchestration to satisfy multifaceted constraints. We decompose the agentic RL design space along 5 axes: reward shaping, model scaling, data composition, algorithm selection, and environmental stability. Our controlled experiments yield 7 key takeaways, e.g., (1) reward and algorithm choices are scale-dependent as smaller models benefit from staged rewards and enhanced exploration, whereas larger models converge efficiently with simpler dense rewards, (2) ~ 1K training samples with a balanced difficulty mixture mark a sweet spot for both in-domain and out-of-domain performance, and (3) environmental stability is critical to prevent policy degradation. Based on our distilled recipe, our RL-trained models achieve state-of-the-art performance on TravelPlanner, significantly outperforming leading LLMs.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xixi Wu",
+   "Qianguo Sun",
+   "Ruiyang Zhang",
+   "Chao Song",
+   "Junlong Wu",
+   "Yiyan Qi",
+   "Hong Cheng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.21972v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.21972v1",
+  "published_iso": "2026-03-23T13:40:08Z",
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Adopting Reinforcement Learning with Verifiable Rewards for Molecular Generation",
+  "title_norm": "adopting reinforcement learning with verifiable rewards for molecular generation",
+  "abstract": "Leveraging large language models (LLMs) for molecular generation has shown remarkable potential in chemical and drug design. Current methods primarily rely on supervised training or fine-tuning with limited datasets, which are insufficient to capture complex molecular design objectives. While some approaches attempt to guide generation toward specific goals, they often lack direct optimization mechanisms, making it difficult to align generated molecules with desired properties. To tackle these challenges, we propose \\textbf{LLMol}, a principled reinforcement learning framework that directly incorporates verifiable rewards for targeted molecule generation. The key insight is to formulate molecular design as a goal-conditioned sequence prediction task, where verifiable rewards serve as explicit supervision to drive generation toward desired objectives. LLMol follows a two-stage training paradigm combining supervised learning and reinforcement learning. In the first stage, large language models are supervised fine-tuned to capture chemical syntax and molecular distributions. In the second stage, we introduce Reinforcement Learning with Verifiable Rewards (RLVR), which directly integrates property-based reward signals to guide molecular generation toward task-specific objectives. To address the high variance and instability common in discrete sequence optimization, we adopt Group Relative Policy Optimization (GRPO), a stable on-policy algorithm that smooths reward signals and improves training robustness. This framework enables LLMol to effectively handle a range of molecular design tasks, including single-property targeting (e.g., penalized logP, QED) and structure-constrained optimization. Experimental results demonstrate that LLMol consistently outperforms existing methods, achieving higher success rates and improved efficiency across diverse molecular benchmarks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mingxuan Ouyang",
+   "Hao Lan",
+   "Wanyu Lin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.19044v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.19044v1",
+  "published_iso": "2026-07-21T12:34:59Z",
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Reason, Reward, Refine: Step-Level Errors Corrections with Structured Feedback for Physics Reasoning in Small Language Models",
+  "title_norm": "reason reward refine step level errors corrections with structured feedback for ",
+  "abstract": "Physics reasoning fails structurally in small language models: an error at any step propagates forward, corrupting every inference that follows. Limited domain knowledge, hallucination under multi-step derivation, and distributional sensitivity compound this failure. We propose a step-level reward framework that identifies the first reasoning error, generates targeted structured feedback, and trains the model to revise its solution via policy gradient with KL regularization, without exposing it to ground truth solutions as generation targets. Unlike annotation-dependent step-level methods, no preference data construction is required and the external verifier operates exclusively at training time. Across five physics benchmarks, our framework delivers accuracy gains of 17-20% over CoT prompting and 10-16% over the strongest baseline, reduces calculation errors from 56.9% to 23.5%, and reduces miscomprehension errors from 22.3% to 12.0% in the best observed cases. Conceptual errors reduce from 89.7% to 68.7%, yet persist as the hardest failure mode across all conditions.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Raj Jaiswal",
+   "Dhruv Jain",
+   "Rishabh Dhawan",
+   "Sree Krishna Uppalapati",
+   "Shin'ichi Satoh",
+   "Tanuja Ganu",
+   "Rajiv Ratn Shah"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.05199v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.05199v1",
+  "published_iso": "2026-07-06T15:16:10Z",
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "ECHO: Learning Epistemically Adaptive Language Agents with Turn-Level Credit",
+  "title_norm": "echo learning epistemically adaptive language agents with turn level credit",
+  "abstract": "What does it mean for a language agent to be adaptive? Effective multi-turn agents must decide what information to seek, how to use new evidence, and when they are certain enough to act. We introduce Epistemic Decision Processes (EDPs), a belief-state formulation of multi-turn information seeking in which actions produce external observations that update the agent's posterior over a latent task variable. EDPs make epistemic adaptivity explicit: good policies choose actions that are useful under the current belief, not merely those that correlate with eventual success. We prove that belief-agnostic policies can suffer errors that compound exponentially over the horizon, and that aggregate trajectory returns can fail to identify the per-turn Bayesian advantage needed for epistemic credit. We then introduce ECHO (Epistemic Credit for History-Conditioned Optimization), a practical clipped policy-gradient objective that assigns turn-level credit using posterior-sensitive rewards. In the Clue Selector Game, a novel controlled evidence-seeking benchmark, we show that ECHO substantially improves resolution, information gain, and efficiency over trajectory-level GRPO, and matches or exceeds frontier baselines on epistemic metrics such as grounding, recovery, and calibration while producing almost no visible reasoning text.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Abhijnan Nath",
+   "Nikhil Krishnaswamy"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.29745v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.29745v1",
+  "published_iso": "2026-06-29T03:42:01Z",
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Reproducible, Explainable, and Effective Evaluations of Agentic AI for Software Engineering",
+  "title_norm": "reproducible explainable and effective evaluations of agentic ai for software en",
+  "abstract": "With the advancement of Agentic AI, researchers are increasingly leveraging autonomous agents to address challenges in software engineering (SE). However, the large language models (LLMs) that underpin these agents often function as black boxes, making it difficult to justify the superiority of Agentic AI approaches over baselines. Furthermore, missing information in the evaluation design description frequently renders the reproduction of results infeasible. To synthesize current evaluation practices for Agentic AI in SE, this study analyzes 18 papers on the topic, published or accepted by ICSE 2026, ICSE 2025, FSE 2025, ASE 2025, and ISSTA 2025. The analysis identifies prevailing approaches and their limitations in evaluating Agentic AI for SE, both in current research and potential future studies. To address these shortcomings, this position paper proposes a set of guidelines and recommendations designed to empower reproducible, explainable, and effective evaluations of Agentic AI in software engineering. In particular, we recommend that Agentic AI researchers make their Thought-Action-Result (TAR) trajectories and LLM interaction data, or summarized versions of these artifacts, publicly accessible. Doing so will enable subsequent studies to more effectively analyze the strengths and weaknesses of different Agentic AI approaches. To demonstrate the feasibility of such comparisons, we present a proof-of-concept case study that illustrates how TAR trajectories can support systematic analysis across approaches.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jingyue Li",
+   "André Storhaug"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.01437v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.01437v1",
+  "published_iso": "2026-04-01T22:24:08Z",
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Learning in Low-Dimensional Subspaces: Orthogonal Bottlenecks for Reinforcement Learning",
+  "title_norm": "learning in low dimensional subspaces orthogonal bottlenecks for reinforcement l",
+  "abstract": "Deep reinforcement learning (RL) agents commonly rely on high-dimensional neural representations, despite growing evidence that task-relevant value and policy structure may be intrinsically low-dimensional. In this work, we present a simple yet effective representation-level prior that inserts a fixed orthonormal projection to constrain encoder features to a low-dimensional subspace, requiring no auxiliary objectives, pretraining, or changes to the underlying RL algorithm. Under a linear realizability assumption, we prove that when the bottleneck dimension exceeds the intrinsic rank of the optimal value function in feature space, the bottleneck preserves expressivity and leaves the induced gradient dynamics unchanged up to an equivalent low-dimensional parameterization. Empirically, we find that across both single and multi-task benchmarks, baseline performance is either matched or improved once the bottleneck dimension exceeds a small task-dependent threshold; in many cases, value representations can be compressed to extremely low dimensions without loss, and the minimal sufficient dimension depends far more on environment complexity than encoder width. In addition, we analyze representation geometry and find that orthogonal bottlenecks stabilize feature norms and are associated with higher effective rank. Together, these results support a representation-space interpretation of the manifold hypothesis in reinforcement learning and position orthogonal bottlenecks as a lightweight, architecture-agnostic mechanism for shaping RL representations.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aleksandar Todorov",
+   "Matthia Sabatelli"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.26012v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.26012v2",
+  "published_iso": "2026-05-25T16:31:33Z",
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Discounted Beta-Bernoulli Reward Estimation for Sample-Efficient Reinforcement Learning with Verifiable Rewards",
+  "title_norm": "discounted beta bernoulli reward estimation for sample efficient reinforcement l",
+  "abstract": "Reinforcement learning with verifiable rewards (RLVR) has emerged as an effective post-training paradigm for improving the reasoning capabilities of large language models. However, existing group-based RLVR methods often suffer from severe sample inefficiency. This inefficiency stems from reliance on point estimation of rewards from a small number of rollouts, leading to high estimation variance, variance collapse, and ineffective utilization of generated responses. In this work, we reformulate RLVR from a statistical estimation perspective by modeling rewards as samples drawn from a policy-induced distribution and casting advantage computation as the problem of estimating the reward distribution from finite data. Building on this view, we propose Discounted Beta-Bernoulli (DBB) reward estimation, which leverages historical reward statistics for the non-stationary distribution. Although biased, the resulting estimator exhibits reduced and stable variance, theoretically avoids estimated variance collapse, and achieves lower mean squared error than standard point estimation. Extensive experiments across six in-distribution and three out-of-distribution reasoning benchmarks demonstrate that GRPO with DBB consistently outperforms naive GRPO, achieving average Acc@8 improvements of 3.22/2.42 points in-distribution and 12.49/6.92 points out-of-distribution on the 1.7B and 8B models, respectively, without additional computational cost or memory usage.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haechan Kim",
+   "Soohyun Ryu",
+   "Gyouk Chu",
+   "Doohyuk Jang",
+   "Eunho Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.18444v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.18444v2",
+  "published_iso": "2026-03-19T03:10:47Z",
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "StructReward: Efficient Structured Process Rewards for Self-Correcting Multimodal Reasoning",
+  "title_norm": "structreward efficient structured process rewards for self correcting multimodal",
+  "abstract": "Reinforcement learning with verifiable rewards (RLVR) has emerged as an effective approach for improving multimodal reasoning. However, most existing methods evaluate an entire response using a binary reward based only on final-answer correctness, thereby discarding the supervision available in intermediate reasoning steps. Process reward models offer finer-grained feedback, but they typically rely on separately trained verifiers, costly chain-of-thought annotations, or online judging by large language models (LLMs). In this work, we introduce StructReward, a compute-efficient framework that provides dense reinforcement signals through structured step-level reward alignment. StructReward represents each generated solution as a sequence of reasoning steps and aligns them with process-labeled reference steps using lightweight numerical, symbolic, and lexical matching rules. The aligned labels are aggregated into a dense process reward and combined with final-answer consistency and output-validity rewards through a gated Group Relative Policy Optimization (GRPO) objective. We further recycle policy rollouts into complementary supervision for response comparison and reflective self-correction, rather than discarding them after policy updates. Separately, we use a strong LLM to rewrite sampled correct trajectories into reflection-oriented training instances, further strengthening the policy's ability to evaluate and refine its reasoning. Since reward computation is performed online without an additional learned verifier or external LLM judge, StructReward substantially reduces the computational overhead of multimodal reinforcement learning. Experimental results show that structured process supervision and rollout recycling provide an efficient path toward self-improving multimodal reasoning.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yifan Li",
+   "Ruxin Sun",
+   "Tongzhou Zhao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.08326v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.08326v2",
+  "published_iso": "2026-08-08T20:29:32Z",
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Multi-Turn Reinforcement Learning for Tool-Calling Agents with Iterative Reward Calibration",
+  "title_norm": "multi turn reinforcement learning for tool calling agents with iterative reward ",
+  "abstract": "Training tool-calling agents with reinforcement learning on multi-turn tasks remains challenging due to sparse outcome rewards and difficult credit assignment across conversation turns. We present the first application of MT-GRPO (Multi-Turn Group Relative Policy Optimization) combined with GTPO (Generalized Token-level Policy Optimization) for training a tool-calling agent on realistic customer service tasks with an LLM-based user simulator. Through systematic analysis of training rollouts, we discover that naively designed dense per-turn rewards degrade performance by up to 14 percentage points due to misalignment between reward discriminativeness and advantage direction. We introduce Iterative Reward Calibration, a methodology for designing per-turn rewards using empirical discriminative analysis of rollout data, and show that our GTPO hybrid advantage formulation eliminates the advantage misalignment problem. Applied to the Tau-Bench airline benchmark, our approach improves Qwen3.5-4B from 63.8 percent to 66.7 percent (+2.9pp) and Qwen3-30B-A3B from 58.0 percent to 69.5 percent (+11.5pp) -- with the trained 4B model exceeding GPT-4.1 (49.4 percent) and GPT-4o (42.8 percent) despite being 50 times smaller, and the 30.5B MoE model approaching Claude Sonnet 4.5 (70.0 percent). To our knowledge, these are the first published RL training results on Tau-Bench. We release our code, reward calibration analysis, and training recipes.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Wachiravit Modecrua",
+   "Krittanon Kaewtawee",
+   "Krittin Pachtrachai",
+   "Touchapon Kraisingkorn"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.02869v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.02869v1",
+  "published_iso": "2026-04-03T08:36:03Z",
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "SWE-Doctor: Guiding Software Engineering Agents with Runtime Diagnosis from Multi-Faceted Bug Reproduction Tests",
+  "title_norm": "swe doctor guiding software engineering agents with runtime diagnosis from multi",
+  "abstract": "Large language model (LLM)-based software engineering agents are increasingly developed to resolve software issues by generating patches from issue reports and code repositories. Bug reproduction tests (BRTs) are an important building block for such agents and have been shown useful for patch validation. However, it remains unclear whether BRTs can also help the more central stage of patch generation. We first conduct a preliminary study and find that directly using advanced BRT generators to guide patch generation is not beneficial: fail-to-fail BRTs can mislead agents, while even fail-to-pass BRTs bring limited or negative gains. Our analysis reveals two reasons: fail-to-pass BRTs may cover only one manifestation of the reported issue, leading to partial patches, whereas fail-to-fail BRTs are unreliable as direct patch-generation targets. Motivated by these insights, we propose SWE-Doctor, a software issue resolution agent that guides patch generation with runtime diagnoses derived from multi-faceted BRT executions. SWE-Doctor first generates multi-faceted BRTs for different behavioral requirements stated in the issue, then executes and debugs these BRTs to construct runtime-grounded diagnosis records, and finally uses the diagnoses together with localization information inferred during BRT generation to guide patch generation and reduce partial patches. We evaluate SWE-Doctor on Python bug-fixing issues from the widely adopted SWE-bench Verified and SWE-bench Pro across five LLM backends. SWE-Doctor consistently outperforms existing agents across all 10 LLM-benchmark combinations, achieving average resolution rates of 75.7% on SWE-bench Verified and 59.4% on SWE-bench Pro. In particular, on the more challenging SWE-bench Pro, SWE-Doctor improves the average resolution rate by 8.0-8.9 percentage points over the baseline agents.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yaoqi Guo",
+   "Yang Liu",
+   "Jie M. Zhang",
+   "Yun Ma",
+   "Yiling Lou",
+   "Zhenpeng Chen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.00990v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.00990v1",
+  "published_iso": "2026-07-01T14:27:12Z",
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Endpoint Replay: Compressing the Recency Buffer in Deep Reinforcement Learning",
+  "title_norm": "endpoint replay compressing the recency buffer in deep reinforcement learning",
+  "abstract": "Experience replay remains one of the most practical and useful algorithmic tools in the deep reinforcement learning (DRL) toolbox. Aside from the limited success of prioritized replay and specialized approaches for large asynchronous systems, most DRL algorithms make use of a large, uniformly sampled recency buffer---even the size, one million, remains unchanged. Could we store less data, reduce redundancy, or more effectively chain experience together to speed up value propagation and still retain the performance of large buffers? In this paper, we investigate a simple compression approach that stores representative transitions derived from the end-points of a chain of connected $n$-step sequences. By curating these end-points in a smaller recency buffer, our method maintains an effective memory horizon comparable to a standard large buffer while requiring an order of magnitude less storage. Through empirical evaluation, we demonstrate that this approach prevents the systematic bias inherent in naive compression strategies and matches the performance of traditional large buffers in the Pinball environment and the Atari 2600 benchmark.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Parham Mohammad Panahi",
+   "Armin Ashrafi",
+   "Haoyu Du",
+   "Andrew Patterson",
+   "Martha White",
+   "Adam White"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.25123v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.25123v1",
+  "published_iso": "2026-07-27T22:33:09Z",
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Tandem Reinforcement Learning with Verifiable Rewards",
+  "title_norm": "tandem reinforcement learning with verifiable rewards",
+  "abstract": "Reinforcement learning with verifiable rewards (RLVR) has significantly improved the reasoning capability of large language models, reaching expert or even superhuman performance in domains such as competition math. However, whether weaker agents and humans can actually harness this capability is far less certain, with RLVR documented to drift reasoning toward idiosyncratic patterns such as poor readability and language mixing. Tandem training is a recently introduced paradigm that targets this compatibility problem: a trained, stronger senior co-generates each rollout with a frozen, weaker junior, and the two are rewarded as a team, so the senior is pushed to reason in ways the junior can follow. Yet this paradigm has so far been demonstrated only in proof-of-concept settings, leaving open whether it scales to the long chains of thought of the modern RLVR pipeline. In this work, we propose Tandem Reinforcement Learning (TRL), which carries the tandem training paradigm into RLVR. In TRL, the senior and a frozen junior alternate stochastically to co-generate the reasoning, the resulting generation is rewarded, and the standard GRPO loss is applied to the senior. Training Qwen3-4B-Instruct on competition math, we find that TRL matches vanilla GRPO on solo reasoning capability while three properties emerge together from the same rollout structure: stronger handoff robustness with the junior, reduced distributional drift from the junior, and a chain-of-thought more legible to the junior. Our results demonstrate a promising route for RLVR with practical payoffs in multi-model communication and human compatibility.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Difan Jiao",
+   "Raghav Singhal",
+   "Robert West",
+   "Ashton Anderson"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.28166v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.28166v1",
+  "published_iso": "2026-06-26T15:00:35Z",
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Verifiable Counterfactual Supervision for Process Reward Models",
+  "title_norm": "verifiable counterfactual supervision for process reward models",
+  "abstract": "Process reward models (PRMs) require supervision that identifies not only whether a reasoning trajectory is correct, but also where the reasoning process first becomes unsupported by its prefix. We frame this requirement as verifiable counterfactual process supervision with paired correct and erroneous trajectories in which the first invalid transition is known, the error mechanism is controlled, and the downstream continuation remains coherent under the corrupted state. Starting from a verified symbolic reasoning chain, our method injects a template-aware error at a selected intermediate step, recomputes all subsequent steps under the corrupted state, and verifies that the injected step is not derivable from its original prefix. The resulting trajectories provide prefix-valid first-error annotations and are translated into aligned natural-language processes for PRM training and evaluation. Experiments show that the synthesized data improve Best-of-8 reranking on logical reasoning benchmarks and show preliminary transfer to mathematical process evaluation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yinghui Chi",
+   "Yuanhong Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.02395v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.02395v3",
+  "published_iso": "2026-05-04T09:36:57Z",
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "TCPO: Turn-Level Credit Policy Optimization",
+  "title_norm": "tcpo turn level credit policy optimization",
+  "abstract": "Verifier-guided reinforcement learning has become a powerful paradigm for improving LLM reasoning. In multi-turn settings, models receive a verifier score after each turn and iteratively refine their outputs. Although such scores provide dense feedback, they do not directly provide dense credit: a score measures the quality of the current output, while credit should measure how the current turn changes the refinement trajectory. We propose TCPO, a turn-level credit assignment method for verifier-guided multi-turn RL. TCPO casts credit assignment as score-to-credit conversion and constructs turn-level advantages through reference-based comparisons: retrospective credit captures immediate progress and regression relative to the best prior state; hindsight delayed credit identifies non-improving turns with later payoff; and selective fixed-history counterfactual estimation refines high-surprisal turns under the same history. Experiments on math reasoning, code generation, and AppWorld agent tasks show that TCPO improves or matches the strongest baselines across model scales, task domains, and verifier types. TCPO achieves the best or tied-best best-turn Pass@8 on Qwen3-4B and DeepSeek-R1-Distill-Llama-8B, reduces turns to success, and improves multi-turn agent performance. These results highlight score-to-credit conversion as a central ingredient for verifier-guided multi-turn policy optimization.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sicong Liao",
+   "Zhi Chen",
+   "Yaohua Tang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.01667v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.01667v1",
+  "published_iso": "2026-08-03T04:01:36Z",
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Graphectory Viewer: A Tool for Process-Centric Analysis of Agentic Software Trajectories",
+  "title_norm": "graphectory viewer a tool for process centric analysis of agentic software traje",
+  "abstract": "We present Graphectory Viewer, a web-based tool for interactive, process-centric analysis of software-agent trajectories. Building on the Graphectory representation introduced in our previous work, Graphectory Viewer transforms heterogeneous raw trajectories into phase-aware graphs that connect low-level execution details with higher-level behavioral structures. The tool supports trajectories from multiple agent frameworks and provides interactive graph construction; node-level inspection of thoughts, actions, and observations; search and filtering over large trajectory collections; and Sankey-style summaries of problem-solving phase transitions. These capabilities enable researchers and practitioners to inspect individual executions, identify recurring behavioral patterns, compare successful and failed runs, and analyze large trajectory corpora beyond final task outcomes. To support reproducibility and further research, we release Graphectory Viewer as an open-source artifact together with documentation, precomputed graphs, and the large-scale trajectory corpus.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Charlie Jyu",
+   "Shuyang Liu",
+   "Reyhaneh Jabbarvand"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.17195v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.17195v1",
+  "published_iso": "2026-08-17T23:17:04Z",
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Decoupling Reasoning and Confidence: Resurrecting Calibration in Reinforcement Learning from Verifiable Rewards",
+  "title_norm": "decoupling reasoning and confidence resurrecting calibration in reinforcement le",
+  "abstract": "Reinforcement Learning from Verifiable Rewards (RLVR) significantly enhances large language models (LLMs) reasoning but severely suffers from calibration degeneration, where models become excessively over-confident in incorrect answers. Previous studies devote to directly incorporating calibration objective into existing optimization target. However, our theoretical analysis demonstrates that there exists a fundamental gradient conflict between the optimization for maximizing policy accuracy and minimizing calibration error. Building on this insight, we propose DCPO, a simple yet effective framework that systematically decouples reasoning and calibration objectives. Extensive experiments demonstrate that our DCPO not only preserves accuracy on par with GRPO but also achieves the best calibration performance and substantially mitigates the over-confidence issue. Our study provides valuable insights and practical solution for more reliable LLM deployment.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhengzhao Ma",
+   "Xueru Wen",
+   "Boxi Cao",
+   "Yaojie Lu",
+   "Hongyu Lin",
+   "Jinglin Yang",
+   "Min He",
+   "Xianpei Han",
+   "Le Sun"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.09117v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.09117v3",
+  "published_iso": "2026-03-10T02:47:59Z",
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Reward Granularity in RLVR: Comparing Process and Outcome Reward Structures for Mathematical Reasoning in Small Language Models",
+  "title_norm": "reward granularity in rlvr comparing process and outcome reward structures for m",
+  "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) has emerged as a promising paradigm for improving mathematical reasoning in language models. Yet most RLVR work rewards only the final answer (outcome-based rewards), leaving the impact of step-level process supervision (process rewards) underexplored especially for small models that lack the capacity to self-correct under sparse feedback. We systematically compare five reward conditions applied to Qwen2.5-0.5B fine-tuned with Group Relative Policy Optimization (GRPO) on GSM8K: a no-RL baseline, process-only, outcome-only, and three hybrid weightings ($λ\\in \\{0.9, 0.5, 0.1\\}$ process weight). Process-only supervision achieves 63.73% test accuracy versus 53.75% for outcome-only, a nearly 10-percentage point gap while yielding reasoning traces with higher step validity and lower deviation from ground-truth chain length. Hybrid rewards generally correlate positively with process weight, with one notable anomaly: the low-process / high-outcome configuration ($λ=0.1$) underperforms pure outcome supervision, suggesting conflicting optimization signals. Error analysis using GPT-4o as a judge reveals distinct failure mode distributions: process models generate structurally inconsistent but arithmetically grounded traces, while outcome models produce concise but derivation-error-prone chains. Our results demonstrate that reward granularity is a first-order design decision for RLVR, with process-level supervision substantially improving both accuracy and trace fidelity in small language models.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Anagha Radhakrishna Palandye",
+   "Rebecca Glick",
+   "Osheen Kaul"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.02869v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.02869v1",
+  "published_iso": "2026-07-03T02:16:06Z",
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "A$^2$TGPO: Agentic Turn-Group Policy Optimization with Adaptive Turn-level Clipping",
+  "title_norm": "a 2 tgpo agentic turn group policy optimization with adaptive turn level clippin",
+  "abstract": "Reinforcement learning for agentic large language models (LLMs) typically relies on a sparse, trajectory-level outcome reward, making it difficult to evaluate the contribution of individual tool-calls within multi-turn interactions. Existing approaches to such process credit assignment either depend on separate external process reward models that introduce additional consumption, or tree-based structural rollout that merely redistributes the outcome signal while constraining trajectory diversity. A promising alternative leverages the per-turn change in the policy's predicted probability of the ground-truth, termed Information Gain (IG), as an intrinsic process signal without an external evaluator. However, prior work on leveraging IG signals within the RL training loop faces three systematic challenges: normalizing across turns that face heterogeneous positional contexts can distort the relative standing of individual turns, accumulating a variable number of terms causes advantage magnitudes to drift with trajectory depth, and a fixed clipping range governs policy updates identically for turns with vastly different IG signals. In this paper, we propose A$^2$TGPO (Agentic Turn-Group Policy Optimization with Adaptive Turn-level Clipping), which retains IG as the intrinsic signal but re-designs how it is normalized, accumulated, and consumed: (i) turn-group normalization: normalizes IG within each (prompt, turn-index) group so that each turn is compared only against peers at the same interaction depth; (ii) variance-rescaled discounted accumulation: divides cumulative normalized IG by square root of accumulated terms to keep advantage magnitudes comparable across turn positions; and (iii) adaptive turn-level clipping: modulates each turn's clipping range based on its normalized IG, widening the update region for informative turns and narrowing it for uninformative ones.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Dingwei Chen",
+   "Zefang Zong",
+   "Zhipeng Ma",
+   "Leo Luo",
+   "Yang Li",
+   "Chengming Li",
+   "Peng Chen",
+   "Jie Jiang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.06200v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.06200v1",
+  "published_iso": "2026-05-07T13:09:31Z",
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "SWE-bench Science: Can Coding Agents Resolve Engineering Tasks in Science?",
+  "title_norm": "swe bench science can coding agents resolve engineering tasks in science",
+  "abstract": "Software increasingly functions as part of the scientific instrument itself, making failures in scientific code capable of compromising not only program behavior but also the evidence underlying scientific conclusions. Yet existing evaluations of coding agents largely emphasize aggregate task success, providing limited insight into why agents fail when repairing scientific software. We introduce \\textbf{SWE-bench Science}, a repository-level benchmark for scientific software engineering comprising 119 tasks from 98 GitHub repositories across 20 scientific domains. Each task is organized into one of three paradigms: Issue-driven, Expert-exploratory, and Engineering-integration. Even the best-performing agent, \\textbf{Claude Code with Opus-5 (max), achieves a pass@1 below 50\\%}, highlighting the substantial challenges posed by scientific software engineering. We identify four recurring failure mechanisms: deficits in scientific knowledge or abstraction, misguided exploration or surface-level repair, incomplete repair coverage or system integration, and failures to generalize scientific knowledge beyond observed cases in our analysis. We further conduct a paired ablation that removes explicit scientific guidance while preserving the repository and executable engineering context. The results show that scientific knowledge is not uniformly beneficial: well-grounded information can constrain repair and improve average performance and token efficiency, whereas poorly aligned guidance can induce anchoring and does not necessarily improve exact repair success. Together, SWE-bench Science provides a broad testbed for studying both the capabilities and failure mechanisms of coding agents in scientific software engineering.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhipeng Xu",
+   "Jiahao Lu",
+   "Yining Zheng",
+   "Yuxin Wang",
+   "Xipeng Qiu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.19799v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.19799v1",
+  "published_iso": "2026-08-20T08:53:15Z",
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ }
+]

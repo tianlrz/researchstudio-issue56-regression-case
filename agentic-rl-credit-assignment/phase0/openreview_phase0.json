@@ -1,0 +1,481 @@
+[
+ {
+  "title": "GLARE: Scalable Neuro-Symbolic Reward Shaping for LLM Agents via Group-Level Automata",
+  "title_norm": "glare scalable neuro symbolic reward shaping for llm agents via group level auto",
+  "abstract": "Reinforcement Learning (RL) with Group Relative Policy Optimization (GRPO) shows great promise for enhancing LLM reasoning, but remains challenged by sparse and unstable rewards in long-horizon tasks. Existing approaches to reward shaping struggle to balance semantic expressiveness, reliability, and computational efficiency: heuristic rules lack flexibility, while LLM-as-a-Judge incurs high computational cost and suffer from inconsistent and misaligned scoring signals in long-context settings. To address these challenges, we introduce GLARE, a neuro-symbolic reward framework that decouples semantic abstraction from credit assignment. Specifically, to leverage semantic understanding while preserving symbolic determinism, we first extract and symbolize trajectory events into a discrete representation. These events are then translated into Linear Temporal Logic (LTL) formulas, which are compiled into deterministic automata that track the agent's progress via state transitions. This mechanism yields dense and consistent reward signals, avoiding unstable direct scoring while significantly reducing computational cost. Empirical results on ALFWorld show that GLARE outperforms GRPO by 12.1\\% in success rate, while achieving an 8.1\\% improvement over conventional LLM-based judges using only 15\\% of their computational cost.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Jingyuan Yan",
+   "Qingchen Liu",
+   "Qichao Ma",
+   "Jiahu Qin"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "3a8fm24EQd",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=3a8fm24EQd",
+  "published_iso": "",
+  "_score": 6,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "RLVER: Reinforcement Learning with Verifiable Emotion Rewards for Empathetic Agents",
+  "title_norm": "rlver reinforcement learning with verifiable emotion rewards for empathetic agen",
+  "abstract": "Large language models (LLMs) excel at logical and algorithmic reasoning, yet their emotional intelligence (EQ) still lags far behind their cognitive prowess.  While reinforcement learning from verifiable rewards (RLVR) has advanced in other domains, its application to dialogue—especially for emotional intelligence—remains underexplored. In this work, we introduce RLVER, the first end-to-end reinforcement learning framework that leverages verifiable emotion rewards from simulated users to cultivate higher-order empathetic abilities in LLMs. Within this framework, self-consistent affective simulated users engage in dialogue rollouts and produce deterministic emotion scores during conversations, serving as reward signals to guide the LLM's learning. Fine-tuning publicly available Qwen2.5-7B-Instruct model with PPO boosts its Sentient-Benchmark score from 13.3 to 79.2 while largely preserving mathematical and coding competence.  Extensive experiments reveal that: (i) RLVER consistently improves multiple dialogue capabilities; (ii) Thinking and non-thinking models show distinct trends—thinking models excel in empathy and insight, while non-thinking models favor action; (iii) GRPO often yields stable gains, while PPO can push certain capabilities to a higher ceiling; (iv) More challenging environments are not always better—moderate ones can yield stronger outcomes. Our results show that RLVER is a practical route toward emotionally intelligent and broadly capable language agents.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Peisong Wang",
+   "Ruotian Ma",
+   "Bang Zhang",
+   "Xingyu Chen",
+   "Zhiwei He",
+   "Kang Luo"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "P7wBg0vPTh",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=P7wBg0vPTh",
+  "published_iso": "",
+  "_score": 7,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "CUARewardBench: A Benchmark for Evaluating Reward Models for Computer-Using Agents",
+  "title_norm": "cuarewardbench a benchmark for evaluating reward models for computer using agent",
+  "abstract": "Computer-using agents (CUAs) enable task completion through natural interaction with operating systems and software interfaces. While script-based verifiers are widely adopted for evaluation, they suffer from limited scalability and inability to provide step-wise assessment. Reward models offer promising alternatives, but their effectiveness on CUA evaluation remains largely underexplored. To address this gap, we present CUARewardBench, comprising four key contributions: (1) First-ever Comprehensive CUA Reward Benchmark: We introduce the first benchmark for evaluating both outcome reward models (ORM) and process reward models (PRM) on CUA tasks, enabling systematic assessment across trajectory-level and step-level evaluation. (2) Diverse, Practical and Reliable Dataset: CUARewardBench encompasses trajectories from 10 software categories and 7 agent architectures with varying performance levels (25.9%-50.8% success rates). All trajectories are expertly annotated through carefully designed protocols, with rigorous quality control to ensure reliability and practical applicability. (3) Comprehensive Analysis and Insights: Through extensive experiments across 7 vision-language models and 3 prompt templates, we reveal critical limitations of current CUA RMs, including insufficient visual reasoning capabilities, knowledge deficiencies, and the superiority of general VLMs over specialized CUA models for reward evaluation. (4) Unanimous Prompt Ensemble (UPE): Based on the insights from our comprehensive analysis, we propose UPE, a novel ensemble method that significantly enhances reward model reliability through strict unanimous voting and strategic prompt-template configurations. UPE achieves 88.0% precision and 95.3% NPV for ORM, and 83.1% precision and 86.2% NPV for PRM, substantially outperforming single VLMs and traditional ensemble approaches. In a short, this work introduces both a comprehensive benchmark and a novel ensemble method that substantially enhances CUA reward model reliability.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Haojia Lin",
+   "Xiaoyu Tan",
+   "Yulei Qin",
+   "Zihan Xu",
+   "Yuchen Shi",
+   "Zongyi Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "Xj7V0wKlE5",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=Xj7V0wKlE5",
+  "published_iso": "",
+  "_score": 6,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "From Player to Master: Enhancing Test-Time Learning of LLM Agents via Reinforcement Learning over Memory",
+  "title_norm": "from player to master enhancing test time learning of llm agents via reinforceme",
+  "abstract": "Large language model (LLM) agents are increasingly deployed in long-running settings where improving through experience at test time becomes important. A common approach is to update an explicit memory after each interaction to guide future decisions. However, most existing methods rely on hand-designed prompting rules, making it difficult to align memory updates with downstream objectives over multi-step horizons consistently.  We propose MemoPilot, a plug-in memory copilot that explicitly trains the memory update process to improve a frozen LLM's performance across sequential interactions. We formulate memory updating as a multi-turn decision problem and optimize it end-to-end with multi-turn GRPO. Our training recipe introduces (i) a turn-wise reward signal and (ii) a context-independent, turn-level advantage estimation across rollouts, enabling finer-grained credit assignment and more stable training in multi-turn settings. We evaluate MemoPilot on two testbeds: multi-round Rock-Paper-Scissors (RPS) and Limit Texas Hold'em (LHE). Across both environments, MemoPilot substantially improves test-time learning of a frozen player over strong baselines, ranking first in Elo ratings on both games (1762 on LHE and 1590 on RPS) and outperforming all baseline memory methods and proprietary models, including Deepseek-V3.2. Our code is publicly available.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Yishuo Cai",
+   "Xingyu Guo",
+   "Xuancheng Huang",
+   "Jinhua Du",
+   "can huang",
+   "Wenxuan Huang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "gNWNtstp3r",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=gNWNtstp3r",
+  "published_iso": "",
+  "_score": 5,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Dynamic Role-Graph Reinforcement Learning for Multi-Agent Collaborative Coding Systems",
+  "title_norm": "dynamic role graph reinforcement learning for multi agent collaborative coding s",
+  "abstract": "We propose \\textbf{Dynamic Role-Graph Reinforcement Learning (DRGRL)}, a novel framework for multi-agent collaborative coding systems that addresses the challenges of evolving team dynamics and role-based coordination. Traditional multi-agent reinforcement learning (MARL) approaches are often ineffective for static representations of agent interactions, which don't correlate to the fluid nature of real world software development teams. The proposed method combines dynamic graph neural networks (GNNs) with role-aware attention mechanisms to model time-varying collaboration patterns in which agents (i.e., developers, corresponding to nodes in a graph) are represented as nodes of a graph with an adaptively changing topology reflecting changing teams. A transformer-based gnn encoder uses the SK severing information across the graph, and a collaboration complexity divider estimates coordination complexity to serve as a decision-making leader. The framework uses a centralized critic with decentralized actors (CCDA) to encourage a maximized team level rewards (e.g., reduced merge conflicts or test coverage) and individual autonomy. Moreover, the system is interfaced with traditional development tools, such as version control systems, IDEs, and conflict resolvers to simplify the integration of learned policies into traditional workflows. The key novelty lies in the \\textbf{role-graph duality}, where roles are both learned from data and emergent from graph dynamics, enabling hierarchical coordination strategies. For instance, high collaboration complexity could lead to the distribution of the mediator roles to stabilize such a system. Experiments on man-made and real-world coding data sets show that simulations using the proposed method show significant gains in the efficiency of teamwork and code-quality over baseline methods for MARL. The Framework's flexibility with Dynamic Teams and the general nature of the collaboration scenario, the Framework can be a potential contender to solve the challenges that modern software engineering face.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Chen Qi"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "95bwpkVPuR",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=95bwpkVPuR",
+  "published_iso": "",
+  "_score": 5,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "On Effectiveness and Efficiency of Agentic Tool-calling and RL Training",
+  "title_norm": "on effectiveness and efficiency of agentic tool calling and rl training",
+  "abstract": "Tool-calling is a central component of modern large language model (LLM) agents, equipping them with skills beyond their parametric knowledge.\nThis paper studies tool-calling along two complementary axes: **effectiveness**, i.e., how this capability is *measured*, and **efficiency**, i.e., how it is *learned*.\nOn effectiveness, we systematically analyze tool-calling evaluation pipelines and show that results can be highly sensitive to seemingly minor, often undocumented implementation choices including the *random seed*, *system prompt*, *multi-turn template construction*, and how *prior interaction/reasoning history* is carried forward. \nThese choices can lead to substantial differences in reported performance, especially in multi-turn settings where without rigorous standardization, leaderboard rankings are unreliable. \nOn efficiency, we examine standard reinforcement learning (RL) for tool-calling and identify two sources of computational waste: (i) during rollouts, many prompts produce no learning signal, and (ii) during policy updates, optimization incurs high computational cost.\nGuided by these findings, we introduce two techniques that accelerate RL-based tool-calling training, achieving substantial wall-clock speedup without degrading performance.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Tong Liu",
+   "Cheng Qian",
+   "Matej Cief",
+   "Yuan He",
+   "Daniele Dan",
+   "Nikolaos Aletras"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "3oMO1ZQNwT",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=3oMO1ZQNwT",
+  "published_iso": "",
+  "_score": 6,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "ProofAug+: Boosting Reinforcement Learning for LLM Theorem Provers with Conditioned Proof Repair",
+  "title_norm": "proofaug boosting reinforcement learning for llm theorem provers with conditione",
+  "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) often suffers from the scarcity of positive samples on challenging tasks such as formal theorem proving. \nIn this work, we propose ProofAug+, an RL training pipeline for LLM theorem provers that improves the training performance by acquiring more positive samples during rollout through ProofAug, a previously developed inference-time proof repair technique. \nThe design of ProofAug+ is guided by two principles, progress guarantee and variance reduction, to address the performance degradation and policy collapse issues observed when integrating ProofAug into GRPO via naive direct replacement.\nThese principles first lead to a novel LLM RLVR algorithm, Proximal Language Modeling Policy Optimization (PLPO), where in each iteration we use the exact objective as the optimization target instead of surrogate objectives used in TRPO/PPO and employ a gradient rejection mechanism to suppress large policy updates. \nThen, we integrate ProofAug into PLPO in a constrained way to achieve a balance between the exploitation of additional positive reward signals and the suppression of distribution shift that could violate the progress guarantee principle.\nExperiments show that PLPO achieves better stability than baseline GRPO-like algorithms while maintaining higher entropy during training. Building on PLPO, the resulting ProofAug+ pipeline further yields significant performance gains.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Haoxiong Liu",
+   "Jiacheng Sun",
+   "Andrew C Yao"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "V0w5LmwWoD",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=V0w5LmwWoD",
+  "published_iso": "",
+  "_score": 6,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Listwise Generalized Preference Optimization with Process-aware Signals for LLM Reasoning",
+  "title_norm": "listwise generalized preference optimization with process aware signals for llm ",
+  "abstract": "Standard preference optimization methods for LLMs suffer from two limitations: pairwise objectives like DPO discard valuable ranking information, and outcome-only supervision provides sparse feedback for multi-step reasoning. We propose Listwise Generalized Preference Optimization with Process-Aware signals (LGPO-PA), which combines listwise ranking objectives with dense process-level supervision. Our method scores multiple candidate responses using step-level process rewards, execution feedback, and consistency checks, then optimizes a convex listwise loss. Across mathematical reasoning (GSM8K, MATH), code generation (HumanEval, MBPP), and multi-hop QA (HotpotQA), LGPO-PA outperforms pairwise methods by 8-12\\% and listwise methods without process signals by 6-9\\%, while maintaining full offline operation. Ablations confirm that listwise optimization (+4.2\\%) and process-aware scoring (+5.1\\%) provide complementary benefits.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "MingShan Liu",
+   "Shuohua Zhou",
+   "Qinzheng Zhou",
+   "Xunzhu Tang"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "Qc0goZbgZT",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=Qc0goZbgZT",
+  "published_iso": "",
+  "_score": 5,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "AgentChangeBench: A Multi-Dimensional Evaluation Framework for Goal-Shift Robustness in Conversational AI",
+  "title_norm": "agentchangebench a multi dimensional evaluation framework for goal shift robustn",
+  "abstract": "Goal changes are a defining feature of real-world multi-turn interactions, yet current agent benchmarks primarily evaluate static objectives or one-shot tool use. We introduce $\\textbf{AgentChangeBench}$, a benchmark explicitly designed to measure how tool augmented language model agents adapt to mid dialogue goal shifts across three enterprise domains. Our framework formalizes evaluation through four complementary metrics: Task Success Rate (TSR) for effectiveness, Tool Use Efficiency (TUE) for reliability, Tool Call Redundancy Rate (TCRR) for wasted effort, and Goal-Shift Recovery Time (GSRT) for adaptation latency. AgentChangeBench comprises of 590 task sequences and five user personas, each designed to trigger realistic shift points in ongoing workflows. Using this setup, we evaluate a mix of proprietary and open source models and uncover sharp contrasts obscured by traditional pass@k scores. Our findings demonstrate that high raw accuracy does not imply robustness under dynamic goals, and that explicit measurement of recovery time and redundancy is essential. AgentChangeBench establishes a reproducible testbed for diagnosing and improving agent resilience in realistic enterprise settings.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Manik Rana",
+   "Anotida Expected Msiiwa",
+   "Calissa Man",
+   "Jeffrey Paine",
+   "Ahan M R",
+   "Sunishchal Dev"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "Kkcaz5XlJB",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=Kkcaz5XlJB",
+  "published_iso": "",
+  "_score": 4,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "DyCodeExplainer: Explainable Dynamic Graph Attention for Multi-Agent Reinforcement Learning in Collaborative Coding",
+  "title_norm": "dycodeexplainer explainable dynamic graph attention for multi agent reinforcemen",
+  "abstract": "We propose \\textbf{DyCodeExplainer}, a novel multi-agent reinforcement learning (MARL) framework that integrates dynamic graph attention with explainability techniques to improve collaborative coding. Existing MARL systems typically depend on static communication protocols which are not flexible and transparent in performing coding tasks that are more complicated. The above method suffers from this limitation by treating the interaction of agents in the form of a time-evolving graph in which the nodes represent coding agents, and edges indicate messages exchanged between them. A dynamic graph attention network (DGAT) dynamically prioritizes the messages considering contextually relevant message, whereas hard attention gate eliminates noises and helps improve decision-making efficiency. Furthermore, the framework includes gradient-based attention attribution and rule-based post-hoc explanations to explain message prioritization for providing interpretable budgetary information about the collaborative process. The policy and critic networks use Transformer-XL and graph neural networks respectively for managing the long-range dependencies and assessing the memory argument of the joint state values. Experiments show DyCodeExplainer to be more accurate in terms of code correctness and collaborative efficiency than traditional MARL baselines. The novelty of the system is the simultaneous optimization of thresholds for dynamic attention and explainability rules to bridge an important gap in transparent multi-agent coding systems. This work will move the field forward by providing a scalable and interpretable solution for collaborative software development.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Fan An"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "U7pWkp90qA",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=U7pWkp90qA",
+  "published_iso": "",
+  "_score": 4,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Reinforcement Learning for Tool-Calling Agents in Fast Healthcare Interoperability Resources (FHIR)",
+  "title_norm": "reinforcement learning for tool calling agents in fast healthcare interoperabili",
+  "abstract": "Fast Healthcare Interoperability Resources (FHIR) is the dominant standard for interoperable exchange of healthcare data. In FHIR, electronic health records form a directed graph of resources. Answering clinically meaningful questions over FHIR requires agents to perform multi-step reasoning, filtering, and aggregation across multiple resource types. Prior work shows that even tool-augmented LLM agents (retrieval, code execution, multi-turn planning) often select the wrong resources or violate traversal constraints. We study this problem in the context of FHIR-AgentBench, a benchmark for realistic question answering over real-world hospital data, and frame reasoning on FHIR as a sequential decision-making problem over a queryable structured graph. We implement a multi-turn CodeAct agent and post-train it with reinforcement learning using a custom harness and tools. A LLM Judge provides execution-grounded rewards. Compared to prompt-based, closed-model baselines, RL post-training improves performance while enforcing data-integrity constraints. Empirically, our approach improves answer correctness from 50% (o4-mini) to 77% on FHIR-AgentBench using a smaller and cheaper Qwen3-8B model. We present an end-to-end post-training pipeline (environment building, harness construction, model training and custom evaluation) that reliably improves multi-turn reasoning over structured clinical graphs.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Marius Knorr",
+   "Robert Müller",
+   "Jan Peter Bremer",
+   "Nils Schweingruber"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "Ep6EcExLIY",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=Ep6EcExLIY",
+  "published_iso": "",
+  "_score": 6,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "VIPO-R1: Cultivating Video Reasoning in MLLMs via Verifier-Guided Iterative Policy Optimization",
+  "title_norm": "vipo r1 cultivating video reasoning in mllms via verifier guided iterative polic",
+  "abstract": "Applying Reinforcement Learning (RL) to Multimodal Large Language Models (MLLMs) shows significant promise for complex video reasoning. However, popular Reinforcement Fine-Tuning (RFT) methods, such as outcome-based Group Relative Policy Optimization (GRPO), are limited by data preparation bottlenecks (e.g., noise or high cost) and exhibit unstable improvements in the quality of long chain-of-thoughts (CoTs) and downstream performance. To address these limitations, we propose **VIPO-R1**, a **V**erifier-guided **I**terative **P**olicy **O**ptimization method designed to gradually enhance MLLMs' ability to generate long-term reasoning chains for challenging VideoQA. The core component is the Rollout-Aware Verifier, positioned between the GRPO and Direct Preference Optimization (DPO) training phases to form the GRPO-Verifier-DPO training loop. This verifier leverages small LLMs as a judge to assess the reasoning logic of rollouts, enabling the construction of high-quality contrastive data, including reflective and contextually consistent CoTs. These curated preference samples drive the efficient DPO stage (7x faster than GRPO), leading to marked improvements in reasoning chain quality, especially in terms of length and contextual consistency. This training loop benefits from GRPO's expansive search and DPO's targeted optimization. Experimental results demonstrate: 1) Faster and more effective optimization compared to standard GRPO variants, yielding superior performance; 2) Our trained models exceed the direct inference of large-scale instruction-tuned Video-LLMs, producing long and contextually consistent CoTs on diverse video reasoning tasks; and 3) Our model with one iteration outperforms powerful MLLMs (e.g., Kimi-VL) and thinking models (e.g., Video-R1), highlighting its effectiveness and stability.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "yunxin li",
+   "Xinyu Chen",
+   "Zitao Li",
+   "zhenyu liu",
+   "Longyue Wang",
+   "Wenhan Luo"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "Zyy2wbKd8h",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=Zyy2wbKd8h",
+  "published_iso": "",
+  "_score": 5,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Large language models can learn and generalize steganographic chain-of-thought under process supervision",
+  "title_norm": "large language models can learn and generalize steganographic chain of thought u",
+  "abstract": "Chain-of-thought (CoT) reasoning not only enhances large language model performance but also provides critical insights into decision-making processes, marking it as a useful tool for monitoring model intent and planning. By proactively preventing models from acting on CoT indicating misaligned or harmful intent, CoT monitoring can be used to reduce risks associated with deploying models. However, developers may be incentivized to train away the appearance of harmful intent from CoT traces, by either customer preferences or regulatory requirements. However, recent works have shown that banning the mention of a specific example of reward hacking causes obfuscation of the undesired reasoning traces but the persistence of the undesired behavior, threatening the reliability of CoT monitoring. However, obfuscation of reasoning can be due to its internalization to latent space computation, or its encoding within the CoT. We provide an extension to these results with regard to the ability of models to learn a specific type of obfuscated reasoning: steganography. First, we show that penalizing the use of specific strings within load-bearing reasoning traces causes models to substitute alternative strings. Crucially, this does not alter the underlying method by which the model performs the task, demonstrating that the model can learn to steganographically encode its reasoning. This is an example of models learning to encode their reasoning. We further demonstrate that models can generalize an encoding scheme. When the penalized strings belong to an overarching class, the model learns not only to substitute strings seen in training, but also develops a general encoding scheme for all members of the class which it can apply to held-out testing strings.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Robert McCarthy",
+   "Joey SKAF",
+   "Luis Ibanez-Lissen",
+   "Vasil Georgiev",
+   "Connor Watts",
+   "Hannes Whittingham"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "2g5cJqX15Y",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=2g5cJqX15Y",
+  "published_iso": "",
+  "_score": 5,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Towards Multimodal Understanding, Reasoning, and Tool Usage across Vision, Speech, and Audio in Long Videos",
+  "title_norm": "towards multimodal understanding reasoning and tool usage across vision speech a",
+  "abstract": "Long-form, multimodal video understanding requires models to integrate vision, speech, and ambient audio while reasoning coherently over extended contexts. However, existing benchmarks often emphasize either long temporal contexts or rich multimodal content, but rarely both. Moreover, they are typically restricted to multiple-choice evaluations and a single accuracy metric, offering limited insight into where models succeed or fail. To address these gaps, we introduce **STARBench**, a diagnostic benchmark designed for long-form, multimodal video understanding. STARBench features open-ended, intent-driven questions that reflect how humans naturally engage with video content. It supports single- and multi-turn dialogues, encompassing multimodal reasoning and agentic tool-use tasks across rich video, audio, and speech contexts. Each question includes a reference answer and a rubric with graded criteria, enabling interpretable and traceable evaluation. Importantly, STARBench is generated via a scalable, human-validated pipeline, ensuring reproducibility and coverage. Complementing the benchmark, we propose **STARAgent**, an agentic system for analyzing long videos using pre-processing, search, and refinement tools. Evaluating state-of-the-art closed- and open-source MLLMs on STARBench reveals substantial limitations: the top-performing Gemini-2.5-Flash reaches only 52.95\\%, while open-source models remain below 25\\%. STARAgent, leveraging structured reasoning over long videos, achieves 44.66\\%, highlighting the challenge of complex, real-world video understanding. By combining breadth, interpretability, and reproducibility, STARBench provides a practical foundation for benchmarking and improving MLLMs on long-form, multimodal video tasks. All code, including the agentic pipeline, and datasets will be released publicly.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Mohammed Irfan Kurpath",
+   "Jaseel Muhammad Kaithakkodan",
+   "Jinxing Zhou",
+   "Sahal Shaji Mullappilly",
+   "Mohammad Almansoori",
+   "Noor Ahsan"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "4w9HzBBLRk",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=4w9HzBBLRk",
+  "published_iso": "",
+  "_score": 4,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "STAR: Efficient Preference-based Reinforcement Learning via Dual Regularization",
+  "title_norm": "star efficient preference based reinforcement learning via dual regularization",
+  "abstract": "Preference-based reinforcement learning (PbRL) bypasses complex reward engineering by learning from human feedback. However, due to the high cost of obtaining feedback, PbRL typically relies on a limited set of preference-labeled samples. This data scarcity introduces two key inefficiencies: (1) the reward model overfits to the limited feedback, leading to poor generalization to unseen samples, and (2) the agent exploits the learned reward model, exacerbating overestimation of action values in temporal difference (TD) learning. To address these issues, we propose STAR, an efficient PbRL method that integrates preference margin regularization and policy regularization. Preference margin regularization mitigates overfitting by introducing a bounded margin in reward optimization, preventing excessive bias toward specific feedback. Policy regularization bootstraps a conservative estimate $\\widehat{Q}$ from well-supported state-action pairs in the replay memory, reducing overestimation during policy learning. Experimental results show that STAR improves feedback efficiency, achieving 34.8\\% higher performance in online settings and 29.7\\% in offline settings compared to state-of-the-art methods. Ablation studies confirm that STAR facilitates more robust reward and value function learning. The videos of this project are released at https://sites.google.com/view/pbrl-star.",
+  "year": 2025,
+  "venue": "NeurIPS.cc/2025/Conference",
+  "authors": [
+   "Fengshuo Bai",
+   "Rui Zhao",
+   "Hongming Zhang",
+   "Sijia Cui",
+   "Shao Zhang",
+   "bo xu"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "E9EwDc45f8",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=E9EwDc45f8",
+  "published_iso": "",
+  "_score": 4,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Learning When to Act or Refuse: Guarding Agentic Reasoning Models for Safe Multi-Step Tool Use",
+  "title_norm": "learning when to act or refuse guarding agentic reasoning models for safe multi ",
+  "abstract": "Agentic language models operate in a fundamentally different safety regime than chat models: they must plan, call tools, and execute long-horizon actions where a single misstep, such as accessing files or entering credentials, can cause irreversible harm. Existing alignment methods, largely optimized for static generation and task completion, break down in these settings due to sequential decision-making, adversarial tool feedback, and overconfident intermediate reasoning. We introduce MOSAIC, a post-training framework that aligns agents for safe multi-step tool use by making safety decisions explicit and learnable. MOSAIC structures inference as a plan, check, then act or refuse loop, with explicit safety reasoning and refusal as first-class actions. To train without trajectory-level labels, we use preference-based reinforcement learning with pairwise trajectory comparisons, which captures safety distinctions often missed by scalar rewards. We evaluate MOSAIC zero-shot across three model families, Qwen2.5-7B, Qwen3-4B-Thinking, Phi-4 and Qwen3-30B-A3B-Thinking, and across out-of-distribution benchmarks spanning harmful tasks, prompt injection, benign tool use, and cross-domain privacy leakage. MOSAIC reduces harmful behavior by up to 50\\%, increases harmful-task refusal by over 20\\% on injection attacks, cuts privacy leakage, and preserves or improves benign task performance, demonstrating robust generalization across models, domains, and agentic settings.",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Aradhye Agarwal",
+   "Gurdit Siyan",
+   "Yash Pandya",
+   "Joykirat Singh",
+   "Akshay Nambi",
+   "Ahmed Hassan Awadallah"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "Stf5SF4JvR",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=Stf5SF4JvR",
+  "published_iso": "",
+  "_score": 6,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "MediX-R1:  Open Ended Medical Reinforcement Learning",
+  "title_norm": "medix r1 open ended medical reinforcement learning",
+  "abstract": "We introduce MediX-R1, an open-ended reinforcement learning (RL) framework for medical multimodal large language models (MLLMs) that enables clinically grounded, free-form answers beyond multiple-choice formats. MediX-R1 fine-tunes a baseline vision–language backbone with Group Relative Policy Optimization (GRPO) and a composite reward tailored for medical reasoning: an LLM-based accuracy reward that judges semantic correctness with a strict YES/NO decision, a medical embedding–based semantic reward to capture paraphrases and terminology variants, and lightweight format and modality rewards that enforce interpretable reasoning and modality recognition. This multi-signal design provides stable, informative feedback for open-ended outputs where traditional verifiable or MCQ-only rewards fall short. To measure progress, we propose a unified evaluation framework for both text-only and image+text tasks that uses an LLM-as-judge in place of brittle string-overlap metrics, capturing semantic correctness, reasoning, and contextual alignment. Despite using only $\\sim 50$K instruction examples, MediX-R1 achieves excellent results across standard medical LLM and VLM benchmarks, outperforming strong open-source baselines and delivering particularly large gains on open-ended clinical tasks (e.g., radiology summarization and report generation). Our results demonstrate that open-ended RL with comprehensive reward signals and LLM-based evaluation is a practical path toward reliable medical reasoning in multimodal models. Our trained models, curated datasets and source code will be publicly released.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Sahal Shaji Mullappilly",
+   "Mohammed Irfan Kurpath",
+   "Omair Mohamed",
+   "mohamed zidan",
+   "Fahad Shahbaz Khan",
+   "Salman Khan"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "XFY7kvIFSw",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=XFY7kvIFSw",
+  "published_iso": "",
+  "_score": 5,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "SRPO: Self-Reflective Policy Optimization for Long-Horizon Reasoning",
+  "title_norm": "srpo self reflective policy optimization for long horizon reasoning",
+  "abstract": "Self-reflection is a powerful mechanism for credit assignment in human learning, \nconverting sparse outcome feedback into actionable guidance. However, its \npotential for post-training Large Language Models (LLMs) remains underexplored. \nWe propose Self-Reflective Policy Optimization (SRPO), a framework that \ninternalizes this capability. SRPO enables LLMs to analyze their own completed \ntrajectories, synthesize errors into concise \"reflection patches,\" and use these \nreflection-conditioned rollouts as high-quality, on-policy distillation targets. \nThis process effectively transforms sparse terminal supervision into dense, \ntoken-level learning signals without requiring external critics, separate \nreward models, or larger teacher models. We demonstrate that SRPO achieves \nstate-of-the-art performance across mathematical reasoning and long-horizon \nagentic benchmarks with exceptional data efficiency. Using a Qwen3-8B base \nmodel, SRPO attains 73.3\\% on AIME’24 using only 8\\% (0.08$\\times$) of the \ntraining FLOPs required by scaled supervised fine-tuning, while significantly \nimproving success rates on WebShop (64.7\\%), ALFWorld (76.8\\%), and \nSWE-Bench-Lite (31.2\\%).",
+  "year": 2026,
+  "venue": "ICML.cc/2026/Conference",
+  "authors": [
+   "Jialong Liu",
+   "Yuling Shi",
+   "Ning Yang",
+   "Xiaodong Gu",
+   "Zuchao Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "N8aP1JWy03",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=N8aP1JWy03",
+  "published_iso": "",
+  "_score": 5,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "MSearcher: Self-Reflective Search Agent Empowered by Monte Carlo Tree Search Based Data Synthesis",
+  "title_norm": "msearcher self reflective search agent empowered by monte carlo tree search base",
+  "abstract": "Recent advances in reinforcement learning (RL) have enabled large language models (LLMs) to perform multi-turn chain-of-thought (CoT) reasoning with tool use, where web search serves as the most critical tool for answering complex questions. However, most existing methods apply RL directly to off-the-shelf models without a supervised fine-tuning (SFT) cold start, resulting in unstable training and limited tool invocations. This difficulty is exacerbated by the high cost of curating long reasoning trajectories, which are expensive to annotate and prone to factual drift. We propose MSearcher, a two-stage trained search agent that combines reflective thinking with robust tool use for complex reasoning. A central contribution is an efficient data construction framework based on Monte Carlo Tree Search (MCTS), which produces self-reflective reasoning trajectories for the SFT cold start. This framework leverages both correct and flawed rollouts to generate natural and diverse reasoning data. We adopt a two-stage pipeline, first applying SFT with our constructed data and then further training the model with RL, achieving substantial improvements on multi-hop question answering: 67.6\\% on HotpotQA and 52.0\\% on Frames. These results highlight the importance of high-quality SFT in stabilizing RL and equipping LLMs with robust long-horizon reasoning capabilities.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Jinxin Liu",
+   "Zijun Yao",
+   "Jiajie Zhang",
+   "Lei Hou",
+   "Juanzi Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "vJBMYahZY5",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=vJBMYahZY5",
+  "published_iso": "",
+  "_score": 4,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "One-Shot Style Personalization for RL Agents via Latent Discriminator",
+  "title_norm": "one shot style personalization for rl agents via latent discriminator",
+  "abstract": "Reinforcement learning (RL) has achieved remarkable success in training agents with high-performing policies, and recent works have begun to address the critical challenge of aligning such policies with human preferences. While these efforts have shown promise, most approaches rely on large-scale data and do not generalize well to novel forms of preferences. In this work, we formalize one-shot style alignment as an extension of the preference alignment paradigm. The goal is to enable RL agents to adapt to human-specified styles from a single example, thereby eliminating the reliance on large-scale datasets and the need for retraining. To achieve this, we propose a framework that infers an interpretable latent style vector through a learned discriminator and adapts a pretrained base policy using a style reward signal during online interaction.Our design enables controllable and data-efficient alignment with target styles while maintaining strong task performance, and further enables smooth interpolation across unseen style compositions. Experiments across diverse environments with varying style preferences demonstrate precise style alignment, strong generalization, and task competence.",
+  "year": 2026,
+  "venue": "ICLR.cc/2026/Conference",
+  "authors": [
+   "Xi WANG",
+   "Xu Liu",
+   "Hongsheng Yu",
+   "Haobo Fu",
+   "QIANG FU",
+   "Shuai Li"
+  ],
+  "citations": null,
+  "source": "openreview",
+  "source_id": "GGg2BmcBEp",
+  "doi": "",
+  "paper_url": "https://openreview.net/forum?id=GGg2BmcBEp",
+  "published_iso": "",
+  "_score": 3,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ }
+]

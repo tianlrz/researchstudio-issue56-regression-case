@@ -1,0 +1,1337 @@
+[
+ {
+  "title": "Single-Feed Circularly Polarized Super Realized Gain Antenna",
+  "title_norm": "single feed circularly polarized super realized gain antenna",
+  "abstract": "This paper presents a super realized gain, circularly polarized strip-crossed dipole antenna operating at 3.5 GHz. Superdirective behavior is achieved by leveraging strong inter-element mutual coupling through careful adjustment of the strip dimensions. The antenna features a single driven element, with the other element passively loaded with a reactive impedance. The structure is optimized to maximize left-hand circularly polarized (LHCP) realized gain, ensuring high polarization purity and good impedance matching. The optimized design exhibits a 50 $Ω$ impedance bandwidth of 3.29 - 4.17 GHz (23.75%) and an axial-ratio bandwidth of 3.43 - 3.57 GHz (4%). At 3.5 GHz, the antenna achieves a peak realized gain of 6.1 dB ($ka \\approx 1.65$), with an axial ratio of 1.4 dB. These results demonstrate that circular polarization and superdirectivity can be simultaneously realized in a geometrically simple, low-profile ($0.15λ$) antenna, rendering it suitable for integration into compact sub-6~GHz wireless and sensing platforms.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Georgia Psychogiou",
+   "Donal P. Lynch",
+   "Spyridon N. Daskalakis",
+   "Manos M. Tentzeris",
+   "George Goussetis",
+   "Stylianos D. Asimonis"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.10292v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.10292v1",
+  "published_iso": "2026-01-15T11:10:00Z",
+  "from_query": [
+   "realized step-advantage polarity rate"
+  ]
+ },
+ {
+  "title": "Signed Compression Progress on a Sealed Audit is Goodhart-Resistant",
+  "title_norm": "signed compression progress on a sealed audit is goodhart resistant",
+  "abstract": "Compression progress is a long-standing proposal for intrinsic motivation: reward an agent when its world model becomes better at predicting or compressing experience. The folk claim is that this reward is \"credible\" because it is paid only for learning. We make this precise and prove it. If intrinsic reward is the signed decrease of a fixed sealed-audit loss, r_t = E(theta_{t-1}) - E(theta_t), then cumulative reward telescopes exactly to endpoint audit improvement, so no policy can push reward up indefinitely while true audit performance stagnates or degrades. For finite audit panels the same result holds with a sharp false-positive budget: cumulative empirical reward is at most true audit improvement plus 2 Delta_n(F, delta), the uniform audit deviation of the model class. This is horizon-free: adaptivity over time costs nothing once the sealed panel uniformly controls the class.\n  The theorem also identifies the failure modes: the guarantee disappears if progress is clipped, scored on the agent's own stream, exposed to a high-capacity model on a reusable panel, or applied to a neural class that makes Delta_n vacuous. We give a Lean 4 mechanization of the structural core (telescoping, the finite-audit bound, finite Gibbs, and the entropy floor) and an experiment suite on ARC-TGI grid-transformation generators with adaptive holdout attacks. Experiments confirm the theory: finite-audit deviation scales as n^{-0.527}; signed progress resists clip-farming, stream leakage, and noisy-TV curiosity; naive reusable audits are exploitable by black-box scalar feedback, while standard release defenses keep the attack below the 2 Delta_n threshold. Signed compression progress on a sealed audit is an accounting signal of genuine improvement.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ayush Mittal",
+   "Dhruv Gupta"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.11417v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.11417v1",
+  "published_iso": "2026-06-09T20:10:40Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "Quantitative synthetic aperture radar inversion",
+  "title_norm": "quantitative synthetic aperture radar inversion",
+  "abstract": "We study an inverse scattering problem for monostatic synthetic aperture radar (SAR): Estimate the wave speed in a heterogeneous, isotropic and nonmagnetic medium probed by waves emitted and measured by a moving antenna. The forward map, from the wave speed to the measurements, is derived from Maxwell's equations. It is a nonlinear map that accounts for multiple scattering and it is very oscillatory at high frequencies. This makes the standard, nonlinear least squares data fitting formulation of the inverse problem difficult to solve. We introduce an alternative, two-step approach: The first step computes the nonlinear map from the measurements to an approximation of the electric field inside the unknown medium aka, the internal wave. This is done for each antenna location in a non-iterative manner.\n  The internal wave fits the data by construction, but it does not solve Maxwell's equations. The second step uses optimization to minimize the discrepancy between the internal wave and the solution of Maxwell's equations, for all antenna locations. The optimization is iterative. The first step defines an imaging function whose computational cost is comparable to that of standard SAR imaging, but it gives a better estimate of the support of targets. Further iterations improve the quantitative estimation of the wave speed. We assess the performance of the method with numerical simulations and compare the results with those of standard inversion.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Liliana Borcea",
+   "Josselin Garnier",
+   "Alexander V. Mamonov",
+   "Jörn Zimmerling"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.20583v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.20583v1",
+  "published_iso": "2026-01-28T13:21:20Z",
+  "from_query": [
+   "polarity margin inversion threshold"
+  ]
+ },
+ {
+  "title": "Tencent WorkBuddy Bench: A Multi-Domain Coding-Agent Benchmark with Contamination-Resistant Task Construction",
+  "title_norm": "tencent workbuddy bench a multi domain coding agent benchmark with contamination",
+  "abstract": "We introduce Tencent WorkBuddy Bench, a multi-domain evaluation suite for coding agents; this report documents its construction methodology, scoring protocol, and a cross-model leaderboard. At its core is a unified evaluation framework for constructing and running distribution-informed coding-agent tasks across four work domains - Code, Web, Office, and Security. Rather than adapting public issue text, every task is reverse-engineered from a real commit, pull request, or business scenario and rewritten as a short, colloquial, role-played request, so that a task's prompt is not recoverable by web-searching the underlying issue, pull request, or commit thread. Because the dataset is released openly - task directories, environment images, evaluation harness, tests, and reference solutions - contamination resistance rests on this construction together with dataset versioning rather than on secrecy. The four subsets - repository-level engineering, front-end development, office and business workflows, and red-/blue-team security - probe complementary facets of real work, each with its own verification style. All are packaged in a uniform task-directory format and run, under a uniform and reproducible protocol, on two agent harnesses (CodeBuddy Code and Claude Code); the full open release makes the benchmark reproducible end to end and directly auditable, since any third party can re-run each task and inspect its content. Because each subset uses a different scoring instrument, scores are not comparable across subsets and the suite reports no suite-wide average. We report a cross-model leaderboard across several model families.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   " Tencent WorkBuddy Bench Team",
+   "Siqi Cai",
+   "Shaopeng Chen",
+   "Xiang Fei",
+   "Yong Mao",
+   "Zihan Xu",
+   "Zhiheng Lyu",
+   "Zhijian Shao",
+   "Yuchen Shi",
+   "Shuwen Zhang",
+   "Chaofan Qiu",
+   "Linjie Che",
+   "Xiaoxi Zhao",
+   "Feng Wu",
+   "Kai Zhang",
+   "Chaofan Zhu",
+   "Yubin Qi",
+   "Xiaoyun Liang",
+   "Peijie Dong",
+   "Yunhao Zhang",
+   "Yuanjie Zhu",
+   "Ling Jiang",
+   "Xianjun Zhang",
+   "Zhehang Chu",
+   "Anyuan Sang",
+   "Zhen Feng",
+   "Sen Nie",
+   "Shi Wu",
+   "Yuanzhen Xu",
+   "Xin Li",
+   "Ning Yang",
+   "Zhiqiang Dong",
+   "Hande Dong",
+   "Qiang Lin",
+   "Yi Liu",
+   "Yunsheng Wu",
+   "Ke Li",
+   "Xing Sun"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.20911v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.20911v1",
+  "published_iso": "2026-07-23T04:34:06Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "The In-Car Sign Language Corpus (ICSL): A Multi-Modal Resource for Constrained-Space Sign Language Recognition",
+  "title_norm": "the in car sign language corpus icsl a multi modal resource for constrained spac",
+  "abstract": "This paper addresses the challenges of using sign language within shared mobility services, such as taxis, carpools, or ride-sharing platforms. The use of sign language recognition (SLR) in real-world, confined environments, specifically vehicle interiors remains largely unexplored. To motivate research in this area, we present the In-Car Sign Language (ICSL) dataset for Brazilian Sign Language (Libras), with the long-term goal of improving public transport accessibility for the Deaf and Hard-of-Hearing community. The dataset consists of: (1) high-precision laboratory motion capture (MoCap) data to establish an idealized linguistic baseline and (2) real-world multi-modal in-car recordings captured using a 2D camera and 3D Time-of-Flight sensors. The dataset provides a basis for comparative analyses between synthesized signing avatar animations and recorded real signing interpreter videos, which enable future research into robust \"in-the-wild\" SLR models and domain adaptation. We describe in detail the use cases, the setup, the data collection protocol, and the metadata structure of the corpus. In total, we recorded a multimodal dataset exceeding 1.5 million frames, comprising the synchronized multimodal streams described above featuring Libras users across various in-car scenarios. The corpus is provided with gloss annotation of lexical signs and non-lexical sign language elements specially designed to support the training and evaluation of deep neural networks for constrained space recognition. In-vehicle signing offers a technically significant example of a constrained, occluded, and non-frontal environment. While recognizing the diverse communication strategies already employed by the Deaf community, identifying automotive-specific limitations provides a useful stepping stone for research into enhancing in-car accessibility and passenger quality of life.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Raviteja Boddu",
+   "Guilherme Vieira Leite",
+   "Joed Lopes da Silva",
+   "Ângelo Benetti",
+   "Isabela Barbieri",
+   "Natália de Melo Afonso",
+   "Thyago Santos",
+   "Helio Pedrini",
+   "Felipe Venâncio Barbosa",
+   "José Mario De Martino",
+   "Munir Georges",
+   "Alessandro Zimmer"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.11341v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.11341v1",
+  "published_iso": "2026-07-13T10:03:46Z",
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Stabilizing Efficient Reasoning with Step-Level Advantage Selection",
+  "title_norm": "stabilizing efficient reasoning with step level advantage selection",
+  "abstract": "Large language models (LLMs) achieve strong reasoning performance by allocating substantial computation at inference time, often generating long and verbose reasoning traces. While recent work on efficient reasoning reduces this overhead through length-based rewards or pruning, many approaches are post-trained under a much shorter context window than base-model training, a factor whose effect has not been systematically isolated. We first show that short-context post-training alone, using standard GRPO without any length-aware objective, already induces substantial reasoning compression-but at the cost of increasingly unstable training dynamics and accuracy degradation. To address this, we propose Step-level Advantage Selection (SAS), which operates at the reasoning-step level and assigns a zero advantage to low-confidence steps in correct rollouts and to high-confidence steps in verifier-failed rollouts, where failures often arise from truncation or verifier issues rather than incorrect reasoning. Across diverse mathematical and general reasoning benchmarks, SAS improves average Pass@1 accuracy by 0.86 points over the strongest length-aware baseline while reducing average reasoning length by 16.3%, yielding a better accuracy-efficiency trade-off.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Han Wang",
+   "Xiaodong Yu",
+   "Jialian Wu",
+   "Jiang Liu",
+   "Ximeng Sun",
+   "Mohit Bansal",
+   "Zicheng Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.24003v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.24003v1",
+  "published_iso": "2026-04-27T03:34:59Z",
+  "from_query": [
+   "realized step-advantage polarity rate"
+  ]
+ },
+ {
+  "title": "Credit Without Ground Truth: Auditing Step-Level Credit Assignment in LLM Agents Against Executed Replay",
+  "title_norm": "credit without ground truth auditing step level credit assignment in llm agents ",
+  "abstract": "Audited against policy-conditional ground truth from executed replay in a single-agent tool environment (ALFWorld), none of the step-level credit signals we audit -- LLM-judge scores, outcome-conditioned logprob ratios, or the policy's own confidence -- shows reliable incremental fidelity beyond its own marginal-matched shuffled control. Correcting for replay-target reliability leaves implicit fidelity bounded near zero and judge fidelity inconclusive at the achieved target reliability. Existing evaluations grade these signals against annotated step *correctness*; we audit them against step *contribution* -- what re-sampling the policy's own alternatives at each decision point and rolling forward changes about the outcome -- and they come apart. The ground truth is structured: 30.5% of decision points where it is defined exhibit a nonzero replay contrast at the achieved sampling resolution, and measurability is model-dependent -- the fraction of points with no policy-supported counterfactual differs twofold (13.1% vs. 26.8%) between two similar-scale policies. The failure mode is identifiable: implicit credit echoes the policy's fluency (median rank correlation +0.75, replicating at +0.70 in a second family under a corrected instrument), while outcome conditioning adds no causal information (partial correlation -0.004, Qwen). A confidence-only router recovers pivotal steps at chance level, but cuts judge cost by 13.1% per turn (14.0% per trajectory). In a seven-arm pre-registered training experiment, no arm reliably outperforms the untrained policy, and the checkpoints' apparent instrument signature is statistically consistent with mediation by effective training dose in this design -- sparser credit retains fewer examples, an order-of-magnitude spread in optimizer steps -- not credit content. Comparisons of credit rules must match effective sample size, or they measure dose, not credit.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haiyue Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.19760v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.19760v2",
+  "published_iso": "2026-08-20T08:04:00Z",
+  "from_query": [
+   "opposing-sign credit emission audit",
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "The Exact Replica Threshold for Nonlinear Moments of Quantum States",
+  "title_norm": "the exact replica threshold for nonlinear moments of quantum states",
+  "abstract": "Joint measurements on multiple copies of a quantum state provide access to nonlinear observables such as $\\operatorname{tr}(ρ^t)$, but whether replica number marks a sharp information-theoretic resource boundary has remained unclear. For every fixed order $t\\ge 3$, existing protocols show that $\\lceil t/2\\rceil$ replicas already suffice for polynomial-sample estimation of $\\operatorname{tr}(ρ^t)$, yet it has remained open whether one fewer replica must necessarily incur a sample-complexity barrier growing with the dimension. We prove that this is indeed the case in the sample/copy-access model with replica-limited joint measurements: any protocol restricted to $\\lceil t/2\\rceil-1$ replicas requires dimension-growing sample complexity, while $\\lceil t/2\\rceil$ replicas suffice by prior work. Thus the exact replica threshold for fixed-order pure moments is $\\lceil t/2\\rceil$. Equivalently, for fixed-order pure moments, one additional coherent replica is not merely useful but marks the exact threshold between polynomial-sample estimation and a dimension-growing regime in the replica-limited model. We further show that the same threshold law extends to a broad family of observable-weighted moments $\\operatorname{tr}(Oρ^t)$, including Pauli observables and other observables with bounded operator norm and macroscopic trace norm. Coherent replica number therefore acts as a genuinely discrete resource for nonlinear quantum-state estimation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shuai Zeng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.22627v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.22627v2",
+  "published_iso": "2026-04-24T14:56:59Z",
+  "from_query": [
+   "polarity margin inversion threshold"
+  ]
+ },
+ {
+  "title": "Liars' Bench: Evaluating Lie Detectors for Language Models",
+  "title_norm": "liars bench evaluating lie detectors for language models",
+  "abstract": "Prior work has introduced techniques for detecting when large language models (LLMs) lie, that is, generate statements they believe are false. However, these techniques are typically validated in narrow settings that do not capture the diverse lies LLMs can generate. We introduce LIARS' BENCH, a testbed consisting of 72,863 examples of lies and honest responses generated by four open-weight models across seven datasets. Our settings capture qualitatively different types of lies and vary along two dimensions: the model's reason for lying and the object of belief targeted by the lie. Evaluating three black- and white-box lie detection techniques on LIARS' BENCH, we find that existing techniques systematically fail to identify certain types of lies, especially in settings where it's not possible to determine whether the model lied from the transcript alone. Overall, LIARS' BENCH reveals limitations in prior techniques and provides a practical testbed for guiding progress in lie detection.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Kieron Kretschmar",
+   "Walter Laurito",
+   "Sharan Maiya",
+   "Samuel Marks"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.16035v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.16035v2",
+  "published_iso": "2025-11-20T04:29:33Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "The Replay Gap: Static Evaluation of Model Switching in LLM Agents Scores the Wrong World",
+  "title_norm": "the replay gap static evaluation of model switching in llm agents scores the wro",
+  "abstract": "LLM routers promise efficiency by matching each request to the cheapest adequate model, and are increasingly applied per step inside multi-step agents. Yet agentic routers are evaluated like single-turn routers: by replaying logged trajectories and substituting another model's recorded outputs, assuming the rest of the trajectory is unaffected. We test this assumption with branching rollouts: we fork live SWE-bench agent trajectories at controlled points, rebuild the environment, continue each fork with a different model, and compare against same-model control forks that isolate sampling and replay noise. Across six paired runs (~900 rollouts), swaps exceed their matched control floors by +0.25 to +0.66 normalized edit distance (multiplicity-corrected CIs exclude zero), rewriting 61-94% of post-fork actions; 74-77% of early swaps diverge at the first post-fork action, versus 6-35% of controls, leaving only 3% of replayed states valid. Divergence decreases with fork depth in both directions. All five outcome flips we observe occur in swap arms, upgrades rescuing unsolved instances and a downgrade losing the sole solve, and zero occur across 359 control forks. Scoring these same swaps with a log-stitching replay evaluator, replay mispredicts every success-relevant outcome call and predicts patches with 0.00-0.11 similarity to reality. Auditing the noise floor, temperature-0 \"determinism\" is configuration-dependent: FP8-served controls diverge on over 90% of forks while AWQ-served ones remain near-identical; and under tight budgets the stronger model more often exhausts its steps without submitting. Replay-based benchmarks score the wrong world for agentic routing; we release our harness and all trajectories.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ashritha Gonuguntla"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.08239v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.08239v1",
+  "published_iso": "2026-08-08T17:07:11Z",
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Visual Credit Audit for Multimodal Spatial Reasoning",
+  "title_norm": "visual credit audit for multimodal spatial reasoning",
+  "abstract": "Closed yes/no spatial benchmarks can reward a correct answer even when the image adds little support beyond no-image contexts. Under a fixed forced-choice interface, Visual Credit Audit (VCA) separates two estimands: whether the benchmark image gives the model's declared decision more support than text-only and blank controls, and whether the model responds to relation-specific visual evidence. The first audit is training- and label-free and does not require an answer flip. Applying labels yields dependence-credited correctness (D-CC); on correct items, it equals same-control gold-aligned positive gain, while prediction alignment extends the audit to errors. Across four open MLLMs and two spatial benchmarks, 12.73-26.25% of decisions are correct yet uncredited. Matched same-split image permutation reduces D-CC by 21.25-47.80 points, with every paired 95% interval above zero. Fixed-pixel relation contrasts and a 3x3 evidence-source factorial show why null controls cannot identify relation response. Among controlled correct-but-uncredited agreement decisions, response to relation reversal spans 81.57-100.00%, while 32.11% pooled change answer. Independently audited outcomes on 108 geometry-compatible edits provide a bounded natural-image correspondence check. VCA thereby decomposes benchmark success into correctness, additional image support, and relation-consistent response.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Feixiang Liu",
+   "Qiang Qiu",
+   "Lanbo Sun",
+   "Nan Wei",
+   "Huawei Shen",
+   "Xueqi Cheng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.27069v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.27069v2",
+  "published_iso": "2026-07-29T15:55:31Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "Embedding Inversion via Conditional Masked Diffusion Language Models",
+  "title_norm": "embedding inversion via conditional masked diffusion language models",
+  "abstract": "We frame embedding inversion as conditional masked diffusion, recovering all tokens in parallel through iterative denoising rather than sequential autoregressive generation. A masked diffusion language model is conditioned on the target embedding via adaptive layer normalization, requiring only 8 forward passes with no access to the target encoder at inference time. On 32-token sequences across three embedding models, the method achieves token recovery through parallel denoising without requiring encoder access, iterative correction, or architecture-specific alignment. Source code and live demo are available at https://github.com/jina-ai/embedding-inversion-demo.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Han Xiao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.11047v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.11047v3",
+  "published_iso": "2026-02-11T17:17:13Z",
+  "from_query": [
+   "polarity margin inversion threshold"
+  ]
+ },
+ {
+  "title": "Rollout-Level Advantage-Prioritized Experience Replay for GRPO",
+  "title_norm": "rollout level advantage prioritized experience replay for grpo",
+  "abstract": "Reinforcement learning from verifiable rewards with GRPO is a standard approach for post-training reasoning LLMs. It remains sample inefficient. Each rollout is used for a single gradient update and then discarded. Naive replay is not well suited in this setting because LLM policies drift quickly per gradient step. Stored rollouts therefore become stale and can destabilize training. We propose a rollout-level replay buffer for GRPO that stores and samples individual rollouts rather than whole groups. The buffer bounds staleness through age eviction. Any rollout older than tau_max training steps is removed. The buffer also preserves on-policy data via fresh-anchored composition. Each batch keeps its fresh on-policy rollouts and then concatenates replay rollouts drawn separately from the buffer. We prioritize replay by per-rollout advantage magnitude and recycle individual rollouts whose advantages are large. Across three Qwen3-Base scales on five math benchmarks, our method outperforms GRPO and naive replay baselines. Gains are positive at every scale and grow with model size. The largest gain is +4.35 pp on the five-benchmark average at 4B. Under an AES metric that jointly measures accuracy and token efficiency, the efficiency margin over GRPO is again largest at 4B, at +0.579.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Gyeongtae Yoo",
+   "Sanghyeok Park",
+   "Soohyuk Jang",
+   "Ik-hwan Kim",
+   "Sungroh Yoon"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.04560v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.04560v2",
+  "published_iso": "2026-06-03T07:47:47Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures",
+  "title_norm": "causal agent replay counterfactual attribution for llm agent failures",
+  "abstract": "When an LLM agent fails -- issues a refund it should not have, calls the wrong tool, leaks data -- existing tooling answers what happened (observability) or whether it passed (evaluation), but not which step caused the failure. The obvious heuristics are wrong: the step that executes the harmful action is usually not the step that decided on it, and LLM-judge attribution is correlational and unreliable (state-of-the-art step-level accuracy on the Who&When benchmark is about 14%). We present Causal Agent Replay (CAR), which answers the question by intervention: it models an agent run as a structural causal model, applies a do-operation to a step, and re-executes the trajectory forward under the same stochastic policy, measuring the shift in the outcome distribution. We define an intervention algebra over agent steps, a single-step contrastive estimator whose point-of-commitment rule resolves a confound specific to stochastic run-forward, and a budget-bounded Monte-Carlo Shapley estimator that splits credit across interacting steps. Every effect is reported with confidence intervals. We validate against synthetic structural causal models with planted ground truth: the contrastive estimator recovers the pivotal step, and Shapley recovers a two-step interaction (0.44, 0.45, ~0; efficiency sum 0.909 versus the analytic 0.91). CAR is open source and runs on hosted or free local models.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jaineet Shah"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.08275v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.08275v1",
+  "published_iso": "2026-06-06T17:44:23Z",
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Recipe-Controlled Decoder Audit for Structural Knowledge-Graph Completion",
+  "title_norm": "recipe controlled decoder audit for structural knowledge graph completion",
+  "abstract": "We present a recipe-controlled decoder audit (RCDA) for structural transductive knowledge-graph completion (KGC). The audit asks a simple reporting question: before attributing gains to an encoder or training recipe, what changes when the decoder is swapped under the same recipe? Using ComplEx and DistMult as the primary controlled pair, with targeted RotatE/TransE spot-checks, we evaluate seven benchmarks. On five standard KGs, ComplEx-vs-DistMult differences are modest but consistent under our recipe (+0.005 to +0.012 MRR), whereas CompGCN-style encoder effects vary more by dataset. On small KGs, decoder effects become the main diagnostic: Kinship shows a stable ComplEx advantage of +0.143 MRR (6 seeds), while UMLS favours ComplEx by +0.022 MRR in a clean 6-seed server rerun but reverses in an earlier provenance variant. We therefore treat small-KG decoder choice as recipe- and provenance-sensitive rather than as a fixed dataset winner. We further show that decoder choice interacts with encoder depth on WN18RR, and that under our recipe L=0 ComplEx on YAGO3-10 reaches 0.6971 +/- 0.0048 MRR at d=128. The result is a compact audit protocol: report matched decoder rows, log small-KG provenance, and sweep decoder x depth before making encoder-level claims.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xihang Shan",
+   "Ye Luo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.14492v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.14492v1",
+  "published_iso": "2026-06-12T14:29:14Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "Information-Computation Inversion in Pseudo-Marginal MCMC",
+  "title_norm": "information computation inversion in pseudo marginal mcmc",
+  "abstract": "Pseudo-marginal MCMC is exact under nonnegative unbiased likelihood estimation, but observation design can change both posterior information and the stochastic law of the likelihood estimator. We study fixed-horizon recovery of a declared posterior functional under this joint change. For a broad fresh-estimator pseudo-marginal class, we derive an inverse-weight acceptance bound that yields a lower bound on functional mean-squared error from high retained-weight mass in discrepant states. A two-region corollary establishes an information-computation inversion: stronger exact posterior separation can coexist with worse finite-horizon recovery when the estimator law changes. The obstruction motivates an exact route-conditioned transition that allocates coupled auxiliary inheritance and independent refreshment according to a scientific pair route. In a controlled transcription experiment, a finer observation strengthens likelihood separation while degrading particle-filter reliability and finite-chain behavior. In a fresh 96-state gene-network comparison, route conditioning reduces measured particle-filter wall time by 42.4% in the frozen execution (95% retained-state bootstrap interval 39.6%-45.2%). Recovery uncertainty spans the predeclared noninferiority margin. A prospective Lotka-Volterra experiment supports portability of the retained-state route-restoration mechanism. The results distinguish statistical information, retained-state functional risk, and auxiliary-computation allocation in pseudo-marginal inference.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zihan Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.19718v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.19718v1",
+  "published_iso": "2026-08-20T07:17:21Z",
+  "from_query": [
+   "polarity margin inversion threshold"
+  ]
+ },
+ {
+  "title": "TRACE Bench: Task-driven Roleplay Agentic Checklist Evaluation",
+  "title_norm": "trace bench task driven roleplay agentic checklist evaluation",
+  "abstract": "Roleplay evaluation should do more than assign a single score: it should reveal which role requirements were tested, which failed, and which dialogue evidence supports the judgment. We propose TRACE Bench, a task-driven agentic checklist evaluation framework. It decomposes each role profile offline into a fixed checklist, then uses a User Agent to converse naturally with the target roleplay model while privately updating checklist states from model responses. Scores therefore trace back to checklist items and supporting dialogue turns rather than a black-box holistic impression. For coverage cross-validation, we audit released M2 free-dialogue transcripts from the MiniMax Role-play Benchmark against the same role-derived checklist. The released free-chat transcripts cover only 73.74% of key role-profile points, whereas TRACE Bench reaches 99.91% coverage in fewer turns. Robustness experiments show stable rankings under repeated runs and User Agent replacement. Across 26 models, TRACE Bench reports overall rankings together with capability breakdowns and checklist traces. It also supports Closed-Loop Benchmark Evolution, distilling verification methods proven effective in failed traces so later evaluations can more reliably elicit and examine observed failure modes.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiahui Zhang",
+   "Ziwei Zhang",
+   "Yipeng Wang",
+   "Yibo Liu",
+   "Haozhou Pang",
+   "Yikai Hu",
+   "Hongyan Ren",
+   "Lan Zhou",
+   "Qi Gan",
+   "Kai Sheng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.11236v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.11236v1",
+  "published_iso": "2026-07-31T07:35:59Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Testing Sign Agreement",
+  "title_norm": "testing sign agreement",
+  "abstract": "This article considers the problem of testing sign agreement among a finite number of parameters. This problem arises in empirical settings such as detecting treatment effects with opposite signs across subgroups, outcomes, or time periods, and testing instrument validity for local average treatment effects. For the null hypothesis that the parameters are either all non-negative or all non-positive, I propose two novel tests: a least favorable test and a conditional test. The least favorable test uses a worst-case null critical value, while the conditional test first screens components with large positive or negative estimates and then tests the remaining sign-unresolved components conditional on the screening event. Unlike existing sign agreement tests, both procedures accommodate arbitrary dependence among estimators; in the special case of independent estimators, the critical values depend only on the dimension and testing levels. We show that both tests control asymptotic size uniformly over a large class of nonparametric distributions. Local asymptotic power analysis reveals a tradeoff: the least favorable test is more powerful near boundary configurations where sign restrictions bind, whereas the conditional test is more powerful when some components are well separated from zero. Simulation evidence supports these theoretical predictions in finite samples.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Deborah Kim"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.10294v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.10294v1",
+  "published_iso": "2026-08-10T23:01:33Z",
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Audit-First Rollback Semantics for Safety-Critical Deployment Pipelines",
+  "title_norm": "audit first rollback semantics for safety critical deployment pipelines",
+  "abstract": "Distributed deployment runtimes carry a coherence obligation that classical fault-tolerance frameworks do not name directly: the live state a component is configured to run and the audit chain that records how it got there must agree at every terminal configuration. Prior works mainly focus on individual aspects of the deploy-time fault surface (canary controllers, configuration rollback, signed attestations), leaving the cross-cutting question of audit/live coherence under fail-stop crash only loosely specified. Yet a key systems question remains unresolved: how can a deployment runtime guarantee that the audit chain answers truthfully about live state even when a transition crashes mid-flight? We present audit-first rollback semantics, a fault-tolerance mechanism that guarantees audit/live coherence at every committed terminal under fail-stop crashes during transition phases. The mechanism pairs with provisional state machines, pipelines whose \"active but not yet promoted\" states carry an explicit rollback contract and a bounded deadline. We instantiate both in a runtime deployment system and run a dependability evaluation against a fail-open variant of the same pipeline across twelve fault-injection points spanning three structural failure classes. Across 1,200 injected-failure trials, audit-first rollback achieves 100% audit/live-state coherence (600/600, Wilson 95% CI [0.994,1.000]) with per-cell p95 recovery latency below 500 ms (SLO PASS in 12/12 cells); the fail-open variant preserves coherence on only 33% of trials (200/600, Wilson 95% CI [0.297,0.372]). We further lift the construction to a cross-bridge coordination protocol with a safety argument for fleets of fail-stop bridges, leaving fleet-scale empirical evaluation to follow-on work.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xue Qin",
+   "Simin Luan",
+   "Cong Yang",
+   "Zhijun Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.00406v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.00406v1",
+  "published_iso": "2026-07-09T09:02:13Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "Threshold Hierarchy for Packet-Scale Boundary Cancellation of Dirichlet Eigenfunctions",
+  "title_norm": "threshold hierarchy for packet scale boundary cancellation of dirichlet eigenfun",
+  "abstract": "We identify geometry--dependent minimal packet scales required for cancellation of boundary correlations of high--frequency Dirichlet eigenfunctions on smooth strictly convex domains. The main result is a threshold hierarchy: for zero--mean boundary weights, the energy--weighted packet average of boundary correlation coefficients vanishes once the packet length exceeds a scale determined by the vanishing order of curvature moments of the weight. In particular, the threshold $N_k/k^{1-2/d}\\to\\infty$ suffices when $\\int_{\\partialΩ} w,dσ=0$, while a strictly weaker threshold applies when additionally $\\int_{\\partialΩ} H,w,dσ=0$, reducing in dimension $d=3$ to the minimal condition $N_k\\to\\infty$. The thresholds follow from the boundary local Weyl law. As a structural consequence of the Rellich identity alone, the single--mode share of boundary energy within any sublinear spectral packet is of order $1/N_k$. All estimates are independent of eigenvalue monotonicity and remain stable under eigenvalue crossings.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Anton Alexa"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.11605v5",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.11605v5",
+  "published_iso": "2026-01-08T18:32:09Z",
+  "from_query": [
+   "polarity margin inversion threshold"
+  ]
+ },
+ {
+  "title": "Cube Bench: A Benchmark for Spatial Visual Reasoning in MLLMs",
+  "title_norm": "cube bench a benchmark for spatial visual reasoning in mllms",
+  "abstract": "We introduce Cube Bench, a Rubik's-cube benchmark for evaluating spatial and sequential reasoning in multimodal large language models (MLLMs). The benchmark decomposes performance into five skills: (i) reconstructing cube faces from images and text, (ii) choosing the optimal next move, (iii) predicting the outcome of a candidate move without applying it, (iv) executing multi-step plans while recovering from mistakes, and (v) detecting and revising one's own errors. Using a shared set of scrambled cube states, identical prompts and parsers, and a single distance-to-solved metric, we compare recent MLLMs side by side as a function of scramble depth. Across seven MLLMs, accuracy drops sharply with depth; once a trajectory stalls or diverges, models rarely recover, and high face-reconstruction accuracy does not guarantee competent action selection or multi-step execution. A pronounced closed- vs open-source gap emerges: the strongest closed model leads on both single-step perception tasks and multi-step control tasks, while open-weight models cluster near chance on the hardest settings; yet even the best MLLM degrades at higher cube complexity. A simple self-correction via reflective thinking yields modest gains but can also introduce overthinking. Cube Bench offers a compact, reproducible probe of sequential spatial reasoning in MLLMs.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Dhruv Anand",
+   "Ehsan Shareghi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.20595v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.20595v1",
+  "published_iso": "2025-12-23T18:43:05Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Targeted Linguistic Analysis of Sign Language Models with Minimal Translation Pairs",
+  "title_norm": "targeted linguistic analysis of sign language models with minimal translation pa",
+  "abstract": "Models of sign language have historically lagged behind those for spoken language (text and speech). Recent work has greatly improved their performance on tasks like sign language translation and isolated sign recognition. However, it remains unclear to what extent existing models capture various linguistic phenomena of sign language, and how well they use cues from the multiple articulators used in sign language (hands, upper body, face). We introduce a new benchmark dataset for American Sign Language, ASL Minimal Translation Pairs (ASL-MTP), divided into multiple types of sign language phenomena and corresponding minimal pairs of translations, for performing such linguistic analyses. As a case study, we use ASL-MTP to analyze a state-of-the-art ASL-to-English translation model. We conduct a targeted analysis of the model by ablating various input cues during training and inference and evaluating on the phenomena in ASL-MTP. Our results show that, while the model performs above chance level on most of the phenomena, it relies strongly on manual cues while often missing crucial non-manual cues.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Serpil Karabüklü",
+   "Kanishka Misra",
+   "Shester Gueuwou",
+   "Diane Brentari",
+   "Greg Shakhnarovich",
+   "Karen Livescu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.27232v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.27232v3",
+  "published_iso": "2026-04-29T22:08:45Z",
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "LLMography: Transforming Human-AI Conversations into Traceability, Oversight, and Auditability Indicators",
+  "title_norm": "llmography transforming human ai conversations into traceability oversight and a",
+  "abstract": "The growing use of Large Language Models (LLMs) in education, software engineering, academic writing, and technical documentation raises a key question: how can we evaluate not only AI-assisted outputs, but also the interaction process that produced them? Current debates often focus on detecting whether a final artifact was generated by AI, while overlooking the conversation history that reveals human direction, AI contribution, corrections, validation, and traceability.\n  This paper introduces LLMography, a framework for transforming Human-AI conversations into measurable indicators of provenance, human contribution, AI dependency, reproducibility, and auditability. By analogy with bibliography and webography, LLMography documents the dynamic trajectory of interaction between a human and a Large Language Model as a structured trace of Human-AI co-production.\n  We present a prototype that analyzes Human-AI conversation traces and generates KPI reports including Prompt Quality Score, Human Direction Score, AI Dependency Level, Auditability Score, Final Output Traceability, Privacy Risk Level, and a recommended LLMography label. A preliminary exploratory evaluation was conducted on 19 anonymized audit reports from engineering students. Most interactions were classified as Human-AI co-produced, with average scores of 86.8/100 for Human Direction, 81.9/100 for Prompt Quality, 72.8/100 for Auditability, and 77.1/100 for Final Output Traceability.\n  The paper also applies LLMography to its own writing process, classified as human-originated, human-directed, AI-assisted co-production. The findings suggest that AI transparency should move beyond output detection toward documenting the history of interaction.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mohammed Bousmah"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.29437v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.29437v1",
+  "published_iso": "2026-06-28T14:54:03Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "Absorption capacity of separable noise: Bell-mixing thresholds on entanglement and teleportation",
+  "title_norm": "absorption capacity of separable noise bell mixing thresholds on entanglement an",
+  "abstract": "We study Bell-mixing lines $ρ_λ=λΦ^+ +(1-λ)σ$, where $Φ^+$ is a fixed Bell reference and $σ$ is a separable two-qubit noise state. Along this line there are two operational crossings: the state becomes entangled, and it reaches quantum teleportation advantage over classical strategies. We package these crossings as capacities of the noise state. The entanglement absorption capacity $C_{\\rm abs}(σ)$ is the largest amount of Bell reference that $σ$ can absorb while the partial transpose remains positive. The fidelity absorption capacity $C_F(σ)$ is the largest amount of Bell reference that $σ$ can absorb while keeping the maximal teleportation fidelity at or below the classical bound $2/3$. The thresholds corresponding to the two crossing points are obtained from the same Möbius map, $λ_* = C_{\\rm abs}/(1+C_{\\rm abs})$ and $λ_F = C_F/(1+C_F)$. We derive closed-form capacities and thresholds for product noise states and separable complex $X$ noise states. For product noise, $C_{\\rm abs}$ depends only on local marginal purities, while $C_F$ also depends on orientation relative to the maximally entangled reference. For $X$ noise states, both capacities are explicit in all four Bell frames. We also study three extensions: arbitrary pure-state references, the evolution of $X$ noise states and their capacities under local amplitude-damping and dephasing channels, and decomposition certificates that give lower bounds on the capacities, hence on the thresholds, for general separable noise.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xuan Du Trinh"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.31243v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.31243v3",
+  "published_iso": "2026-06-30T07:17:38Z",
+  "from_query": [
+   "polarity margin inversion threshold"
+  ]
+ },
+ {
+  "title": "ConTSG-Bench: A Unified Benchmark for Conditional Time Series Generation",
+  "title_norm": "contsg bench a unified benchmark for conditional time series generation",
+  "abstract": "Conditional time series generation plays a critical role in addressing data scarcity and enabling causal analysis in real-world applications. Despite its increasing importance, the field lacks a standardized and systematic benchmarking framework for evaluating generative models across diverse conditions. To address this gap, we introduce the Conditional Time Series Generation Benchmark (ConTSG-Bench). ConTSG-Bench comprises a large-scale, well-aligned dataset spanning diverse conditioning modalities and levels of semantic abstraction, first enabling systematic evaluation of representative generation methods across these dimensions with a comprehensive suite of metrics for generation fidelity and condition adherence. Both the quantitative benchmarking and in-depth analyses of conditional generation behaviors have revealed the traits and limitations of the current approaches, highlighting critical challenges and promising research directions, particularly with respect to precise structural controllability and downstream task utility under complex conditions.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shaocheng Lan",
+   "Shuqi Gu",
+   "Zhangzhi Xiong",
+   "Kan Ren"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.04767v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.04767v1",
+  "published_iso": "2026-03-05T03:30:52Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "A Synthetic Eye Movement Dataset for Script Reading Detection: Real Trajectory Replay on a 3D Simulator",
+  "title_norm": "a synthetic eye movement dataset for script reading detection real trajectory re",
+  "abstract": "Large vision-language models have achieved remarkable capabilities by training on massive internet-scale data, yet a fundamental asymmetry persists: while LLMs can leverage self-supervised pretraining on abundant text and image data, the same is not true for many behavioral modalities. Video-based behavioral data -- gestures, eye movements, social signals -- remains scarce, expensive to annotate, and privacy-sensitive. A promising alternative is simulation: replace real data collection with controlled synthetic generation to produce automatically labeled data at scale.\n  We introduce infrastructure for this paradigm applied to eye movement, a behavioral signal with applications across vision-language modeling, virtual reality, robotics, accessibility systems, and cognitive science. We present a pipeline for generating synthetic labeled eye movement video by extracting real human iris trajectories from reference videos and replaying them on a 3D eye movement simulator via headless browser automation. Applying this to the task of script-reading detection during video interviews, we release final_dataset_v1: 144 sessions (72 reading, 72 conversation) totaling 12 hours of synthetic eye movement video at 25fps.\n  Evaluation shows that generated trajectories preserve the temporal dynamics of the source data (KS D < 0.14 across all metrics). A matched frame-by-frame comparison reveals that the 3D simulator exhibits bounded sensitivity at reading-scale movements, attributable to the absence of coupled head movement -- a finding that informs future simulator design. The pipeline, dataset, and evaluation tools are released to support downstream behavioral classifier development at the intersection of behavioral modeling and vision-language systems.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Kidus Zewde",
+   "Yuchen Zhou",
+   "Dennis Ng",
+   "Neo Tiangratanakul",
+   "Tommy Duong",
+   "Ankit Raj",
+   "Yuxin Zhang",
+   "Xingyu Shen",
+   "Simiao Ren"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.05475v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.05475v1",
+  "published_iso": "2026-04-07T06:15:48Z",
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Audited Skill-Graph Self-Improvement for Agentic LLMs via Verifiable Rewards, Experience Synthesis, and Continual Memory",
+  "title_norm": "audited skill graph self improvement for agentic llms via verifiable rewards exp",
+  "abstract": "Reinforcement learning is increasingly used to transform large language models into agentic systems that act over long horizons, invoke tools, and manage memory under partial observability. While recent work has demonstrated performance gains through tool learning, verifiable rewards, and continual training, deployed self-improving agents raise unresolved security and governance challenges: optimization pressure can incentivize reward hacking, behavioral drift is difficult to audit or reproduce, and improvements are often entangled in opaque parameter updates rather than reusable, verifiable artifacts.\n  This paper proposes Audited Skill-Graph Self-Improvement (ASG-SI), a framework that treats self-improvement as iterative compilation of an agent into a growing, auditable skill graph. Each candidate improvement is extracted from successful trajectories, normalized into a skill with an explicit interface, and promoted only after passing verifier-backed replay and contract checks. Rewards are decomposed into reconstructible components derived from replayable evidence, enabling independent audit of promotion decisions and learning signals. ASG-SI further integrates experience synthesis for scalable stress testing and continual memory control to preserve long-horizon performance under bounded context.\n  We present a complete system architecture, threat model, and security analysis, and provide a fully runnable reference implementation that demonstrates verifier-backed reward construction, skill compilation, audit logging, and measurable improvement under continual task streams. ASG-SI reframes agentic self-improvement as accumulation of verifiable, reusable capabilities, offering a practical path toward reproducible evaluation and operational governance of self-improving AI agents.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Ken Huang",
+   "Jerry Huang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.23760v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.23760v1",
+  "published_iso": "2025-12-28T19:39:47Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "Asymptotic Rounding Laws for Optimal Thresholds in Secretary Problems",
+  "title_norm": "asymptotic rounding laws for optimal thresholds in secretary problems",
+  "abstract": "We study second-order asymptotics for optimal thresholds in secretary-type problems. Under a unimodality assumption and a local affine expansion of the discrete payoff increments, we establish a general principle showing that sufficiently accurate rational approximations to the leading threshold proportion yield exact optimal integer thresholds. Continued-fraction convergents provide an immediate application. We also derive an asymptotic rounding law and apply the results to several variants of the secretary problem with fixed and random horizons.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Raúl Sánchez Galán"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.24552v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.24552v2",
+  "published_iso": "2026-08-25T13:37:29Z",
+  "from_query": [
+   "polarity margin inversion threshold"
+  ]
+ },
+ {
+  "title": "OSMa-Bench++: Toward Open-Ended Benchmarking of Semantic Mapping for Manipulation with Prompt-Generated Synthetic Scenes",
+  "title_norm": "osma bench toward open ended benchmarking of semantic mapping for manipulation w",
+  "abstract": "Semantic mapping methods are increasingly used as intermediate scene representations for downstream robotic reasoning and manipulation, yet their evaluation is still largely tied to fixed benchmark datasets with limited coverage of manipulation-relevant corner cases. In this work, we extend OSMa-Bench toward controllable benchmarking with prompt-generated synthetic indoor scenes. Our pipeline automatically generates scene descriptions, synthesizes corresponding environments with SceneSmith, and adapts the resulting assets into an OSMa-Bench-compatible simulation format. This adaptation requires a nontrivial intermediate layer, including semantic normalization, material and texture repair, shader fallback policies, floor handling, navigation setup, and controlled lighting configuration. A key advantage of the proposed setup is that the original scene-generation prompt is known in advance and can therefore serve as an auxiliary semantic specification of the intended scene. We use this property to extend the VQA component of OSMa-Bench with a prompt-grounded question category. The resulting framework supports targeted stress-testing of semantic scene representations under conditions such as clutter, small objects, partial occlusions, and lighting variation, and makes benchmarking more extensible and better aligned with downstream manipulation requirements. Our code is available at https://github.com/be2rlab/OSMa-Bench-v2.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Regina Kurkova",
+   "Maxim Popov",
+   "Sergey Kolyubin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.26831v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.26831v1",
+  "published_iso": "2026-05-26T10:51:36Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Proof of Execution: Runtime Verification for Governed AI Agent Actions",
+  "title_norm": "proof of execution runtime verification for governed ai agent actions",
+  "abstract": "Agent systems increasingly execute rather than advise. When an AI agent queries regulated data, invokes effectful tools, and mutates persistent state, correctness is not captured by whether a terminal output looks plausible. The operative questions are whether each step was authorized under a contract, whether the recorded history is tamper-evident, and whether the trajectory can be reconstructed deterministically. We formalize this as runtime proof of execution. An execution is a triple $x = (C, T, R)$: a contract $C$, an Execution Causal Event Stream (ECES) $T$, and a replay context $R$. A well-formedness predicate and five validator-checkable invariants form the PoE validity predicate. Five semantic guarantees describe authorization, path compliance, null effect on deny, history integrity, and replayability. We prove soundness under explicit cryptographic and deployment assumptions: any PPT adversary that produces a PoE-valid execution violating a semantic guarantee yields a signature forgery, a hash collision, or a quantified deployment-failure event. The Prime Execution Model (PEM) separates planning, enforcement, effect, and recordkeeping into distinct authority planes; a lemma reduces trace completeness to Effector-exclusive credentialing. An Execution Attestation Certificate is issued only when PoE = 1. In a single-node TypeScript prototype, PoE adds approximately 2.7 ms on a minimal flow and 4.4% overhead on concurrent batch workloads; a standard eight-event trace compresses to approximately 1.1 KB; injected Gateway-bypass and trace-mutation attacks are rejected. PoE does not replace consensus, TEEs, or zkVMs; it binds authorization, effect, history, and replay into a single runtime-checkable object so that governed execution becomes attestable under contract.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "James Rhodes",
+   "George Kang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.05397v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.05397v1",
+  "published_iso": "2026-04-26T12:30:54Z",
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "Pattern-Derived Visual Swarm Games: Multi-Scale Drone-Vision States for Interception and Sustainability Audits",
+  "title_norm": "pattern derived visual swarm games multi scale drone vision states for intercept",
+  "abstract": "We convert drone-vision annotation streams into virtual swarm-game states without controlling physical drones. VisDrone and UAVSwarm metadata are compressed into a Bloom representation; deterministic probes produce bounded capability vectors, image-space formations, finite zero-sum payoffs, and human-readable visual overlays. The audit scales from $6\\times 6$ to $32\\times 32$ finite games and adds a repeated Markov layer with stock, fatigue, adaptation, exposure, stress, budget, data-growth, model-improvement, and entropy-budget state variables. Local screen tuning raises robust screen security from $0.526$ to $0.593$, and the $32\\times 32$ tuned screen reaches value $0.616$. A field readout audit shows that fixed-pixel rasters do not improve monotonically: $128\\times 128$ accuracy is $67.2\\%$ and hotspot error is $0.136$. The diagnosed error is shrinking image-plane bandwidth. A finite empirical-risk encoder over scale-normalized Gaussian bandwidths selects a scale-normalized encoder with $λ=1.50$, reaching $77.6\\%$ accuracy at $128\\times 128$ and reducing joint loss by $0.185$. A server-side audit checks $16{,}777{,}216$ target-localization states, and a 32-round repeated-game audit over $16{,}777{,}216$ trajectories selects a budget-adaptive policy with value $0.461$.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Faruk Alpay",
+   "Levent Sarioglu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.23575v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.23575v1",
+  "published_iso": "2026-07-08T02:30:15Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "CFM-Bench: A Unified Multi-Domain, Multi-Task Benchmark for Channel Foundation Models",
+  "title_norm": "cfm bench a unified multi domain multi task benchmark for channel foundation mod",
+  "abstract": "Channel foundation models (CFMs) are commonly evaluated in model-specific pipelines that differ in data, radio configurations, partitions, adaptation procedures, task definitions, and metrics, preventing reproducible comparison across CFMs and against task-specific networks. We release CFM-Bench, a unified multi-domain, multi-task benchmark comprising 157,900 official single-frame examples from six domains spanning 3GPP statistical simulation, two ray-tracing pipelines, terrestrial and aerial measurements, and synchronized vehicular multimodal simulation. Source-specific interfaces preserve complex channel state information (CSI) and the physical metadata available in each domain while allowing documented model-specific preprocessing. To reduce spatio-temporal leakage, official partitions isolate complete trajectories, measurement sessions, flights, vehicle links, simulation realizations, or buffered spatial regions. CFM-Bench excludes all benchmark splits from foundation-model pretraining, reserves the official training split for downstream fine-tuning, and reports the data used during model development. Six task groups across PHY, RAN, and ISAC applications cover CSI feedback, frequency and temporal channel extrapolation, propagation-state classification, current- and future-beam prediction, and single-frame and temporal localization. Representative experiments on CSI feedback, channel extrapolation, current-beam prediction, and wireless positioning provide reproducible reference results for pretrained channel-prediction models and task-specific neural networks. These results show that relative model performance can vary across data domains, highlighting the importance of using common data partitions, task definitions, and evaluation metrics. CFM-Bench provides a common substrate for evaluating the transferability of channel representations across models, domains, and tasks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yuan Gao",
+   "Wenjun Yu",
+   "Jun Jiang",
+   "Yunfan Li",
+   "Xinyu Guo",
+   "Shugong Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.14975v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.14975v2",
+  "published_iso": "2026-07-16T13:29:02Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "CSF: Contrastive Semantic Features for Direct Multilingual Sign Language Generation",
+  "title_norm": "csf contrastive semantic features for direct multilingual sign language generati",
+  "abstract": "Sign language translation systems typically require English as an intermediary language, creating barriers for non-English speakers in the global deaf community. We present Canonical Semantic Form (CSF), a language-agnostic semantic representation framework that enables direct translation from any source language to sign language without English mediation. CSF decomposes utterances into nine universal semantic slots: event, intent, time, condition, agent, object, location, purpose, and modifier. A key contribution is our comprehensive condition taxonomy comprising 35 condition types across eight semantic categories, enabling nuanced representation of conditional expressions common in everyday communication. We train a lightweight transformer-based extractor (0.74 MB) that achieves 99.03% average slot extraction accuracy across four typologically diverse languages: English, Vietnamese, Japanese, and French. The model demonstrates particularly strong performance on condition classification (99.4% accuracy) despite the 35-class complexity. With inference latency of 3.02ms on CPU, our approach enables real-time sign language generation in browser-based applications. We release our code, trained models, and multilingual dataset to support further research in accessible sign language technology.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Tran Sy Bao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.01964v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.01964v1",
+  "published_iso": "2026-01-05T10:15:35Z",
+  "from_query": [
+   "executed replay sign agreement contingency"
+  ]
+ },
+ {
+  "title": "When AAA Satisfies Nothing: Impossibility Theorems for Structured Credit Ratings",
+  "title_norm": "when aaa satisfies nothing impossibility theorems for structured credit ratings",
+  "abstract": "A credit rating of AAA asserts near-certainty of repayment. This paper asks whether the pre-crisis information environment could have supported that assertion for structured products. Bayes' theorem implies that any reliability target requires a minimum level of statistical discrimination between instruments that will repay and those that will not. At structured-finance base rates, a four-nines reliability target demands discrimination on the order of 10,000 to 1. A three-nines target demands 1,000 to 1. Nothing in the published credit-prediction literature provides an affirmative basis for believing that discrimination of this magnitude was achievable with the data available at rating time. Retrospectively, the realized system fell short of the four-nines benchmark by roughly 90,000-fold. The framework accommodates the historical feasibility of corporate AAA ratings, where high base rates and rich information produce low required discrimination. Illustrative calibrations for contemporary collateralized loan obligations suggest that material tension between the precision target and the information environment persists. The central implication is that the AAA precision claim itself likely exceeded what the available information could support.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Marco Pollanen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.20877v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.20877v1",
+  "published_iso": "2026-04-11T01:44:14Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "TreeAdv: Tree-Structured Advantage Redistribution for Group-Based RL",
+  "title_norm": "treeadv tree structured advantage redistribution for group based rl",
+  "abstract": "Reinforcement learning with group-based objectives, such as Group Relative Policy Optimization (GRPO), is a common framework for aligning large language models on complex reasoning tasks. However, standard GRPO treats each rollout trajectory as an independent flat sequence and assigns a single sequence-level advantage to all tokens, which leads to sample inefficiency and a length bias toward verbose, redundant chains of thought without improving logical depth. We introduce TreeAdv (Tree-Structured Advantage Redistribution for Group-Based RL), which makes the tree structure of group rollouts explicit for both exploration and advantage assignment. Specifically, TreeAdv builds a group of trees (a forest) based on an entropy-driven sampling method where each tree branches at high-uncertainty decisions while sharing low-uncertainty tokens across rollouts. Then, TreeAdv aggregates token-level advantages for internal tree segments by redistributing the advantages of complete rollouts (all leaf nodes), and TreeAdv can easily apply to group-based objectives such as GRPO or GSPO. Across 10 math reasoning benchmarks, TreeAdv consistently outperforms GRPO and GSPO, while using substantially fewer generated tokens under identical supervision, data, and decoding budgets.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Lang Cao",
+   "Hui Ruan",
+   "Yongqian Li",
+   "Peng Chao",
+   "Wu Ning",
+   "Haonan Song",
+   "Renhong Chen",
+   "Yitong Li"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.03703v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.03703v2",
+  "published_iso": "2026-01-07T08:42:14Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Discovering Entity-Conditioned Lag Heterogeneity: A Lag-Gated Neural Audit Framework for Panel Time Series",
+  "title_norm": "discovering entity conditioned lag heterogeneity a lag gated neural audit framew",
+  "abstract": "Country-level temporal panels are widely used in empirical analysis. Researchers often need to audit how different entities respond to historical signals over different time horizons. Current approaches typically do not provide directly auditable entity-specific lag summaries. We formulate entity-conditioned heterogeneous lag discovery as a temporal panel mining task and propose AC-GATE, an Adaptive-Conditioning Encoder with a Scale-Invariant Lag Gate. It instantiates conditional Moderated Distributed Lag by using observable entity-level proxies to condition lag-weight distributions over historical observations, thereby making effective lags structural outputs of the model rather than post-hoc explanations. The evaluation is based on a layered audit protocol that separates predictive calibration from lag discovery. A synthetic panel with known ground-truth lags is used for mechanism recovery testing, and two real-world country-level panels are used for external audit and stress testing. The results show that AC-GATE can recover heterogeneous lag structure in synthetic data, and generates non-degenerate, externally structured effective lags in real data.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Andi Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.21542v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.21542v1",
+  "published_iso": "2026-05-20T09:09:15Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "HAKARI-Bench: A Lightweight Benchmark for Comparing Retrieval Architectures and Efficiency Settings under Unified Conditions",
+  "title_norm": "hakari bench a lightweight benchmark for comparing retrieval architectures and e",
+  "abstract": "With the rapid spread of retrieval-augmented generation and semantic search, choosing the right embedding and retrieval configuration is increasingly hard. Large retrieval benchmarks are comprehensive but too heavy to rerun during development, and there is little infrastructure for comparing production settings--dimensionality reduction, quantization, reranking--across many models under identical conditions. We present HAKARI-Bench, a lightweight benchmark that reconstructs existing retrieval suites into small datasets (Nano-sets): 35 benchmarks and 551 tasks across 43 languages in a unified format, enabling same-condition, model-agnostic comparison of five retrieval families (BM25, dense, sparse, late interaction, rerankers) and their efficiency variants. Across 55 models, its overall ranking reproduces the official MTEB retrieval v2, MMTEB v2 retrieval, and English BEIR (full) at Spearman >0.97. HAKARI-Bench does not replace full evaluation; it enables rapid model selection, regression detection, and reading the quality-efficiency Pareto frontier. Code, data, and leaderboard are released under the MIT license.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yuichi Tateno"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.22778v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.22778v1",
+  "published_iso": "2026-06-22T02:42:06Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "CrossAudit: A Git-Native, Cross-Vendor Audit Loop for Agentic Science",
+  "title_norm": "crossaudit a git native cross vendor audit loop for agentic science",
+  "abstract": "An AI scientist should not grade its own homework. Yet in the systems we examined, the agent that reviews the work usually comes from the same model family as the agent that produced it, or at least from the same vendor. Model evaluators are known to favour their own generations. Whether models trained alike also share blind spots is a conjecture, not a settled finding, but if they do, the reviewer inherits the author's. The record of what was flagged and what was waved through often sits in platform logs that nobody outside can replay.\n  We present CrossAudit, a protocol for supervising autonomous research pipelines. It rests on three commitments. Each increment of work is audited by an agent from a different vendor against a rulebook a human wrote and versioned. Reports, verdicts, disputes and rulings are git commits, so the supervision history can be re-read and cited; raw model exchanges are not yet part of that record. Scripted checks run before any model does. Advisory judgement never gates the pipeline: a model blocks only by citing a rule, and no model may waive a deterministic failure. Blockers that survive a bounded number of revision rounds go to a person.\n  We state the protocol as eight invariants. We describe a reference implementation built from GitHub Actions and a few hundred lines of Python, and report a live deployment of a closely related variant in a computational-chemistry pipeline. We also ran a seeded-defect trial (30 increments, 43 seeded defects, one run per configuration). A cross-vendor audit of our own repository then voided its blinding. We adopt that audit's findings and report the corrected results. The trial shows that two vendors read the same rulebook differently. It does not show that either is better. The strongest evidence here is the committed, uncontrolled record of cross-vendor audits of this paper itself.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhaohe Dong",
+   "Yuhao Chen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.28631v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.28631v1",
+  "published_iso": "2026-08-05T12:35:59Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "PROFASR-BENCH: A Benchmark for Context-Conditioned ASR in High-Stakes Professional Speech",
+  "title_norm": "profasr bench a benchmark for context conditioned asr in high stakes professiona",
+  "abstract": "Automatic Speech Recognition (ASR) in professional settings faces challenges that existing benchmarks underplay: dense domain terminology, formal register variation, and near-zero tolerance for critical entity errors. We present ProfASR-Bench, a professional-talk evaluation suite for high-stakes applications across finance, medicine, legal, and technology. Each example pairs a natural-language prompt (domain cue and/or speaker profile) with an entity-rich target utterance, enabling controlled measurement of context-conditioned recognition. The corpus supports conventional ASR metrics alongside entity-aware scores and slice-wise reporting by accent and gender. Using representative families Whisper (encoder-decoder ASR) and Qwen-Omni (audio language models) under matched no-context, profile, domain+profile, oracle, and adversarial conditions, we find a consistent pattern: lightweight textual context produces little to no change in average word error rate (WER), even with oracle prompts, and adversarial prompts do not reliably degrade performance. We term this the context-utilization gap (CUG): current systems are nominally promptable yet underuse readily available side information. ProfASR-Bench provides a standardized context ladder, entity- and slice-aware reporting with confidence intervals, and a reproducible testbed for comparing fusion strategies across model families.\n  Dataset: https://huggingface.co/datasets/prdeepakbabu/ProfASR-Bench\n  Code: https://github.com/prdeepakbabu/ProfASR-Bench",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Deepak Babu Piskala"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.23686v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.23686v1",
+  "published_iso": "2025-12-29T18:43:23Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "What Twelve LLM Agent Benchmark Papers Disclose About Themselves: A Pilot Audit and an Open Scoring Schema",
+  "title_norm": "what twelve llm agent benchmark papers disclose about themselves a pilot audit a",
+  "abstract": "We read twelve well-known LLM agent benchmark papers and recorded, dimension by dimension, what each paper actually says about how its evaluation was run. The motivation came from a familiar frustration: two papers will report results on the same benchmark with the same model name and disagree, and you cannot tell why -- the scaffold, the sampling settings, the subset, or the evaluator version. In many cases the published artifact does not let you answer. This paper is an implementation report on the attempt. We designed a small audit schema (five fields: benchmark identity, harness specification, inference settings, cost reporting, failure breakdown), wrote a scoring codebook with the boundary cases we hit during pilot scoring, applied it to twelve canonical papers (eight agent, four classical static), and recorded what we saw. We score the disclosure of an agent run, not its correctness, and make no claim that disclosure implies a trustworthy result. The mean audit score across the eight agent-benchmark papers is 0.38 (out of 1.0), and across the four classical static benchmarks 0.66; the largest gap is on cost (none of the eight agent benchmark papers disclose inference cost in any form) and on harness specification (none fully disclose a content-addressed container image of the evaluation environment). We release the schema as a JSON Schema file, the codebook as a Markdown document, and the raw scoring sheet as a CSV. The scoring was performed by a single auditor in one pass; a multi-rater audit is the natural next step, and we discuss what we think it would change.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mahdi Naser Moghadasi",
+   "Faezeh Ghaderi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.21404v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.21404v1",
+  "published_iso": "2026-05-20T17:02:36Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "CTS-Bench: Benchmarking Graph Coarsening Trade-offs for GNNs in Clock Tree Synthesis",
+  "title_norm": "cts bench benchmarking graph coarsening trade offs for gnns in clock tree synthe",
+  "abstract": "Graph Neural Networks (GNNs) are increasingly explored for physical design analysis in Electronic Design Automation, particularly for modeling Clock Tree Synthesis behavior such as clock skew and buffering complexity. However, practical deployment remains limited due to the prohibitive memory and runtime cost of operating on raw gate-level netlists. Graph coarsening is commonly used to improve scalability, yet its impact on CTS-critical learning objectives is not well characterized. This paper introduces CTS-Bench, a benchmark suite for systematically evaluating the trade-offs between graph coarsening, prediction accuracy, and computational efficiency in GNN-based CTS analysis. CTS-Bench consists of 4,860 converged physical design solutions spanning five architectures and provides paired raw gate-level and clustered graph representations derived from post-placement designs. Using clock skew prediction as a representative CTS task, we demonstrate a clear accuracy-efficiency trade-off. While graph coarsening reduces GPU memory usage by up to 17.2x and accelerates training by up to 3x, it also removes structural information essential for modeling clock distribution, frequently resulting in negative $R^2$ scores under zero-shot evaluation. Our findings indicate that generic graph clustering techniques can fundamentally compromise CTS learning objectives, even when global physical metrics remain unchanged. CTS-Bench enables principled evaluation of CTS-aware graph coarsening strategies, supports benchmarking of GNN architectures and accelerators under realistic physical design constraints, and provides a foundation for developing learning-assisted CTS analysis and optimization techniques.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Barsat Khadka",
+   "Kawsher Roxy",
+   "Md Rubel Ahmed"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.19330v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.19330v2",
+  "published_iso": "2026-02-22T20:29:30Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Colour Contrast on the Web: A WCAG 2.1 Level AA Compliance Audit of Common Crawl's Top 500 Domains",
+  "title_norm": "colour contrast on the web a wcag 2 1 level aa compliance audit of common crawl ",
+  "abstract": "We present a large-scale automated audit of WCAG 2.1/2.2 Level AA colour contrast compliance across the 500 most frequently crawled registered domains in Common Crawl's CC-MAIN-2026-08 February 2026 crawl archive. Rather than conducting a live crawl, all page content was sourced from Common Crawl's open WARC archives, ensuring reproducibility and eliminating any load on target web servers. Our static CSS analysis of 240 homepages identified 4,327 unique foreground/background colour pairings, of which 1,771 (40.9%) failed to meet the 4.5:1 contrast ratio threshold for normal text. The median per-site pass rate was 62.7%, with 20.4% of sites achieving full compliance across all detected colour pairings. These findings suggest that colour contrast remains a widespread accessibility barrier on the most prominent websites, with significant variation across domain categories.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Thom Vaughan",
+   "Pedro Ortiz Suarez"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.24067v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.24067v1",
+  "published_iso": "2026-02-27T14:57:54Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents",
+  "title_norm": "past bench benchmarking the foundations of recursive self improvement in persona",
+  "abstract": "Recursive self-improvement requires agents to turn accumulated experience into better future behavior. Personal AI agents offer a concrete setting for studying this capability because they retain preferences, task histories, tool routines, and learned skills across sessions. Yet whether retained experience actually improves them over time has not been systematically tested. We introduce PAST-Bench, a benchmark designed to isolate this question. Each agent runs through ordered sequences of fresh-session tasks under matched conditions that turn retained experience on and off. It spans 26 scenarios and 204 episodes across memory, procedural reuse, information gathering, and update. We report both later-task gains and whether those gains follow the intended save, retrieve, and update pathway. Across seven base models and four agent frameworks, improvement is real but uneven across capabilities. Agents with the same headline gain can differ markedly in whether that gain is supported by evidence of the intended pathway. Guided by these findings, we develop Hermes+, which extends Hermes with five targeted interventions across stages of the agent loop. Hermes+ raises the average gain from retained experience and provides clearer pathway evidence, with its strongest improvement on tasks requiring outdated state to be replaced, although the effect remains capability- and model-dependent. Together, PAST-Bench and Hermes+ provide an evaluation and diagnostic foundation for studying how persistent agents can progress from retaining experience to systematically improving through it. Code: https://github.com/Gen-Verse/PAST-Bench",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shuhan Xue",
+   "Zixin Ding",
+   "Yichen Shen",
+   "Yinjie Wang",
+   "Zhenfei Yin",
+   "Yingcheng Wu",
+   "Yuxin Chen",
+   "Mengdi Wang",
+   "Ling Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.04003v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.04003v1",
+  "published_iso": "2026-08-04T17:58:05Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Auditing the Synthetic Memoir: Measuring Scene-Level Confabulation in LLM-Generated Autobiography Against the Documented Record of the Life It Describes",
+  "title_norm": "auditing the synthetic memoir measuring scene level confabulation in llm generat",
+  "abstract": "When a large language model (LLM) is asked to write a person's life, how much of what it writes actually happened? We present a scene-level case-study audit - the first quantified audit of LLM-generated autobiography against a subject-specific ground-truth corpus that we are aware of, based on an unsystematic literature search. The subject and the author of this paper are the same person: a 366-day \"page-a-day\" book of first-person anecdotal entries was drafted with a conversational LLM whose documented inputs were a template, two exemplar days, and each day's quote - not her corpus - and every day was subsequently audited at the anecdote-scene level against an independent verification corpus using a four-level rubric fixed before analysis. We define the verification-failure rate as the share of days not rated VERIFIED (scene positively corroborated): 354 of 366 days fail, 96.7% (Wilson 95% CI 94.4-98.1%). Only 12 days contain a corroborated scene; 19 days (5.2%) assert claims actively contradicted by the record; the dominant failure mode is grounded drift - real people, employers, and settings inside invented scenes - though its measured share varies across raters. Independent re-rating replicates the headline (no evidence the original rate was inflated) while showing that the four-way taxonomy has only fair-to-moderate reliability. Regenerating the same days with current named models reproduces 100% verification failure under the same inputs; grounding generation in the subject's corpus significantly improves the verification rate while leaving substantial residual failure (83.3%). We contribute the measurement, a reusable audit instrument whose WEAK/UNVERIFIED boundary we show to be unreliable, and a grounding remedy with quantified effect.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Heather Renze"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.23640v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.23640v1",
+  "published_iso": "2026-08-23T20:10:50Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "T2S-Bench & Structure-of-Thought: Benchmarking and Prompting Comprehensive Text-to-Structure Reasoning",
+  "title_norm": "t2s bench structure of thought benchmarking and prompting comprehensive text to ",
+  "abstract": "Think about how human handles complex reading tasks: marking key points, inferring their relationships, and structuring information to guide understanding and responses. Likewise, can a large language model benefit from text structure to enhance text-processing performance? To explore it, in this work, we first introduce Structure of Thought (SoT), a prompting technique that explicitly guides models to construct intermediate text structures, consistently boosting performance across eight tasks and three model families. Building upon this insight, we present T2S-Bench, the first benchmark designed to evaluate and improve text-to-structure capabilities of models. T2S-Bench includes 1.8K samples across 6 scientific domains and 32 structural types, rigorously constructed to ensure accuracy, fairness, and quality. Evaluation on 45 mainstream models reveals substantial improvement potential: the average accuracy on the multi-hop reasoning task is only 52.1%, and even the most advanced model achieves 58.1% node accuracy in end-to-end extraction. Furthermore, on Qwen2.5-7B-Instruct, SoT alone yields an average +5.7% improvement across eight diverse text-processing tasks, and fine-tuning on T2S-Bench further increases this gain to +8.6%. These results highlight the value of explicit text structuring and the complementary contributions of SoT and T2S-Bench. Dataset and eval code have been released at https://t2s-bench.github.io/T2S-Bench-Page/.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Qinsi Wang",
+   "Hancheng Ye",
+   "Jinhee Kim",
+   "Jinghan Ke",
+   "Yifei Wang",
+   "Martin Kuo",
+   "Zishan Shao",
+   "Dongting Li",
+   "Yueqian Lin",
+   "Ting Jiang",
+   "Chiyue Wei",
+   "Qi Qian",
+   "Wei Wen",
+   "Helen Li",
+   "Yiran Chen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.03790v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.03790v1",
+  "published_iso": "2026-03-04T07:05:09Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "HindsightBench: A Black-Box Behavioral Audit Protocol for Parametric Hindsight in Time-Indexed LLM Decision Tasks",
+  "title_norm": "hindsightbench a black box behavioral audit protocol for parametric hindsight in",
+  "abstract": "Large language models leak parametric knowledge of what followed a historical date into decision tasks indexed by that date -- not necessarily a lookup of the realized outcome, but knowledge of the period all the same. Existence is settled; what users lack is a cheap way to audit a given model. We present HindsightBench, a black-box audit protocol that profiles parametric hindsight in any time-indexed LLM decision task at probe-level cost (no backtests, no logprobs, no corpus access). It chains a four-arm date-manipulation matrix (revealed/date-only/masked/transplanted), dual memory probes (date recovery; outcome recall), and six metrics -- trigger strength, transplant effect, post-cutoff placebo, recoverability, behaviorally effective cutoff, and recall-accuracy dissociation -- with explicit gates where identifiability is data-dependent. Applied to 15 models from seven vendors on a 258-node vintage-correct macro panel, it yields three patterns: (i) the date-trigger reflex is not a scale phenomenon -- it tracks training recency, though what installs it is not identified here: absent across every 2024 open-weight row where it is measurable, including a 70B tier with cutoff-aligned recall propensity, present in every tested 2026-generation model, and switching on within one vendor lineage (Qwen3 -> Qwen3.6) in the same MoE family at ~3B active; (ii) effective cutoffs span 22 months across vendors and precede vendor-reported dates by up to eight months, invalidating calendar-window placebos; (iii) results are not invariant to serving -- BF16 serving of an FP8-referenced model breaks the trigger estimate's stability while AWQ-INT4 preserves it, and a provider-locked reasoning regime makes one probe non-convergent -- so the protocol pins quantization and thinking regime as part of its contract. We release the panel, preregistrations, audit rows, transcripts, and one-command regeneration.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haozhe Jia"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.18867v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.18867v2",
+  "published_iso": "2026-07-21T08:58:36Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "P3D-Bench: Benchmarking MLLMs for Parametric 3D Generation and Structural Reasoning",
+  "title_norm": "p3d bench benchmarking mllms for parametric 3d generation and structural reasoni",
+  "abstract": "Multimodal large language models can write code to produce complex programs as well as use programs to do 3D modeling, which opens up a new avenue for 3D generation powered by their priors, world knowledge and reasoning. Yet existing benchmarks rarely evaluate 3D modeling through code. Such modeling demands more than runnable code: from a text or visual specification, a model must generate a parametric 3D program that is geometrically precise, semantically aligned and assembly-consistent. We introduce P3D-Bench, a benchmark for parametric 3D generation. Unlike a 3D mesh, a parametric 3D program exposes explicit dimensions, construction operations and part relations, revealing whether a model recovers a design's structure, not just its appearance. Under a unified protocol, P3D-Bench covers three task families (Text-to-3D, Image-to-3D and Assembly-3D) and scores each output for executability, geometric fidelity, topology, text-grounded constraints, multiview semantic alignment and part-level structure. We evaluate frontier MLLMs and text-only LLMs on 400 text cases, 400 image cases and 203 annotated assemblies, with domain-specific models as reference points. Our extensive evaluation yields three findings. First, assemblies are the hardest setting, where models still fail to compose multiple parts into a coherent structure. Second, models can often recover the global shape and semantic identity of the target object, yet fail to reproduce the precise parametric geometry specified by the input. Third, part-level modeling remains weak on assemblies, where models recover neither the geometry of each part nor the right number of parts. These results position P3D-Bench as a benchmark for evaluating precise parametric geometry and part-level structure in parametric 3D generation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yikang Yang",
+   "Zhanpeng Hu",
+   "Youtian Lin",
+   "Mengqi Zhou",
+   "Jingxi Xu",
+   "Feihu Zhang",
+   "Jiaheng Liu",
+   "Yao Yao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.11152v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.11152v2",
+  "published_iso": "2026-06-09T17:36:34Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Determining Insolvency Regions in Banks: A Stochastic Dynamic Approach Integrating Liquidity and Credit Risk",
+  "title_norm": "determining insolvency regions in banks a stochastic dynamic approach integratin",
+  "abstract": "We develop a continuous-time structural dynamic model to determine the exact insolvency regions of banks arising from the non-linear interaction between liquidity and credit risk. While existing literature predominantly treats these risks in isolation or via reduced-form specifications, we explicitly model the feedback loop where funding shocks and regulatory constraints force balance-sheet adjustments that can lead to endogenous insolvency. By incorporating Basel III regulatory requirements (LCR and NSFR) into a stochastic optimal control framework, we solve for the exact insolvency boundary using the Hamilton-Jacobi-Bellman (HJB) equation. To bridge the gap between theoretical complexity and supervisory practice, we derive and validate a surrogate analytical approximation function that allows for real-time monitoring. Calibrated using granular balance-sheet data from the Iranian banking sector, our model reveals significant non-linear threshold effects: the joint occurrence of liquidity stress and credit portfolio defaults disproportionately accelerates the transition toward insolvency compared to their individual effects. The proposed surrogate function offers supervisors a computationally efficient tool for stress testing and early warning systems. Our findings provide novel insights into financial frictions in emerging markets and offer a rigorous framework for integrated risk management.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nader Karimi",
+   "Davood Ahmadian"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.17381v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.17381v1",
+  "published_iso": "2026-07-19T18:48:00Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "InEdit-Bench: Benchmarking Intermediate Logical Pathways for Intelligent Image Editing Models",
+  "title_norm": "inedit bench benchmarking intermediate logical pathways for intelligent image ed",
+  "abstract": "Multimodal generative models have made significant strides in image editing, demonstrating impressive performance on a variety of static tasks. However, their proficiency typically does not extend to complex scenarios requiring dynamic reasoning, leaving them ill-equipped to model the coherent, intermediate logical pathways that constitute a multi-step evolution from an initial state to a final one. This capacity is crucial for unlocking a deeper level of procedural and causal understanding in visual manipulation. To systematically measure this critical limitation, we introduce InEdit-Bench, the first evaluation benchmark dedicated to reasoning over intermediate pathways in image editing. InEdit-Bench comprises meticulously annotated test cases covering four fundamental task categories: state transition, dynamic process, temporal sequence, and scientific simulation. Additionally, to enable fine-grained evaluation, we propose a set of assessment criteria to evaluate the logical coherence and visual naturalness of the generated pathways, as well as the model's fidelity to specified path constraints. Our comprehensive evaluation of 14 representative image editing models on InEdit-Bench reveals significant and widespread shortcomings in this domain. By providing a standardized and challenging benchmark, we aim for InEdit-Bench to catalyze research and steer development towards more dynamic, reason-aware, and intelligent multimodal generative models.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhiqiang Sheng",
+   "Xumeng Han",
+   "Zhiwei Zhang",
+   "Zenghui Xiong",
+   "Yifan Ding",
+   "Aoxiang Ping",
+   "Xiang Li",
+   "Tong Guo",
+   "Yao Mao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.03657v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.03657v1",
+  "published_iso": "2026-03-04T02:24:43Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "An Empirical Audit of Input Encoders for Multi-Channel Signal Transformers",
+  "title_norm": "an empirical audit of input encoders for multi channel signal transformers",
+  "abstract": "Transformers consuming multi-channel scalar signals must embed $C$ simultaneous values into one $d_{\\text{model}}$-dimensional vector per time step. We audit eight input encoders -- a shared-scalar baseline, per-channel linear projections, an orthogonality regulariser, a nonlinear MLP, block-partitioned concatenation, channel-independent and channel-as-token architectures, and a projected positional encoding -- on a synthetic benchmark where channel identity is informative and on ETTh1, scored by next-step negative log-likelihood. The headline is practical near-equivalence within a wide \"top tier\": the standard per-channel linear projection matches every alternative up to small, statistically real but practically modest differences. A direct geometric probe attributes this to a spontaneous orthogonalisation of the per-channel projections: with no explicit regulariser they tighten well beyond the near-orthogonality of random initialisation, letting the standard linear recover channel identity from the summed embedding. Two encoders lose decisively: the shared-scalar baseline collapses for information-theoretic reasons we make explicit, and the channel-independent PatchTST-spirit baseline overfits universally on the synthetic benchmark and underperforms on both. Paired tests resolve two small gaps: projecting the sinusoidal positional encoding through a learned linear layer edges the rest at small $C$ by extending this orthogonality to the positional subspace; a nonlinear MLP stem edges them at the largest $C$, with the gap shrinking under more training data. The practical recommendation: use the standard per-channel linear projection by default; reach for something more elaborate only when the task calls for it.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ossi Lehtinen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.04752v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.04752v3",
+  "published_iso": "2026-06-03T11:35:09Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "SPEED-Bench: A Unified and Diverse Benchmark for Speculative Decoding",
+  "title_norm": "speed bench a unified and diverse benchmark for speculative decoding",
+  "abstract": "Speculative Decoding (SD) has emerged as a critical technique for accelerating Large Language Model (LLM) inference. Unlike deterministic system optimizations, SD performance is inherently data-dependent, meaning that diverse and representative workloads are essential for accurately measuring its effectiveness. Existing benchmarks suffer from limited task diversity, inadequate support for throughput-oriented evaluation, and a reliance on high-level implementations that fail to reflect production environments. To address this, we introduce SPEED-Bench, a comprehensive suite designed to standardize SD evaluation across diverse semantic domains and realistic serving regimes. SPEED-Bench offers a carefully curated Qualitative data split, selected by prioritizing semantic diversity across the data samples. Additionally, it includes a Throughput data split, allowing speedup evaluation across a range of concurrencies, from latency-sensitive low-batch settings to throughput-oriented high-load scenarios. By integrating with production engines like vLLM and TensorRT-LLM, SPEED-Bench allows practitioners to analyze system behaviors often masked by other benchmarks. We highlight this by quantifying how synthetic inputs overestimate real-world throughput, identifying batch-size dependent optimal draft lengths and biases in low-diversity data, and analyzing the caveats of vocabulary pruning in state-of-the-art drafters. We release SPEED-Bench to establish a unified evaluation standard for practical comparisons of SD algorithms.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Talor Abramovich",
+   "Maor Ashkenazi",
+   "Izzy Putterman",
+   "Benjamin Chislett",
+   "Tiyasa Mitra",
+   "Bita Darvish Rouhani",
+   "Ran Zilberstein",
+   "Yonatan Geifman"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.09557v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.09557v2",
+  "published_iso": "2026-02-10T16:19:56Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models",
+  "title_norm": "from reasoning to agentic credit assignment in reinforcement learning for large ",
+  "abstract": "Reinforcement learning (RL) for large language models (LLMs) increasingly relies on sparse outcome rewards, yet such rewards say little about which token, reasoning step, tool call, memory operation, or agent caused an outcome. This credit assignment (CA) problem spans reasoning RL and becomes sharper in agentic RL, where environment interaction introduces transition non-closure, partial observability, limited replay, heterogeneous actions, weak intermediate verifiability, and agent coupling.\n  We synthesize a unified corpus of 69 papers published from January 2024 through July 31, 2026: 56 core CA methods and 13 adjacent or boundary enablers, selected from 92 deduplicated screening records. We retain the original granularity-by-methodology taxonomy and add a six-diagnostic framework mapping assumption breaks to identification barriers, estimators, and evaluation controls. A source-located full-text audit covers a fixed 42-core-paper subset. Two algorithm researchers independently and blindly cross-coded 252 diagnostic cells, agreeing on 223 (88.5%); per-diagnostic Cohen's kappa ranges from .543 to .909, and principal-family agreement is 42/42 (kappa=1.000).\n  Beyond taxonomy, we establish when restored-state comparisons identify a protocol-specific causal contrast, show that text-only histories can leave even the sign of credit unidentified, and introduce a reusable CA-ID Card linking each claim to its estimand, evidence provenance, and falsification test. An atomic reporting audit describes comparator, budget parity, ablation, overhead, uncertainty, and replay coverage without constructing a cross-paper leaderboard. The companion repository hosts a living catalog and decision aids; a dated release of the frozen audit bundle is planned there separately from the minimal arXiv source.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Chenchen Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.09459v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.09459v3",
+  "published_iso": "2026-04-10T16:17:44Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "EnterpriseRAG-Bench: A RAG Benchmark for Company Internal Knowledge",
+  "title_norm": "enterpriserag bench a rag benchmark for company internal knowledge",
+  "abstract": "Retrieval-Augmented Generation (RAG) has become the standard approach for grounding large language models in information that was not available during training. While existing datasets and benchmarks focus on web or other public sources, there is still no widely adopted dataset that realistically reflects the nature of company-internal knowledge. Meanwhile, startups, enterprises, and researchers are increasingly developing AI Agents designed to operate over exactly this kind of proprietary data. To close this gap, we release a synthetic enterprise corpus, its generation framework, and a leaderboard.\n  We present EnterpriseRAG-Bench, a dataset consisting of approximately 500,000 documents spanning nine enterprise source types (Slack, Gmail, Linear, Google Drive, HubSpot, Fireflies, GitHub, Jira, and Confluence) and 500 questions across ten categories that test distinct retrieval and reasoning capabilities. The corpus is generated with cross-document coherence (grounded in shared projects, people, and initiatives) and augmented with realistic noise such as misfiled documents, near-duplicates, and conflicting information. The question set ranges from simple single-document lookups to multi-document reasoning, constrained retrieval, conflict resolution, and recognizing when information is absent. The generation framework lets teams generate variants tailored to their own industry, scale, and source mix. The dataset, code, evaluation harness, and leaderboard are available at https://github.com/onyx-dot-app/EnterpriseRAG-Bench.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yuhong Sun",
+   "Joachim Rahmfeld",
+   "Chris Weaver",
+   "Weijia Chen",
+   "Roshan Desai",
+   "Wenxi Huang",
+   "Mark H. Butler"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.05253v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.05253v2",
+  "published_iso": "2026-05-05T20:23:38Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Auditable by Construction: An Ontology-Driven Framework for Trustworthy LLM Analytics in Enterprise Finance",
+  "title_norm": "auditable by construction an ontology driven framework for trustworthy llm analy",
+  "abstract": "Enterprise adoption of large language models in finance is constrained less by fluency than by trust: in Financial Planning and Analysis (FP&A) and other regulated workflows, an answer is usable only if it is traceable to authoritative sources and auditable after the fact. This paper argues that retrieval-augmented generation for enterprise finance should be evaluated on auditability alongside accuracy, and presents the Knowledge-Driven Analytics Framework (KDAF), which builds ontology-driven knowledge systems through six iterative stages and retrieves evidence via Context-Aware Relevance Propagation (CARP), so that every retrieved fact carries its relationship type, confidence, and source lineage.\n  An evaluation on FinanceBench (145 questions) compares KDAF against zero-context inference, BM25, concept-weighted lexical retrieval, and ungrounded graph traversal. First, retrieval is necessary: zero-context inference reaches 4.1% correctness against 10-12% for retrieval-augmented conditions. Second, on answer correctness the retrieval conditions are statistically indistinguishable (KDAF vs BM25: -0.007, 95% CI [-0.021, 0.000]), so accuracy alone does not justify structured retrieval here -- a negative result we report explicitly. Third, on auditability the ordering reverses: KDAF attains the highest citation traceability F1 (0.515), exceeding ungrounded traversal by +0.027 (CI [0.006, 0.050]) and BM25 by +0.052 (CI [0.024, 0.083]), intervals excluding zero. Graph-structured retrieval also admits no evidence from outside the question subject entity (0 of 426 items, against 16.8% and 20.2% for lexical baselines), and every selected item resolves to a complete provenance chain. We argue that auditability, not accuracy, is the axis on which ontology-grounded retrieval earns its cost.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sergiy Lunyakin"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.20661v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.20661v1",
+  "published_iso": "2026-08-21T01:35:34Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "Evidence of Quantum Machine Learning Advantage with Tens of Noisy Qubits",
+  "title_norm": "evidence of quantum machine learning advantage with tens of noisy qubits",
+  "abstract": "Learning problems involving quantum data are natural candidates for demonstrating an advantage in quantum machine learning. Recent results indicate that, for certain tasks and under noiseless conditions, coherent processing of quantum data outperforms fixed-measurement schemes followed by classical processing. It remained uncertain whether this performance gap persists at a finite scale, and in the presence of noise that is unavoidable with current quantum devices. In this work, we present simulations and analysis of the performance of existing hardware on a learning problem known to exhibit asymptotic advantage, now subjected to noisy quantum data. Comparing coherent quantum processing directly against fixed-measurement schemes, our results demonstrate a clear performance separation at a scale of just 30 to 40 noisy qubits. Already at this scale, the fundamental bottleneck is no longer classical computation but data acquisition; matching the noisy coherent protocol with measure-first strategies would still require months or even years of measurements. By systematically evaluating hardware constraints such as state preparation, gate errors, readout errors, connectivity, and coherence times, we provide evidence that a demonstration of such a strong learning advantage is accessible on near-term devices.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Onur Danaci",
+   "Yash J. Patel",
+   "Riccardo Molteni",
+   "Evert van Nieuwenburg",
+   "Vedran Dunjko",
+   "Jan A. Krzywda"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.21346v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.21346v1",
+  "published_iso": "2026-05-20T16:12:33Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Sources of Truth: A Multi-Platform, Multilingual Audit of Citations in AI Mental Health Information Queries",
+  "title_norm": "sources of truth a multi platform multilingual audit of citations in ai mental h",
+  "abstract": "Online health information seeking is shifting from keyword search, where users consider a ranked list of links, to conversational systems that compose a single answer and curate its citations. Source evaluation therefore passes from user to platform, yet what these systems surface is poorly characterized. We audited three free consumer products (ChatGPT, Perplexity, Google AI Overview) on twenty English mental health questions under two prompt conditions, with a subset of three also translated into six further languages of varying resource tiers. We recorded 15,942 citations across 1,140 responses and 1,713 unique domains, then classified every citation with a nine-category organizational typology applied by a deterministic classifier validated against human coding. Citations were heavily concentrated: the ten most-cited domains accounted for 43.6% of English citations, and government, commercial health, and academic sources were closely matched at roughly 22% each. Platforms differed little in typical citation volume but sharply in consistency and in the source types they favored. Explicitly requesting sources shifted composition only modestly. Non-English queries surfaced fewer citations and were routed to language-appropriate resources at significantly lower rates. We release the typology, classifier, and annotated corpus as reusable instruments for auditing generative health search.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Phuong Anh Nguyen",
+   "Jill Noorily",
+   "Matthew Flathers",
+   "Haruka Notsu",
+   "Laura Ospina-Pinillos",
+   "Tommy Nguyen",
+   "Samantha Clark",
+   "Aoife Keane",
+   "Grace Thompson",
+   "John Torous"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2609.00319v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2609.00319v1",
+  "published_iso": "2026-08-31T20:09:28Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "Hedge-Bench: Benchmarking Agents on Hard, Realistic Tasks Pertaining to Financial Reasoning",
+  "title_norm": "hedge bench benchmarking agents on hard realistic tasks pertaining to financial ",
+  "abstract": "AI agents can increasingly handle the mechanical tasks of financial analysis: retrieving documents, calculating formulas, updating spreadsheets. The harder, more valuable challenge is reasoning through the open-ended questions that define expert Analyst work. Existing benchmarks do not capture this class of problem, and those that attempt to evaluate open-ended reasoning rely on model-judged outputs that introduce noise and circularity. We present Hedge-Bench 1.0: a benchmark of 102 actual, on-the-job tasks grounded in the explicit reasoning traces of professional hedge fund analysts working with relevant information sources. This approach enables deterministic grading against verified expert steps. Frontier models and agents score below 16\\% on the benchmark. We publish the dataset and evaluation harness at github.com/Trata-Inc/trata-hedge-bench.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Eric Cho",
+   "Shawn Huang",
+   "Alice Lu",
+   "Andy Lyu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.03918v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.03918v1",
+  "published_iso": "2026-06-02T17:11:56Z",
+  "from_query": [
+   "group-structured rollout advantage tensor bench"
+  ]
+ },
+ {
+  "title": "Optimally Auditing Adversarial Agents",
+  "title_norm": "optimally auditing adversarial agents",
+  "abstract": "Fraud can pose a challenge in many resource allocation domains, including social service delivery and credit provision. For example, agents may misreport private information in order to gain benefits or access to credit. To mitigate this, a principal can design strategic audits to verify claims and penalize misreporting. In this paper, we introduce a general model of audit policy design as a principal-agent game with multiple agents, where the principal commits to an audit policy, and agents collectively choose an equilibrium that minimizes the principal's utility. We examine both adaptive and non-adaptive settings, depending on whether the principal's policy can be responsive to the distribution of agent reports. Our work provides efficient algorithms for computing optimal audit policies in both settings and extends these results to a setting with limited audit budgets.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sanmay Das",
+   "Fang-Yi Yu",
+   "Yuang Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.25085v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.25085v1",
+  "published_iso": "2026-04-28T00:44:35Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ },
+ {
+  "title": "Hindsight Memory-PRM: Supervising Memory Management with Auditable Hindsight Credit",
+  "title_norm": "hindsight memory prm supervising memory management with auditable hindsight cred",
+  "abstract": "Memory operations of long-horizon LLM agents are hard to supervise: an operation's value is unobservable when it is taken. But they are special -- they leave machine-readable evidence in the trajectory: retrieval hits and answer-time citations. Hindsight Memory-PRM exploits this audit trail twice: offline to train an operation-conditioned memory-utility critic, and online, where retrievals, citations, and one controlled deletion-and-reanswer per probe settle an intervention-calibrated entry-level presence credit, propagated along version chains as an action-level proxy reward -- no per-operation human labels, no Monte-Carlo replay of continuations. On held-out LoCoMo a local 8B policy reaches 77.5% under a fixed shared reader, surpassing its API teacher (65.1%) and all reproduced external systems, at one eighth the context of Mem0's official operating point; on LongMemEval, 79.0%. Ablations attribute the gain to causal calibration rather than signal density, and the policy converges to a multi-version memory organization whose gains no tested open-loop baseline reproduces.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haoxuan Jia",
+   "Yang Liu",
+   "Yingguang Yang",
+   "Yancheng Chen",
+   "Chongyang Zhang",
+   "Hao Zheng",
+   "Qian Li",
+   "Yulin Huang",
+   "Jianshen Zhang",
+   "Yongzhi Qi",
+   "Shang Luo",
+   "Kefu Xu",
+   "Hao Peng",
+   "Junyu Lu",
+   "Du Cheng",
+   "Philip S. Yu",
+   "Bin Chong"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.29605v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.29605v1",
+  "published_iso": "2026-08-30T06:53:13Z",
+  "from_query": [
+   "opposing-sign credit emission audit"
+  ]
+ }
+]

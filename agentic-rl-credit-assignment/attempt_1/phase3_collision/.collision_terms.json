@@ -1,0 +1,21 @@
+{
+ "signature_terms": [
+  "critic-free group-relative step advantage",
+  "identified-step rate degeneracy diagnostic",
+  "last-writer provenance over agent trajectories",
+  "state-mutating environment credit assignment",
+  "terminal-artifact counterfactual step credit"
+ ],
+ "alias_terms": [
+  "adaptive combinatorial group testing pooling",
+  "causal mediation direct indirect effects",
+  "counterfactual off-policy evaluation structural model",
+  "delta debugging failure-inducing input minimization",
+  "dynamic program slicing patch provenance",
+  "hindsight goal relabeling from failure",
+  "resettable simulator state restoration backtracking",
+  "semi-MDP option value decomposition",
+  "temporal value transport memory attention",
+  "wonderful life utility difference rewards"
+ ]
+}

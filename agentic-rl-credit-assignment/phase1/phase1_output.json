@@ -1,0 +1,547 @@
+{
+  "phase": 1,
+  "mode": "bottleneck_re_diagnosis",
+  "lit_grounding_mode": "real",
+  "fulltext_degraded": false,
+  "supersedes": "attempt_1/phase1/phase1_output.json",
+  "intake": {
+    "domain": "Agentic RL post-training for LLM tool-use agents: long-horizon multi-turn trajectories (10-50 tool calls) trained from a single terminal verifiable reward",
+    "venue": "top-tier ML/NLP conference (ICLR/ICML/NeurIPS/ACL class), 2026-2027 cycle",
+    "time": "single research cycle, ~4-6 months (implied by the ~60 GPU-day total budget)",
+    "data": [
+      "self-collected rollout trajectories (user-stated)",
+      "SWE-bench Verified task instances (evaluation, user-stated)",
+      "tau-bench task instances incl. stochastic LLM user simulator (evaluation, user-stated)"
+    ],
+    "compute": "2x A100 40GB, ~60 GPU-days total (user-stated in intake; NOT the canonical default envelope - roughly 40% of the standard funded-single-researcher budget, which rules out any cure whose per-step quantity costs K counterfactual continuations per selected step at training scale)",
+    "expertise": "RL post-training practitioner able to modify a GRPO-family trainer (verl / OpenRLHF class) and instrument an agentic rollout harness",
+    "preference": "empirical",
+    "baseline": "outcome-reward RLVR, GRPO-family (group-relative, critic-free), binary terminal reward",
+    "user_direction": "n_a",
+    "excluded_direction": "n_a",
+    "limitation": "With only a binary terminal verifiable reward, one scalar advantage multiplies every step of a 10-50 step trajectory, so there is no within-trajectory differentiation: in failed trajectories the correct prefix is collectively punished, and in successful trajectories redundant steps and lucky steps are reinforced along with the causally decisive ones.",
+    "contribution_type": "method",
+    "_inferred_fields": [
+      "domain",
+      "venue",
+      "time",
+      "expertise",
+      "preference",
+      "contribution_type"
+    ],
+    "_inferred_fields_notes": "compute, baseline, data and limitation are user-stated (compute resolved by precedence rule (1): the user's own intake wins, so the canonical default envelope was NOT used). user_direction and excluded_direction are genuinely n_a: the user's query (Chinese, verbatim in phase0/user_query.txt) describes only the failure mode and the experimental setup and names no solution shape, so Phase 2.1 has no stated direction to follow or depart from and must not have one manufactured for it."
+  },
+  "bottleneck_statement": "Structural property of a class: in long-horizon agentic RLVR, every published way to ESTABLISH that a per-step credit value tracks the step's effect on the terminal verdict obtains its ground truth by intervening and then RE-EVALUATING the outcome - executed replay from a restored decision point (arxiv:2608.19760), exact restoration of a deterministic text-only interaction history (arxiv:2603.06859), frozen-continuation counterfactual rollouts scored by a selection-adjusted doubly-robust estimator (dblp:journals/corr/abs-2606-05263), or leave-one-out removal followed by re-scoring (arxiv:2605.27621v1, arxiv:2608.06909, dblp:conf/iclr/LiuKR25) - so fidelity is measurable exactly where the environment can be restored and re-executed cheaply and near-deterministically. The methods that actually run inside the user's envelope are precisely the ones built to avoid that requirement, and they do not measure a step's effect on the verdict; they ROUTE or PREDICT the existing outcome-derived scalar through a structure asserted a priori. VICT (arxiv:2608.28128) computes its counterfactual as a verifier-ASSIGNMENT edit over atom statuses (Delta_x compares F_x on the terminal atom vector against F_x on a dependency-projected edit, and the paper states 'counterfactuals are verifier-assignment edits, not new environment rollouts'), so the quantity actually measured is how much an ATOM matters to the aggregator, and the atom-to-action step is a fixed witness relation with hand-set relation weights beta_r normalized by the atom's total witness weight Z_ij; its own Proposition 1 guarantees only 'verifier-backed eligibility' and states that it 'does not claim causal necessity or optimality of the action'. IAPO (arxiv:2608.24588) redistributes the same GRPO advantage through a frozen-annotator typed influence graph and proves mass conservation, sign preservation and uniform fallback - properties of the redistribution, not of its fidelity. The failure this produces: in a state-mutating, non-restorable environment - SWE-bench Verified, where every edit and shell command permanently mutates a container, and tau-bench, whose user simulator is a stochastic LLM and therefore cannot be replayed identically - a faithful per-step assignment and an arbitrary one satisfying the same structural constraints generate identical observables, so no quantity the training loop can collect separates them. This is not hypothetical: the single audit that could run, in replayable ALFWorld, found the outcome-conditioned log-probability family ranks steps no better than its own marginal-matched shuffled control, that those scores are largely a fluency echo (median within-trajectory rank correlation +0.75 with the policy's own likelihood, replicated across two model families), and that in a seven-arm pre-registered training experiment the differences between credit rules were statistically consistent with mediation by effective training DOSE - sparser credit buys fewer optimizer steps - rather than by credit content (arxiv:2608.19760), which removes end-task success, the fallback observable every one of these papers reports, as evidence about the step term. That audit is itself doubly bounded for the target setting: its instrument required prefix-restore determinism verified over 20,538 replay rollouts, 69.5% of its complete turns carry A_replay = 0 at the achieved resolution with the unmeasurable fraction differing by a factor of two between two similar-scale policies, and it explicitly excludes the exact-state-matching return family (arxiv:2505.10978v3) from its null and proposes no positive signal. The concrete gap is therefore not that a step number cannot be produced - several 2026 methods now produce a non-degenerate one from a single rollout with no state recurrence and no extra rollouts - but that in the environments those methods exist for, the quantity that would falsify them is not identified by anything the trainer can collect, so the routing family's central claim is unfalsifiable in exactly its own deployment regime.",
+  "closest_adjacent": [
+    {
+      "paper_id": "arxiv:2608.19760",
+      "is_anchor": true,
+      "summary_and_residue": "The only step-level identifiability audit in the corpus: it builds a per-step causal ground truth by executed replay - at each turn it re-executes the factual action at least three times, samples K=4 distinct admissible alternatives from the same policy snapshot at collection temperature, rolls each to terminal at least three times, and defines A_replay(t) as the difference of the two outcome means - then scores each audited credit family by within-trajectory Spearman against it, gating every verdict on the family's own marginal-preserving shuffled control; the implicit outcome-conditioned log-probability family comes out placebo-level and fluency-echoing, the judge family inconclusive, and a seven-arm training experiment shows credit-rule differences consistent with mediation by training dose rather than credit content. Its residue is that the instrument is licensed by an environment property the user's targets do not have - ALFWorld prefix-restore determinism, re-verified across four independent environments with zero divergences over 20,538 replay rollouts, which a SWE-bench container makes prohibitively expensive and a tau-bench stochastic LLM user simulator makes ill-defined - and it is further bounded by resolution (69.5% of complete turns carry A_replay = 0, 266 of 2,034 intervened turns are excluded outright because four distinct admissible alternatives could not be sampled, and the unmeasurable fraction is model-dependent by a factor of two), by scope (single-agent ALFWorld, two policies, and its null explicitly does not speak to the exact-state-matching return family or to verifier-instrumented credit), and by design (its method-level contributions are a cost-only routing rule and protocols, not a positive credit signal), so it establishes that a widely trained-on signal is placebo without supplying any way to run the same check where the signal is actually deployed. [residue read from method section, source_used=html_arxiv, intro_chars=4879, method_chars=6115]"
+    },
+    {
+      "paper_id": "arxiv:2608.28128",
+      "is_anchor": false,
+      "summary_and_residue": "VICT instruments the terminal programmatic verifier into typed atoms with a dependency structure and an aggregator F_x, accepts the interface only if it reconstructs the verifier within a pre-set conformance tolerance, greedily searches a dependency-closed core whose verifier displacement exceeds a threshold, and redistributes the group-normalized core marginals to actions through witness-certified proof edges, adding lambda*clip(A_VICT, -c, c) on top of A_base - critic-free, no process labels, no branch rollouts, and abstaining to the uniform advantage whenever conformance, core search or proof support fails. Its residue is that the counterfactual is taken over the verifier's OUTPUT atom assignment rather than over the trajectory that produced it, so the measured object is atom importance and the action-level number is that importance divided by a fixed witness relation weight - two actions witnessing the same atom receive the same share regardless of individual effect, and the paper's own Proposition 1 concedes the guarantee is eligibility, not causal necessity; correspondingly its reported interface diagnostics (reconstruction, mutation conformance, eligibility, coverage, sparsity, abstention, core-size, cost) all measure whether and how often a correction FIRED, never whether the fired value tracked the step's effect on the verdict, and the abstention path silently returns the majority of steps to the uniform trajectory advantage with no reported dependence of end-task gain on the covered fraction. [residue read from method section, source_used=html_arxiv, method_chars=11269]"
+    },
+    {
+      "paper_id": "arxiv:2603.06859",
+      "is_anchor": false,
+      "summary_and_residue": "C3 makes the sharpest available argument that exact credit is cheaper than approximate credit: because cooperative multi-agent LLM interaction histories are deterministic functions of observable text with no hidden state, any decision point can be restored exactly, alternatives sampled under a frozen behavior policy, and unbiased per-decision advantages computed against a parameter-free leave-one-out baseline - and crucially the same property yields three independently computable diagnostics (credit fidelity, within-group variance, inter-agent influence) that the paper presents as the first method-agnostic auditing tool for LLM credit assignment. Its residue is that both the estimator and the audit are licensed by the identical no-hidden-state, text-only, deterministic-restoration premise, which a SWE-bench repository/container (filesystem, process, and test-runner state outside the transcript) and a tau-bench episode (database writes plus a stochastic LLM user simulator) violate by construction, and it is validated only on cooperative multi-agent topologies over math and code, so the one paper that supplies fidelity diagnostics supplies them exactly where the cheap routing family is unnecessary and withholds them exactly where that family is used. [residue is abstract-level: outside the fulltext pool; the restoration premise and the diagnostics list are quoted from the paper's own abstract]"
+    },
+    {
+      "paper_id": "dblp:journals/corr/abs-2606-05263",
+      "is_anchor": false,
+      "summary_and_residue": "CVT-RL is the corpus's most serious attempt to put a genuinely measured step effect inside an RL advantage: PCCC defines four separate estimands (deletion, neutral paraphrase, evidence substitution, tool-output perturbation), gates each proposed intervention for validity, completes K=4 continuations per family under a frozen reference policy mu, evaluates final verified success with the verifier, and combines the results in a selection-adjusted doubly-robust estimator with a calibrated selection model and a DeBERTa outcome model, adding 0.7 * sum_k w_k * Delta_hat to a GAE advantage. Its residue is the price of that measurement and the narrowness of its reach: it needs the environment restored to h_t and re-executed forward (which is what tau-bench's stochastic user simulator and SWE-bench's container make either ill-defined or expensive), it costs up to 4 families x K=4 continuations x L<=8 selected steps per trajectory plus a critic and two nuisance models under a 2xA100/60-GPU-day envelope, at most 8 steps of a 10-50 step trajectory ever receive a measured value while the rest are supplied by the learned outcome model m_phi, and the paper states outright that identification rests on sequential exchangeability and positivity that hidden environment state can still violate - so it reports overlap and validity diagnostics for its estimator's assumptions but never a check that the resulting per-step numbers track contribution. [residue read from method section, source_used=html_arxiv, method_chars=11229]"
+    },
+    {
+      "paper_id": "arxiv:2608.24588",
+      "is_anchor": false,
+      "summary_and_residue": "IAPO is the cleanest statement of the routing family: it explicitly rejects both cross-rollout comparison (GiGPO's recurring states, branch/reset methods' forkable environments - 'a live user cannot be faithfully reset or branched') and separately-scored channels (masked-context scoring, teacher models, privileged critics) that 'can drift' from task completion, and instead represents a completed rollout as a typed influence-dependency graph built by a frozen annotator over support-use and failed-use edges, normalizing the graph features into bounded per-action weights that replace GRPO's uniform advantage - changing which action tokens carry the feedback, not the reward, rollout process, group normalization or clipped loss. Its residue is that everything it proves about the result is structural - mass conservation, sign preservation, uniform fallback - so the trajectory's outcome-derived total and its sign are preserved by construction and a harmful step inside a successful rollout can only be down-weighted, never given credit of the opposite sign, which is half of the failure the user reports; and the frozen annotator's edge extraction, which is the sole thing determining where credit lands, is never scored against any measurement of what the steps actually contributed. [residue read from intro + method section, source_used=html_arxiv, method_chars=1348 - method text is thin, so the routing equations beyond Eq. 2 are not fully pinned]"
+    },
+    {
+      "paper_id": "dblp:journals/corr/abs-2606-29476",
+      "is_anchor": false,
+      "summary_and_residue": "CRAFT correctly diagnoses that the prevailing self-distillation gate (the scalar teacher-student log-probability gap) is retrospective and sign-blind, and fixes both by reusing the G-1 sibling rollouts GRPO already samples, importance-weighting them by the log-probability gap into a self-normalized estimate of the group-level counterfactual change in advantage from up-weighting teacher-preferred actions - a signed per-token credit at near-zero extra compute, with a proved consistency result, a variance bound, and bit-exact ablation switches. Its residue is that consistency and the variance bound are stated with respect to its OWN estimand (a group-level advantage change under a hypothetical re-weighting), not with respect to any measured effect of the step on the terminal verifier, so the estimator can be provably consistent for a quantity whose relation to contribution is never tested; and its counterfactual population is the sibling group itself, which in a state-mutating environment diverges irreversibly at the first action, making the self-normalized weights high-variance in small groups by the authors' own admission. [residue is abstract-level: outside the fulltext pool]"
+    },
+    {
+      "paper_id": "dblp:journals/corr/abs-2603-08754",
+      "is_anchor": false,
+      "summary_and_residue": "HCAPO is the first framework to bring hindsight credit assignment to LLM agents, using the LLM itself as a post-hoc critic to refine step-level Q-values and a multi-scale advantage mechanism to supplement the misaligned intermediate-state baselines it identifies in GRPO, reporting +7.7% on WebShop and +13.8% on ALFWorld over GRPO with Qwen2.5-7B. Its residue is that this is precisely the signal arxiv:2608.19760 audited - its outcome-conditioned token log-probability ratio rho_t, computed exactly as published, under HCAPO's own ALFWorld agent template - and found to rank steps no better than its own marginal-matched shuffled control while correlating at median +0.75 with the policy's fluency, so its published end-task gains are consistent with a training-dose effect and do not evidence that its hindsight step-values are faithful; the paper reports no quantity that would have distinguished the two. [residue is abstract-level for HCAPO itself, but the fidelity finding is read from arxiv:2608.19760's method section, which names HCAPO as the audited implicit instrument]"
+    },
+    {
+      "paper_id": "arxiv:2608.06909",
+      "is_anchor": false,
+      "summary_and_residue": "This is the corpus's only dedicated fine-grained agent-trajectory attribution benchmark: it unifies heterogeneous trajectories under a component schema, annotates the primary attribution component plus attack and execution chains over 1,300+ AgentDojo / Agent3Sigma trajectories, defines primary-attribution-localization and attribution-chain-recovery tasks, and supplies reference baselines based on incremental trajectory contribution and component-level leave-one-out perturbation. Its residue is that the annotated target is which component is RESPONSIBLE for an observed behaviour - a localization/correctness label - which is the exact quantity arxiv:2608.19760 distinguishes from contribution ('a correct step can contribute nothing... an incorrect one can be pivotal'), and its own reference baselines re-import the perturb-and-re-evaluate requirement; it is instantiated on safety-oriented trajectories rather than on RL training rollouts and its baselines show substantial gaps, so it grades attribution methods without licensing any claim about credit values consumed inside a policy-gradient update. [residue is abstract-level: outside the fulltext pool]"
+    },
+    {
+      "paper_id": "arxiv:2505.10978v3",
+      "is_anchor": false,
+      "summary_and_residue": "GiGPO nests a second group inside GRPO by retroactively hashing already-collected rollouts on exact environment-state equality into anchor-state groups and comparing each action's discounted return-to-go against its group mean, critic-free, with no extra rollouts and under 0.002% time overhead - the cheapest genuinely comparison-based step signal in the corpus. Its residue for THIS diagnosis is not the recurrence precondition but its audit status: arxiv:2608.19760 explicitly places the exact-state-matching return family outside its audited set and states its null does not speak to it, so the one credit family with a real cross-rollout contrast is also the one for which no fidelity measurement of any kind exists, in any environment; and the method section fixes neither the state-equality key that determines the recurrence rate nor any rule for a singleton or zero-variance step group, so the covered fraction is a free, unreported quantity. [residue read from method section, source_used=html_arxiv, method_chars=14576]"
+    }
+  ],
+  "what_phase_0_did_not_address": [
+    "(additive) No retrieved leaf gives a practitioner training in an environment that cannot be restored and re-executed any way to tell whether the per-step values it is updating on track those steps' effect on the terminal verdict, or are an artifact of the routing structure and the policy's own likelihood: every fidelity instrument in the corpus reaches its ground truth by intervening and then re-evaluating the outcome - executed replay under verified prefix-restore determinism (arxiv:2608.19760), exact history restoration under a no-hidden-state premise (arxiv:2603.06859), frozen-continuation counterfactual rollouts (dblp:journals/corr/abs-2606-05263), leave-one-out removal and re-scoring (arxiv:2605.27621v1, arxiv:2608.06909, dblp:conf/iclr/LiuKR25) - and the cheap methods that run without that capability (arxiv:2608.28128, arxiv:2608.24588, dblp:journals/corr/abs-2603-08754, arxiv:2608.04007, dblp:journals/corr/abs-2606-29476) report in its place only structural guarantees about their own construction (VICT's eligibility soundness, which its Proposition 1 states 'does not claim causal necessity'; IAPO's mass conservation and sign preservation; CRAFT's consistency for its own estimand) - stakes: a practitioner with the user's exact envelope (2xA100 40GB, ~60 GPU-days, SWE-bench Verified + tau-bench) can train to completion on a step signal that is a fluency echo and has no observable that would have told them, because the one fallback observable everyone reports - end-task success - was shown in a seven-arm pre-registered experiment to be statistically consistent with mediation by training dose rather than credit content (arxiv:2608.19760); intellectually, the entire routing family's central claim is currently unfalsifiable in exactly the environments it was designed for, which means the field's accumulating evidence that step-level credit assignment works in agentic RL is evidence collected only in the replayable, loop-rich environments where the cheap methods were never needed.",
+    "(additive) No retrieved leaf accounts for the steps its own signal cannot speak about, nor reports how end-task gain depends on which steps received a real value: VICT (arxiv:2608.28128) abstains and falls back to the uniform trajectory advantage whenever conformance, core search or proof support fails and whenever the group scale is zero or too few rollouts are supported, and it logs coverage/sparsity/abstention as interface health rather than relating them to outcome; CVT-RL (dblp:journals/corr/abs-2606-05263) measures at most L=8 selected steps per trajectory and supplies the remaining 10-50-step trajectory from a learned outcome model; and the audit (arxiv:2608.19760) shows that the covered fraction is not a fixed property of a method at all - 69.5% of complete turns carry a zero replay contrast at achieved resolution, 266 of 2,034 intervened turns admit no counterfactual whatsoever, and the unmeasurable fraction differs by a factor of two between two similar-scale policies, so coverage is endogenous to the policy being trained and therefore drifts during training - stakes: in a 10-50 step tool trajectory the majority of steps end up carrying either the uniform outcome advantage or an imputed value, so a reported step-level gain can be produced entirely by a handful of covered steps while the method's headline framing credits the mechanism, and a practitioner cannot budget or debug a run whose effective signal density is unknown and non-stationary; intellectually, if the covered subset is systematically the easy, well-witnessed steps rather than the decisive ones, then every ablation in this literature compares methods on disjoint and policy-dependent subsets of the trajectory, which makes the published rankings uninterpretable rather than merely imprecise.",
+    "(subtractive) No retrieved paper tests whether a step's credit must be defined against the trajectory's own terminal verdict at all: every leaf, the measurement family included, inherits from the return-decomposition ancestor the premise that a step's contribution is a function of the same single outcome scalar that supplied the reward - the routing family redistributes it under conservation (IAPO proves mass conservation and sign preservation; SPA-RL constrains only the sum; VICT anchors on A_base and adds a clipped bounded correction; TurnSight modulates advantages 'while preserving their original optimization direction'), and the measurement family re-evaluates the same verdict after an intervention (arxiv:2608.19760's A_replay, dblp:journals/corr/abs-2606-05263's PCCC on final verified success, arxiv:2603.06859's leave-one-out advantage) - and the question of whether that outcome scalar is the right target quantity, rather than the one the reward happened to be written in, is never asked - stakes: a binary pass/fail verdict is an extremely coarse readout, and the audit's own headline measurability finding is that under a third of decision points exhibit any nonzero contrast against it even with full executed replay, a resolution property of the READOUT that the paper is careful to state is 'never a claim of no causal effect' - so the field's measurability ceiling, and every null result measured against it, is confounded with the choice of target; practically, the user's stated failure is precisely a step whose contribution has the opposite sign from its trajectory's verdict (a correct prefix inside a failure, a lucky or redundant step inside a success), and a quantity defined as a conserved, sign-preserving share of that verdict cannot represent it, so the dominant cure family is by its own proven guarantees incapable of addressing half the problem it is deployed against.",
+    "(additive) No retrieved leaf establishes whether the audited negative result transfers to the credit families that are actually being shipped: arxiv:2608.19760 audits the implicit outcome-conditioned log-probability family and the judge family, and states explicitly that the family deriving step credit from returns under exact state matching (arxiv:2505.10978v3 and its successors) is outside its audited set and that its null does not speak to it - and the verifier-instrumented (arxiv:2608.28128) and influence-routing (arxiv:2608.24588) families postdate it entirely - so the two credit constructions with the strongest published agentic-RL gains and the one with an explicit soundness proof have never been checked against any contribution ground truth in any environment, replayable or not - stakes: the field is currently in a state where the only measured verdict on step-level credit is negative and applies to the families nobody claims are best, which lets every remaining family read the audit as not-about-them and continue reporting end-task deltas as mechanism evidence; a practitioner choosing among VICT, IAPO, GiGPO and HCAPO under a 60-GPU-day budget has literally no fidelity evidence to choose on, and if the audit's fluency-echo mechanism turns out to be general rather than specific to log-probability signals, a large share of the 2026 agentic-RL credit literature would be reporting dose effects under mechanism names."
+  ],
+  "method_lineage": {
+    "line": "estimating a per-step contribution to a single terminal verifiable outcome in long-horizon LLM-agent RL, AND establishing that the estimate is faithful to that contribution",
+    "nodes": [
+      {
+        "node_id": "n0",
+        "method": "REINFORCE / trajectory-return policy gradient (Williams 1992)",
+        "move": "root: multiply every action's log-prob gradient by one scalar return for the whole trajectory",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "no within-trajectory differentiation at all - correct actions inside a failed trajectory are penalized and useless actions inside a successful one are reinforced; this is verbatim the failure the user reports, and it also fixes the terminal return as THE quantity every descendant defines contribution against",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n1",
+        "method": "difference rewards / Wonderful Life Utility (Wolpert & Tumer 1999-2001)",
+        "move": "define one element's contribution as the change in the SAME global outcome when that element is removed or replaced by a default",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "requires the counterfactual outcome to be EVALUABLE - i.e. the system must be re-runnable under the substitution; this is the root of the entire measurement family and the precondition every one of its modern descendants still pays",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n2",
+        "method": "value/critic baseline and actor-critic (Sutton; Konda & Tsitsiklis)",
+        "move": "replace the counterfactual evaluation with a learned prediction of expected return from a state",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "the estimate's fidelity is now the critic's generalization error and is never separately checked; over long unbounded text histories the critic is exactly the object that cannot be reliably learned, and it doubles memory at LLM scale",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n3",
+        "method": "potential-based reward shaping (Ng, Harada & Russell 1999)",
+        "move": "characterize which added per-step terms provably leave the optimal policy unchanged",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "supplies a SAFETY guarantee (the added term does not move the optimum), never a FIDELITY guarantee (that the term measures anything about the step); any cure that re-derives an invariance condition for the added term lands here and is a 1999 result",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n4",
+        "method": "COMA counterfactual baseline (Foerster et al. 2018)",
+        "move": "make the difference reward tractable by evaluating the counterfactual with a centralized critic instead of re-running the system",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "the counterfactual is now an approximation whose error is unmeasured; arxiv:2603.06859 names exactly this inherited premise ('exact counterfactual evaluation requires privileged environment access, and therefore approximate') as the thing it overturns",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n5",
+        "method": "doubly-robust off-policy evaluation for sequential decisions (Jiang & Li 2016; Thomas & Brunskill 2016)",
+        "move": "combine an outcome model with importance weights so the estimate is unbiased if either nuisance is correct, and report overlap/positivity diagnostics",
+        "parent": "n1",
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "identification rests on positivity and sequential exchangeability that long text trajectories with hidden environment state cannot verify; the diagnostics certify the estimator's assumptions, never the estimate against a measured truth - this is the machinery dblp:journals/corr/abs-2606-05263 imports wholesale",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n6",
+        "method": "return decomposition - RUDDER (Arjona-Medina et al. 2019), IRCR, Randomized Return Decomposition",
+        "move": "learn a per-step redistribution of the episode return, constrained so the per-step values sum back to it",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "the sum constraint does not identify the split - infinitely many per-step assignments reproduce the same return - so the decomposition is asserted rather than estimated; this is the shared ancestor of the entire modern ROUTING family and the source of its conserved-total premise",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n7",
+        "method": "process reward models from step labels (Lightman et al. 2023; Math-Shepherd-style MC-estimated labels)",
+        "move": "supervise a scalar per step from annotated or MC-derived step CORRECTNESS",
+        "parent": "n2",
+        "provenance": "parametric",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "grades correctness, not contribution - arxiv:2608.19760 names this conflation directly ('a correct step can contribute nothing... an incorrect one can be pivotal') - and requires a step judgeable from its prefix alone; band is just outside the retrieval window so attributions here are approximate",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "n8",
+        "method": "GRPO / group-relative critic-free advantage (Shao et al. 2024; RLOO)",
+        "move": "drop the critic entirely and normalize the terminal reward within a same-prompt rollout group",
+        "parent": "n0",
+        "provenance": "parametric",
+        "age_band": "2-4y",
+        "confidence": "medium",
+        "residual_problem": "one constant advantage over the whole trajectory; this scalar becomes the CONSERVED QUANTITY that every retrieved routing leaf redistributes, and it is the user's stated baseline; band is just outside the retrieval window",
+        "is_frontier_leaf": false
+      },
+      {
+        "node_id": "L1",
+        "method": "VICT - verifier-instrumented credit tracing",
+        "move": "stop reconstructing credit from the rollout side; instrument the terminal verifier into atoms and route group-normalized core marginals to actions through witness-certified proof edges",
+        "parent": "n8",
+        "provenance": "retrieved:arxiv:2608.28128",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "the counterfactual is a verifier-ASSIGNMENT edit, so atom importance is what is measured and the atom-to-action step is a fixed hand-weighted witness relation; Proposition 1 guarantees eligibility and explicitly disclaims causal necessity, the reported diagnostics measure firing rate not fidelity, and the abstention path returns uncovered steps to the uniform advantage with no reported outcome dependence on coverage",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L2",
+        "method": "IAPO - influence-aware advantage routing",
+        "move": "extract a typed support-use / failed-use influence graph from the single completed transcript with a frozen annotator and route GRPO's advantage through it, changing nothing else in the pipeline",
+        "parent": "n8",
+        "provenance": "retrieved:arxiv:2608.24588",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "everything proved is structural - mass conservation, sign preservation, uniform fallback - so a step whose true effect opposes its trajectory's verdict is outside the representable range; the frozen annotator's edges, which alone decide where credit lands, are never scored against any measured contribution",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L3",
+        "method": "executed-replay audit of step-level credit (Credit Without Ground Truth)",
+        "move": "build a per-step causal ground truth by restoring each decision point and re-executing sampled alternatives, then grade deployed credit signals against it with marginal-matched shuffled controls as the gate",
+        "parent": "n1",
+        "provenance": "retrieved:arxiv:2608.19760",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "the instrument itself requires deterministic prefix-restore and cheap re-execution (verified over 20,538 ALFWorld rollouts), 69.5% of complete turns show zero contrast at achieved resolution with the unmeasurable fraction model-dependent by 2x, its null explicitly excludes the exact-state-matching return family, and it proposes no positive credit signal - so the field gains a negative verdict it cannot re-run where it matters",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L4",
+        "method": "CVT-RL / PCCC - policy-conditioned counterfactual credit",
+        "move": "put a genuinely measured controlled effect on final verified success inside the advantage, via four separate intervention estimands, validity gating, frozen-continuation rollouts and a selection-adjusted doubly-robust estimator",
+        "parent": "n5",
+        "provenance": "retrieved:dblp:journals/corr/abs-2606-05263",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "needs restore-and-re-execute plus 4 families x K=4 continuations x L<=8 selected steps per trajectory, a GAE critic and two nuisance models; only <=8 of a 10-50 step trajectory are ever measured and the rest are imputed by the outcome model; identification rests on exchangeability/positivity the paper concedes hidden environment state can violate",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L5",
+        "method": "C3 - exact restoration credit and method-agnostic audit diagnostics",
+        "move": "overturn the MARL premise that exact counterfactual evaluation needs privileged access, by exploiting deterministic text-only histories to restore any decision point exactly - and reuse the same property to define credit-fidelity, within-group-variance and inter-agent-influence diagnostics",
+        "parent": "n4",
+        "provenance": "retrieved:arxiv:2603.06859",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "both the estimator and the diagnostics are licensed by a no-hidden-state, text-only, deterministic-restoration premise that a container-backed repository and a stochastic LLM user simulator violate; validated only on cooperative multi-agent topologies, so fidelity diagnostics exist exactly where cheap routing is unnecessary",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L6",
+        "method": "CRAFT - signed counterfactual credit from free sibling rollouts",
+        "move": "fix the sign-blindness and retrospectivity of the teacher-student log-prob gate by importance-weighting the G-1 siblings GRPO already samples into a signed per-token credit at near-zero extra compute",
+        "parent": "n8",
+        "provenance": "retrieved:dblp:journals/corr/abs-2606-29476",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "the proved consistency and variance bound are for its own estimand (a group-level advantage change under hypothetical re-weighting), never against a measured step effect; the sibling population it contrasts against diverges irreversibly at the first action in a state-mutating environment, and self-normalized weights are high-variance in small groups",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L7",
+        "method": "HCAPO - hindsight credit assignment with an LLM post-hoc critic",
+        "move": "refine step-level Q-values by hindsight reasoning with the LLM itself and supplement misaligned intermediate baselines with a multi-scale advantage",
+        "parent": "n8",
+        "provenance": "retrieved:dblp:journals/corr/abs-2603-08754",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "this is the exact instrument arxiv:2608.19760 audited and found placebo-level and fluency-echoing, so its published +7.7%/+13.8% gains are consistent with a training-dose effect; it reports no quantity that would have separated the two, and the self-referential critic has no correctness guarantee",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L8",
+        "method": "TurnSight - turn-level hindsight self-distillation with cross-horizon agreement",
+        "move": "derive hindsight supervision from execution-conditioned states the agent actually visited, build multi-horizon views, and keep only signals on which the horizons agree directionally",
+        "parent": "n8",
+        "provenance": "retrieved:arxiv:2608.04007",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "cross-horizon directional agreement is a self-consistency proxy for reliability, never validated against contribution, and the modulation explicitly preserves the original optimization direction, so it re-weights but cannot reverse the outcome-derived sign; it also requires extra sibling rollouts for the hindsight views",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L9",
+        "method": "GiGPO - anchor-state group-in-group advantage",
+        "move": "form a second, step-level group by hashing already-collected rollouts on exact environment-state equality, at under 0.002% extra time and no extra rollouts",
+        "parent": "n8",
+        "provenance": "retrieved:arxiv:2505.10978v3",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "arxiv:2608.19760 places this family outside its audited set and states its null does not speak to it, so the cheapest true cross-rollout contrast has no fidelity measurement in any environment; and the state-equality key that sets the covered fraction, plus the singleton/zero-variance rule, are unspecified and unreported",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L10",
+        "method": "long-horizon agent trajectory attribution benchmark",
+        "move": "supply the first fine-grained annotated attribution ground truth for agent trajectories, with localization and chain-recovery tasks and leave-one-out reference baselines",
+        "parent": "n7",
+        "provenance": "retrieved:arxiv:2608.06909",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "annotates responsibility/correctness rather than contribution - the conflation arxiv:2608.19760 names - and its reference baselines re-import perturb-and-re-evaluate; instantiated on safety trajectories, not RL training rollouts",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "L11",
+        "method": "removal-based multi-agent attribution as a cooperative game",
+        "move": "formalize attribution by coalition distribution, removal protocol and target metric, and show leave-one-out matches combinatorial methods at a fraction of the cost",
+        "parent": "n1",
+        "provenance": "retrieved:arxiv:2605.27621v1",
+        "age_band": "0-2y",
+        "confidence": "high",
+        "residual_problem": "attributes at the AGENT level, not the step level; the removal protocol is shown to define a different game rather than approximate one, with no principled a-priori choice, and introspective LLM judges fail to approximate structural ablation - so the cheap surrogate for removal is measured to be unfaithful",
+        "is_frontier_leaf": true
+      },
+      {
+        "node_id": "c1",
+        "method": "Shapley value and axiomatic attribution (Shapley 1953; SHAP, Lundberg & Lee 2017)",
+        "move": "collateral - fix the attribution by axioms (efficiency, symmetry, null player, linearity) instead of validating it empirically",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking 'how do I know this attribution is right' by axiomatic uniqueness; still requires evaluating the value function on coalitions, and efficiency is exactly the conserved-total premise - any cure of the form 'derive the split from axioms' lands here",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c2",
+        "method": "sensitivity analysis for unmeasured confounding (Rosenbaum bounds 1987; E-value, VanderWeele & Ding 2017)",
+        "move": "collateral - when the causal estimate cannot be validated, bound how strong a violation would have to be to overturn it",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking the unvalidatable-estimate residual by bounding rather than measuring; any cure of the form 'certify the credit signal with a robustness bound instead of a ground truth' lands here and must be positioned against it",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c3",
+        "method": "negative controls and falsification tests (Lipsitch, Tchetgen Tchetgen & Cohen 2010; placebo tests in econometrics)",
+        "move": "collateral - test the estimator on an exposure or outcome known to have no effect, so a detected signal reveals bias",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking the same residual by falsification rather than validation; arxiv:2608.19760's marginal-matched shuffled control is precisely a modern instance, so 'add a shuffled/random control arm' is already an occupied move",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c4",
+        "method": "attribution sanity checks in interpretability (Adebayo et al. 2018 'Sanity Checks for Saliency Maps'; ROAR, Hooker et al. 2019)",
+        "move": "collateral - detect that an attribution is an input-statistics echo rather than model-dependent, by randomizing model or labels, or by remove-and-retrain",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "collateral family whose central finding - that plausible attributions can be independent of the model and echo input statistics - is the exact analogue of the fluency-echo result; any cure of the form 'randomize the scorer and check the attribution moves' or 'remove the top-k credited steps and retrain' lands here",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c5",
+        "method": "simulation-based calibration and planted-effect validation (Talts et al. 2018; Cook, Gelman & Rubin 2006)",
+        "move": "collateral - manufacture ground truth by generating data from a known process and checking the estimator recovers it",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "4-8y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking the missing-ground-truth residual synthetically; arxiv:2608.19760 already cites a concurrent formalization validating its instrument under planted effects, so 'validate on a synthetic environment with known step effects' is a positioned, not open, move and inherits the transfer question to real environments",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c6",
+        "method": "importance-weighting diagnostics - effective sample size, overlap/positivity checks, Pareto-k (Kong 1992; Vehtari et al. 2017)",
+        "move": "collateral - report a computable statistic that says when an estimate is not identified, without knowing the truth",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": "8-16y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking the is-my-estimate-identified residual with a self-computable warning statistic; dblp:journals/corr/abs-2606-05263 already reports overlap and validity diagnostics in this spirit, so any cure of the form 'emit an identifiability diagnostic from the estimator's own weights' must beat that, and must additionally show the diagnostic tracks fidelity and not merely variance",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      },
+      {
+        "node_id": "c7",
+        "method": "temporal abstraction - options / semi-MDP (Sutton, Precup & Singh 1999) and MAXQ value decomposition (Dietterich 2000)",
+        "move": "collateral - change the UNIT credit attaches to rather than the estimator at a fixed unit",
+        "parent": null,
+        "provenance": "parametric",
+        "age_band": ">16y",
+        "confidence": "high",
+        "residual_problem": "collateral family attacking within-trajectory indistinguishability by re-choosing the carrier; 'credit a variable-length segment instead of a step' is a 1999-2000 move and a naive re-derivation is a regression",
+        "is_frontier_leaf": false,
+        "is_collateral": true
+      }
+    ],
+    "notes": "(1) PROVENANCE DISCIPLINE: nodes marked retrieved:<paper_id> are grounded and citable as prior art; nodes marked parametric are reconstructed from internal knowledge, are AWARENESS-ONLY, carry no novelty claim, and their dates/attributions may be approximate. (2) The tree is deliberately built along TWO descent lines that this diagnosis shows are disjoint in practice: the MEASUREMENT line n0->n1->{n4,n5}->{L3,L4,L5,L11}, whose every member pays the restore-and-re-execute precondition it inherits from n1 (difference rewards); and the ROUTING line n0->n6/n8->{L1,L2,L6,L7,L8,L9}, whose every member inherits the conserved-total premise from n6 (return decomposition) and the outcome-derived scalar from n8 (GRPO). Job (a), the shared inherited assumption, is read off n0/n6/n8 and yields the subtractive gap. Job (b): the collateral nodes c1-c7 mark where the obvious cures would land - axiomatic splits (c1), robustness bounds instead of ground truth (c2), shuffled/placebo controls (c3, already instantiated by arxiv:2608.19760), randomization or remove-and-retrain sanity checks (c4), synthetic planted effects (c5, already cited as concurrent work by the anchor), self-computable identifiability statistics (c6, already partly instantiated by dblp:journals/corr/abs-2606-05263), and re-choosing the credit unit (c7). (3) ANTI-OVER-CONSERVATISM: no gap above is suppressed by a vague sense of priorness; every regression flag names a concrete prior method and its move. (4) The 2-4y band (n7, n8) is medium confidence because it sits just outside the retrieval window."
+  },
+  "anchor_rule_pinning": {
+    "paper_id": "arxiv:2608.19760",
+    "method_chars": 6115,
+    "pinned": [
+      "Instrument: 'at each decision point of a collected trajectory we re-execute the environment under sampled alternative actions and measure how the outcome distribution shifts'.",
+      "Environment and policy: ALFWorld, a replayable single-agent tool environment, with Qwen2.5-7B-Instruct; 50 trajectories on a task list frozen before collection, sampled at temperature 0.7 under HCAPO's published ALFWorld agent template extracted verbatim from its appendix.",
+      "Ground-truth estimand: A_replay(t) = mean(outcome | factual replays at t) - mean(outcome | alternative rollouts at t); 'the realized continuation is never used as the factual estimate'.",
+      "Sampling budget per turn: factual action re-executed at least three times; K=4 distinct admissible alternatives sampled from the same policy snapshot at the collection temperature within 300 seeded draws; each alternative rolled to terminal at least three times.",
+      "Exclusion predicate: 'When four distinct admissible alternatives cannot be sampled, the policy-supported counterfactual is undefined there; such turns are excluded and counted, not imputed' - 1,768 complete turns of 2,034 intervened under Qwen2.5-7B.",
+      "Pivotal predicate: 'a turn is pivotal exactly when A_replay(t) != 0 under the literal stored value - no significance filter, no floor threshold'.",
+      "Noise floor: sigma_floor(t) is the standard deviation of the outcome across factual replays.",
+      "Resolution caveat: 69.5% of complete turns carry A_replay = 0; for the 1,184 turns where both arms are all-zero the data exclude only |delta p| > 0.632 at one-sided 95% confidence; every zero is 'resolution-bounded' and never a claim of no causal effect.",
+      "Fidelity statistic: per-family within-trajectory Spearman correlation between credit values and A_replay, aggregated as the median across trajectories with a 10,000-resample bootstrap interval.",
+      "Degeneracy exclusion for the fidelity statistic: trajectories with fewer than four complete turns or constant A_replay are excluded from that computation only, symmetrically across families, and counted.",
+      "Controls: random, uniform, and within-trajectory shuffled credit (the shuffle preserves each trajectory's marginal exactly) run through the identical pipeline in the same batch.",
+      "Verdict gate and its order: the verdict order is frozen and the controls gate comes first - 'a family whose interval overlaps its own shuffled control's is placebo-level regardless of its point estimate'.",
+      "Multiplicity control: three structural bias tests under a Holm correction over all six family-level hypotheses, with T3 carrying a registered directional prediction (positive for the implicit family).",
+      "Audited signal (implicit family): HCAPO's outcome-conditioned token log-probability ratio rho_t, computed exactly as published, whose scorer is the policy checkpoint itself.",
+      "Determinism precondition: environment determinism verified before collection and re-verified on every host (one trajectory hash, four independent environments); zero prefix-restore divergences over the 20,538 replay rollouts archived at the E010 checkpoint.",
+      "Replication arm: Llama-3.1-8B-Instruct, 28 trajectories, 27 entering the analysis set after one exclusion, coverage 88.3% (1,082/1,225 parseable turns), missingness concentrated exclusively in trajectories of >=44 turns."
+    ],
+    "unpinned": [
+      "The admissibility predicate itself - what makes a sampled alternative an 'admissible' action, and what counts as 'distinct' when deduplicating within the 300 seeded draws.",
+      "The judge family's instrument: which judge model, what prompt, what score range, and how judge scores are aligned to turns.",
+      "The 'achieved target reliability' value and the reliability/attenuation correction used to conclude that 'corrected for replay-target reliability, implicit fidelity is bounded near zero'.",
+      "The seven-arm pre-registered training experiment: the seven credit rules, the dose-matching construction, the training hyperparameters, and the MDE ladder constants that define its nulls.",
+      "The measured perturbation strength used to calibrate the controls (named as an instrument, value not in the fetched body).",
+      "The confidence-routing decision rule: the confidence statistic, its threshold, and how the 13.1%/14.0% call reductions are computed.",
+      "The four-dimension integrity taxonomy and its incident catalogue.",
+      "Tie-breaking in the within-trajectory Spearman when credit values or A_replay values tie (relevant because 69.5% of A_replay values are exactly zero, so ties dominate).",
+      "The definition of a 'complete turn' versus a 'parseable turn' versus an 'intervened turn' (the three counts differ and the mapping is not fixed in the fetched text)."
+    ],
+    "sufficient_for_faithful_generator": false,
+    "why": "A downstream generator that rebuilds this replay instrument would have to guess the admissibility/distinctness predicate that decides which turns are measurable at all - and that predicate directly determines the headline 69.5%-zero and 13.1%-vs-26.8% measurability numbers this diagnosis leans on. It would also have to guess the reliability correction that turns a raw Spearman into the 'bounded near zero' claim, the dose-matching construction that is the paper's mechanism for the training null, and the entire judge instrument. Tie handling is a real hazard rather than a detail: with a majority of A_replay values exactly zero, the Spearman's value depends materially on the tie convention, which the fetched method does not fix."
+  },
+  "phase2_hard_constraints": [
+    "Because arxiv:2608.19760's admissibility/distinctness predicate, reliability correction, dose-matching construction, judge instrument and Spearman tie convention are UNPINNED, any downstream claim that depends on them must be stated across a grid over those parameters, never at a single assumed setting. In particular: any claim of the form 'X% of steps are unmeasurable' or 'signal S correlates r with contribution' must be reported as a range over at least the admissibility predicate and the tie convention, because a single-point value on a free parameter is indistinguishable from a value manufactured by choosing that parameter, and the 2.3 gate will sweep it.",
+    "Do NOT let any candidate reduce to a re-derivation of an existing lineage node. Concretely occupied and disallowed as the candidate's core move: potential-based shaping invariance conditions (n3), sum-constrained learned step decomposition (n6), critic-approximated counterfactual baselines (n4), axiomatic/Shapley splits (c1), shuffled or random negative-control arms as the whole contribution (c3 - already instantiated by the anchor), synthetic planted-effect validation as the whole contribution (c5 - already cited as concurrent work by the anchor), overlap/ESS-style estimator diagnostics as the whole contribution (c6 - already partly instantiated by dblp:journals/corr/abs-2606-05263), and re-choosing the credit unit to variable-length segments (c7, a 1999-2000 move).",
+    "The compute envelope is 2xA100 40GB / ~60 GPU-days TOTAL, which is roughly 40% of the canonical funded-researcher default. Any mechanism costing K counterfactual continuations per selected step at training scale (dblp:journals/corr/abs-2606-05263 spends up to 4 families x K=4 x L<=8 per trajectory) or requiring a learned critic plus nuisance models is out of budget and must be flagged at Phase 4 feasibility rather than assumed affordable.",
+    "The straw-man framing retired with attempt_1 is a NEGATIVE ANCHOR: do not generate anything whose pitch is 'existing per-step credit degenerates to zero when environment state never recurs'. arxiv:2608.28128, arxiv:2608.24588, dblp:journals/corr/abs-2603-08754, arxiv:2608.04007 and dblp:journals/corr/abs-2606-29476 all produce a non-degenerate per-step value from a single rollout with no state recurrence and no extra rollouts. The live question is fidelity and coverage of that value, not its existence."
+  ],
+  "domain_pattern_distribution": {
+    "n_total": 123,
+    "n_on_topic": 107,
+    "patterns": [
+      {
+        "pattern_id": "self_supervised_signal_engineering",
+        "count": 39,
+        "share": 0.36,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "reframe_as_solvable_object",
+        "count": 26,
+        "share": 0.24,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "controlled_diagnostic_design",
+        "count": 25,
+        "share": 0.23,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "architectural_operator_substitution",
+        "count": 22,
+        "share": 0.21,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "heterogeneous_decomposition",
+        "count": 22,
+        "share": 0.21,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "decompose_and_delegate",
+        "count": 14,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "generative_process_redesign",
+        "count": 14,
+        "share": 0.13,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "assumption_audit_and_pivot",
+        "count": 11,
+        "share": 0.1,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "structural_prior_encoding",
+        "count": 8,
+        "share": 0.07,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "unify_into_shared_representation",
+        "count": 6,
+        "share": 0.06,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "algebraic_equivalence_unification",
+        "count": 3,
+        "share": 0.03,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "adapt_via_conditioning",
+        "count": 3,
+        "share": 0.03,
+        "saturation_band": "mid_frequency"
+      },
+      {
+        "pattern_id": "characterize_limit_then_surpass",
+        "count": 1,
+        "share": 0.01,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "relax_discrete_search_to_continuous",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      },
+      {
+        "pattern_id": "targeted_self_supervised_objective",
+        "count": 0,
+        "share": 0.0,
+        "saturation_band": "untested"
+      }
+    ],
+    "saturation_threshold_saturated": 0.5,
+    "saturation_threshold_untested_count": 1,
+    "notes": "No pattern is saturated; the modal move is self_supervised_signal_engineering (39/107, 0.36) - manufacturing a step signal out of the model's or the trajectory's own statistics - and the shared limitation of the closest_adjacent papers using it (dblp:journals/corr/abs-2603-08754, arxiv:2608.04007, dblp:journals/corr/abs-2606-29476, arxiv:2608.28128) is that each validates its manufactured signal only by downstream end-task success, which arxiv:2608.19760 measured to be consistent with mediation by training dose rather than credit content; notably controlled_diagnostic_design is the third most common pattern (25/107) yet only one of those papers (the anchor) grades a credit signal against a measured contribution rather than against annotated correctness. Informational only - Phase 2.1 selects by structural fit, not by this distribution."
+  },
+  "retrieval_confidence": {
+    "lit_table_papers": 123,
+    "fulltext_deep_read": 29,
+    "anchor_fulltext": "arxiv:2608.19760, source_used=html_arxiv, intro_chars=4879, method_chars=6115 - present and non-failed, so rule-8 top-up was not required; rule-8b ledger emitted above because downstream phases will need to re-build its replay procedure.",
+    "notes": "This diagnosis supersedes attempt_1/phase1/phase1_output.json, which was written on a corpus missing 13 frontier papers (the 2026-03..2026-08 credit-attribution wave in phase0/rows_shard6.md). Those papers falsify the archived premise that no method produces a non-degenerate per-step value without state recurrence or extra rollouts, so the archived bottleneck is retired as a straw man rather than re-framed. The host-supplied candidate distinction ('methods route or predict rather than measure; none reports whether its step term was identified') was tested against the full texts and is UPHELD WITH TWO CORRECTIONS recorded here for honesty: (i) VICT (arxiv:2608.28128) does report interface diagnostics - reconstruction, mutation conformance, eligibility, coverage, sparsity, abstention, core-size, cost - so it is not true that no method reports anything about its own step term; what it reports is whether a correction FIRED, never whether the fired value tracked the step's effect, and its Proposition 1 explicitly disclaims causal necessity. (ii) The corpus does contain methods that MEASURE a step's effect on the verifier's readout - CVT-RL (dblp:journals/corr/abs-2606-05263) intervenes on the action and re-evaluates final verified success under a frozen continuation policy, C3 (arxiv:2603.06859) restores decision points exactly and computes unbiased per-decision advantages, and arxiv:2608.19760 does the same as an audit instrument - but each intervenes UPSTREAM in the environment and therefore requires restoration and re-execution, which is exactly the capability the cheap family exists to avoid. That correction is what makes the new bottleneck a structural property rather than a bare absence claim: measurement and validation share one environmental precondition, so they are available only where the cheap family is unnecessary."
+  },
+  "state": "proceed",
+  "ood_reasons": [],
+  "remedial_steps": []
+}

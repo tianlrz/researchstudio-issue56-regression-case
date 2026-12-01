@@ -1,0 +1,17 @@
+  [arxiv_collision_10mo] 17 records from the retrieval cache (16.3h old; IDEASPARK_RETRIEVAL_CACHE=off to bypass)
+  [openalex_collision_10mo] 120 records from the retrieval cache (16.3h old; IDEASPARK_RETRIEVAL_CACHE=off to bypass)
+  [semanticscholar_collision_10mo] 14 records from the retrieval cache (16.2h old; IDEASPARK_RETRIEVAL_CACHE=off to bypass)
+  [openreview_collision_10mo] 53 records from the retrieval cache (16.2h old; IDEASPARK_RETRIEVAL_CACHE=off to bypass)
+  [arxiv_alias_collision_48mo] 188 records from the retrieval cache (16.2h old; IDEASPARK_RETRIEVAL_CACHE=off to bypass)
+  [openalex_alias_collision_48mo] 74 records from the retrieval cache (16.2h old; IDEASPARK_RETRIEVAL_CACHE=off to bypass)
+  semanticscholar 'coalitional value negative payoff efficiency' failed: HTTP Error 500: Internal Server Error
+    semanticscholar 'per-decision importance weighting positivity' failed: HTTP Error 500: Internal Server Error
+    semanticscholar 'Manski bounds under nonrandom missingness' failed: HTTP Error 500: Internal Server Error
+    semanticscholar 'difference rewards counterfactual baseline agent' failed: HTTP Error 500: Internal Server Error
+    semanticscholar: 112 hits across 9 queries -> 111 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision_rerun/semanticscholar_alias_collision.json with 111 unique papers
+  [openreview_alias_collision_48mo] 262 records from the retrieval cache (16.1h old; IDEASPARK_RETRIEVAL_CACHE=off to bypass)
+  channels: signature=203 hits (10mo), alias=+624 unique hits (48mo)
+  truncation[signature]: kept 120/203 (dropped 36 zero-relevance + 0 below adaptive floor + 47 over cap 120; min kept score 1)
+  truncation[alias]: kept 120/624 (dropped 5 zero-relevance + 216 below adaptive floor + 283 over cap 120; min kept score 5)
+✅ Phase 3.1 collision retrieval complete. collision_hits.json has 240 hits. retrieved at: 2026-09-04T07:53:34.364010+00:00

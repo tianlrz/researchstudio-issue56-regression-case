@@ -1,0 +1,29 @@
+{
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "`c_t`, the footprint-removal credit",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "The rewritten paragraph still names a concrete minimal experiment (Qwen3-4B-Instruct-2507 under a verl-style critic-free GRPO trainer, LoRA + vLLM rollouts, N = 8 per task, trained on tau-bench retail+airline and SWE-Gym / non-Verified SWE-bench, compared against an identical outcome-only GRPO baseline at >= 3 seeds), names both downstream outcome metrics with their direction (SWE-bench Verified resolve rate at pass@1 and tau-bench pass^1 both INCREASE, largest in the all-fail-group ablation), quotes one load-bearing quantity `c_t`, and states a non-tautological negative control - provenance permutation reassigns each measured `c_t` to a random step of the same trajectory, preserving the step term's magnitude, variance and support, and its predicted effect is on the DOWNSTREAM metrics (resolve rate and pass^1 fall back to the outcome-only arm), not on `c_t`'s own value."
+  },
+  "strengthen_only_addition_contract": {
+    "authorized_addition": "arm F, the footprint-size proxy - a zero-verifier-call cheap-alternative comparison arm reusing the identical last-writer provenance partition, within-trajectory centering, `F_norm`, `n_min` gating and omega, with the prediction that the measured-credit arm exceeds it",
+    "pre_rewrite_elements_surviving": [
+      "minimal experiment (model, trainer, rollout budget, training environments, >= 3 seeds)",
+      "outcome metrics + INCREASE direction (SWE-bench Verified resolve rate pass@1; tau-bench pass^1)",
+      "the all-fail-group ablation as the largest-increase claim",
+      "the IDR diagnostic claim including the non-obvious R = 0 > R = 1 direction",
+      "load-bearing variable `c_t`",
+      "provenance-permutation negative control and its downstream fall-back-to-baseline prediction",
+      "the `kappa` = 0 positive control",
+      "the full-observation oracle run on the 100-task subset",
+      "the tagged contextual anchors and the explicit no-numeric-bar statement"
+    ],
+    "sentence_level_diff": "insertion-only: a sentence-level alignment of the pre-rewrite paragraph against the rewritten one yields equal / insert / equal, with zero replaced or deleted spans",
+    "anything_removed_weakened_or_cheapened": "no",
+    "contract_verdict": "satisfied"
+  },
+  "verdict": "advance",
+  "verdict_rationale": "The structure check on the rewritten paragraph is sound on all four required sub-answers, and because the authorization was strengthen-only the addition contract was also checked: the rewrite is a pure insertion of arm F, with every pre-rewrite element - experiment, both metrics and their direction, the claim, `c_t`, and the permutation and `kappa` = 0 controls - surviving verbatim and nothing weakened or cheapened. Proceed to Phase 4 using `final_candidate.json`."
+}

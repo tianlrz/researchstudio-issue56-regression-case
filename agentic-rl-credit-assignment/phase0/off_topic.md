@@ -1,0 +1,64 @@
+# Off-topic papers removed from the gap corpus (Phase 0.4 host partition)
+
+These were retrieved by a connector but the host judged them outside the research direction (cross-domain "memory-augmented" false positives, surveys, unrelated fields). They are archived here for transparency but do NOT feed Phase 1 or the deep-read pool.
+
+- **Can Open Large Language Models Catch Vulnerabilities?** (`openalex:W4406779522`)
+  - LLM vulnerability/CWE classification evaluation — no agent post-training or RL
+- **Foundation models in robotics: Applications, challenges, and the future** (`openalex:W4402890475`)
+  - Survey of foundation models in robotics — wrong domain, no LLM agent RL credit assignment
+- **LLM Agents for Smart City Management: Enhancing Decision Support Through Multi-Agent AI Systems** (`openalex:W4406842332`)
+  - LLM agents for smart-city/urban decision support — application paper, no post-training
+- **Integrating Artificial Intelligence Agents with the Internet of Things for Enhanced Environmental Mo** (`openalex:W4407389811`)
+  - AI+IoT environmental monitoring review — cross-domain 'agent' false positive
+- **Recent Advances in Multi-Agent Reinforcement Learning for Intelligent Automation and Control of Wate** (`openalex:W4411154614`)
+  - MARL for water-environment system control — classic MARL, wrong domain
+- **Multi-sensor fusion and segmentation for autonomous vehicle multi-object tracking using deep Q netwo** (`openalex:W4405869508`)
+  - DQN multi-sensor fusion for autonomous-vehicle tracking — robotics/AV, keyword false positive
+- **AI Agents vs. Agentic AI: A Conceptual taxonomy, applications and challenges** (`openalex:W4413427262`)
+  - Conceptual taxonomy review of AI Agents vs Agentic AI — pure review, no method
+- **Larger and more instructable language models become less reliable** (`openalex:W4402827393`)
+  - Scaling/reliability study of instructable LMs — no RL, agents, or credit assignment
+- **FLDQN: Cooperative Multi-Agent Federated Reinforcement Learning for Solving Travel Time Minimization** (`openalex:W4407143222`)
+  - Federated MARL for traffic travel-time minimization — classic MARL, wrong domain
+- **Towards the Prediction of Responses to Cancer Immunotherapy: A Multi-Omics Review** (`openalex:W4407417101`)
+  - Cancer immunotherapy multi-omics review — biomedical, unrelated
+- **Multi-agent Reinforcement Learning for the Control of Three-Dimensional Rayleigh–Bénard Convection** (`openalex:W4405399559`)
+  - MARL for Rayleigh-Benard convection flow control — fluid dynamics, wrong domain
+- **Advantages of digital twin technology in orthopedic trauma Surgery – Exploring different clinical us** (`openalex:W4411093676`)
+  - Digital twins in orthopedic trauma surgery — medical, unrelated
+- **Power system stability with high integration of RESs and EVs: Benefits, challenges, tools, and solut** (`openalex:W4407451323`)
+  - Power-system stability with renewables/EVs review — energy engineering, unrelated
+- **Towards the application of machine learning in digital twin technology: a multi-scale review** (`openalex:W4402637216`)
+  - ML for digital twin technology review — manufacturing/materials, unrelated
+- **Cooperative Multi-Agent Planning Framework for Fuel Constrained UAV-UGV Routing Problem** (`openalex:W4406193149`)
+  - UAV-UGV fuel-constrained routing planning — classical multi-agent planning, wrong domain
+- **Emergent social conventions and collective bias in LLM populations** (`openalex:W4410358178`)
+  - Emergent social conventions in LLM agent populations — computational social science
+- **A foundation model to predict and capture human cognition** (`openalex:W4411932262`)
+  - Centaur foundation model of human cognition — cognitive science, unrelated
+- **A Model Checker for Natural Strategic Ability** (`openalex:W4403995788`)
+  - Model checker for Natural ATL in multi-agent systems — formal verification, wrong field
+- **The Open Ant: A Robot Platform for Reinforcement Learning Research** (`arxiv:2607.18488v1`)
+  - Open Ant physical robot RL platform — robotics hardware, wrong domain
+- **CAMP: Cumulative Agentic Masking and Pruning for Privacy Protection in Multi-Turn LLM Conversations** (`arxiv:2604.16521v1`)
+  - CAMP: PII masking/pruning for multi-turn privacy — no RL or credit assignment
+- **Interference-Aware K-Step Reachable Communication in Multi-Agent Reinforcement Learning** (`arxiv:2603.15054v1`)
+  - Interference-aware MARL communication over network topologies — wireless/MARL false positive
+- **One Turn Too Late: Response-Aware Defense Against Hidden Malicious Intent in Multi-Turn Dialogue** (`arxiv:2605.05630v2`)
+  - Turn-level defense against hidden malicious intent in dialogue — safety detection, no RL post-training
+- **Aleena: Alignment Agent for Research Software Engineering Collaborations** (`arxiv:2607.08043v1`)
+  - Aleena: RSE collaboration/alignment tracking agent — project tooling, no RL or credit assignment
+- **A Survey on UAV Control with Multi-Agent Reinforcement Learning** (`openalex:W4412196054`)
+  - Survey of MARL for UAV control — robotics/UAV, wrong domain
+- **Multi-agent reinforcement learning for resources allocation optimization: a survey** (`openalex:W4413736352`)
+  - Survey of MARL for resource allocation optimization — networking/industry, wrong domain
+- **A Review of Multi-Agent Reinforcement Learning Algorithms** (`openalex:W4407741524`)
+  - Review of classical MARL algorithms — no LLM/agent post-training connection
+- **A review of large language models and autonomous agents in chemistry** (`openalex:W4405185373`)
+  - Review of LLMs and autonomous agents in chemistry — domain application review
+- **Large language models empowered agent-based modeling and simulation: a survey and perspectives** (`openalex:W4402901320`)
+  - Survey of LLM-empowered agent-based modeling/social simulation — wrong subfield
+- **A Survey of Robot Intelligence with Large Language Models** (`openalex:W4403074774`)
+  - Survey of robot intelligence with LLMs — robotics, wrong domain
+- **Deep Reinforcement Learning of Mobile Robot Navigation in Dynamic Environment: A Review** (`openalex:W4410819626`)
+  - Review of DRL for mobile robot navigation — robotics control, wrong domain

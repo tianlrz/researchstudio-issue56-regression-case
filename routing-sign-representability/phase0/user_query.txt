@@ -1,0 +1,36 @@
+在 agentic RL 后训练中，把一个终局可验证奖励转成逐步信用的方法，有一大类走的是"重分配"路线：不引入新的监督来源，而是把 episode 级的 advantage 按某种规则在步骤间重新路由（IAPO、VICT、Segment Policy Optimization、OAR、DGPO、Future-KL GRPO 等）。这类方法通常自带质量守恒（重分配前后总量不变）与符号保持（不改变整条轨迹 advantage 的符号）这两条性质，并把它们当作"不破坏原目标"的正当性论据。
+
+猜想：守恒且符号保持的重分配族，在结构上无法表示"某一步的效应与终局判定反号"的情形——即失败轨迹里那些其实正确的前缀步骤，无论怎么重分配都只能被连坐惩罚；成功轨迹里那些实际有害的步骤，同样只能被一并奖励。如果成立，这不是某个方法的实现缺陷，而是整族方法的表示能力上界，且它恰好落在这族方法最想解决的那个问题上。
+
+**重要定位（读过 IAPO 原文后修正）**：这个不可能性本身**不能是贡献**。IAPO 的形式是
+A_{i,ℓ} = Âτ·wᵢ，约束 wᵢ > 0（其 Proposition 1 质量守恒 Σᵢ Σ_ℓ A_{i,ℓ} = L·Âτ，
+Proposition 3 符号保持"because all routing multipliers are positive, every token advantage
+has the same sign as Âτ"，proofs in Appendix B）。在这个形式下"无法表示反号"是 Proposition 3
+的一行重述，审稿人会说这是定义不是定理。
+
+因此本工作的形状必须是**给这条约束定价**，而不是证明它存在。三个真正的贡献点：
+(a) **族的范围**——正性约束在这一族里是否普遍且承重，还是 IAPO 一家的实现选择；需要逐个
+    核查 VICT、CVT-RL、Segment Policy Optimization、OAR、DGPO、Future-KL GRPO 的形式，
+    并区分"约束写死在方法里"与"恰好实现成正的"。
+(b) **反号步骤真实存在且不罕见**——这是实证部分与可证伪性所在，用 80,036 条公开轨迹做，
+    主要成本在 CPU 与 verifier 调用，不在 GPU。
+(c) **代价的量化**——这条约束让该族放弃了多少可获得的信用信号。
+
+动机可直接引用 IAPO 自身的表述：它把 sign preservation 列为四条 safeguards 之一当作正当性
+卖点，proofs 置于 Appendix B——**该族并未意识到自己为此放弃了什么**。
+
+这个命题的关键优势是**不需要逐步 ground truth**——而正是逐步 ground truth 的不可得，连续两次杀死了本项目此前基于终态产物删除反事实的路线（TACC，两轮 Phase 3.2 审计均判 abandon，三条阻断性发现全部 upheld）。
+
+已知必须处理的三点（来自定向 scoop-check，2026-09-02）：
+
+1. 主锚点 arXiv 2606.29238《On the Policy Gradient Foundations of GRPO: Credit Assignment, Gradient Sparsity, and Rank Collapse》已经把"从 advantage 零和约束推出内禀 rank-2 结构坍缩"这个动作在同一片文献里做完。它讲的是 GRPO 自身在 output-only reward 下的 token 级坍缩，不是重分配族的符号可表示性。因此本工作不得声称"此处首个结构性极限结果"，其增量必须明确定位为：从 token 级 rank 坍缩推进到 step 级符号可表示性，且覆盖对象是那些确实做了重分配的方法，而非朴素 GRPO。
+
+2. Counterfactual Shapley Credit Assignment (2026) 声称在重分配的同时保持最优策略，而 Shapley 型重分配是可以给成功 episode 中的某一步赋负信用的。因此"重分配族无法表示反号"的一般形式很可能为假。命题必须收窄到守恒且符号保持的子族，并把 Shapley 作为划界正例使用——它说明要表示反号必须放弃哪一条公理，这使定理更有价值而非更弱。
+
+3. arXiv 2604.02986 (SignCert-PO) 已经占据本领域 "sign preservation" 这一词组（certified sign-preservation radius）。命名须避开。
+
+Baseline / 定理必须覆盖的对象：outcome-reward RLVR (GRPO 类，binary terminal reward) 作为不做重分配的下界；重分配族实例 IAPO (arXiv 2608.24588)、VICT (2608.28128)、CVT-RL (2606.05263)、HCAPO、Beyond Uniform Credit (2602.09331)、OAR (ACL 2026)、DGPO (2605.03327)、Future-KL GRPO (2601.10201)，以及在投的 Segment Policy Optimization、Meta-learning how to Share Credit among Macro-Actions、GLARE、Listwise GPO、POLIA。
+
+评测与数据：SWE-bench Verified + tau-bench 作为实证载体；ElenaFu/SWE-agent-trajectories 的 80,036 条公开轨迹。核心论断是分析性的，实证部分只需小规模构造性验证（展示反号步骤在真实轨迹中确实存在且非罕见，并展示重分配族在这些步骤上的行为符合定理预测）。
+
+算力预算（硬约束）：预实验与数据处理用 1×3090 24GB；训练用 2×A100 40GB，总预算约 200 GPU-hours（约 8 GPU-days）。无集群，不能多机。任何需要完整多臂 GRPO 训练对比的形态都超预算——本方向被选中正是因为它以分析为主、实证成本低一个数量级。

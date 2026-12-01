@@ -1,0 +1,80 @@
+[
+  {
+    "paper_id": "arxiv:2608.28128",
+    "title": "VICT: Verifier-Instrumented Credit Tracing for Long-Horizon LLM Agent Reinforcement Learning",
+    "retrieved_via": "host_web",
+    "why": "2026-08 frontier; pre-empts the verifier-internal-structure insight; must be an audit subject and baseline"
+  },
+  {
+    "paper_id": "arxiv:2608.24588",
+    "title": "IAPO: Influence-Aware Policy Optimization for Credit Assignment in Multi-Turn Service Agents",
+    "retrieved_via": "host_web",
+    "why": "2026-08; runs on tau2-bench (the user's own eval); routing-family baseline"
+  },
+  {
+    "paper_id": "dblp:journals/corr/abs-2606-05263",
+    "title": "Policy-Conditioned Counterfactual Credit for Verifiable Reinforcement Learning of Long-Horizon Language Agents",
+    "retrieved_via": "host_web",
+    "why": "already installs an erasure-style intervention inside an RL advantage"
+  },
+  {
+    "paper_id": "dblp:journals/corr/abs-2603-08754",
+    "title": "Hindsight Credit Assignment for Long-Horizon LLM Agents",
+    "retrieved_via": "host_web",
+    "why": "title-level collision on the hindsight family"
+  },
+  {
+    "paper_id": "arxiv:2608.04007",
+    "title": "TurnSight: Turn-Level Hindsight Self-Distillation for Tool-Integrated Reasoning",
+    "retrieved_via": "host_web",
+    "why": "log-prob-gap family; per-turn GRPO advantage modulation without recurrence"
+  },
+  {
+    "paper_id": "dblp:journals/corr/abs-2606-29476",
+    "title": "CRAFT: Counterfactual Credit Assignment from Free Sibling Rollouts for Self-Distilled Agentic Reinforcement Learning",
+    "retrieved_via": "host_web",
+    "why": "counterfactual credit without extra rollouts; direct comparison"
+  },
+  {
+    "paper_id": "arxiv:2608.06909",
+    "title": "Long-Horizon Agent Trajectory Attribution: A Unified Benchmark and Fine-Grained Annotation Framework",
+    "retrieved_via": "host_web",
+    "why": "attribution benchmark for agent traces; the audit contribution must be positioned against it"
+  },
+  {
+    "paper_id": "arxiv:2605.27621v1",
+    "title": "Agents that Matter: Optimizing Multi-Agent LLMs via Removal-Based Attribution",
+    "retrieved_via": "host_web",
+    "why": "removal-based attribution — nearest neighbour to footprint deletion"
+  },
+  {
+    "paper_id": "arxiv:2605.25338v1",
+    "title": "CausalFlow: Causal Attribution and Counterfactual Repair for LLM Agent Failures",
+    "retrieved_via": "host_web",
+    "why": "counterfactual repair of agent failures"
+  },
+  {
+    "paper_id": "arxiv:2603.06859",
+    "title": "Exact Is Easier: Credit Assignment for Cooperative LLM Agents",
+    "retrieved_via": "host_web",
+    "why": "exact credit assignment for LLM agents"
+  },
+  {
+    "paper_id": "arxiv:2608.19760",
+    "title": "Credit Without Ground Truth: Auditing Step-Level Credit Assignment in LLM Agents Against Executed Replay",
+    "retrieved_via": "host_web",
+    "why": "the ONLY prior step-level identifiability audit; requires replayable envs; the flipped paper positions directly against it"
+  },
+  {
+    "paper_id": "dblp:conf/iclr/LiuKR25",
+    "title": "AttriBoT: A Bag of Tricks for Efficiently Approximating Leave-One-Out Context Attribution",
+    "retrieved_via": "host_web",
+    "why": "anchor of the input-erasure / leave-one-out context attribution family the elision channel belongs to"
+  },
+  {
+    "paper_id": "dblp:journals/corr/abs-2603-21357",
+    "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling",
+    "retrieved_via": "host_web",
+    "why": "HER family applied to LLM agents — the collateral family the alias channel never queried"
+  }
+]

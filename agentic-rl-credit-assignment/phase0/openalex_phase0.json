@@ -1,0 +1,1914 @@
+[
+ {
+  "title": "Survey on Large Language Model-Enhanced Reinforcement Learning: Concept, Taxonomy, and Methods",
+  "title_norm": "survey on large language model enhanced reinforcement learning concept taxonomy ",
+  "abstract": "With extensive pretrained knowledge and high-level general capabilities, large language models (LLMs) emerge as a promising avenue to augment reinforcement learning (RL) in aspects, such as multitask learning, sample efficiency, and high-level task planning. In this survey, we provide a comprehensive review of the existing literature in LLM-enhanced RL and summarize its characteristics compared with conventional RL methods, aiming to clarify the research scope and directions for future studies. Utilizing the classical agent-environment interaction paradigm, we propose a structured taxonomy to systematically categorize LLMs' functionalities in RL, including four roles: information processor, reward designer, decision-maker, and generator. For each role, we summarize the methodologies, analyze the specific RL challenges that are mitigated and provide insights into future directions. Finally, the comparative analysis of each role, potential applications, prospective opportunities, and challenges of the LLM-enhanced RL are discussed. By proposing this taxonomy, we aim to provide a framework for researchers to effectively leverage LLMs in the RL field, potentially accelerating RL applications in complex applications, such as robotics, autonomous driving, and energy systems.",
+  "year": 2024,
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+  "authors": [
+   "Yuji Cao",
+   "Huan Zhao",
+   "Yuheng Cheng",
+   "Ting Shu",
+   "Yue Chen",
+   "Guolong Liu"
+  ],
+  "citations": 144,
+  "source": "openalex",
+  "source_id": "W4393763811",
+  "doi": "10.1109/tnnls.2024.3497992",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2404.00282",
+  "published_iso": "2024-11-25",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory",
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+  "title_norm": "deepseek r1 incentivizes reasoning in llms through reinforcement learning",
+  "abstract": "Abstract General reasoning represents a long-standing and formidable challenge in artificial intelligence (AI). Recent breakthroughs, exemplified by large language models (LLMs) 1,2 and chain-of-thought (CoT) prompting 3 , have achieved considerable success on foundational reasoning tasks. However, this success is heavily contingent on extensive human-annotated demonstrations and the capabilities of models are still insufficient for more complex problems. Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labelled reasoning trajectories. The proposed RL framework facilitates the emergent development of advanced reasoning patterns, such as self-reflection, verification and dynamic strategy adaptation. Consequently, the trained model achieves superior performance on verifiable tasks such as mathematics, coding competitions and STEM fields, surpassing its counterparts trained through conventional supervised learning on human demonstrations. Moreover, the emergent reasoning patterns exhibited by these large-scale models can be systematically used to guide and enhance the reasoning capabilities of smaller models.",
+  "year": 2025,
+  "venue": "Nature",
+  "authors": [
+   "Daya Guo",
+   "Dejian Yang",
+   "Haowei Zhang",
+   "Junxiao Song",
+   "Peiyi Wang",
+   "Qihao Zhu"
+  ],
+  "citations": 901,
+  "source": "openalex",
+  "source_id": "W4414281281",
+  "doi": "10.1038/s41586-025-09422-z",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41586-025-09422-z.pdf",
+  "published_iso": "2025-09-17",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout",
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "A Survey on UAV Control with Multi-Agent Reinforcement Learning",
+  "title_norm": "a survey on uav control with multi agent reinforcement learning",
+  "abstract": "Unmanned Aerial Vehicles (UAVs) have become increasingly prevalent in both governmental and civilian applications, offering significant reductions in operational costs by minimizing human involvement. There is a growing demand for autonomous, scalable, and intelligent coordination strategies in complex aerial missions involving multiple Unmanned Aerial Vehicles (UAVs). Traditional control techniques often fall short in dynamic, uncertain, or large-scale environments where decentralized decision-making and inter-agent cooperation are crucial. A potentially effective technique used for UAV fleet operation is Multi-Agent Reinforcement Learning (MARL). MARL offers a powerful framework for addressing these challenges by enabling UAVs to learn optimal behaviors through interaction with the environment and each other. Despite significant progress, the field remains fragmented, with a wide variety of algorithms, architectures, and evaluation metrics spread across domains. This survey aims to systematically review and categorize state-of-the-art MARL approaches applied to UAV control, identify prevailing trends and research gaps, and provide a structured foundation for future advancements in cooperative aerial robotics. The advantages and limitations of these techniques are discussed along with suggestions for further research to improve the effectiveness of MARL application to UAV fleet management.",
+  "year": 2025,
+  "venue": "Drones",
+  "authors": [
+   "Chijioke C. Ekechi",
+   "Tarek Elfouly",
+   "A.T. Alouani",
+   "Tamer Khattab"
+  ],
+  "citations": 54,
+  "source": "openalex",
+  "source_id": "W4412196054",
+  "doi": "10.3390/drones9070484",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2504-446X/9/7/484/pdf?version=1752063671",
+  "published_iso": "2025-07-09",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Demystifying LLM-Based Software Engineering Agents",
+  "title_norm": "demystifying llm based software engineering agents",
+  "abstract": "Recent advancements in large language models (LLMs) have significantly advanced the automation of software development tasks, including code synthesis, program repair, and test generation. More recently, researchers and industry practitioners have developed various autonomous LLM agents to perform end-to-end software development tasks. These agents are equipped with the ability to use tools, run commands, observe feedback from the environment, and plan for future actions. However, the complexity of these agent-based approaches, together with the limited abilities of current LLMs, raises the following question: Do we really have to employ complex autonomous software agents? To attempt to answer this question, we build Agentless – an agentless approach to automatically resolve software development issues. Compared to the verbose and complex setup of agent-based approaches, Agentless employs a simplistic three-phase process of localization, repair, and patch validation, without letting the LLM decide future actions or operate with complex tools. Our results on the popular SWE-bench Lite benchmark show that surprisingly the simplistic Agentless is able to achieve both the highest performance (32.00%, 96 correct fixes) and low cost ($0.70) compared with all existing open-source software agents at the time of paper submission! Agentless also achieves more than 50% solve rate when using Claude 3.5 Sonnet on the new SWE-bench Verified benchmark. In fact, Agentless has already been adopted by OpenAI as the go-to approach to showcase the real-world coding performance of both GPT-4o and the new o1 models; more recently, Agentless has also been used by DeepSeek to evaluate their newest DeepSeek V3 and R1 models . Furthermore, we manually classified the problems in SWE-bench Lite and found problems with exact ground truth patches or insufficient/misleading issue descriptions. As such, we construct SWE-bench Lite- S by excluding such problematic issues to perform more rigorous evaluation and comparison. Our work highlights the currently overlooked potential of a simplistic, cost-effective technique in autonomous software development. We hope Agentless will help reset the baseline, starting point, and horizon for autonomous software agents, and inspire future work along this crucial direction. We have open-sourced Agentless at: https://github.com/OpenAutoCoder/Agentless",
+  "year": 2025,
+  "venue": "Proceedings of the ACM on software engineering.",
+  "authors": [
+   "Chunqiu Steven Xia",
+   "Yinlin Deng",
+   "Soren Dunn",
+   "Lingming Zhang"
+  ],
+  "citations": 70,
+  "source": "openalex",
+  "source_id": "W4411449940",
+  "doi": "10.1145/3715754",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3715754",
+  "published_iso": "2025-06-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning",
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "LLM-Based Agents for Tool Learning: A Survey",
+  "title_norm": "llm based agents for tool learning a survey",
+  "abstract": "Abstract Human beings capable of making and using tools can accomplish tasks far beyond their innate abilities, and this paradigm of integration with tools may not be limited to humans themselves. Recently, the large language model (LLM) has demonstrated immense potential across various fields with its unique planning and reasoning abilities. However, there are still many challenges beyond its capabilities due to deficiencies in its training data and inherent illusions. Thus, integrating LLMs and tools into tool learning agents has become a new emerging research direction. To this end, we present a systematic investigation and comprehensive review of tool-learning agents in this paper. We start by introducing the definition of the tool learning task for Agents and then illustrating the typical architecture of the tool-learning models. Since these tools are all defined by users, LLM does not know what tools there are and what their functions are. Thus, LLMs should first find appropriate tools and split the tool retrieval methods into two categories: training-based and non-training-based. To accurately complete the user task, it is important to decompose the task into several sub-tasks and execute them in the correct order. Following that, we introduce the tool planning methods and organize these works by whether they rely on the model’s inherent reasoning capabilities for planning or utilize external reasoning tools. Due to the rapid development of this field, we also introduce an emerging frontier direction: using multimodal tools for LLM. In addition, we compile current open-source benchmarks and evaluation metrics, focusing on their scale, composition, calculation methods, and assessment dimensions. Next, we introduce several application scenarios for the LLM-based tool learning methods. Finally, we discuss the safety and ethical issues involved in tool learning.",
+  "year": 2025,
+  "venue": "Data Science and Engineering",
+  "authors": [
+   "Weikai Xu",
+   "Chengrui Huang",
+   "Shen Gao",
+   "Shuo Shang"
+  ],
+  "citations": 40,
+  "source": "openalex",
+  "source_id": "W4411700982",
+  "doi": "10.1007/s41019-025-00296-9",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s41019-025-00296-9.pdf",
+  "published_iso": "2025-06-26",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "RLHF Deciphered: A Critical Analysis of Reinforcement Learning from Human Feedback for LLMs",
+  "title_norm": "rlhf deciphered a critical analysis of reinforcement learning from human feedbac",
+  "abstract": "A significant challenge in training large language models (LLMs) as effective assistants is aligning them with human preferences. Reinforcement learning from human feedback (RLHF) has emerged as a promising solution. However, our understanding of RLHF is often limited to initial design choices. This article analyzes RLHF through reinforcement learning principles, focusing on the reward model. It examines modeling choices and function approximation caveats, highlighting assumptions about reward expressivity and revealing limitations like incorrect generalization, model misspecification, and sparse feedback. A categorical review of current literature provides insights for researchers to understand the challenges of RLHF and build upon existing methods.",
+  "year": 2025,
+  "venue": "ACM Computing Surveys",
+  "authors": [
+   "Shreyas Chaudhari",
+   "Pranjal Aggarwal",
+   "Vishvak Murahari",
+   "Tanmay Rajpurohit",
+   "Ashwin Kalyan",
+   "Karthik Narasimhan"
+  ],
+  "citations": 66,
+  "source": "openalex",
+  "source_id": "W4411063470",
+  "doi": "10.1145/3743127",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3743127",
+  "published_iso": "2025-06-05",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout",
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Can Open Large Language Models Catch Vulnerabilities?",
+  "title_norm": "can open large language models catch vulnerabilities",
+  "abstract": "As Large Language Models (LLMs) become increasingly integrated into secure software development workflows, a critical question remains unanswered: can these models not only detect insecure code but also reliably classify vulnerabilities according to standardized taxonomies? In this work, we conduct a systematic evaluation of three state-of-the-art LLMs - Llama3, Codestral, and Deepseek R1 - using a carefully filtered subset of the Big-Vul dataset annotated with eight representative Common Weakness Enumeration categories. Adopting a closed-world classification setup, we assess each model’s performance in both identifying the presence of vulnerabilities and mapping them to the correct CWE label. Our findings reveal a sharp contrast between high detection rates and markedly poor classification accuracy, with frequent overgeneralization and misclassification. Moreover, we analyze model-specific biases and common failure modes, shedding light on the limitations of current LLMs in performing fine-grained security reasoning.These insights are especially relevant in educational contexts, where LLMs are being adopted as learning aids despite their limitations. A nuanced understanding of their behaviour is essential to prevent the propagation of misconceptions among students. Our results expose key challenges that must be addressed before LLMs can be reliably deployed in security-sensitive environments.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "DeepSeek-AI",
+   "Guo, Daya",
+   "Yang, Dejian",
+   "Zhang, Haowei",
+   "Junxiao Song",
+   "Wang, Peiyi"
+  ],
+  "citations": 530,
+  "source": "openalex",
+  "source_id": "W4406779522",
+  "doi": "10.4230/oasics.icpec.2025.4",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2501.12948",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory",
+   "SWE-bench software engineering agent reinforcement learning",
+   "GRPO outcome reward verifiable reinforcement learning rollout",
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Multi-agent reinforcement learning for resources allocation optimization: a survey",
+  "title_norm": "multi agent reinforcement learning for resources allocation optimization a surve",
+  "abstract": "Abstract Multi-Agent Reinforcement Learning (MARL) has become a powerful framework for numerous real-world applications, modeling distributed decision-making and learning from interactions with complex environments. Resource Allocation Optimization (RAO) benefits significantly from MARL’s ability to tackle dynamic and decentralized contexts. MARL-based approaches are increasingly applied to RAO challenges across sectors playing a pivotal role in industry 4.0 developments. This survey provides a comprehensive review of recent MARL algorithms for RAO, encompassing core concepts, classifications, design steps and benchmarks. By outlining the current research landscape and identifying primary challenges and future directions, this survey aims to support researchers and practitioners in leveraging MARL’s potential to advance resource allocation solutions.",
+  "year": 2025,
+  "venue": "Artificial Intelligence Review",
+  "authors": [
+   "Mohamad Abdul Hady",
+   "Siyi Hu",
+   "Mahardhika Pratama",
+   "Zehong Cao",
+   "Ryszard Kowalczyk"
+  ],
+  "citations": 74,
+  "source": "openalex",
+  "source_id": "W4413736352",
+  "doi": "10.1007/s10462-025-11340-5",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10462-025-11340-5.pdf",
+  "published_iso": "2025-08-27",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "The Lessons of Developing Process Reward Models in Mathematical Reasoning",
+  "title_norm": "the lessons of developing process reward models in mathematical reasoning",
+  "abstract": "Process Reward Models (PRMs) aim to identify and mitigate intermediate errors in the reasoning processes in mathematical reasoning of Large Language Models (LLMs).However, the development of effective PRMs faces significant challenges, particularly in data annotation and evaluation methodologies.In this paper, through extensive experiments, we demonstrate that commonly used Monte Carlo (MC) estimation-based data synthesis for PRMs typically yields inferior performance and generalization compared to LLM-as-a-judge and human annotation methods.Furthermore, we identify potential biases in conventional Bestof-N (BoN) evaluation strategies for PRMs.To address these challenges, we develop a consensus filtering mechanism that effectively integrates MC estimation with LLM-as-a-judge and advocates a more comprehensive evaluation framework that combines response-level and step-level metrics.Based on the mechanisms, we significantly improve both model performance and data efficiency in the BoN evaluation and the step-wise error identification task.Finally, we release a new state-of-the-art PRM that outperforms existing open-source alternatives and provides practical guidelines for future research.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Zhenru Zhang",
+   "Chujie Zheng",
+   "Yangzhen Wu",
+   "Beichen Zhang",
+   "Runji Lin",
+   "B. X. Yu"
+  ],
+  "citations": 14,
+  "source": "openalex",
+  "source_id": "W4412888562",
+  "doi": "10.18653/v1/2025.findings-acl.547",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.findings-acl.547.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "A Review of Multi-Agent Reinforcement Learning Algorithms",
+  "title_norm": "a review of multi agent reinforcement learning algorithms",
+  "abstract": "In recent years, multi-agent reinforcement learning algorithms have demonstrated immense potential in various fields, such as robotic collaboration and game AI. This paper introduces the modeling concepts of single-agent and multi-agent systems: the fundamental principles of Markov Decision Processes and Markov Games. The reinforcement learning algorithms are divided into three categories: value-based, strategy-based, and actor–critic algorithms, and the algorithms and applications are introduced. Based on differences in reward functions, multi-agent reinforcement learning algorithms are further classified into three categories: fully cooperative, fully competitive, and mixed types. The paper systematically reviews and analyzes their basic principles, applications in multi-agent systems, challenges faced, and corresponding solutions. Specifically, it discusses the challenges faced by multi-agent reinforcement learning algorithms from four aspects: dimensionality, non-stationarity, partial observability, and scalability. Additionally, it surveys existing algorithm-training environments in the field of multi-agent systems and summarizes the applications of multi-agent reinforcement learning algorithms across different domains. Through this discussion, readers can gain a comprehensive understanding of the current research status and future trends in multi-agent reinforcement learning algorithms, providing valuable insights for further exploration and application in this field.",
+  "year": 2025,
+  "venue": "Electronics",
+  "authors": [
+   "Jiaxin Liang",
+   "Haotian Miao",
+   "Kai Li",
+   "Jianheng Tan",
+   "Xi Wang",
+   "Rui Luo"
+  ],
+  "citations": 58,
+  "source": "openalex",
+  "source_id": "W4407741524",
+  "doi": "10.3390/electronics14040820",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2079-9292/14/4/820/pdf?version=1739974477",
+  "published_iso": "2025-02-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use",
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "SWE-Bench+: Enhanced Coding Benchmark for LLMs",
+  "title_norm": "swe bench enhanced coding benchmark for llms",
+  "abstract": "Large Language Models (LLMs) in Software Engineering (SE) can offer assistance for coding. To facilitate a rigorous evaluation of LLMs in practical coding contexts, Carlos et al. introduced the SWE-bench dataset, which comprises 2,294 real-world GitHub issues and their corresponding pull requests, collected from 12 widely used Python repositories. Several impressive LLM-based toolkits recently are developed and evaluated on this dataset. However, a systematic evaluation of the quality of SWE-bench remains missing. In this paper, we addressed this gap by presenting an empirical analysis of the SWE-bench dataset. We conducted a manual screening of instances where SWEAgent + GPT-4 successfully resolved issues by comparing the model-generated patches with the actual pull requests. SWE-Agent+GPT-4 was at the top of SWE-bench leaderboard during the time of our study. Our analysis reveals some critical issues with the SWE-bench dataset: 1) 32.67% of the successful patches involve cheating as the solutions were directly provided in the issue report or the comments. We refer to as solution leakage problem. 2) 31.08% of the passed patches are suspicious patches due to weak test cases, i.e., the tests were not adequate to verify the correctness of a patch. When we filtered out these problematic issues, the resolution rate of SWE-Agent+GPT-4 dropped from 12.47% to 3.97%. We also observed that the same data quality issues also exist in the two variants of SWE-bench, i.e., SWE-bench Lite and SWE-Bench Verified. In addition, over 94% of the issues were created before LLM's knowledge cutoff dates, posing potential data leakage issues.",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Reem Aleithan",
+   "Huayuan Xue",
+   "Mohammad Mahdi Mohajer",
+   "Elijah Nnorom",
+   "Gias Uddin",
+   "Song Wang"
+  ],
+  "citations": 5,
+  "source": "openalex",
+  "source_id": "W4403363594",
+  "doi": "10.48550/arxiv.2410.06992",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2410.06992",
+  "published_iso": "2024-10-09",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "RLVER: Reinforcement Learning with Verifiable Emotion Rewards for Empathetic Agents",
+  "title_norm": "rlver reinforcement learning with verifiable emotion rewards for empathetic agen",
+  "abstract": "Large language models (LLMs) excel at logical and algorithmic reasoning, yet their emotional intelligence (EQ) still lags far behind their cognitive prowess. While reinforcement learning from verifiable rewards (RLVR) has advanced in other domains, its application to dialogue-especially for emotional intelligence-remains underexplored. In this work, we introduce RLVER, the first end-to-end reinforcement learning framework that leverages verifiable emotion rewards from simulated users to cultivate higher-order empathetic abilities in LLMs. Within this framework, self-consistent affective simulated users engage in dialogue rollouts and produce deterministic emotion scores during conversations, serving as reward signals to guide the LLM's learning. Fine-tuning publicly available Qwen2.5-7B-Instruct model with PPO boosts its Sentient-Benchmark score from 13.3 to 79.2 while largely preserving mathematical and coding competence. Extensive experiments reveal that: (i) RLVER consistently improves multiple dialogue capabilities; (ii) Thinking and non-thinking models show distinct trends--thinking models excel in empathy and insight, while non-thinking models favor action; (iii) GRPO often yields stable gains, while PPO can push certain capabilities to a higher ceiling; (iv) More challenging environments are not always better-moderate ones can yield stronger outcomes. Our results show that RLVER is a practical route toward emotionally intelligent and broadly capable language agents.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Wang, Peisong",
+   "Ruijuan Ma",
+   "Bang Zhang",
+   "Xingyu Chen",
+   "Zhiwei He",
+   "Kang Luo"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4415343928",
+  "doi": "10.48550/arxiv.2507.03112",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2507.03112",
+  "published_iso": "2025-07-03",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Foundation models in robotics: Applications, challenges, and the future",
+  "title_norm": "foundation models in robotics applications challenges and the future",
+  "abstract": "We survey applications of pretrained foundation models in robotics. Traditional deep learning models in robotics are trained on small datasets tailored for specific tasks, which limits their adaptability across diverse applications. In contrast, foundation models pretrained on internet-scale data appear to have superior generalization capabilities, and in some instances display an emergent ability to find zero-shot solutions to problems that are not present in the training data. Foundation models may hold the potential to enhance various components of the robot autonomy stack, from perception to decision-making and control. For example, large language models can generate code or provide common sense reasoning, while vision-language models enable open-vocabulary visual recognition. However, significant open research challenges remain, particularly around the scarcity of robot-relevant training data, safety guarantees and uncertainty quantification, and real-time execution. In this survey, we study recent papers that have used or built foundation models to solve robotics problems. We explore how foundation models contribute to improving robot capabilities in the domains of perception, decision-making, and control. We discuss the challenges hindering the adoption of foundation models in robot autonomy and provide opportunities and potential pathways for future advancements. The GitHub project corresponding to this paper can be found here: https://github.com/robotics-survey/Awesome-Robotics-Foundation-Models .",
+  "year": 2024,
+  "venue": "The International Journal of Robotics Research",
+  "authors": [
+   "Roya Firoozi",
+   "Johnathan Tucker",
+   "Stephen Tian",
+   "Anirudha Majumdar",
+   "Jiankai Sun",
+   "Weiyu Liu"
+  ],
+  "citations": 200,
+  "source": "openalex",
+  "source_id": "W4402890475",
+  "doi": "10.1177/02783649241281508",
+  "arxiv_id": null,
+  "paper_url": "https://journals.sagepub.com/history/e3eb5469-f176-4c99-8231-efe683fe6399/02783649241281508.17904978.pdf",
+  "published_iso": "2024-09-25",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "LLM Agents for Smart City Management: Enhancing Decision Support Through Multi-Agent AI Systems",
+  "title_norm": "llm agents for smart city management enhancing decision support through multi ag",
+  "abstract": "This study investigates the implementation of LLM agents in smart city management, leveraging both the inherent language processing abilities of LLMs and the distributed problem solving capabilities of multi-agent systems for the improvement of urban decision making processes. A multi-agent system architecture combines LLMs with existing urban information systems to process complex queries and generate contextually relevant responses for urban planning and management. The research is focused on three main hypotheses testing: (1) LLM agents’ capability for effective routing and processing diverse urban queries, (2) the effectiveness of Retrieval-Augmented Generation (RAG) technology in improving response accuracy when working with local knowledge and regulations, and (3) the impact of integrating LLM agents with existing urban information systems. Our experimental results, based on a comprehensive validation dataset of 150 question–answer pairs, demonstrate significant improvements in decision support capabilities. The multi-agent system achieved pipeline selection accuracy of 94–99% across different models, while the integration of RAG technology improved response accuracy by 17% for strategic development queries and 55% for service accessibility questions. The combined use of document databases and service APIs resulted in the highest performance metrics (G-Eval scores of 0.68–0.74) compared to standalone LLM responses (0.30–0.38). Using St. Petersburg’s Digital Urban Platform as a testbed, we demonstrate the practical applicability of this approach to create integrated city management systems with support complex urban decision making processes. This research contributes to the growing field of AI-enhanced urban management by providing empirical evidence of LLM agents’ effectiveness in processing heterogeneous urban data and supporting strategic planning decisions. Our findings suggest that LLM-based multi-agent systems can significantly enhance the efficiency and accuracy of urban decision making while maintaining high relevance in responses.",
+  "year": 2025,
+  "venue": "Smart Cities",
+  "authors": [
+   "Anna V. Kalyuzhnaya",
+   "Sergey Mityagin",
+   "Elizaveta Lutsenko",
+   "Andrey Getmanov",
+   "Yaroslav Aksenkin",
+   "Kamil Fatkhiev"
+  ],
+  "citations": 55,
+  "source": "openalex",
+  "source_id": "W4406842332",
+  "doi": "10.3390/smartcities8010019",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2624-6511/8/1/19/pdf?version=1737737853",
+  "published_iso": "2025-01-24",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Agent Laboratory: Using LLM Agents as Research Assistants",
+  "title_norm": "agent laboratory using llm agents as research assistants",
+  "abstract": "Samuel Schmidgall, Yusheng Su, Ze Wang, Ximeng Sun, Jialian Wu, Xiaodong Yu, Jiang Liu, Michael Moor, Zicheng Liu, Emad Barsoum. Findings of the Association for Computational Linguistics: EMNLP 2025. 2025.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Samuel Schmidgall",
+   "Yusheng Su",
+   "Ze Wang",
+   "Ximeng Sun",
+   "Jialian Wu",
+   "Xiaodong Yu"
+  ],
+  "citations": 44,
+  "source": "openalex",
+  "source_id": "W4416035220",
+  "doi": "10.18653/v1/2025.findings-emnlp.320",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.findings-emnlp.320.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "A review of large language models and autonomous agents in chemistry",
+  "title_norm": "a review of large language models and autonomous agents in chemistry",
+  "abstract": "Large language models (LLMs) have emerged as powerful tools in chemistry, significantly impacting molecule design, property prediction, and synthesis optimization. This review highlights LLM capabilities in these domains and their potential to accelerate scientific discovery through automation. We also review LLM-based autonomous agents: LLMs with a broader set of tools to interact with their surrounding environment. These agents perform diverse tasks such as paper scraping, interfacing with automated laboratories, and synthesis planning. As agents are an emerging topic, we extend the scope of our review of agents beyond chemistry and discuss across any scientific domains. This review covers the recent history, current capabilities, and design of LLMs and autonomous agents, addressing specific challenges, opportunities, and future directions in chemistry. Key challenges include data quality and integration, model interpretability, and the need for standard benchmarks, while future directions point towards more sophisticated multi-modal agents and enhanced collaboration between agents and experimental methods. Due to the quick pace of this field, a repository has been built to keep track of the latest studies: https://github.com/ur-whitelab/LLMs-in-science.",
+  "year": 2024,
+  "venue": "Chemical Science",
+  "authors": [
+   "Mayk Caldas Ramos",
+   "Christopher J. Collison",
+   "Andrew Dickson White"
+  ],
+  "citations": 226,
+  "source": "openalex",
+  "source_id": "W4405185373",
+  "doi": "10.1039/d4sc03921a",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4405185373",
+  "published_iso": "2024-12-09",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory",
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Can GRPO Boost Complex Multimodal Table Understanding?",
+  "title_norm": "can grpo boost complex multimodal table understanding",
+  "abstract": "Xiaoqiang Kang, Shengen Wu, Zimu Wang, Yilin Liu, Xiaobo Jin, Kaizhu Huang, Wei Wang, Yutao Yue, Xiaowei Huang, Qiufeng Wang. Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing. 2025.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Xi Kang",
+   "Shilin Wu",
+   "Zimu Wang",
+   "Yilin Liu",
+   "Xiaobo Jin",
+   "Kaizhu Huang"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4416036564",
+  "doi": "10.18653/v1/2025.emnlp-main.637",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.emnlp-main.637.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Integrating Artificial Intelligence Agents with the Internet of Things for Enhanced Environmental Monitoring: Applications in Water Quality and Climate Data",
+  "title_norm": "integrating artificial intelligence agents with the internet of things for enhan",
+  "abstract": "The integration of artificial intelligence (AI) agents with the Internet of Things (IoT) has marked a transformative shift in environmental monitoring and management, enabling advanced data gathering, in-depth analysis, and more effective decision making. This comprehensive literature review explores the integration of AI and IoT technologies within environmental sciences, with a particular focus on applications related to water quality and climate data. The methodology involves a systematic search and selection of relevant studies, followed by thematic, meta-, and comparative analyses to synthesize current research trends, benefits, challenges, and gaps. The review highlights how AI enhances IoT’s data collection capabilities through advanced predictive modeling, real-time analytics, and automated decision making, thereby improving the accuracy, timeliness, and efficiency of environmental monitoring systems. Key benefits identified include enhanced data precision, cost efficiency, scalability, and the facilitation of proactive environmental management. Nevertheless, this integration encounters substantial obstacles, including issues related to data quality, interoperability, security, technical constraints, and ethical concerns. Future developments point toward enhancements in AI and IoT technologies, the incorporation of innovations like blockchain and edge computing, the potential formation of global environmental monitoring systems, and greater public involvement through citizen science initiatives. Overcoming these challenges and embracing new technological trends could enable AI and IoT to play a pivotal role in strengthening environmental sustainability and resilience.",
+  "year": 2025,
+  "venue": "Electronics",
+  "authors": [
+   "Tymoteusz Miller",
+   "Irmina Durlik",
+   "Ewelina Kostecka",
+   "Polina Kozlovska",
+   "Adrianna Łobodzińska",
+   "S. Sokołowska"
+  ],
+  "citations": 182,
+  "source": "openalex",
+  "source_id": "W4407389811",
+  "doi": "10.3390/electronics14040696",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2079-9292/14/4/696/pdf?version=1739265182",
+  "published_iso": "2025-02-11",
+  "oa_field": "Environmental Science",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Evaluation and Benchmarking of LLM Agents: A Survey",
+  "title_norm": "evaluation and benchmarking of llm agents a survey",
+  "abstract": "The rise of LLM-based agents has opened new frontiers in AI applications, yet evaluating these agents remains a complex and underdeveloped area.This survey provides an in-depth overview of the emerging field of LLM agent evaluation, introducing a twodimensional taxonomy that organizes existing work along (1) evaluation objectives-what to evaluate, such as agent behavior, capabilities, reliability, and safety-and (2) evaluation process-how to evaluate, including interaction modes, datasets and benchmarks, metric computation methods, and tooling.In addition to taxonomy, we highlight enterprise-specific challenges, such as role-based access to data, the need for reliability guarantees, dynamic and longhorizon interactions, and compliance, which are often overlooked in current research.We also identify the future research directions, including holistic, more realistic, and scalable evaluation.This work aims to bring clarity to the fragmented landscape of agent evaluation and provide a framework for systematic assessment, enabling researchers and practitioners to evaluate LLM agents for real-world deployment.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Mahmoud Mohammadi",
+   "Yipeng Li",
+   "Jane C. Lo",
+   "Wendy Yip"
+  ],
+  "citations": 56,
+  "source": "openalex",
+  "source_id": "W4412877164",
+  "doi": "10.1145/3711896.3736570",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3711896.3736570",
+  "published_iso": "2025-08-03",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning",
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Sycophancy Mitigation Through Reinforcement Learning with Uncertainty-Aware Adaptive Reasoning Trajectories",
+  "title_norm": "sycophancy mitigation through reinforcement learning with uncertainty aware adap",
+  "abstract": "Mohammad Beigi, Ying Shen, Parshin Shojaee, Qifan Wang, Zichao Wang, Chandan K. Reddy, Ming Jin, Lifu Huang. Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing. 2025.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Mohammad Beigi",
+   "Ying Shen",
+   "Parshin Shojaee",
+   "Qifan Wang",
+   "Zichao Wang",
+   "Chandan K. Reddy"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4416036574",
+  "doi": "10.18653/v1/2025.emnlp-main.661",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.emnlp-main.661.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Multi-Step Reasoning with Large Language Models, a Survey",
+  "title_norm": "multi step reasoning with large language models a survey",
+  "abstract": "Large language models (LLMs) with billions of parameters exhibit in-context learning abilities, enabling few-shot learning on tasks that the model was not specifically trained for. Traditional models achieve breakthrough performance on language tasks, but do not perform well on basic reasoning benchmarks. However, a new in-context learning approach, Chain-of-thought, has demonstrated strong multi-step reasoning abilities on these benchmarks. The research on LLM reasoning abilities started with the question whether LLMs can solve grade school math word problems, and has expanded to other tasks in the past few years. This article reviews the field of multi-step reasoning with LLMs. We propose a taxonomy that identifies different ways to generate, evaluate, and control multi-step reasoning. We provide an in-depth coverage of core approaches and open problems, and we propose a research agenda for the near future. We find that multi-step reasoning approaches have progressed beyond math word problems, and can now successfully solve challenges in logic, combinatorial games, and robotics, sometimes by first generating code that is then executed by external tools. Many studies in multi-step methods use reinforcement learning for finetuning, external optimization loops, in-context reinforcement learning, and self-reflection.",
+  "year": 2025,
+  "venue": "ACM Computing Surveys",
+  "authors": [
+   "Aske Plaat",
+   "Annie Wong",
+   "Suzan Verberne",
+   "Joost Broekens",
+   "Bas van Stein",
+   "Thomas Bäck"
+  ],
+  "citations": 23,
+  "source": "openalex",
+  "source_id": "W4415915064",
+  "doi": "10.1145/3774896",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3774896",
+  "published_iso": "2025-11-05",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Recent Advances in Multi-Agent Reinforcement Learning for Intelligent Automation and Control of Water Environment Systems",
+  "title_norm": "recent advances in multi agent reinforcement learning for intelligent automation",
+  "abstract": "Multi-agent reinforcement learning (MARL) has demonstrated significant application potential in addressing cooperative control, policy optimization, and task allocation problems in complex systems. This paper focuses on its applications and development in water environmental systems, providing a systematic review of the theoretical foundations of multi-agent systems and reinforcement learning and summarizing three representative categories of mainstream MARL algorithms. Typical control scenarios in water systems are also examined. From the perspective of cooperative control, this paper investigates the modeling mechanisms and policy coordination strategies of MARL in key tasks such as water supply scheduling, hydro-energy co-regulation, and autonomous monitoring. It further analyzes the challenges and solutions for improving global cooperative efficiency under practical constraints such as limited resources, system heterogeneity, and unstable communication. Additionally, recent progress in cross-domain generalization, integrated communication–perception frameworks, and system-level robustness enhancement is summarized. This work aims to provide a theoretical foundation and key insights for advancing research and practical applications of MARL-based intelligent control in water infrastructure systems.",
+  "year": 2025,
+  "venue": "Machines",
+  "authors": [
+   "Lei Jia",
+   "Yan Pei"
+  ],
+  "citations": 25,
+  "source": "openalex",
+  "source_id": "W4411154614",
+  "doi": "10.3390/machines13060503",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2075-1702/13/6/503/pdf?version=1749519682",
+  "published_iso": "2025-06-09",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "DeepSeek-V3 Technical Report",
+  "title_norm": "deepseek v3 technical report",
+  "abstract": "We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token. To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in DeepSeek-V2. Furthermore, DeepSeek-V3 pioneers an auxiliary-loss-free strategy for load balancing and sets a multi-token prediction training objective for stronger performance. We pre-train DeepSeek-V3 on 14.8 trillion diverse and high-quality tokens, followed by Supervised Fine-Tuning and Reinforcement Learning stages to fully harness its capabilities. Comprehensive evaluations reveal that DeepSeek-V3 outperforms other open-source models and achieves performance comparable to leading closed-source models. Despite its excellent performance, DeepSeek-V3 requires only 2.788M H800 GPU hours for its full training. In addition, its training process is remarkably stable. Throughout the entire training process, we did not experience any irrecoverable loss spikes or perform any rollbacks. The model checkpoints are available at https://github.com/deepseek-ai/DeepSeek-V3.",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "DeepSeek-AI",
+   "Aixin Liu",
+   "Bei Feng",
+   "Bing Xue",
+   "Bingxuan Wang",
+   "Bowen Wu"
+  ],
+  "citations": 263,
+  "source": "openalex",
+  "source_id": "W4405903187",
+  "doi": "10.48550/arxiv.2412.19437",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2412.19437",
+  "published_iso": "2024-12-27",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "ConvSearch-R1: Enhancing Query Reformulation for Conversational Search with Reasoning via Reinforcement Learning",
+  "title_norm": "convsearch r1 enhancing query reformulation for conversational search with reaso",
+  "abstract": "Conversational search systems require effective handling of context-dependent queries that often contain ambiguity, omission, and coreference.Conversational Query Reformulation (CQR) addresses this challenge by transforming these queries into self-contained forms suitable for off-the-shelf retrievers.However, existing CQR approaches suffer from two critical constraints: high dependency on costly external supervision from human annotations or large language models, and insufficient alignment between the rewriting model and downstream retrievers.We present ConvSearch-R1, the first self-driven framework that completely eliminates dependency on external rewrite supervision by leveraging reinforcement learning to optimize reformulation directly through retrieval signals.Our novel two-stage approach combines Self-Driven Policy Warm-Up to address the cold-start problem through retrievalguided self-distillation, followed by Retrieval-Guided Reinforcement Learning with a specially designed rank-incentive reward shaping mechanism that addresses the sparsity issue in conventional retrieval metrics.Extensive experiments on TopiOCQA and QReCC datasets demonstrate that ConvSearch-R1 significantly outperforms previous state-of-the-art methods, achieving over 10% improvement on the challenging TopiOCQA dataset while using smaller 3B parameter models without any external supervision.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Changtai Zhu",
+   "Siyin Wang",
+   "Ruijun Feng",
+   "Kai Song",
+   "Xipeng Qiu"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4416035553",
+  "doi": "10.18653/v1/2025.emnlp-main.1349",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.emnlp-main.1349.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Fin-PRM: A Domain-Specialized Process Reward Model for Financial Reasoning in Large Language Models",
+  "title_norm": "fin prm a domain specialized process reward model for financial reasoning in lar",
+  "abstract": "Process Reward Models (PRMs) supervise intermediate reasoning steps in large language models (LLMs), but existing PRMs are mainly trained on general-domain data and struggle with the structured, symbolic, and fact-sensitive nature of financial reasoning. Financial tasks require not only correct final answers but also verifiable intermediate steps grounded in domain knowledge. In this paper, we propose Fin-PRM, a domain-specialized, trajectory-aware PRM for financial reasoning that jointly models step-level correctness and trajectory-level coherence, producing binary supervision signals for both local and global reasoning quality. To support reliable supervision, we construct a high-quality financial reasoning dataset of 3K trajectories, where step- and trajectory-level labels are automatically derived from multi-source reward signals, including Monte Carlo rollouts, LLM-based evaluation, and explicit financial knowledge verification. Fin-PRM defines a unified ranking score that integrates step- and trajectory-level rewards, enabling consistent use across multiple settings. We evaluate Fin-PRM in three scenarios: (1) offline trajectory selection for supervised fine-tuning, (2) reward-guided Best-of-$N$ inference for test-time scaling, and (3) process-aware reward shaping for reinforcement learning. Experiments on financial reasoning benchmarks, including CFLUE and FinQA, show that Fin-PRM consistently outperforms general-purpose PRMs and strong baselines. Our project resources will be available at https://github.com/aliyun/qwen-dianjin.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Jie Zhu",
+   "Zhou, Yuanchen",
+   "Jiang, Shuo",
+   "Junhui Li",
+   "Guo, Lifan",
+   "Feng Chen"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4415241275",
+  "doi": "10.48550/arxiv.2508.15202",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2508.15202",
+  "published_iso": "2025-08-21",
+  "oa_field": "Decision Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory",
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Multi-sensor fusion and segmentation for autonomous vehicle multi-object tracking using deep Q networks",
+  "title_norm": "multi sensor fusion and segmentation for autonomous vehicle multi object trackin",
+  "abstract": "Autonomous vehicles, often known as self-driving cars, have emerged as a disruptive technology with the promise of safer, more efficient, and convenient transportation. The existing works provide achievable results but lack effective solutions, as accumulation on roads can obscure lane markings and traffic signs, making it difficult for the self-driving car to navigate safely. Heavy rain, snow, fog, or dust storms can severely limit the car's sensors' ability to detect obstacles, pedestrians, and other vehicles, which pose potential safety risks. So, we have presented a multi-sensor fusion and segmentation for multi-object tracking using DQN in self-driving cars. Our proposed scheme incorporates the handling of pipelines for camera and LiDAR data and the development of an autonomous solution for object detection by handling sensor images. An Improved Adaptive Extended Kalman Filter (IAEKF) was used for noise reduction. The Contrast enhancement was done using a Normalised Gamma Transformation based CLAHE (NGT-CLAHE), and the adaptive thresholding was implemented using an Improved Adaptive Weighted Mean Filter (IAWMF) which was used for preprocessing. The multi-segmentation based on orientation employs various segmentation techniques and degrees. The dense net-based multi-image fusion gives more efficiency and a high memory in terms of fast processing time. The Energy Valley Optimizer (EVO) approach is used to select grid map-based paths and lanes. This strategy solves complicated tasks in a simple manner, which leads to ease of flexibility, resilience, and scalability. In addition, the YOLO V7 model is used for detection and categorization. The proposed work is evaluated using metrics such as velocity, accuracy rate, success rate, success ratio, mean squared error, loss rate, and accumulated reward.",
+  "year": 2024,
+  "venue": "Scientific Reports",
+  "authors": [
+   "K. Vinoth",
+   "P. Sasikumar"
+  ],
+  "citations": 34,
+  "source": "openalex",
+  "source_id": "W4405869508",
+  "doi": "10.1038/s41598-024-82356-0",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-024-82356-0.pdf",
+  "published_iso": "2024-12-27",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "SWE-Dev: Building Software Engineering Agents with Training and Inference Scaling",
+  "title_norm": "swe dev building software engineering agents with training and inference scaling",
+  "abstract": "Large language models (LLMs) have advanced rapidly from conversational problem solving to addressing real-world tasks involving tool use, such as software engineering (SWE).Recent LLM-powered SWE systems, such as Ope-nAI Codex and Cursor, have offered end-to-end automation of the software development process.However, building effective SWE agents remains challenging due to the lack of highquality training data and reliable test-time evaluation.To address this issue, we present SWE-DEV, an SWE agent built upon open-source LLMs, with a focus on training and inference scaling.For training scaling, we develop a robust pipeline to synthesize test cases and scale up agent trajectories to construct the training data.For inference scaling, we increase the interaction budget within a single run to enable further thinking within one independent attempt.Experiments on the SWE-bench-Verified benchmark show that the SWE-DEV models can achieve top performance among all open SWE agents.Specifically, the resolve rate of our 7B and 32B models reach 23.4% and 36.6%,respectively, outperforming state-of-the-art open-source models.All code, models, and datasets are publicly available at https://github.com/THUDM/SWE-Dev. OpenAI. 2024b.Learning to reason with llms.https://openai.com/index/ learning-to-reason-with-llms.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Haoran Wang",
+   "Zhenyu Hou",
+   "Yao Wei",
+   "Jie Tang",
+   "Yuxiao Dong"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4412888747",
+  "doi": "10.18653/v1/2025.findings-acl.193",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.findings-acl.193.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Business, Management and Accounting",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "AI Agents vs. Agentic AI: A Conceptual taxonomy, applications and challenges",
+  "title_norm": "ai agents vs agentic ai a conceptual taxonomy applications and challenges",
+  "abstract": "Information fusion, in the context of the Generative AI era, must distinguish AI Agents from Agentic AI. This review critically distinguishes between AI Agents and Agentic AI, offering a structured, conceptual taxonomy, application mapping, and analysis of opportunities and challenges to clarify their divergent design philosophies and capabilities. We begin by outlining the search strategy and foundational definitions, characterizing AI Agents as modular systems driven and enabled by LLMs and LIMs for task-specific automation. Generative AI is positioned as a precursor providing the foundation, with AI agents advancing through tool integration, prompt engineering, and reasoning enhancements. We then characterize Agentic AI systems, which, in contrast to AI Agents, represent a paradigm shift marked by multi-agent collaboration, dynamic task decomposition, persistent memory, and coordinated autonomy. Through a chronological evaluation of architectural evolution, operational mechanisms, interaction styles, and autonomy levels, we present a comparative analysis across both AI agents and agentic AI paradigms. Application domains enabled by AI Agents such as customer support, scheduling, and data summarization are then contrasted with Agentic AI deployments in research automation, robotic coordination, and medical decision support. We further examine unique challenges in each paradigm including hallucination, brittleness, emergent behavior, and coordination failure, and propose targeted solutions such as ReAct loops, retrieval-augmented generation (RAG), automation coordination layers, and causal modeling. This work aims to provide a roadmap for developing robust, scalable, and explainable AI-driven systems.",
+  "year": 2025,
+  "venue": "Information Fusion",
+  "authors": [
+   "Ranjan Sapkota",
+   "Konstantinos I. Roumeliotis",
+   "Manoj Karkee"
+  ],
+  "citations": 180,
+  "source": "openalex",
+  "source_id": "W4413427262",
+  "doi": "10.1016/j.inffus.2025.103599",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4413427262",
+  "published_iso": "2025-08-22",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "From Problem-Solving to Teaching Problem-Solving: Aligning LLMs with Pedagogy using Reinforcement Learning",
+  "title_norm": "from problem solving to teaching problem solving aligning llms with pedagogy usi",
+  "abstract": "Large language models (LLMs) can transform education, but their optimization for direct question-answering often undermines effective pedagogy which requires strategically withholding answers.To mitigate this, we propose an online reinforcement learning (RL)-based alignment framework that can quickly adapt LLMs into effective tutors using simulated student-tutor interactions by emphasizing pedagogical quality and guided problem-solving over simply giving away answers.We use our method to train a 7B parameter tutor model without human annotations which reaches similar performance to larger proprietary models like LearnLM.We introduce a controllable reward weighting to balance pedagogical support and student solving accuracy, allowing us to trace the Pareto frontier between these two objectives.Our models better preserve reasoning capabilities than single-turn SFT baselines and can optionally enhance interpretability through thinking tags that expose the model's instructional planning.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "David Dinucu-Jianu",
+   "Jakub Mačina",
+   "Nico Daheim",
+   "Ido Hakimi",
+   "Iryna Gurevych",
+   "Mrinmaya Sachan"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4416037228",
+  "doi": "10.18653/v1/2025.emnlp-main.15",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.emnlp-main.15.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Larger and more instructable language models become less reliable",
+  "title_norm": "larger and more instructable language models become less reliable",
+  "abstract": "Abstract The prevailing methods to make large language models more powerful and amenable have been based on continuous scaling up (that is, increasing their size, data volume and computational resources 1 ) and bespoke shaping up (including post-filtering 2,3 , fine tuning or use of human feedback 4,5 ). However, larger and more instructable large language models may have become less reliable. By studying the relationship between difficulty concordance, task avoidance and prompting stability of several language model families, here we show that easy instances for human participants are also easy for the models, but scaled-up, shaped-up models do not secure areas of low difficulty in which either the model does not err or human supervision can spot the errors. We also find that early models often avoid user questions but scaled-up, shaped-up models tend to give an apparently sensible yet wrong answer much more often, including errors on difficult questions that human supervisors frequently overlook. Moreover, we observe that stability to different natural phrasings of the same question is improved by scaling-up and shaping-up interventions, but pockets of variability persist across difficulty levels. These findings highlight the need for a fundamental shift in the design and development of general-purpose artificial intelligence, particularly in high-stakes areas for which a predictable distribution of errors is paramount.",
+  "year": 2024,
+  "venue": "Nature",
+  "authors": [
+   "Lexin Zhou",
+   "Wout Schellaert",
+   "Fernando Martínez‐Plumed",
+   "Yael Moros-Daval",
+   "Cèsar Ferri",
+   "José Hernández‐Orallo"
+  ],
+  "citations": 181,
+  "source": "openalex",
+  "source_id": "W4402827393",
+  "doi": "10.1038/s41586-024-07930-y",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41586-024-07930-y.pdf",
+  "published_iso": "2024-09-25",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "FLDQN: Cooperative Multi-Agent Federated Reinforcement Learning for Solving Travel Time Minimization Problems in Dynamic Environments Using SUMO Simulation",
+  "title_norm": "fldqn cooperative multi agent federated reinforcement learning for solving trave",
+  "abstract": "The increasing volume of traffic has led to severe challenges, including traffic congestion, heightened energy consumption, increased air pollution, and prolonged travel times. Addressing these issues requires innovative approaches for optimizing road network utilization. While Deep Reinforcement Learning (DRL)-based methods have shown remarkable effectiveness in dynamic scenarios like traffic management, their primary focus has been on single-agent setups, limiting their applicability to real-world multi-agent systems. Managing agents and fostering collaboration in a multi-agent reinforcement learning scenario remains a challenging task. This paper introduces a cooperative multi-agent federated reinforcement learning algorithm named FLDQN to address the challenge of agent cooperation by solving travel time minimization challenges in dynamic multi-agent reinforcement learning (MARL) scenarios. FLDQN leverages federated learning to facilitate collaboration and knowledge sharing among intelligent agents, optimizing vehicle routing and reducing congestion in dynamic traffic environments. Using the SUMO simulator, multiple agents equipped with deep Q-learning models interact with their local environments, share model updates via a federated server, and collectively enhance their policies using unique local observations while benefiting from the collective experiences of other agents. Experimental evaluations demonstrate that FLDQN achieves a significant average reduction of over 34.6% in travel time compared to non-cooperative methods while simultaneously lowering the computational overhead through distributed learning. FLDQN underscores the vital impact of agent cooperation and provides an innovative solution for enabling agent cooperation in a multi-agent environment.",
+  "year": 2025,
+  "venue": "Sensors",
+  "authors": [
+   "Abdul Wahab Mamond",
+   "Majid Kundroo",
+   "Seong-eun Yoo",
+   "Seonghoon Kim",
+   "Taehong Kim"
+  ],
+  "citations": 23,
+  "source": "openalex",
+  "source_id": "W4407143222",
+  "doi": "10.3390/s25030911",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/1424-8220/25/3/911/pdf?version=1738639669",
+  "published_iso": "2025-02-03",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Multi-SWE-bench: A Multilingual Benchmark for Issue Resolving",
+  "title_norm": "multi swe bench a multilingual benchmark for issue resolving",
+  "abstract": "The task of issue resolving is to modify a codebase to generate a patch that addresses a given issue. However, existing benchmarks, such as SWE-bench, focus almost exclusively on Python, making them insufficient for evaluating Large Language Models (LLMs) across diverse software ecosystems. To address this, we introduce a multilingual issue-resolving benchmark, called Multi-SWE-bench, covering Java, TypeScript, JavaScript, Go, Rust, C, and C++. It includes a total of 1,632 high-quality instances, which were carefully annotated from 2,456 candidates by 68 expert annotators, ensuring that the benchmark can provide an accurate and reliable evaluation. Based on Multi-SWE-bench, we evaluate a series of state-of-the-art models using three representative methods (Agentless, SWE-agent, and OpenHands) and present a comprehensive analysis with key empirical insights. In addition, we launch a Multi-SWE-RL open-source community, aimed at building large-scale reinforcement learning (RL) training datasets for issue-resolving tasks. As an initial contribution, we release a set of 4,723 well-structured instances spanning seven programming languages, laying a solid foundation for RL research in this domain. More importantly, we open-source our entire data production pipeline, along with detailed tutorials, encouraging the open-source community to continuously contribute and expand the dataset. We envision our Multi-SWE-bench and the ever-growing Multi-SWE-RL community as catalysts for advancing RL toward its full potential, bringing us one step closer to the dawn of AGI.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Daoguang Zan",
+   "Zhirong Huang",
+   "Wei Liu",
+   "Hanwu Chen",
+   "Shulin Xin",
+   "Linhao Zhang"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4410313682",
+  "doi": "10.52202/085713-2111",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2504.02605",
+  "published_iso": "2025-01-01",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Process Reinforcement through Implicit Rewards",
+  "title_norm": "process reinforcement through implicit rewards",
+  "abstract": "Dense process rewards have proven a more effective alternative to the sparse outcome-level rewards in the inference-time scaling of large language models (LLMs), particularly in tasks requiring complex multi-step reasoning. While dense rewards also offer an appealing choice for the reinforcement learning (RL) of LLMs since their fine-grained rewards have the potential to address some inherent issues of outcome rewards, such as training efficiency and credit assignment, this potential remains largely unrealized. This can be primarily attributed to the challenges of training process reward models (PRMs) online, where collecting high-quality process labels is prohibitively expensive, making them particularly vulnerable to reward hacking. To address these challenges, we propose PRIME (Process Reinforcement through IMplicit rEwards), which enables online PRM updates using only policy rollouts and outcome labels through implict process rewards. PRIME combines well with various advantage functions and forgoes the dedicated reward model training phrase that existing approaches require, substantially reducing the development overhead. We demonstrate PRIME's effectiveness on competitional math and coding. Starting from Qwen2.5-Math-7B-Base, PRIME achieves a 15.1% average improvement across several key reasoning benchmarks over the SFT model. Notably, our resulting model, Eurus-2-7B-PRIME, surpasses Qwen2.5-Math-7B-Instruct on seven reasoning benchmarks with 10% of its training data.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Ganqu Cui",
+   "Lifan Yuan",
+   "Zefan Wang",
+   "Hanbin Wang",
+   "Zhang, Yuchen",
+   "Chen, Jiacheng"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4407174758",
+  "doi": "10.48550/arxiv.2502.01456",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2502.01456",
+  "published_iso": "2025-02-03",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Towards the Prediction of Responses to Cancer Immunotherapy: A Multi-Omics Review",
+  "title_norm": "towards the prediction of responses to cancer immunotherapy a multi omics review",
+  "abstract": "Tumor treatment has undergone revolutionary changes with the development of immunotherapy, especially immune checkpoint inhibitors. Because not all patients respond positively to immune therapeutic agents, and severe immune-related adverse events (irAEs) are frequently observed, the development of the biomarkers evaluating the response of a patient is key for the application of immunotherapy in a wider range. Recently, various multi-omics features measured by high-throughput technologies, such as tumor mutation burden (TMB), gene expression profiles, and DNA methylation profiles, have been proved to be sensitive and accurate predictors of the response to immunotherapy. A large number of predictive models based on these features, utilizing traditional machine learning or deep learning frameworks, have also been proposed. In this review, we aim to cover recent advances in predicting tumor immunotherapy response using multi-omics features. These include new measurements, research cohorts, data sources, and predictive models. Key findings emphasize the importance of TMB, neoantigens, MSI, and mutational signatures in predicting ICI responses. The integration of bulk and single-cell RNA sequencing has enhanced our understanding of the tumor immune microenvironment and enabled the identification of predictive biomarkers like PD-L1 and IFN-γ signatures. Public datasets and machine learning models have also improved predictive tools. However, challenges remain, such as the need for large and diverse clinical datasets, standardization of multi-omics data, and model interpretability. Future research will require collaboration among researchers, clinicians, and data scientists to address these issues and enhance cancer immunotherapy precision.",
+  "year": 2025,
+  "venue": "Life",
+  "authors": [
+   "Weichu Tao",
+   "Qian Sun",
+   "Bingxiang Xu",
+   "Ru Wang"
+  ],
+  "citations": 37,
+  "source": "openalex",
+  "source_id": "W4407417101",
+  "doi": "10.3390/life15020283",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2075-1729/15/2/283/pdf?version=1739345744",
+  "published_iso": "2025-02-12",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Large language models empowered agent-based modeling and simulation: a survey and perspectives",
+  "title_norm": "large language models empowered agent based modeling and simulation a survey and",
+  "abstract": "Abstract Agent-based modeling and simulation have evolved as a powerful tool for modeling complex systems, offering insights into emergent behaviors and interactions among diverse agents. Recently, integrating large language models into agent-based modeling and simulation presents a promising avenue for enhancing simulation capabilities. This paper surveys the landscape of utilizing large language models in agent-based modeling and simulation, discussing their challenges and promising future directions. In this survey, since this is an interdisciplinary field, we first introduce the background of agent-based modeling and simulation and large language model-empowered agents. We then discuss the motivation for applying large language models to agent-based simulation and systematically analyze the challenges in environment perception, human alignment, action generation, and evaluation. Most importantly, we provide a comprehensive overview of the recent works of large language model-empowered agent-based modeling and simulation in multiple scenarios, which can be divided into four domains: cyber, physical, social, and hybrid, covering simulation of both real-world and virtual environments, and how these works address the above challenges. Finally, since this area is new and quickly evolving, we discuss the open problems and promising future directions. We summarize the representative papers along with their code repositories in https://github.com/tsinghua-fib-lab/LLM-Agent-Based-Modeling-and-Simulation .",
+  "year": 2024,
+  "venue": "Humanities and Social Sciences Communications",
+  "authors": [
+   "Chen Gao",
+   "Xiaochong Lan",
+   "Nian Li",
+   "Yuan Yuan",
+   "Jingtao Ding",
+   "Zhilun Zhou"
+  ],
+  "citations": 247,
+  "source": "openalex",
+  "source_id": "W4402901320",
+  "doi": "10.1057/s41599-024-03611-3",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41599-024-03611-3.pdf",
+  "published_iso": "2024-09-27",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "RM-R1: Reward Modeling as Reasoning",
+  "title_norm": "rm r1 reward modeling as reasoning",
+  "abstract": "Reward modeling is essential for aligning large language models with human preferences through reinforcement learning. To provide accurate reward signals, a reward model (RM) should stimulate deep thinking and conduct interpretable reasoning before assigning a score or a judgment. Inspired by recent advances of long chain-of-thought on reasoning-intensive tasks, we hypothesize and validate that integrating reasoning into reward modeling significantly enhances RM's interpretability and performance. We introduce a new class of generative reward models, Reasoning Reward Models (ReasRMs), which formulate reward modeling as a reasoning task. We propose a reasoning-oriented training pipeline and train a family of ReasRMs, RM-R1. RM-R1 features a chain-of-rubrics (CoR) mechanism -- self-generating sample-level chat rubrics or math/code solutions, and evaluating candidate responses against them. The training of RM-R1 consists of two key stages: (1) distillation of high-quality reasoning chains and (2) reinforcement learning with verifiable rewards. Empirically, our models achieve superior performance across three reward model benchmarks on average, outperforming much larger open-weight models (e.g., INF-ORM-Llama3.1-70B) and proprietary ones (e.g., GPT-4o) by up to 4.9%. Beyond final performance, we perform thorough analyses to understand the key ingredients of successful ReasRM training.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Xiusi Chen",
+   "Guojian Li",
+   "Ziqi Wang",
+   "Bowen Jin",
+   "Cheng Qian",
+   "Yu Wang"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4417299315",
+  "doi": "10.48550/arxiv.2505.02387",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2505.02387",
+  "published_iso": "2025-05-05",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Towards Large Reasoning Models: A Survey of Reinforced Reasoning with Large Language Models",
+  "title_norm": "towards large reasoning models a survey of reinforced reasoning with large langu",
+  "abstract": "Language has long been conceived as an essential tool for human reasoning. The breakthrough of Large Language Models (LLMs) has sparked significant research interest in leveraging these models to tackle complex reasoning tasks. Researchers have moved beyond simple autoregressive token generation by introducing the concept of \"thought\" -- a sequence of tokens representing intermediate steps in the reasoning process. This innovative paradigm enables LLMs' to mimic complex human reasoning processes, such as tree search and reflective thinking. Recently, an emerging trend of learning to reason has applied reinforcement learning (RL) to train LLMs to master reasoning processes. This approach enables the automatic generation of high-quality reasoning trajectories through trial-and-error search algorithms, significantly expanding LLMs' reasoning capacity by providing substantially more training data. Furthermore, recent studies demonstrate that encouraging LLMs to \"think\" with more tokens during test-time inference can further significantly boost reasoning accuracy. Therefore, the train-time and test-time scaling combined to show a new research frontier -- a path toward Large Reasoning Model. The introduction of OpenAI's o1 series marks a significant milestone in this research direction. In this survey, we present a comprehensive review of recent progress in LLM reasoning. We begin by introducing the foundational background of LLMs and then explore the key technical components driving the development of large reasoning models, with a focus on automated data construction, learning-to-reason techniques, and test-time scaling. We also analyze popular open-source projects at building large reasoning models, and conclude with open challenges and future research directions.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Fengli Xu",
+   "Hao, Qianyue",
+   "Zong, Zefang",
+   "Jingwei Wang",
+   "Yunke Zhang",
+   "Jing‐Yi Wang"
+  ],
+  "citations": 18,
+  "source": "openalex",
+  "source_id": "W4406549374",
+  "doi": "10.48550/arxiv.2501.09686",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2501.09686",
+  "published_iso": "2025-01-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Multi-agent Reinforcement Learning for the Control of Three-Dimensional Rayleigh–Bénard Convection",
+  "title_norm": "multi agent reinforcement learning for the control of three dimensional rayleigh",
+  "abstract": "Abstract Deep reinforcement learning (DRL) has found application in numerous use-cases pertaining to flow control. Multi-agent RL (MARL), a variant of DRL, has shown to be more effective than single-agent RL in controlling flows exhibiting locality and translational invariance. We present, for the first time, an implementation of MARL-based control of three-dimensional Rayleigh–Bénard convection (RBC). Control is executed by modifying the temperature distribution along the bottom wall divided into multiple control segments, each of which acts as an independent agent. Two regimes of RBC are considered at Rayleigh numbers $$\\textrm{Ra}=500$$ Ra = 500 and 750. Evaluation of the learned control policy reveals a reduction in convection intensity by $$23.5\\%$$ 23.5 % and $$8.7\\%$$ 8.7 % at $$\\textrm{Ra}=500$$ Ra = 500 and 750, respectively. The MARL controller converts irregularly shaped convective patterns to regular straight rolls with lower convection that resemble flow in a relatively more stable regime. We draw comparisons with proportional control at both $$\\textrm{Ra}$$ Ra and show that MARL is able to outperform the proportional controller. The learned control strategy is complex, featuring different non-linear segment-wise actuator delays and actuation magnitudes. We also perform successful evaluations on a larger domain than used for training, demonstrating that the invariant property of MARL allows direct transfer of the learnt policy.",
+  "year": 2024,
+  "venue": "Flow Turbulence and Combustion",
+  "authors": [
+   "Joel Vasanth",
+   "Jean Rabault",
+   "Francisco Alcántara-Ávila",
+   "Mikael Mortensen",
+   "Ricardo Vinuesa"
+  ],
+  "citations": 14,
+  "source": "openalex",
+  "source_id": "W4405399559",
+  "doi": "10.1007/s10494-024-00619-2",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10494-024-00619-2.pdf",
+  "published_iso": "2024-12-13",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Agentic Software Engineering: Foundational Pillars and a Research Roadmap",
+  "title_norm": "agentic software engineering foundational pillars and a research roadmap",
+  "abstract": "Agentic Software Engineering (SE 3.0) represents a new era where intelligent agents are tasked not with simple code generation, but with achieving complex, goal-oriented SE objectives. To harness these new capabilities while ensuring trustworthiness, we must recognize a fundamental duality within the SE field in the Agentic SE era, comprising two symbiotic modalities: SE for Humans and SE for Agents. This duality demands a radical reimagining of the foundational pillars of SE (actors, processes, tools, and artifacts) which manifest differently across each modality. We propose two purpose-built workbenches to support this vision. The Agent Command Environment (ACE) serves as a command center where humans orchestrate and mentor agent teams, handling outputs such as Merge-Readiness Packs (MRPs) and Consultation Request Packs (CRPs). The Agent Execution Environment (AEE) is a digital workspace where agents perform tasks while invoking human expertise when facing ambiguity or complex trade-offs. This bi-directional partnership, which supports agent-initiated human callbacks and handovers, gives rise to new, structured engineering activities (i.e., processes) that redefine human-AI collaboration, elevating the practice from agentic coding to true agentic software engineering. This paper presents the Structured Agentic Software Engineering (SASE) vision, outlining several of the foundational pillars for the future of SE. The paper culminates in a research roadmap that identifies a few key challenges and opportunities while briefly discussing the resulting impact of this future on SE education. Our goal is not to offer a definitive solution, but to provide a conceptual scaffold with structured vocabulary to catalyze a community-wide dialogue, pushing the SE community to think beyond its classic, human-centric tenets toward a disciplined, scalable, and trustworthy agentic future.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Ahmed E. Hassan",
+   "Hao Li",
+   "Dayi Lin",
+   "Bram Adams",
+   "Tse-Hsun Chen",
+   "Yutaro Kashiwa"
+  ],
+  "citations": 5,
+  "source": "openalex",
+  "source_id": "W4415055415",
+  "doi": "10.48550/arxiv.2509.06216",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2509.06216",
+  "published_iso": "2025-09-07",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "MedAgentBench: A Virtual EHR Environment to Benchmark Medical LLM Agents",
+  "title_norm": "medagentbench a virtual ehr environment to benchmark medical llm agents",
+  "abstract": "BACKGROUND Recent large language models (LLMs) have demonstrated significant advancements, particularly in their ability to serve as agents, thereby surpassing their traditional role as chatbots.These agents can leverage their planning and tool utilization capabilities to address tasks specified at a high level.This suggests new potential to reduce the burden of administrative tasks and address current health care staff shortages.However, a standardized dataset to benchmark the agent capabilities of LLMs in medical applications is currently lacking, making it difficult to evaluate their performance on complex tasks in interactive health care environments. METHODSTo address this gap in the deployment of agentic artificial intelligence (AI) in health care, we introduce MedAgentBench, a broad evaluation suite designed to assess the agent capabilities of LLMs within medical records contexts.MedAgentBench encompasses 300 patient-specific clinically derived tasks from 10 categories written by human physicians, realistic profiles of 100 patients with over 700,000 data elements, a Fast Healthcare Interoperability Resources-compliant interactive environment, and an accompanying codebase.The environment uses standard application programming interfaces and communication infrastructure used in modern electronic health record (EHR) systems so that it can be easily migrated into live EHR systems. RESULTSMedAgentBench presents an unsaturated agent-oriented benchmark at which current state-of-the-art LLMs exhibit some ability to succeed.The best model (Claude 3.5 Sonnet v2) achieves a success rate of 69.67%.However, there is still substantial room for improvement, which gives the community a clear direction for future optimization efforts.Furthermore, there is significant variation in performance across task categories.CONCLUSIONS Agent-based task frameworks and benchmarks are the necessary next step to advance the potential and capabilities for effectively improving and integrating AI systems into clinical workflows.MedAgentBench establishes this and is publicly available at https://github .com /stanfordmlgroup /MedAgentBench, offering a valuable framework for model developers to track progress and drive continuous improvements in the agent capabilities of LLMs within the medical domain.",
+  "year": 2025,
+  "venue": "NEJM AI",
+  "authors": [
+   "Yixing Jiang",
+   "Kameron Collin Black",
+   "Gloria Geng",
+   "Dae-Gyun Park",
+   "James Zou",
+   "Andrew Y. Ng"
+  ],
+  "citations": 50,
+  "source": "openalex",
+  "source_id": "W4413801638",
+  "doi": "10.1056/aidbp2500144",
+  "arxiv_id": null,
+  "paper_url": "https://ai.nejm.org/doi/pdf/10.1056/AIdbp2500144",
+  "published_iso": "2025-08-14",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Reinforcement Learning for Reasoning in Large Language Models with One Training Example",
+  "title_norm": "reinforcement learning for reasoning in large language models with one training ",
+  "abstract": "We show that reinforcement learning with verifiable reward using one training example (1-shot RLVR) is effective in incentivizing the math reasoning capabilities of large language models (LLMs). Applying RLVR to the base model Qwen2.5-Math-1.5B, we identify a single example that elevates model performance on MATH500 from 36.0% to 73.6% (8.6% improvement beyond format correction), and improves the average performance across six common mathematical reasoning benchmarks from 17.6% to 35.7% (7.0% non-format gain). This result matches the performance obtained using the 1.2k DeepScaleR subset (MATH500: 73.6%, average: 35.9%), which contains the aforementioned example. Furthermore, RLVR with only two examples even slightly exceeds these results (MATH500: 74.8%, average: 36.6%). Similar substantial improvements are observed across various models (Qwen2.5-Math-7B, Llama3.2-3B-Instruct, DeepSeek-R1-Distill-Qwen-1.5B), RL algorithms (GRPO and PPO), and different math examples. In addition, we identify some interesting phenomena during 1-shot RLVR, including cross-category generalization, increased frequency of self-reflection, and sustained test performance improvement even after the training accuracy has saturated, a phenomenon we term post-saturation generalization. Moreover, we verify that the effectiveness of 1-shot RLVR primarily arises from the policy gradient loss, distinguishing it from the \"grokking\" phenomenon. We also show the critical role of promoting exploration (e.g., by incorporating entropy loss with an appropriate coefficient) in 1-shot RLVR training. We also further discuss related observations about format correction, label robustness and prompt modification. These findings can inspire future work on RLVR efficiency and encourage a re-examination of recent progress and the underlying mechanisms in RLVR. All resources are open source at https://github.com/ypwang61/One-Shot-RLVR.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Yiping Wang",
+   "Qing Yang",
+   "Zhiyuan Zeng",
+   "Liliang Ren",
+   "Liyuan Liu",
+   "Baolin Peng"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4417170767",
+  "doi": "10.52202/085713-4093",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2504.20571",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Reward-SQL: Boosting Text-to-SQL via Stepwise Execution-Aware Reasoning and Process-Supervised Rewards",
+  "title_norm": "reward sql boosting text to sql via stepwise execution aware reasoning and proce",
+  "abstract": "Recent advances in large language models (LLMs) trained with reinforcement learning (RL) have improved Text-to-SQL performance. However, RL-based approaches still struggle with complex queries due to two key limitations: insufficient stepwise execution-aware reasoning grounded in database feedback, and the lack of process-level rewards for guiding reasoning optimization. To address these issues, we propose CoCTE, a divide-and-conquer and execution-aware reasoning framework that progressively composes SQL queries through intermediate view validation and structured Common Table Expressions (CTEs), improving both accuracy and interpretability. To realize a CoCTE reasoning process, we develop Reward-SQL, a unified approach with three stages: (1) model initialization, which equips LLMs with structured CoCTE reasoning capabilities; (2) process reward design, which delivers fine-grained, execution-aware supervision; and (3) process-supervised RL and inference, which integrates process rewards into training and guides the inference stage by process rewards. This paper addresses the core challenges in Reward-SQL and makes the following contributions. We introduce a process reward model (PRM) that combines execution-aware trajectory scoring with entropy-based step weighting, providing dense and interpretable supervision across reasoning steps. We integrate PRM into both RL training and inference stages, stabilizing optimization and improving trajectory exploration with process-level signals. Experiments show that Reward-SQL significantly outperforms baselines with comparable model sizes, and exhibits strong cross-domain generalization.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Yuxin Zhang",
+   "Meihao Fan",
+   "Ju Fan",
+   "Mingyang Yi",
+   "Yuyu Luo",
+   "Guoliang Li"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4416095469",
+  "doi": "10.48550/arxiv.2505.04671",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2505.04671",
+  "published_iso": "2025-05-07",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Advantages of digital twin technology in orthopedic trauma Surgery – Exploring different clinical use cases",
+  "title_norm": "advantages of digital twin technology in orthopedic trauma surgery exploring dif",
+  "abstract": "Digital twin technology offers significant benefits for addressing fracture non-unions in orthopedic trauma surgery, particularly in cases requiring revision surgery. In this study, we developed a clinically applicable digital twin workflow that integrates patient-specific imaging, motion capture, musculoskeletal modeling, and finite element simulation. We applied this workflow to five real patient cases involving different anatomical sites and treatment strategies, including implant modification, augmentative fixation, and corrective osteotomy. Each case was virtually reconstructed to evaluate mechanical conditions before and after revision surgery. The results demonstrated that digital twins can predict improvements in implant stress distribution and fracture strain states, offering valuable insights for optimizing surgical decisions. This work highlights the feasibility of digital twins and their clinical value in supporting individualized revision strategies, laying the foundation for their broader use in trauma care. .",
+  "year": 2025,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Annchristin Andres",
+   "Michael Roland",
+   "Kerstin Wickert",
+   "Stefan Diebels",
+   "Johannes Stöckl",
+   "Stefan Herrmann"
+  ],
+  "citations": 34,
+  "source": "openalex",
+  "source_id": "W4411093676",
+  "doi": "10.1038/s41598-025-04792-w",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-025-04792-w.pdf",
+  "published_iso": "2025-06-06",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Training Software Engineering Agents and Verifiers with SWE-Gym",
+  "title_norm": "training software engineering agents and verifiers with swe gym",
+  "abstract": "We present SWE-Gym, the first environment for training real-world software engineering (SWE) agents. SWE-Gym contains 2,438 real-world Python task instances, each comprising a codebase with an executable runtime environment, unit tests, and a task specified in natural language. We use SWE-Gym to train language model based SWE agents, achieving up to 19% absolute gains in resolve rate on the popular SWE-Bench Verified and Lite test sets. We also experiment with inference-time scaling through verifiers trained on agent trajectories sampled from SWE-Gym. When combined with our fine-tuned SWE agents, we achieve 32.0% and 26.0% on SWE-Bench Verified and Lite, respectively, reflecting a new state-of-the-art for open-weight SWE agents. To facilitate further research, we publicly release SWE-Gym, models, and agent trajectories.",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Jiayi Pan",
+   "Xingyao Wang",
+   "Graham Neubig",
+   "Navdeep Jaitly",
+   "Heng Ji",
+   "Alane Suhr"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4405957747",
+  "doi": "10.48550/arxiv.2412.21139",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2412.21139",
+  "published_iso": "2024-12-30",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Reinforcement Learning for Self-Improving Agent with Skill Library",
+  "title_norm": "reinforcement learning for self improving agent with skill library",
+  "abstract": "Jiongxiao Wang, Qiaojing Yan, Yawei Wang, Yijun Tian, Soumya Smruti Mishra, Zhichao Xu, Megha Gandhi, Panpan Xu, Lin Lee Cheong. Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). 2026.",
+  "year": 2026,
+  "venue": "",
+  "authors": [
+   "Jiongxiao Wang",
+   "Qiaojing Yan",
+   "Yawei Wang",
+   "Yijun Tian",
+   "Soumya Smruti Mishra",
+   "Zhichao Xu"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W7166807240",
+  "doi": "10.18653/v1/2026.acl-long.69",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2026.acl-long.69.pdf",
+  "published_iso": "2026-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "A Survey of Robot Intelligence with Large Language Models",
+  "title_norm": "a survey of robot intelligence with large language models",
+  "abstract": "Since the emergence of ChatGPT, research on large language models (LLMs) has actively progressed across various fields. LLMs, pre-trained on vast text datasets, have exhibited exceptional abilities in understanding natural language and planning tasks. These abilities of LLMs are promising in robotics. In general, traditional supervised learning-based robot intelligence systems have a significant lack of adaptability to dynamically changing environments. However, LLMs help a robot intelligence system to improve its generalization ability in dynamic and complex real-world environments. Indeed, findings from ongoing robotics studies indicate that LLMs can significantly improve robots’ behavior planning and execution capabilities. Additionally, vision-language models (VLMs), trained on extensive visual and linguistic data for the vision question answering (VQA) problem, excel at integrating computer vision with natural language processing. VLMs can comprehend visual contexts and execute actions through natural language. They also provide descriptions of scenes in natural language. Several studies have explored the enhancement of robot intelligence using multimodal data, including object recognition and description by VLMs, along with the execution of language-driven commands integrated with visual information. This review paper thoroughly investigates how foundation models such as LLMs and VLMs have been employed to boost robot intelligence. For clarity, the research areas are categorized into five topics: reward design in reinforcement learning, low-level control, high-level planning, manipulation, and scene understanding. This review also summarizes studies that show how foundation models, such as the Eureka model for automating reward function design in reinforcement learning, RT-2 for integrating visual data, language, and robot actions in vision-language-action models, and AutoRT for generating feasible tasks and executing robot behavior policies via LLMs, have improved robot intelligence.",
+  "year": 2024,
+  "venue": "Applied Sciences",
+  "authors": [
+   "Hyeongyo Jeong",
+   "Haechan Lee",
+   "Changwon Kim",
+   "Sungtae Shin"
+  ],
+  "citations": 66,
+  "source": "openalex",
+  "source_id": "W4403074774",
+  "doi": "10.3390/app14198868",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2076-3417/14/19/8868/pdf?version=1728606677",
+  "published_iso": "2024-10-02",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Power system stability with high integration of RESs and EVs: Benefits, challenges, tools, and solutions",
+  "title_norm": "power system stability with high integration of ress and evs benefits challenges",
+  "abstract": "In our daily lives, electric energy is essential and impacts numerous aspects of society. The electricity produced from conventional sources falls short of meeting contemporary demand, giving rise to power supply issues and environmental concerns, including the emission of greenhouse gases. For all those reasons, the transformation to Renewable Energy Sources (RESs) is indispensable, more than ever. Nevertheless, the inherent uncertainty and low inertia introduce operational challenges and threaten power system stability. Various research papers have been published regarding RES integration and design. However, research articles addressing stability in distributed generation networks with RESs are either scarce or inadequate. To address power system stability , the primary objective of this paper is to provide a comprehensive review of the benefits, challenges, and integration of RESs and electric vehicles (EVs), in addition to tools, software, controlling mechanisms, and potential solutions related to RESs integration. Integrating HVDC technology with hybrid RES enhances long-distance power transmission efficiency, reduces losses, and improves grid stability, making it an effective solution for variable RES generation. Therefore, the HVDC link has been taken as a case study and is simulated using DIgSILENT /MATLAB softwares. The result shows that the HVDC link is more stable than the HVAC transmission in terms of voltage stability when integrating the RESs, which could result in a voltage limit violation. The 100 % RESs integration may proceed more smoothly and efficiently if DC voltage is present.",
+  "year": 2025,
+  "venue": "Energy Reports",
+  "authors": [
+   "Ahmed Mohammed Saleh",
+   "I. Vokony",
+   "Muhammad Waseem",
+   "Muhammad Adnan Khan",
+   "Ahmed. G. Alareqi"
+  ],
+  "citations": 57,
+  "source": "openalex",
+  "source_id": "W4407451323",
+  "doi": "10.1016/j.egyr.2025.02.001",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4407451323",
+  "published_iso": "2025-02-13",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Advances and Frontiers of LLM-based Issue Resolution in Software Engineering: A Comprehensive Survey",
+  "title_norm": "advances and frontiers of llm based issue resolution in software engineering a c",
+  "abstract": "Issue resolution, a complex Software Engineering (SWE) task integral to real-world development, has emerged as a compelling challenge for artificial intelligence. The establishment of benchmarks like SWE-bench revealed this task as profoundly difficult for large language models, thereby significantly accelerating the evolution of autonomous coding agents. This paper presents a systematic survey of this emerging domain. We begin by examining data construction pipelines, covering automated collection and synthesis approaches. We then provide a comprehensive analysis of methodologies, spanning training-free frameworks with their modular components to training-based techniques, including supervised fine-tuning and reinforcement learning. Subsequently, we discuss critical analyses of data quality and agent behavior, alongside practical applications. Finally, we identify key challenges and outline promising directions for future research. An open-source repository is maintained at https://github.com/DeepSoftwareAnalytics/Awesome-Issue-Resolution to serve as a dynamic resource in this field.",
+  "year": 2026,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Caihua Li",
+   "Lianghong Guo",
+   "Yanlin Wang",
+   "Daya Guo",
+   "Wei Tao",
+   "Zhenyu Shan"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W7125273073",
+  "doi": "10.48550/arxiv.2601.11655",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7125273073",
+  "published_iso": "2026-01-15",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "From Generation to Judgment: Opportunities and Challenges of LLM-as-a-judge",
+  "title_norm": "from generation to judgment opportunities and challenges of llm as a judge",
+  "abstract": "Dawei Li, Bohan Jiang, Liangjie Huang, Alimohammad Beigi, Chengshuai Zhao, Zhen Tan, Amrita Bhattacharjee, Yuxuan Jiang, Canyu Chen, Tianhao Wu, Kai Shu, Lu Cheng, Huan Liu. Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing. 2025.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Da-Wei Li",
+   "Bohan Jiang",
+   "Lili Huang",
+   "Alimohammad Beigi",
+   "Chengshuai Zhao",
+   "Zhen Tan"
+  ],
+  "citations": 98,
+  "source": "openalex",
+  "source_id": "W4416037109",
+  "doi": "10.18653/v1/2025.emnlp-main.138",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.emnlp-main.138.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "Efficient Reinforcement Learning with Semantic and Token Entropy for LLM Reasoning",
+  "title_norm": "efficient reinforcement learning with semantic and token entropy for llm reasoni",
+  "abstract": "Reinforcement learning with verifiable rewards (RLVR) has demonstrated superior performance in enhancing the reasoning capability of large language models (LLMs). However, this accuracy-oriented learning paradigm often suffers from entropy collapse, which reduces policy exploration and limits reasoning capabilities. To address this challenge, we propose an efficient reinforcement learning framework that leverages entropy signals at both the semantic and token levels to improve reasoning. From the data perspective, we introduce semantic entropy-guided curriculum learning, organizing training data from low to high semantic entropy to guide progressive optimization from easier to more challenging tasks. For the algorithmic design, we adopt non-uniform token treatment by imposing KL regularization on low-entropy tokens that critically impact policy exploration and applying stronger constraints on high-covariance portions within these tokens. By jointly optimizing data organization and algorithmic design, our method effectively mitigates entropy collapse and enhances LLM reasoning. Experimental results across 6 benchmarks with 3 different parameter-scale base models demonstrate that our method outperforms other entropy-based approaches in improving reasoning.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Hongye Cao",
+   "Zhixin Bai",
+   "Peng, Ziyue",
+   "Boyan Wang",
+   "Tianpei Yang",
+   "Jing Huo"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4417086737",
+  "doi": "10.48550/arxiv.2512.04359",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2512.04359",
+  "published_iso": "2025-12-04",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "Rewarding Graph Reasoning Process makes LLMs more Generalized Reasoners",
+  "title_norm": "rewarding graph reasoning process makes llms more generalized reasoners",
+  "abstract": "Despite significant advancements in Large Language Models (LLMs), developing advanced reasoning capabilities in LLMs remains a key challenge. Process Reward Models (PRMs) have demonstrated exceptional promise in enhancing reasoning by providing step-wise feedback, particularly in the context of mathematical reasoning. However, their application to broader reasoning domains remains understudied, largely due to the high costs associated with manually creating step-level supervision. In this work, we explore the potential of PRMs in graph reasoning problems - a domain that demands sophisticated multi-step reasoning and offers opportunities for automated step-level data generation using established graph algorithms. We introduce GraphSilo, the largest dataset for graph reasoning problems with fine-grained step-wise label, built using automated Task-oriented Trajectories and Monte Carlo Tree Search (MCTS) to generate detailed reasoning steps with step-wise labels. Building upon this dataset, we train GraphPRM, the first PRM designed for graph reasoning problems, and evaluate its effectiveness in two key settings: inference-time scaling and reinforcement learning via Direct Preference Optimization (DPO). Experimental results show that GraphPRM significantly improves LLM performance across 13 graph reasoning tasks, delivering a 9% gain for Qwen2.5-7B and demonstrating transferability to new graph reasoning datasets and new reasoning domains like mathematical problem-solving. Notably, GraphPRM enhances LLM performance on GSM8K and MATH500, underscoring the cross-domain applicability of graph-based reasoning rewards. Our findings highlight the potential of PRMs in advancing reasoning across diverse domains, paving the way for more versatile and effective LLMs.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Miao Peng",
+   "Nuo Chen",
+   "Zongrui Suo",
+   "Jia Li"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4412877046",
+  "doi": "10.1145/3711896.3737109",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3711896.3737109",
+  "published_iso": "2025-08-03",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Towards the application of machine learning in digital twin technology: a multi-scale review",
+  "title_norm": "towards the application of machine learning in digital twin technology a multi s",
+  "abstract": "This review article delves into the conceptual framework of digital twins and their diverse applications across research domains, highlighting the pivotal role of machine learning in shaping the development and integration of digital twin technology across multiple disciplines. Emphasising key features like multidisciplinarity and multi-scale aspects, the paper explores how data-driven techniques are employed for modelling, visualisation, monitoring, and optimisation within the digital twin framework, pinpointing the benefits introduced in the current state-of-the-art applications, and elucidates persisting challenges across various research fields, including advanced materials, smart buildings, and manufacturing systems.",
+  "year": 2024,
+  "venue": "Discover Applied Sciences",
+  "authors": [
+   "Luigi Nele",
+   "Giulio Mattera",
+   "Emily W. Yap",
+   "Mario Vozza",
+   "Silvestro Vespoli"
+  ],
+  "citations": 55,
+  "source": "openalex",
+  "source_id": "W4402637216",
+  "doi": "10.1007/s42452-024-06206-4",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s42452-024-06206-4.pdf",
+  "published_iso": "2024-09-19",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "SWE-Fixer: Training Open-Source LLMs for Effective and Efficient GitHub Issue Resolution",
+  "title_norm": "swe fixer training open source llms for effective and efficient github issue res",
+  "abstract": "Large Language Models (LLMs) have demonstrated remarkable proficiency across a variety of complex tasks.One significant application of LLMs is in tackling software engineering challenges, particularly in resolving real-world tasks on GitHub by fixing code based on the issues reported by the users.However, many current approaches rely on proprietary LLMs, which limits reproducibility, accessibility, and transparency.The critical components of LLMs for addressing software engineering issues and how their capabilities can be effectively enhanced remain unclear.To address these challenges, we introduce SWE-Fixer, a novel opensource framework designed to effectively and efficiently resolve GitHub issues.SWE-Fixer comprises two essential modules: a code file retrieval module and a code editing module.The retrieval module employs BM25 along with a lightweight model to achieve coarse-to-fine file retrieval.Subsequently, the code editing module utilizes the other model to generate patches for the identified files.To mitigate the lack of publicly available datasets, we compile an extensive dataset that includes 110K GitHub issues along with their corresponding patches and train the two models of SWE-Fixer separately.We assess our approach on the SWE-Bench Lite and Verified benchmarks, achieving competitive performance among open-source models with scores of 22.0% and 30.2%.Furthermore, SWE-Fixer reaches state-of-the-art performance (24.7% on Lite and 32.8% on Verified) with PASS_TO_PASS (P2P) filtering.Additionally, our approach requires only two model calls per instance, making it significantly more efficient than existing methods.These results highlight the effectiveness of SWE-Fixer in real-world code-fixing scenarios.We will make our model, dataset, and code publicly available at https://github.com/InternLM/ SWE-Fixer.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Chengxing Xie",
+   "Bowen Li",
+   "Chang Gao",
+   "和美 石渡",
+   "Wai Hung Lam",
+   "Difan Zou"
+  ],
+  "citations": 7,
+  "source": "openalex",
+  "source_id": "W4412888888",
+  "doi": "10.18653/v1/2025.findings-acl.62",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.findings-acl.62.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Decision Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Deep Reinforcement Learning of Mobile Robot Navigation in Dynamic Environment: A Review",
+  "title_norm": "deep reinforcement learning of mobile robot navigation in dynamic environment a ",
+  "abstract": "Deep reinforcement learning (DRL), a vital branch of artificial intelligence, has shown great promise in mobile robot navigation within dynamic environments. However, existing studies mainly focus on simplified dynamic scenarios or the modeling of static environments, which results in trained models lacking sufficient generalization and adaptability when faced with real-world dynamic environments, particularly in handling complex task variations, dynamic obstacle interference, and multimodal data fusion. Addressing these gaps is essential for enhancing its real-time performance and versatility. Through a comparative analysis of classical DRL algorithms, this study highlights their advantages and limitations in handling real-time navigation tasks under dynamic environmental conditions. In particular, the paper systematically examines value-based, policy-based, and hybrid-based DRL methods, discussing their applicability to different navigation challenges. Additionally, by reviewing recent studies from 2021 to 2024, it identifies key trends in DRL-based navigation, revealing a strong focus on indoor environments while outdoor navigation and multi-robot collaboration remain underexplored. The analysis also highlights challenges in real-world deployment, particularly in sim-to-real transfer and sensor fusion. Based on these findings, this paper outlines future directions to enhance real-time adaptability, multimodal perception, and collaborative learning frameworks, providing theoretical and technical insights for advancing DRL in dynamic environments.",
+  "year": 2025,
+  "venue": "Sensors",
+  "authors": [
+   "Yingjie Zhu",
+   "Wan Zuha Wan Hasan",
+   "Hafiz Rashidi Ramli",
+   "Nor Mohd Haziq Norsahperi",
+   "Muhamad Saufi Mohd Kassim",
+   "Yiduo Yao"
+  ],
+  "citations": 59,
+  "source": "openalex",
+  "source_id": "W4410819626",
+  "doi": "10.3390/s25113394",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/1424-8220/25/11/3394/pdf?version=1748435029",
+  "published_iso": "2025-05-28",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "The Landscape of Agentic Reinforcement Learning for LLMs: A Survey",
+  "title_norm": "the landscape of agentic reinforcement learning for llms a survey",
+  "abstract": "The emergence of agentic reinforcement learning (Agentic RL) marks a paradigm shift from conventional reinforcement learning applied to large language models (LLM RL), reframing LLMs from passive sequence generators into autonomous, decision-making agents embedded in complex, dynamic worlds. This survey formalizes this conceptual shift by contrasting the degenerate single-step Markov Decision Processes (MDPs) of LLM-RL with the temporally extended, partially observable Markov decision processes (POMDPs) that define Agentic RL. Building on this foundation, we propose a comprehensive twofold taxonomy: one organized around core agentic capabilities, including planning, tool use, memory, reasoning, self-improvement, and perception, and the other around their applications across diverse task domains. Central to our thesis is that reinforcement learning serves as the critical mechanism for transforming these capabilities from static, heuristic modules into adaptive, robust agentic behavior. To support and accelerate future research, we consolidate the landscape of open-source environments, benchmarks, and frameworks into a practical compendium. By synthesizing over five hundred recent works, this survey charts the contours of this rapidly evolving field and highlights the opportunities and challenges that will shape the development of scalable, general-purpose AI agents.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Guibin Zhang",
+   "Geng, Hejia",
+   "Xiaohang Yu",
+   "Zhenfei Yin",
+   "Zhang, Zaibin",
+   "Tan, Zelin"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4416711932",
+  "doi": "10.48550/arxiv.2509.02547",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2509.02547",
+  "published_iso": "2025-09-02",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "GRPO outcome reward verifiable reinforcement learning rollout"
+  ]
+ },
+ {
+  "title": "From System 1 to System 2: A Survey of Reasoning Large Language Models",
+  "title_norm": "from system 1 to system 2 a survey of reasoning large language models",
+  "abstract": "Achieving human-level intelligence requires refining the transition from the fast, intuitive System 1 to the slower, more deliberate System 2 reasoning. While System 1 excels in quick, heuristic decisions, System 2 relies on logical reasoning for more accurate judgments and reduced biases. Foundational Large Language Models (LLMs) excel at fast decision-making but lack the depth for complex reasoning, as they have not yet fully embraced the step-by-step analysis characteristic of true System 2 thinking. Recently, reasoning LLMs like OpenAI's o1/o3 and DeepSeek's R1 have demonstrated expert-level performance in fields such as mathematics and coding, closely mimicking the deliberate reasoning of System 2 and showcasing human-like cognitive abilities. This survey begins with a brief overview of the progress in foundational LLMs and the early development of System 2 technologies, exploring how their combination has paved the way for reasoning LLMs. Next, we discuss how to construct reasoning LLMs, trace the evolution of various reasoning models, and examine the core methods that enable advanced reasoning behind them. Additionally, we provide an overview of reasoning benchmarks, offering an in-depth comparison of the performance of representative reasoning LLMs. Finally, we explore promising directions for advancing reasoning LLMs and maintain a real-time GitHub Repository to track the latest developments. We hope this survey will serve as a valuable resource to inspire innovation and drive progress in this rapidly evolving field.",
+  "year": 2025,
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "authors": [
+   "Duzhen Zhang",
+   "Zhongzhi Li",
+   "Mingliang Zhang",
+   "Jiaxin Zhang",
+   "Zengyan Liu",
+   "Yuxuan Yao"
+  ],
+  "citations": 20,
+  "source": "openalex",
+  "source_id": "W4416649973",
+  "doi": "10.1109/tpami.2025.3637037",
+  "arxiv_id": null,
+  "paper_url": "https://strathprints.strath.ac.uk/94892/7/Zhang-etal-IEEE-TPAMI-2025-From-system-1-to-system-2.pdf",
+  "published_iso": "2025-11-25",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Cooperative Multi-Agent Planning Framework for Fuel Constrained UAV-UGV Routing Problem",
+  "title_norm": "cooperative multi agent planning framework for fuel constrained uav ugv routing ",
+  "abstract": "Unmanned Aerial Vehicles (UAVs), adept at aerial surveillance, are often constrained by their limited battery capacity. Refueling on slow-moving Unmanned Ground Vehicles (UGVs) can significantly enhance UAVs’ operational endurance. This paper explores the computationally complex problem of cooperative UAV-UGV routing for vast area surveillance, considering speed and fuel constraints. It presents a sequential multi-agent planning framework aimed at achieving feasible and optimally satisfactory solutions. By considering the UAV fuel limit and utilizing a minimum set cover algorithm, we determine UGV refueling stops. This, in turn, facilitates UGV route planning as the first step. Through a task allocation technique and energy-constrained vehicle routing problem modeling with time windows (E-VRPTW), we then achieve the UAV route in the second step of the framework. The effectiveness of our multi-agent strategy is demonstrated through the implementation on 30 different task scenarios across three different scales. This work provides significant insight into the collaborative advantages of UAV-UGV systems and introduces heuristic approaches to bypass computational challenges and swiftly reach high-quality solutions.",
+  "year": 2025,
+  "venue": "Journal of Intelligent & Robotic Systems",
+  "authors": [
+   "Md Safwan Mondal",
+   "R. Subramanian",
+   "James Humann",
+   "James M. Dotterweich",
+   "Jean-Paul Reddinger",
+   "Marshal Childers"
+  ],
+  "citations": 12,
+  "source": "openalex",
+  "source_id": "W4406193149",
+  "doi": "10.1007/s10846-024-02209-w",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10846-024-02209-w.pdf",
+  "published_iso": "2025-01-09",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents",
+  "title_norm": "darwin gödel machine open ended evolution of self improving agents",
+  "abstract": "Most of today’s AI systems are constrained by human-designed, fixed architectures and cannot autonomously and continuously improve themselves. The scientific method, on the other hand, provides a cumulative and open-ended system, where each innovation builds upon previous artifacts, enabling future discoveries. There is growing hope that the current manual process of advancing AI could itself be automated. If done safely, such automation would accelerate AI development and allow us to reap its benefits much sooner. This prospect raises the question of how AI systems can endlessly improve themselves while getting better at solving relevant problems. Previous approaches, such as meta-learning, provide a toolset for automating the discovery of novel algorithms but are limited by the human design of a suitable search space and first-order improvements. The Godel machine [116], on the other hand, introduced a theoretical approach to a self-improving AI, capable of modifying itself in a provably beneficial manner. Unfortunately, this original formulation is in practice impossible to create due to the inability to prove the impact of most self-modifications. To address this limitation, we propose the Darwin Godel Machine (DGM), a novel self-improving system that iteratively modifies its own code (thereby also improving its ability to modify its own codebase) and empirically validates each change using coding benchmarks. In this paper, the DGM aims to optimize the design of coding agents, powered by frozen foundation models, which enable the ability to read, write, and execute code via tool use. Inspired by biological evolution and open-endedness research, the DGM maintains an archive of generated coding agents. It then samples from this archive and tries to create a new, interesting, improved version of the sampled agent. This open-ended exploration forms a growing tree of diverse, high-quality agents and allows the parallel exploration of many different paths through the search space. Empirically, the DGM automatically improves its coding capabilities (e.g., better code editing tools, long-context window management, peer-review mechanisms), producing performance increases on SWE-bench from 20.0% to 50.0%, and on Polyglot from 14.2% to 30.7%. Furthermore, the DGM significantly outperforms baselines without self-improvement or open-ended exploration. All experiments were done with safety precautions (e.g., sandboxing, human oversight). Overall, the DGM represents a significant step toward self-improving AI, capable of gathering its own stepping stones along a path that unfolds into endless innovation. All code is open-sourced at https://github.com/jennyzzt/dgm.",
+  "year": 2025,
+  "venue": "SuperIntelligence - Robotics - Safety & Alignment",
+  "authors": [
+   "Jenny Zhang",
+   "Shengran Hu",
+   "Cong Lu",
+   "R. D. Lange",
+   "Jeff Clune"
+  ],
+  "citations": 17,
+  "source": "openalex",
+  "source_id": "W4412505633",
+  "doi": "10.70777/si.v2i3.15063",
+  "arxiv_id": null,
+  "paper_url": "https://s-rsa.com/index.php/agi/article/download/15063/11061",
+  "published_iso": "2025-07-20",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "SWE-bench software engineering agent reinforcement learning"
+  ]
+ },
+ {
+  "title": "Emergent social conventions and collective bias in LLM populations",
+  "title_norm": "emergent social conventions and collective bias in llm populations",
+  "abstract": "Social conventions are the backbone of social coordination, shaping how individuals form a group. As growing populations of artificial intelligence (AI) agents communicate through natural language, a fundamental question is whether they can bootstrap the foundations of a society. Here, we present experimental results that demonstrate the spontaneous emergence of universally adopted social conventions in decentralized populations of large language model (LLM) agents. We then show how strong collective biases can emerge during this process, even when agents exhibit no bias individually. Last, we examine how committed minority groups of adversarial LLM agents can drive social change by imposing alternative social conventions on the larger population. Our results show that AI systems can autonomously develop social conventions without explicit programming and have implications for designing AI systems that align, and remain aligned, with human values and societal goals.",
+  "year": 2025,
+  "venue": "Science Advances",
+  "authors": [
+   "Ariel Flint Ashery",
+   "Luca Maria Aiello",
+   "Andrea Baronchelli"
+  ],
+  "citations": 62,
+  "source": "openalex",
+  "source_id": "W4410358178",
+  "doi": "10.1126/sciadv.adu9368",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4410358178",
+  "published_iso": "2025-05-14",
+  "oa_field": "Physics and Astronomy",
+  "semantic_recall": false,
+  "from_query": [
+   "LLM agent reinforcement learning tool call trajectory"
+  ]
+ },
+ {
+  "title": "A foundation model to predict and capture human cognition",
+  "title_norm": "a foundation model to predict and capture human cognition",
+  "abstract": ". A first step towards such a theory is to create a computational model that can predict human behaviour in a wide range of settings. Here we introduce Centaur, a computational model that can predict and simulate human behaviour in any experiment expressible in natural language. We derived Centaur by fine-tuning a state-of-the-art language model on a large-scale dataset called Psych-101. Psych-101 has an unprecedented scale, covering trial-by-trial data from more than 60,000 participants performing in excess of 10,000,000 choices in 160 experiments. Centaur not only captures the behaviour of held-out participants better than existing cognitive models, but it also generalizes to previously unseen cover stories, structural task modifications and entirely new domains. Furthermore, the model's internal representations become more aligned with human neural activity after fine-tuning. Taken together, our results demonstrate that it is possible to discover computational models that capture human behaviour across a wide range of domains. We believe that such models provide tremendous potential for guiding the development of cognitive theories, and we present a case study to demonstrate this.",
+  "year": 2025,
+  "venue": "Nature",
+  "authors": [
+   "Marcel Binz",
+   "Elif Akata",
+   "Matthias Bethge",
+   "Franziska Brändle",
+   "Fred Callaway",
+   "Julian Coda-Forno"
+  ],
+  "citations": 95,
+  "source": "openalex",
+  "source_id": "W4411932262",
+  "doi": "10.1038/s41586-025-09215-4",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41586-025-09215-4.pdf",
+  "published_iso": "2025-07-02",
+  "oa_field": "Neuroscience",
+  "semantic_recall": false,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "GroundedPRM: Tree-Guided and Fidelity-Aware Process Reward Modeling for Step-Level Reasoning",
+  "title_norm": "groundedprm tree guided and fidelity aware process reward modeling for step leve",
+  "abstract": "Process Reward Models (PRMs) aim to improve multi-step reasoning in Large Language Models (LLMs) by supervising intermediate steps and identifying errors. However, building effective PRMs remains challenging due to the lack of scalable, high-quality annotations. Existing approaches rely on costly human labeling, LLM-based self-evaluation that is prone to hallucination, or Monte Carlo (MC) estimation, which infers step quality solely from rollout outcomes and often introduces noisy, misaligned supervision due to credit misattribution. These issues result in three core limitations: noisy rewards, low factual fidelity, and misalignment with step-level reasoning objectives. To address these challenges, we introduce GroundedPRM, a tree-guided and fidelity-aware framework for automatic process supervision. To reduce reward noise and enable fine-grained credit assignment, we construct structured reasoning paths via Monte Carlo Tree Search (MCTS). To eliminate hallucinated supervision, we validate each intermediate step using an external tool, providing execution-grounded correctness signals. To combine both step-level validation and global outcome assessment, we design a hybrid reward aggregation mechanism that fuses tool-based verification with MCTS-derived feedback. Finally, we format the reward signal into a rationale-enhanced, generative structure to promote interpretability and compatibility with instruction-tuned LLMs. GroundedPRM is trained on only 40K automatically labeled samples, amounting to just 10% of the data used by the best-performing PRM trained with auto-labeled supervision. Nevertheless, it achieves up to a 26% relative improvement in average performance on ProcessBench. When used for reward-guided greedy search, GroundedPRM outperforms even PRMs trained with human-labeled supervision, offering a scalable and verifiable path toward high-quality process-level reasoning.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Zhang, Yao",
+   "Wu, Yu",
+   "Zhang, Haowei",
+   "Li, Weiguo",
+   "Chen, Haokun",
+   "Wu, Jingpei"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W7092285489",
+  "doi": "10.48550/arxiv.2510.14942",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7092285489",
+  "published_iso": "2025-10-16",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Towards Robust Process Reward Modeling via Noise-aware Learning",
+  "title_norm": "towards robust process reward modeling via noise aware learning",
+  "abstract": "Process Reward Models (PRMs) have achieved strong results in complex reasoning, but are bottlenecked by costly process-level supervision. A widely used alternative, Monte Carlo Estimation (MCE), defines process rewards as the probability that a policy model reaches the correct final answer from a given reasoning step. However, step correctness is an intrinsic property of the reasoning trajectory, and should be invariant to policy choice. Our empirical findings show that MCE producing policy-dependent rewards that induce label noise, including false positives that reward incorrect steps and false negatives that penalize correct ones. To address above challenges, we propose a two-stage framework to mitigate noisy supervision. In the labeling stage, we introduce a reflection-aware label correction mechanism that uses a large language model (LLM) as a judge to detect reflection and self-correction behaviors related to the current reasoning step, thereby suppressing overestimated rewards. In the training stage, we further propose a \\underline{\\textbf{N}}oise-\\underline{\\textbf{A}}ware \\underline{\\textbf{I}}terative \\underline{\\textbf{T}}raining framework that enables the PRM to progressively refine noisy labels based on its own confidence. Extensive Experiments show that our method substantially improves step-level correctness discrimination, achieving up to a 27\\% absolute gain in average F1 over PRMs trained with noisy supervision.",
+  "year": 2026,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Bin Xie",
+   "Bingbing Xu",
+   "Xueyun Tian",
+   "Yilin Chen",
+   "Huawei Shen"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W7125351920",
+  "doi": "",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2601.12748",
+  "published_iso": "2026-01-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "StepWiser: Stepwise Generative Judges for Wiser Reasoning",
+  "title_norm": "stepwiser stepwise generative judges for wiser reasoning",
+  "abstract": "As models increasingly leverage multi-step reasoning strategies to solve complex problems, supervising the logical validity of these intermediate steps has become a critical research challenge. Process reward models address this by providing step-by-step feedback, but current approaches have two major drawbacks: they typically function as classifiers without providing explanations, and their reliance on supervised fine-tuning with static datasets limits generalization. Inspired by recent advances, we reframe stepwise reward modeling from a classification task to a reasoning task itself. We thus propose a generative judge that reasons about the policy model's reasoning steps (i.e., meta-reasons), outputting thinking tokens before delivering a final verdict. Our model, StepWiser, is trained by reinforcement learning using relative outcomes of rollouts. We show it provides (i) better judgment accuracy on intermediate steps than existing methods; (ii) can be used to improve the policy model at training time; and (iii) improves inference-time search.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Xiong, Wei",
+   "Zhao, Wenting",
+   "Yuan, Weizhe",
+   "Golovneva, Olga",
+   "Zhang, Tong",
+   "Weston, Jason"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W7078600321",
+  "doi": "",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2508.19229",
+  "published_iso": "2025-08-26",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "RRO: LLM Agent Optimization Through Rising Reward Trajectories",
+  "title_norm": "rro llm agent optimization through rising reward trajectories",
+  "abstract": "Large language models (LLMs) have exhibited extraordinary performance in a variety of tasks while it remains challenging for them to solve complex multi-step tasks as agents. In practice, agents sensitive to the outcome of certain key steps which makes them likely to fail the task because of a subtle mistake in the planning trajectory. Recent approaches resort to calibrating the reasoning process through reinforcement learning. They reward or penalize every reasoning step with process supervision, as known as Process Reward Models (PRMs). However, PRMs are difficult and costly to scale up with a large number of next action candidates since they require extensive computations to acquire the training data through the per-step trajectory exploration. To mitigate this issue, we focus on the relative reward trend across successive reasoning steps and propose maintaining an increasing reward in the collected trajectories for process supervision, which we term Reward Rising Optimization (RRO). Specifically, we incrementally augment the process supervision until identifying a step exhibiting positive reward differentials, i.e. rising rewards, relative to its preceding iteration. This method dynamically expands the search space for the next action candidates, efficiently capturing high-quality data. We provide mathematical groundings and empirical results on the WebShop and InterCode-SQL benchmarks, showing that our proposed RRO achieves superior performance while requiring much less exploration cost.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Zilong Wang",
+   "Jingfeng Yang",
+   "Sreyashi Nag",
+   "Samarth Varshney",
+   "Xianfeng Tang",
+   "Haoming Jiang"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4415036207",
+  "doi": "10.48550/arxiv.2505.20737",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2505.20737",
+  "published_iso": "2025-05-27",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "A Survey of Process Reward Models: From Outcome Signals to Process Supervisions for Large Language Models",
+  "title_norm": "a survey of process reward models from outcome signals to process supervisions f",
+  "abstract": "Although Large Language Models (LLMs) exhibit advanced reasoning ability, conventional alignment remains largely dominated by outcome reward models (ORMs) that judge only final answers. Process Reward Models(PRMs) address this gap by evaluating and guiding reasoning at the step or trajectory level. This survey provides a systematic overview of PRMs through the full loop: how to generate process data, build PRMs, and use PRMs for test-time scaling and reinforcement learning. We summarize applications across math, code, text, multimodal reasoning, robotics, and agents, and review emerging benchmarks. Our goal is to clarify design spaces, reveal open challenges, and guide future research toward fine-grained, robust reasoning alignment.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Congmin Zheng",
+   "Jiachen Zhu",
+   "Z. Y. Ou",
+   "Yuxiang Chen",
+   "Kangning Zhang",
+   "Rong Shan"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4416401424",
+  "doi": "10.48550/arxiv.2510.08049",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2510.08049",
+  "published_iso": "2025-10-09",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "Free Process Rewards without Process Labels",
+  "title_norm": "free process rewards without process labels",
+  "abstract": "Different from its counterpart outcome reward models (ORMs), which evaluate the entire responses, a process reward model (PRM) scores a reasoning trajectory step by step, providing denser and more fine grained rewards. However, training a PRM requires labels annotated at every intermediate step, presenting significant challenges for both manual and automatic data collection. This paper aims to address this challenge. Both theoretically and empirically, we show that an \\textit{implicit PRM} can be obtained at no additional cost, by simply training an ORM on the cheaper response-level labels. The only assumption is to parameterize the outcome reward as the log-likelihood ratios of the policy and reference models, which can be optimized regardless of the specific choice of loss objectives. In experiments, we instantiate our implicit PRMs with various objectives and evaluate their performance on MATH. We show that our implicit PRM outperforms a strong MCTS-based baseline \\textit{á la} Math-Shepherd using less than $1/38$ of the training data. Its performance can be further improved with majority voting. We further find that scaling up instructions and responses benefits our implicit PRM, and the latter brings a larger gain. Particularly, we find that our implicit PRM, when instantiated with the cross-entropy (CE) loss, is more data-efficient and can keep improving generation models even when trained with only one response per instruction, the setup that suffers from extreme data scarcity and imbalance. Further, instructions should be relevant to downstream tasks while the diversity of responses does not bring gains. Surprisingly, training on extra Math-Shepherd step labels brings no further improvements to our implicit PRM trained on only outcome data. We hope that our work will encourage a rethinking of PRM training approaches and contribute to making training PRMs more accessible.",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Lifan Yuan",
+   "Wendi Li",
+   "Huayu Chen",
+   "Ganqu Cui",
+   "Ning Ding",
+   "Kaiyan Zhang"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4405035707",
+  "doi": "10.48550/arxiv.2412.01981",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2412.01981",
+  "published_iso": "2024-12-02",
+  "oa_field": "Social Sciences",
+  "semantic_recall": true,
+  "from_query": [
+   "process reward model step-level supervision reasoning trajectory"
+  ]
+ },
+ {
+  "title": "MultiAgentBench : Evaluating the Collaboration and Competition of LLM agents",
+  "title_norm": "multiagentbench evaluating the collaboration and competition of llm agents",
+  "abstract": "",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Kunlun Zhu",
+   "Hongyi Du",
+   "Zhaochen Hong",
+   "Xiaocheng Yang",
+   "Shu Qing Guo",
+   "Zhe Wang"
+  ],
+  "citations": 29,
+  "source": "openalex",
+  "source_id": "W4412945638",
+  "doi": "10.18653/v1/2025.acl-long.421",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4412945638",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "Turn-PPO: Turn-Level Advantage Estimation with PPO for Improved Multi-Turn RL in Agentic LLMs",
+  "title_norm": "turn ppo turn level advantage estimation with ppo for improved multi turn rl in ",
+  "abstract": "Reinforcement learning (RL) has re-emerged as a natural approach for training interactive LLM agents in real-world environments. However, directly applying the widely used Group Relative Policy Optimization (GRPO) algorithm to multi-turn tasks exposes notable limitations, particularly in scenarios requiring long-horizon reasoning. To address these challenges, we investigate more stable and effective advantage estimation strategies, especially for multi-turn settings. We first explore Proximal Policy Optimization (PPO) as an alternative and find it to be more robust than GRPO. To further enhance PPO in multi-turn scenarios, we introduce turn-PPO, a variant that operates on a turn-level MDP formulation, as opposed to the commonly used token-level MDP. Our results on the WebShop and Sokoban datasets demonstrate the effectiveness of turn-PPO, both with and without long reasoning components.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Junbo Li",
+   "Peng Zhou",
+   "Rui Meng",
+   "Meet P. Vadera",
+   "Lihong Li",
+   "Yang E. Li"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W7117078553",
+  "doi": "",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2512.17008",
+  "published_iso": "2025-12-18",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "MUA-RL: Multi-turn User-interacting Agent Reinforcement Learning for agentic tool use",
+  "title_norm": "mua rl multi turn user interacting agent reinforcement learning for agentic tool",
+  "abstract": "With the recent rapid advancement of Agentic Intelligence, agentic tool use in LLMs has become increasingly important. During multi-turn interactions between agents and users, the dynamic, uncertain, and stochastic nature of user demands poses significant challenges to the agent's tool invocation capabilities. Agents are no longer expected to simply call tools to deliver a result; rather, they must iteratively refine their understanding of user needs through communication while simultaneously invoking tools to resolve user queries. Existing reinforcement learning (RL) approaches for tool use lack the integration of genuinely dynamic users during the RL training process. To bridge this gap, we introduce MUA-RL (Multi-turn User-interacting Agent Reinforcement Learning for agentic tool use), a novel reinforcement learning framework that, for the first time in the field of agentic tool use, integrates LLM-simulated users into the reinforcement learning loop. MUA-RL aims to enable autonomous learning of models to communicate with users efficiently and use various tools to solve practical problems in dynamic multi-turn interactions. Evaluations are done on several multi-turn tool-using benchmarks (see Figure 1). Specifically, MUA-RL-32B achieves 67.3 on TAU2 Retail, 45.4 on TAU2 Airline, 28.3 on TAU2 Telecom, 28.4 on BFCL-V3 Multi Turn, and 82.5 on ACEBench Agent -- outperforming or matching the performance of larger open-source models such as DeepSeek-V3-0324 and Qwen3-235B-A22B in non-thinking settings.",
+  "year": 2025,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Zhao, Weikang",
+   "Wang, Xili",
+   "Ma, Chengdi",
+   "Kong, Lingbin",
+   "Yang, Zhaohua",
+   "Tuo, Mingxiang"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W7078545512",
+  "doi": "",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2508.18669",
+  "published_iso": "2025-08-26",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "MASTER: A Multi-Agent System with LLM Specialized MCTS",
+  "title_norm": "master a multi agent system with llm specialized mcts",
+  "abstract": "Bingzheng Gan, Yufan Zhao, Tianyi Zhang, Jing Huang, Li Yusu, Shu Xian Teo, Changwang Zhang, Wei Shi. Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers). 2025.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Bingzheng Gan",
+   "Yufan Zhao",
+   "Tianyi Zhang",
+   "Jing Huang",
+   "Li Yusu",
+   "Shu Xian Teo"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4411119406",
+  "doi": "10.18653/v1/2025.naacl-long.476",
+  "arxiv_id": null,
+  "paper_url": "https://aclanthology.org/2025.naacl-long.476.pdf",
+  "published_iso": "2025-01-01",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "AT$^2$PO: Agentic Turn-based Policy Optimization via Tree Search",
+  "title_norm": "at 2 po agentic turn based policy optimization via tree search",
+  "abstract": "LLM agents have emerged as powerful systems for tackling multi-turn tasks by interleaving internal reasoning and external tool interactions. Agentic Reinforcement Learning has recently drawn significant research attention as a critical post-training paradigm to further refine these capabilities. In this paper, we present AT$^2$PO (Agentic Turn-based Policy Optimization via Tree Search), a unified framework for multi-turn agentic RL that addresses three core challenges: limited exploration diversity, sparse credit assignment, and misaligned policy optimization. AT$^2$PO introduces a turn-level tree structure that jointly enables Entropy-Guided Tree Expansion for strategic exploration and Turn-wise Credit Assignment for fine-grained reward propagation from sparse outcomes. Complementing this, we propose Agentic Turn-based Policy Optimization, a turn-level learning objective that aligns policy updates with the natural decision granularity of agentic interactions. ATPO is orthogonal to tree search and can be readily integrated into any multi-turn RL pipeline. Experiments across seven benchmarks demonstrate consistent improvements over the state-of-the-art baseline by up to 1.84 percentage points in average, with ablation studies validating the effectiveness of each component. Our code is available at https://github.com/zzfoutofspace/ATPO.",
+  "year": 2026,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Zefang Zong",
+   "Dingwei Chen",
+   "Yang Yang Li",
+   "Qi Yi",
+   "Bo Zhou",
+   "Chengming Li"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W7120077454",
+  "doi": "10.48550/arxiv.2601.04767",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W7120077454",
+  "published_iso": "2026-01-08",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ },
+ {
+  "title": "A Model Checker for Natural Strategic Ability",
+  "title_norm": "a model checker for natural strategic ability",
+  "abstract": "In the last two decades, Alternating-time Temporal Logic (ATL) has been proved to be very useful in modeling strategic reasoning for Multi-Agent Systems (MAS). However, this logic struggles to capture the bounded rationality inherent in human decision-making processes. To overcome these limitations, Natural Alternating-time Temporal Logic (NatATL) has been recently introduced. As an extension of ATL, NatATL incorporates bounded memory constraints into agents' strategies, which allows to resemble human cognitive limitations. In this paper, we present a model checker tool for NatATL specifications - both for memoryless strategies and strategies with recall - integrated into VITAMIN, an open-source model checker designed specifically for MAS verification. By embedding NatATL into VITAMIN, we transform theoretical advancements into a practical verification framework, enabling comprehensive analysis and validation of strategic reasoning in complex multi-agent environments. Our novel tool paves the way for applications in areas such as explainable AI and human-in-the-loop systems, highlighting NatATL's substantial potential.",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Marco Aruta",
+   "Vadim Malvone",
+   "Aniello Murano"
+  ],
+  "citations": 0,
+  "source": "openalex",
+  "source_id": "W4403995788",
+  "doi": "10.48550/arxiv.2410.14374",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2410.14374",
+  "published_iso": "2024-10-18",
+  "oa_field": "Computer Science",
+  "semantic_recall": true,
+  "from_query": [
+   "turn-level advantage estimation multi-turn agent tool use"
+  ]
+ }
+]

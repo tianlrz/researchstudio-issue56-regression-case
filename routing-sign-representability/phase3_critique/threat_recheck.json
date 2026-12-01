@@ -1,0 +1,120 @@
+{
+  "check_rerun": "paper_pointed_threat",
+  "pool": {
+    "path": "phase3_collision/collision_hits.json",
+    "unique_hits": 345,
+    "channels": {"alias": 225, "signature": 120},
+    "sources": {"semanticscholar": 119, "openreview": 89, "openalex": 74, "arxiv": 63},
+    "provenance_confirmed": "phase3_collision_rerun/collision_hits.json holds the OLD 240-hit pool (alias 120 / semanticscholar 50); the 345-hit file is the repaired one. The threat named below appears ONLY in the repaired file and is absent from phase3_critique/phase3_critique_output.json, so it is genuinely new."
+  },
+
+  "verdict": "new_threat_found",
+
+  "threat_paper_id": "dblp:journals/corr/abs-2606-05784",
+  "threat_source": "collision_hits",
+  "threat_channel": "alias",
+  "threat_severity": "positioning / addressable — NOT exact-mechanism overlap, does NOT fire the hard floor",
+
+  "leg_a": {
+    "status": "not_scooped",
+    "question_answered": "(a) Does any retrieved work already state or prove that a conserving + monotone-in-return redistribution cannot emit credit opposing the terminal outcome?",
+    "answer": "No. Across all 345 hits — including the entire repaired difference-rewards / counterfactual-baseline / COMA / Wolpert-Tumer / axiomatic-coalitional block that the broken retrieval had lost (indices ~276-345, the semanticscholar/dblp alias block) — no record states, proves, or gestures at a polarity-lock theorem for the class of zero-sum, return-monotone step-credit maps, and none produces a coefficient-indexed reachable-set characterization or a closed-form admissibility threshold.",
+    "family_findings": {
+      "difference_rewards_branch": "The classical ancestor is now genuinely in the pool and is genuinely SILENT on the candidate's claim. dblp:conf/atal/YangYZ23 (LIDR, learned individual difference rewards), dblp:conf/atal/GonzalezVT24 (D-Indirect), dblp:conf/gecco/ThakarT25 (Dflex, tuneable-specificity difference evaluation), dblp:conf/gecco/ThakarDIT25 (DMO, multi-objective difference evaluation), dblp:conf/bnaic/VannesteVSMHM23 and dblp:journals/nca/VannesteVMSAMH25 (difference-rewards / counterfactual communication) all ASSUME a difference utility and study its estimation, specificity, or compute cost. None of them is a conserving redistribution in the candidate's sense — D_i = G(z) - G(z_-i) does not sum to G — so the family sits OUTSIDE the candidate's class by construction, and no paper in it asks or answers what a conserving map can emit. Difference rewards are the standard EXISTENCE witness that credit may oppose the team outcome; nobody proves the converse the candidate proves.",
+      "axiomatic_coalitional_branch": "arxiv:2506.04265 (CORA, core-guided advantage allocation), dblp:journals/tase/WangCLZJA26 (SV-SCA, Shapley meets DCOP), openalex:W7170225471 (Semantic Cooperative Games / Semantic Shapley Value). All three retain an efficiency/conservation axiom and leave polarity free — i.e. they are additional instances of the SAME boundary case the candidate already uses (arxiv:2607.16999v2), corroborating rather than threatening the claim that conservation is not the locking axiom. SV-SCA's monotonicity result is about global-vs-individual reward alignment under DCOP structure, not about the sign of an allocated advantage relative to a binary terminal verdict.",
+      "hindsight_counterfactual_branch": "dblp:journals/corr/abs-2306-16803 (COCOA), arxiv:2307.11897v2 (Hindsight-DICE), arxiv:2212.11636v2, openalex:W4389363365 (Temporal CA survey) — all construct or survey estimators; none states a representability limit."
+    },
+    "nearest_statement_in_pool": "dblp:journals/corr/abs-2606-05784 (TAPO): 'We identify and formally characterize credit misassignment as a systematic failure mode of GRPO ... its uniform broadcast of trajectory-level advantages to all tokens causes valuable tool-use steps in failing trajectories to be penalized no differently from valueless ones.' This is a single-map (GRPO), single-mechanism (uniform broadcast) statement of the motivating observation, not a class-level algebraic characterization. It says nothing about IAPO, GiGPO at any (gamma, omega), SPA-RL's attribution layer, coefficient-indexed invariance, zero-sum-plus-monotone as the operative axiom pair, or the VICT threshold theta*(k_x,G). Also arxiv:2608.06861 (Gated-BEPO): 'The former cannot distinguish useful actions in failed trajectories from ineffective actions in successful ones' — same motivating observation stated as a 'cannot', with no derivation and no class.",
+    "consequence": "Leg A stands. The candidate should stop treating the failed-prefix observation as anything it discovers — TAPO, Gated-BEPO and TRACE all state it as their opening motivation — and should carry the novelty entirely on the class-level identity plus the exact threshold, which it already does in core_mechanism."
+  },
+
+  "leg_b": {
+    "status": "not_scooped_but_materially_threatened",
+    "question_answered": "(b) Does any retrieved work already MEASURE how often real decision points causally demand the excluded polarity?",
+    "answer": "No work measures the candidate's estimand. But dblp:journals/corr/abs-2606-05784 (TAPO) publishes a headline RATE for a neighbouring construct — 'We further empirically quantify the scale of this phenomenon. Over half of failing trajectories and failing tool-use actions exhibit correctable credit misassignment' — and this is the single most threatening item the repaired retrieval surfaced. It is a published '>50%' number answering, in a reviewer's ear, the same question leg B is built to answer.",
+    "why_it_is_not_the_same_estimand": [
+      "INSTRUMENT: TAPO's rate is produced by 'counterfactual witnesses within the current training batch' under a parameter-determinism heuristic ('similar call parameters define equivalent information-acquisition actions'). No step is re-executed, no alternative is rolled to terminal, and the benchmark verifier is never re-run. delta is an executed-replay causal contrast (A_replay(t)) scored by the harness's own checker.",
+      "CONSTRUCT: 'correctable credit misassignment' means a same-parameter witness exists elsewhere in the batch. That is an availability property of the batch and the policy, not a claim that the step's causal contribution has the opposite sign to v_i. TAPO's quantity is policy-, batch- and tool-taxonomy-dependent by construction; delta is defined on the decision-point population.",
+      "COVERAGE: TAPO measures only inside FAILING trajectories / failing tool actions, i.e. one polarity direction. delta is two-sided over all decision points and is crossed with a coefficient grid.",
+      "UNCERTAINTY: TAPO reports a point rate with no treatment of the instrument's own censoring. Leg B's entire naive-baseline audit (P1, P2) is about exactly that censoring, and delivers a one-sided lower bound / partial-identification bracket. TAPO's number is precisely the kind of point rate over an instrument-selected subpopulation the candidate's Block 2 argues against.",
+      "DOMAIN: multimodal search agents, versus SWE-bench Verified and tau-bench retail.",
+      "TARGET: TAPO's rate is not intersected with any map's reachable set. It prices nothing; it motivates a correction. delta is consumed by C(M,theta) to produce Price(M,theta)."
+    ],
+    "consequence": "Leg B survives, but its novelty claim must move. 'First to measure how often the excluded polarity is demanded' is no longer safe wording — a reviewer holding TAPO will read it as contradicted. The defensible claim is: first CAUSAL, execution-grounded, censoring-bounded measurement of the demand, defined against a specific map's excluded polarity set rather than against a batch-availability heuristic."
+  },
+
+  "closest": [
+    {
+      "paper_id": "dblp:journals/corr/abs-2606-05784",
+      "title": "TAPO: Tool-Aware Policy Optimization via Credit Transfer for Multimodal Search Agents",
+      "overlaps": "Names the same phenomenon the candidate prices (GRPO's uniform trajectory-advantage broadcast makes valuable steps inside failing trajectories unable to receive credit opposing the verdict), claims to 'formally characterize' it as a systematic failure mode, AND — uniquely in the pool — publishes an empirical rate for it ('over half of failing trajectories and failing tool-use actions exhibit correctable credit misassignment'), then ships a corrective that 'compensates misassigned negative credit'. It hits the motivating observation of leg A and the headline shape of leg B at once.",
+      "does_not_overlap": "Its characterization is of ONE map (GRPO) via ONE mechanism (uniform broadcast); there is no zero-sum-plus-return-monotone axiom pair, no class spanning IAPO/GiGPO/SPA-RL, no coefficient-indexed invariance, no reachable-set predicate, and no closed-form admissibility threshold. Its rate is an in-batch parameter-similarity witness count over failing trajectories only — not an executed causal replay, not scored by the task verifier, not two-sided, not censoring-bounded, and not intersected with any map's excluded-polarity set. It engineers a correction rather than pricing the exclusion."
+    },
+    {
+      "paper_id": "arxiv:2511.10687v3",
+      "title": "Who Gets the Reward & Who Gets the Blame? Evaluation-Aligned Training Signals for Multi-LLM Agents",
+      "overlaps": "Explicitly constructs signals that are simultaneously 'local, signed, and credit-conserving', and in failure cases uses first-error localization to 'penalize harmful steps while rewarding corrective attempts' — i.e. a conserving allocation that DOES emit counter-verdict credit. Uses Shapley attribution in the success branch.",
+      "does_not_overlap": "It builds such a signal; it never asks which axiom had to be abandoned to make it possible, and it does not state that conservation alone fails to lock polarity. Its escape from the candidate's class is via first-error localization — a signal strictly refining the terminal binary, which is exactly the candidate's predicted escape route — so it functions as a second constructive boundary case CORROBORATING leg A, alongside arxiv:2607.16999v2. It measures nothing about demand rate."
+    },
+    {
+      "paper_id": "openalex:W7204162729",
+      "title": "What Process Evaluation of Coding Agents Actually Measures: Action, Task, and Step Are Three Different Levels",
+      "overlaps": "Leg B's instrument, independently: SCAE is a replay-based step-level causal attribution estimator from a structural causal model of agent execution, with prefix-conditioned identification and replay/intervention estimation, run on 499 file-localization episodes across 12 repositories — the same coding-agent setting and the same identification strategy leg B uses on top of arxiv:2608.19760.",
+      "does_not_overlap": "It is a measurement-validity paper about what process evaluation measures at action/task/step levels. It never carries the terminal verdict SIGN into the per-step table, never computes a counter-verdict event rate, and never touches any credit map's representability. It is a methodological sibling and a compulsory citation for leg B's instrument, not a competitor for its statistic."
+    },
+    {
+      "paper_id": "arxiv:2603.06859",
+      "title": "Exact Is Easier: Credit Assignment for Cooperative LLM Agents (C3)",
+      "overlaps": "Independently establishes leg B's enabling premise — interaction histories are deterministic functions of observable text, so any decision point can be restored exactly and alternatives sampled under a frozen behavior policy, yielding exact per-decision advantages via a parameter-free leave-one-out baseline. Also ships method-agnostic credit-auditing diagnostics.",
+      "does_not_overlap": "Its three diagnostics are credit fidelity, within-group variance, and inter-agent influence — none is a sign-versus-verdict statistic. It is multi-agent structural credit, not step-level temporal credit against a certificate, and it proposes no representability result."
+    },
+    {
+      "paper_id": "arxiv:2608.06861",
+      "title": "Gated-BEPO: Confidence-Gated Bellman Credit Assignment for Large Language Model Agents",
+      "overlaps": "States the polarity failure as an impossibility-flavoured sentence about the same two map families the candidate audits: uniform-propagation methods 'cannot distinguish useful actions in failed trajectories from ineffective actions in successful ones', and state-matched step-group methods 'rely on step credit derived directly from individual trajectory outcomes'.",
+      "does_not_overlap": "Asserted as motivation with no derivation, no class, no coefficients, no threshold, and no measurement. It is evidence the observation is now common knowledge in this line, which is a hook-framing constraint, not a subsumption."
+    }
+  ],
+
+  "must_cite": [
+    {
+      "paper_id": "dblp:journals/corr/abs-2606-05784",
+      "requirement": "MANDATORY new differentiation_from_lit entry. Must state the estimand separation for leg B explicitly: TAPO's '>50% correctable credit misassignment' is an in-batch parameter-similarity witness rate over failing trajectories in multimodal search, not an executed causal contrast against the task verifier, not two-sided, not censoring-bounded, and not defined against any map's excluded-polarity set. Must also concede that TAPO already characterizes GRPO's uniform broadcast as a systematic failure mode, so leg A's contribution is the class-and-coefficient result, not the observation."
+    },
+    {
+      "paper_id": "arxiv:2511.10687v3",
+      "requirement": "Cite as a SECOND constructive boundary case next to arxiv:2607.16999v2: 'signed AND credit-conserving' signals that reward corrective steps inside failures, escaping the class exactly via a terminal-return-refining signal (first-error localization), as leg A predicts. Strengthens leg A; omitting it leaves the strongest available corroboration on the table."
+    },
+    {
+      "paper_id": "openalex:W7204162729",
+      "requirement": "Cite as leg B's independent methodological sibling (SCAE, replay-based step-level causal attribution on coding agents, 499 episodes / 12 repos). Needed because a reviewer in the coding-agent process-evaluation area will expect it; the delta is 'they validate what step attribution measures, we carry the verdict sign into it'."
+    },
+    {
+      "paper_id": "arxiv:2603.06859",
+      "requirement": "Cite for leg B's determinism/exact-restoration premise (P4) and its auditing diagnostics; differentiate on the statistic computed."
+    },
+    {
+      "paper_id": "arxiv:2608.06861",
+      "requirement": "Cite alongside arxiv:2607.13988 (TRACE) as evidence that the failed-prefix observation is now the standard opening of this line — this constrains the HOOK, which must not imply the observation is new."
+    },
+    {
+      "paper_id": "dblp:conf/atal/YangYZ23",
+      "requirement": "Cite (with dblp:conf/gecco/ThakarT25 and dblp:conf/atal/GonzalezVT24) as the classical difference-rewards ancestor. One sentence sufficient: difference utilities are the canonical EXISTENCE witness that credit may oppose the team outcome, and they lie outside the candidate's class because D_i does not conserve — which is why they never state the converse the certificate proves. This is the sentence that shows the ancestor was checked rather than missed."
+    },
+    {
+      "paper_id": "arxiv:2506.04265",
+      "requirement": "Cite with dblp:journals/tase/WangCLZJA26 as further conserving-but-polarity-free coalitional allocations, reinforcing that conservation is not the locking axiom."
+    }
+  ],
+
+  "addressable_via": "Add one differentiation_from_lit entry for dblp:journals/corr/abs-2606-05784 carrying the leg-B estimand separation, add the corroborating boundary-case entry for arxiv:2511.10687v3 and the instrument-sibling entry for openalex:W7204162729, and adjust any wording that claims leg B is the first measurement of counter-verdict demand to claim instead the first causal, censoring-bounded measurement defined against a certificate's excluded-polarity set. No change to core_mechanism's derivation, to the estimand, or to falsification_prediction is required.",
+
+  "hard_floor_fired": false,
+  "prior_findings_not_re_reported": [
+    "arxiv:2604.11056v2 (signed-capacity / Four Quadrant Decomposition / HAPO) — already the original audit's threat_paper_id; still the strongest LEG A neighbour and still non-subsuming for the three reasons the original audit gave. Not re-litigated here.",
+    "arxiv:2608.07118v1 (FACTOR) — already found.",
+    "parametric_family_concern (potential-based shaping policy-invariance branch) — the original audit flagged the shaping-invariance branch as uncovered. The repaired pool now contains dblp:journals/tciaig/YangXZ25 (Learning Individual Potential-Based Rewards in MARL), which proves policy invariance for learned individual potential functions. That is an OPTIMAL-POLICY invariance result, not a per-update sign-reachability result, so it does not close the candidate — but it does mean the shaping-invariance branch is now partially covered by the pool and the flagged scoop-check can be narrowed to the Ng-Harada-Russell two-point corollary specifically."
+  ],
+
+  "reasoning": "The repaired alias channel delivered exactly the family the broken run lost — roughly seventy difference-rewards, counterfactual-baseline, COMA-lineage and axiomatic-coalitional records now sit in the pool — and reading them settles both decisive questions in the candidate's favour on subsumption. On (a): the difference-rewards line assumes a difference utility and studies its estimation, specificity and cost; it is structurally outside the candidate's conserving class (D_i does not sum to G), and it is the standard existence witness that credit may oppose the team outcome, never a converse theorem. The coalitional line (CORA's core allocation, SV-SCA, Semantic Shapley) keeps an efficiency axiom while leaving polarity free, which reproduces the candidate's own boundary case rather than pre-empting the identity. Nothing in 345 hits states that zero-sum plus nondecreasing-in-the-terminal-return forces sign agreement, and nothing produces a coefficient-indexed reachable set or a closed-form admissibility threshold. Leg A is clear. On (b) the answer is more uncomfortable. TAPO (dblp:journals/corr/abs-2606-05784), which reached the pool only through the repaired semanticscholar alias channel and appears nowhere in the original audit, both formally characterizes GRPO's uniform broadcast as a systematic failure mode and — the part that matters — publishes an empirical scale for it: over half of failing trajectories and failing tool-use actions exhibit correctable credit misassignment. That is not leg B's estimand. TAPO's witness is an in-batch parameter-similarity match with no re-execution, no verifier re-run, no continuation to terminal; 'correctable' asserts availability of a witness rather than causal demand for the opposite sign; the measurement is one-sided over failures only, uncensored, unbracketed, in multimodal search, and is never intersected with any map's reachable set. So leg B is not scooped. But a published '>50%' answering the adjacent question is a live positioning threat: any reviewer who knows TAPO will read 'we measure how often the excluded polarity is demanded' as already done, and the candidate currently cites TAPO nowhere. That is a real new finding, addressable by a differentiation entry plus a narrowing of leg B's novelty wording to the causal-and-censoring-bounded claim, and it does not approach exact-mechanism overlap, so the hard floor does not fire. Two further additions strengthen rather than threaten: arxiv:2511.10687v3 builds an explicitly signed-and-credit-conserving signal that rewards corrective steps inside failures by escaping through a return-refining signal, exactly as leg A predicts, and openalex:W7204162729 (SCAE) is an independent replay-based step-level causal attribution instrument on coding agents that never carries the verdict sign into its table. Verdict: new_threat_found, addressable, no change to the derivation, the estimand, or the falsification plan."
+}

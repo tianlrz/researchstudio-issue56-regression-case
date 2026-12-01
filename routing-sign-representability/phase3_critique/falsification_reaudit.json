@@ -1,0 +1,29 @@
+{
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the per-step verifier-atom leave-one-out marginal `A^VICT_{i,t}`",
+    "negative_control_target": "outcome_metric",
+    "verdict": "sound",
+    "reasoning": "All four sub-answers pass: the paragraph names a concrete setup and comparison (120 tau-bench retail instances, `G = 8`, `T_col = 0.7`, replay at `K = 4`/`R_rep = 3` on 400 decision points, three dose-matched LoRA arms A1/A2/A3 at `N_steps = 80`), names the downstream metric with direction (tau-bench retail pass^1 higher for A2 than A1), quotes one load-bearing variable, and states the A3 within-verdict atom-permutation control's predicted effect on that downstream metric (A3 falls back to A1's level, intervals overlap) rather than on the variable itself. The clause that made the pre-rewrite paragraph deficient - the within-trajectory marginal-preserving shuffle, a permutation invariant of the counter-verdict count it was meant to test, paired with a bracket-separation bar that no control could satisfy at width >= 0.7349 - is now replaced by a `k_x`-stratified between-trajectory re-pairing compared as delta_lo against the null's upper bound under Holm correction, which is live and one-sided rather than degenerate."
+  },
+  "replacement_control_probe": {
+    "question": "Is the k_x-stratified between-trajectory re-pairing genuinely non-tautological, i.e. can the comparison come out either way?",
+    "method": "Simulated replay tables (40 groups x G = 8 x 5 turns, mixed `k_x` strata) under three ground truths, recomputing the counter-verdict rate under the stated null (whole replay columns re-paired to verdicts drawn from the stratum's verdict marginal); 200 corpora per condition.",
+    "result": "no association: observed 0.3755 vs null 0.3739; steps agreeing with their own verdict: observed 0.0374 vs null 0.2912; steps causally demanding the opposing polarity: observed 0.7103 vs null 0.4562. Max per-corpus |observed - null| was 0.0356 / 0.3031 / 0.3062 respectively, versus the measured 0.0 of the original shuffle.",
+    "conclusion": "Non-tautological. The statistic is NOT invariant under the replacement permutation, because re-pairing flips `v_i` for trajectories crossing verdicts inside a stratum, and the observed rate lands above, at, or below the null depending on the corpus - so the kill-switch fires on some datasets and not others, which is exactly what the original control could not do.",
+    "satisfiability_of_success_condition": "Satisfiable. The bar is now a point-against-null-quantile comparison (delta_lo vs the stratified null's upper bound) computed on the SAME replay table under the SAME censored/undecided-to-non-opposing convention, so the instrument's irreducible censoring floor (1 - 1768/2034 = 0.1308) enters both sides and cancels, instead of the pre-rewrite bracket-versus-bracket test whose two widths made separation arithmetically impossible. The simulated counter-verdict-demand regime clears it by roughly 0.25 in absolute rate.",
+    "residual_non_blocking_note": "In outcome-homogeneous strata (`k_x = 0` or `k_x = G`) every trajectory carries the same verdict, so the re-pairing is inert on those rows; the candidate already declares those groups a separately-reported precondition (every group-relative map emits 0 there), and the mixed groups carry the test, so this narrows the null's population without reinstating the degeneracy."
+  },
+  "addition_contract_check": {
+    "applies": "partially - the authorization was a structural repair of a broken control, but the surviving-element contract was checked anyway",
+    "experiment": "survives (identical corpus, arms, budgets and replay cell, with the outcome scale moved from binary to the graded per-atom pass fraction, which is the promotion the already-audited step 5'' correction mandates and under which the target event is observable at all)",
+    "metric_and_direction": "survives verbatim in substance (all three named directions retained: GiGPO counter-verdict count exactly 0 across the omega grid at gamma = 1.0; the delta comparison; A2 pass^1 above A1)",
+    "load_bearing_variable": "survives verbatim",
+    "existing_controls": "survive verbatim - the A3 within-verdict atom permutation with its downstream-metric prediction, the A2 positive control, and the step-12 replay-signed oracle ceiling are all unchanged",
+    "second_falsifier": "survives verbatim (A2 and A3 indistinguishable while delta is large)",
+    "assessment": "nothing removed, swapped, weakened or cheapened; the only new material is the replacement null and its restated falsifier"
+  },
+  "verdict": "advance",
+  "verdict_rationale": "The rewritten paragraph is `sound` on every cell of the structure check, and the clause that drove the prior `deficient` is repaired rather than relabelled: the replacement `k_x`-stratified between-trajectory re-pairing is provably not a permutation invariant of the counter-verdict count (simulated observed-minus-null gaps up to 0.31 across ground truths, against the original shuffle's measured 0.0), and its success bar - delta_lo above the null's upper bound under a shared censoring convention - is satisfiable, unlike the pre-rewrite bracket-separation bar. Every pre-rewrite element survives in substance, so the candidate proceeds to Phase 4 on `final_candidate.json`."
+}

@@ -1,0 +1,50 @@
+  arxiv 'counter-verdict step credit representability' failed: IncompleteRead(113018 bytes read, 16560 more expected)
+    arxiv 'return-monotone advantage map class' failed: IncompleteRead(80257 bytes read, 14063 more expected)
+    arxiv 'executed replay opposing polarity rate' failed: IncompleteRead(97729 bytes read, 9002 more expected)
+    arxiv: 17 in-window across 5 queries -> 17 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/arxiv_collision.json with 17 unique papers
+  openalex: 125 BM25 hits across 5 queries -> 120 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/openalex_collision.json with 120 unique papers
+  semanticscholar 'return-monotone advantage map class' failed: HTTP Error 429: 
+    semanticscholar 'verifier atom leave-one-out marginal' failed: HTTP Error 429: 
+    semanticscholar: 14 hits across 5 queries -> 14 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/semanticscholar_collision.json with 14 unique papers
+  openreview: ICLR.cc/2027/Conference not yet open — falling back to ICLR.cc/2026/Conference
+    openreview: NeurIPS.cc/2026/Conference not yet open — falling back to NeurIPS.cc/2025/Conference
+    openreview: ICML.cc/2027/Conference not yet open — falling back to ICML.cc/2026/Conference
+    openreview: widening window 10mo -> 18mo to cover fallback venues
+  wrote <run_root>/routing-sign-representability/phase3_collision/openreview_collision.json with 53 unique papers
+  arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv: 194 in-window across 9 queries -> 188 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/arxiv_alias_collision.json with 188 unique papers
+  openalex 'per-decision importance weighting positivity' failed: Remote end closed connection without response
+    openalex 'Manski bounds under nonrandom missingness' failed: <urlopen error [Errno 61] Connection refused>
+    openalex 'monotone transformation invariance of rankings' failed: <urlopen error [Errno 61] Connection refused>
+    openalex 'return decomposition negative contribution term' failed: <urlopen error [Errno 61] Connection refused>
+    openalex 'difference rewards counterfactual baseline agent' failed: <urlopen error [Errno 61] Connection refused>
+    openalex 'Wolpert Tumer difference utility credit' failed: <urlopen error [Errno 61] Connection refused>
+    openalex: 75 BM25 hits across 9 queries -> 74 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/openalex_alias_collision.json with 74 unique papers
+  semanticscholar 'coalitional value negative payoff efficiency' failed: HTTP Error 500: Internal Server Error
+    semanticscholar 'difference reward sign disagreement' failed: Remote end closed connection without response
+    semanticscholar 'hindsight conditioned action credit distribution' failed: <urlopen error [Errno 61] Connection refused>
+    semanticscholar 'per-decision importance weighting positivity' failed: <urlopen error [Errno 61] Connection refused>
+    semanticscholar 'Manski bounds under nonrandom missingness' failed: <urlopen error [Errno 61] Connection refused>
+    semanticscholar 'monotone transformation invariance of rankings' failed: <urlopen error [Errno 61] Connection refused>
+    semanticscholar 'return decomposition negative contribution term' failed: <urlopen error [Errno 61] Connection refused>
+    semanticscholar 'difference rewards counterfactual baseline agent' failed: <urlopen error [Errno 61] Connection refused>
+    semanticscholar 'Wolpert Tumer difference utility credit' failed: <urlopen error [Errno 61] Connection refused>
+    semanticscholar: 0 hits across 9 queries -> 0 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/semanticscholar_alias_collision.json with 0 unique papers
+  openreview: ICLR.cc/2027/Conference not yet open — falling back to ICLR.cc/2026/Conference
+    openreview: NeurIPS.cc/2026/Conference not yet open — falling back to NeurIPS.cc/2025/Conference
+    openreview: ICML.cc/2027/Conference not yet open — falling back to ICML.cc/2026/Conference
+    openreview NeurIPS.cc/2025/Conference: HTTPSConnectionPool(host='api2.openreview.net', port=443): Max retries exceeded with url: /notes?invitation=NeurIPS.cc%2F2025%2FConference%2F-%2FSubmission&limit=1000&details=replies&sort=id&count=true (Caused by ProxyError('Unable to connect to proxy', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x1064432f0>: Failed to establish a new connection: [Errno 61] Connection refused')))
+    openreview ICML.cc/2026/Conference: HTTPSConnectionPool(host='api2.openreview.net', port=443): Max retries exceeded with url: /notes?invitation=ICML.cc%2F2026%2FConference%2F-%2FSubmission&limit=1000&details=replies&sort=id&count=true (Caused by ProxyError('Unable to connect to proxy', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x104a408f0>: Failed to establish a new connection: [Errno 61] Connection refused')))
+    openreview ICML.cc/2026/Conference: HTTPSConnectionPool(host='api2.openreview.net', port=443): Max retries exceeded with url: /notes?invitation=ICML.cc%2F2026%2FConference%2F-%2FSubmission&limit=1000&details=replies&sort=id&count=true (Caused by ProxyError('Unable to connect to proxy', NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x106441190>: Failed to establish a new connection: [Errno 61] Connection refused')))
+  wrote <run_root>/routing-sign-representability/phase3_collision/openreview_alias_collision.json with 262 unique papers
+  channels: signature=203 hits (10mo), alias=+516 unique hits (48mo)
+  truncation[signature]: kept 120/203 (dropped 36 zero-relevance + 0 below adaptive floor + 47 over cap 120; min kept score 1)
+  truncation[alias]: kept 120/516 (dropped 5 zero-relevance + 206 below adaptive floor + 185 over cap 120; min kept score 5)
+✅ Phase 3.1 collision retrieval complete. collision_hits.json has 240 hits. retrieved at: 2026-09-03T15:36:48.941418+00:00

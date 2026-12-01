@@ -1,0 +1,103 @@
+[
+ {
+  "title": "VICT: Verifier-Instrumented Credit Tracing for Long-Horizon LLM Agent Reinforcement Learning",
+  "why": "2026-08 frontier; pre-empts the verifier-internal-structure insight; must be an audit subject and baseline",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "IAPO: Influence-Aware Policy Optimization for Credit Assignment in Multi-Turn Service Agents",
+  "id_hint": "2608.24588",
+  "why": "2026-08; runs on tau2-bench (the user's own eval); routing-family baseline",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "Policy-Conditioned Counterfactual Credit for Verifiable Reinforcement Learning of Long-Horizon Agents",
+  "id_hint": "2606.05263",
+  "why": "already installs an erasure-style intervention inside an RL advantage",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "Hindsight Credit Assignment for Long-Horizon LLM Agents",
+  "id_hint": "2603.08754",
+  "why": "title-level collision on the hindsight family",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "TurnSight: Turn-Level Hindsight Self-Distillation for Tool-Integrated Reasoning",
+  "id_hint": "2608.04007",
+  "why": "log-prob-gap family; per-turn GRPO advantage modulation without recurrence",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "CRAFT: Counterfactual Credit Assignment from Free Sibling Rollouts for Self-Distilled Agentic RL",
+  "why": "counterfactual credit without extra rollouts; direct comparison",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "Long-Horizon Agent Trajectory Attribution: A Unified Benchmark and Fine-Grained Annotation Framework",
+  "id_hint": "2608.06909",
+  "why": "attribution benchmark for agent traces; the audit contribution must be positioned against it",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "Agents that Matter: Optimizing Multi-Agent LLMs via Removal-Based Attribution",
+  "id_hint": "2605.27621",
+  "why": "removal-based attribution — nearest neighbour to footprint deletion",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "CausalFlow: Causal Attribution and Counterfactual Repair for LLM Agent Failures",
+  "id_hint": "2605.25338",
+  "why": "counterfactual repair of agent failures",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "Exact Is Easier: Credit Assignment for Cooperative LLM Agents",
+  "why": "exact credit assignment for LLM agents",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "Credit Without Ground Truth: Auditing Step-Level Credit Assignment in LLM Agents Against Executed Replay",
+  "id_hint": "2608.19760",
+  "why": "the ONLY prior step-level identifiability audit; requires replayable envs; the flipped paper positions directly against it",
+  "relevance": "core",
+  "source": "websearch"
+ },
+ {
+  "title": "AttriBoT: A Bag of Tricks for Efficiently Approximating Leave-One-Out Context Attribution",
+  "id_hint": "2411.15102",
+  "why": "anchor of the input-erasure / leave-one-out context attribution family the elision channel belongs to",
+  "relevance": "adjacent",
+  "source": "websearch"
+ },
+ {
+  "title": "SERL: Self-Examining Reinforcement Learning",
+  "id_hint": "2605.19447",
+  "why": "log-prob-gap turn-level family member",
+  "relevance": "adjacent",
+  "source": "websearch"
+ },
+ {
+  "title": "CrEST: Credit-aware Enhanced Self-Training",
+  "id_hint": "2608.13179",
+  "why": "log-prob-gap turn-level family member",
+  "relevance": "adjacent",
+  "source": "websearch"
+ },
+ {
+  "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling",
+  "why": "HER family applied to LLM agents — the collateral family the alias channel never queried",
+  "relevance": "adjacent",
+  "source": "websearch"
+ }
+]

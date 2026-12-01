@@ -1,0 +1,205 @@
+[
+  {
+    "title": "IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning",
+    "title_norm": "ig search step level information gain rewards for search augmented reasoning",
+    "abstract": "Reinforcement learning has emerged as an effective paradigm for training large language models to perform search-augmented reasoning. However, existing approaches rely on trajectory-level rewards that cannot distinguish precise search queries from vague or redundant ones within a rollout group, and collapse to a near-zero gradient signal whenever every sampled trajectory fails. In this paper, we propose IG-Search, a reinforcement learning framework that introduces a step-level reward based on Information Gain (IG). For each search step, IG measures how much the retrieved documents improve the model's confidence in the gold answer relative to a counterfactual baseline of random documents, thereby reflecting the effectiveness of the underlying search query. This signal is fed back to the corresponding search-query tokens via per-token advantage modulation in GRPO, enabling fine-grained, step-level credit assignment within a rollout. Unlike prior step-level methods that require either externally annotated intermediate supervision or shared environment states across trajectories, IG-Search derives its signals from the policy's own generation probabilities, requiring no intermediate annotations beyond standard question-answer pairs. Experiments on seven single-hop and multi-hop QA benchmarks demonstrate that IG-Search achieves an average EM of 0.430 with Qwen2.5-3B, outperforming the strongest trajectory-level baseline (MR-Search) by 1.6 points and the step-level method GiGPO by 0.9 points on average across benchmarks, with particularly pronounced gains on multi-hop reasoning tasks. Despite introducing a dense step-level signal, IG-Search adds only ~6.4% to per-step training wall-clock time over the trajectory-level baseline and leaves inference latency unchanged, while still providing a meaningful gradient signal even when every sampled trajectory answers incorrectly.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Zihan Liang",
+      "Yufei Ma",
+      "Ben Chen",
+      "Zhipeng Qian",
+      "Huangyu Dai",
+      "Lingtao Mao",
+      "Xuxin Zhang",
+      "Chenyi Lei",
+      "Wenwu Ou"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2604.15148v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2604.15148v1",
+    "published_iso": "2026-04-16T15:22:47Z",
+    "from_query": [
+      "process reward model step-level supervision reasoning trajectory"
+    ],
+    "paper_id": "arxiv:2604.15148v1",
+    "year_month": "2026-04",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  },
+  {
+    "title": "VeriGate: Verifier-Gated Step-Level Supervision for GRPO",
+    "title_norm": "verigate verifier gated step level supervision for grpo",
+    "abstract": "Group Relative Policy Optimization (GRPO) is an effective recipe for training reasoning models with verifier-based outcome rewards, but its supervision is sparse: when all sampled trajectories for a prompt receive the same verifier reward, the group-relative advantage collapses to zero and learning stalls. Outcome-only rewards also provide no step-level credit assignment, limiting exploration and making it harder to learn robust reasoning. We present VeriGate (Verifier-Gated Step-Level GRPO), a verifier-gated extension of GRPO that addresses these limitations with three design choices. First, VeriGate keeps the verifier in charge whenever verifier rewards induce a meaningful preference among sampled trajectories, and uses process supervision only when verifier rewards are degenerate. Second, instead of collapsing Process Reward Model (PRM) step scores into a single trajectory reward, VeriGate converts them into future-cumulated rewards to assign continuation-aware credit. Third, VeriGate transforms these rewards into group-normalized token-level advantages, restoring informative gradients and fine-grained credit assignment while remaining less susceptible to reward hacking than methods that optimize aggregated PRM scores. Empirically, training on MATH with 1.5B and 7B Qwen2.5-Instruct models and evaluating on six reasoning benchmarks, VeriGate improves average accuracy by about 20% and 12% for 1.5B and 7B models respectively, substantially reduces zero-gradient failures, decreases reward-hacking behavior, and improves reasoning quality relative to outcome-only GRPO and PRM-as-outcome baselines.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Aakriti Agrawal",
+      "Minghui Liu",
+      "Furong Huang"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2605.30451v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2605.30451v1",
+    "published_iso": "2026-05-28T18:20:32Z",
+    "from_query": [
+      "process reward model step-level supervision reasoning trajectory"
+    ],
+    "paper_id": "arxiv:2605.30451v1",
+    "year_month": "2026-05",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  },
+  {
+    "title": "Multi-Turn Reinforcement Learning for Tool-Calling Agents with Iterative Reward Calibration",
+    "title_norm": "multi turn reinforcement learning for tool calling agents with iterative reward ",
+    "abstract": "Training tool-calling agents with reinforcement learning on multi-turn tasks remains challenging due to sparse outcome rewards and difficult credit assignment across conversation turns. We present the first application of MT-GRPO (Multi-Turn Group Relative Policy Optimization) combined with GTPO (Generalized Token-level Policy Optimization) for training a tool-calling agent on realistic customer service tasks with an LLM-based user simulator. Through systematic analysis of training rollouts, we discover that naively designed dense per-turn rewards degrade performance by up to 14 percentage points due to misalignment between reward discriminativeness and advantage direction. We introduce Iterative Reward Calibration, a methodology for designing per-turn rewards using empirical discriminative analysis of rollout data, and show that our GTPO hybrid advantage formulation eliminates the advantage misalignment problem. Applied to the Tau-Bench airline benchmark, our approach improves Qwen3.5-4B from 63.8 percent to 66.7 percent (+2.9pp) and Qwen3-30B-A3B from 58.0 percent to 69.5 percent (+11.5pp) -- with the trained 4B model exceeding GPT-4.1 (49.4 percent) and GPT-4o (42.8 percent) despite being 50 times smaller, and the 30.5B MoE model approaching Claude Sonnet 4.5 (70.0 percent). To our knowledge, these are the first published RL training results on Tau-Bench. We release our code, reward calibration analysis, and training recipes.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Wachiravit Modecrua",
+      "Krittanon Kaewtawee",
+      "Krittin Pachtrachai",
+      "Touchapon Kraisingkorn"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2604.02869v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2604.02869v1",
+    "published_iso": "2026-04-03T08:36:03Z",
+    "from_query": [
+      "turn-level advantage estimation multi-turn agent tool use"
+    ],
+    "paper_id": "arxiv:2604.02869v1",
+    "year_month": "2026-04",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  },
+  {
+    "title": "TCPO: Turn-Level Credit Policy Optimization",
+    "title_norm": "tcpo turn level credit policy optimization",
+    "abstract": "Verifier-guided reinforcement learning has become a powerful paradigm for improving LLM reasoning. In multi-turn settings, models receive a verifier score after each turn and iteratively refine their outputs. Although such scores provide dense feedback, they do not directly provide dense credit: a score measures the quality of the current output, while credit should measure how the current turn changes the refinement trajectory. We propose TCPO, a turn-level credit assignment method for verifier-guided multi-turn RL. TCPO casts credit assignment as score-to-credit conversion and constructs turn-level advantages through reference-based comparisons: retrospective credit captures immediate progress and regression relative to the best prior state; hindsight delayed credit identifies non-improving turns with later payoff; and selective fixed-history counterfactual estimation refines high-surprisal turns under the same history. Experiments on math reasoning, code generation, and AppWorld agent tasks show that TCPO improves or matches the strongest baselines across model scales, task domains, and verifier types. TCPO achieves the best or tied-best best-turn Pass@8 on Qwen3-4B and DeepSeek-R1-Distill-Llama-8B, reduces turns to success, and improves multi-turn agent performance. These results highlight score-to-credit conversion as a central ingredient for verifier-guided multi-turn policy optimization.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Sicong Liao",
+      "Zhi Chen",
+      "Yaohua Tang"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2608.01667v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2608.01667v1",
+    "published_iso": "2026-08-03T04:01:36Z",
+    "from_query": [
+      "turn-level advantage estimation multi-turn agent tool use"
+    ],
+    "paper_id": "arxiv:2608.01667v1",
+    "year_month": "2026-08",
+    "retrieved_via": "arxiv",
+    "relevance": "core"
+  },
+  {
+    "title": "Tree Search for LLM Agent Reinforcement Learning",
+    "title_norm": "tree search for llm agent reinforcement learning",
+    "abstract": "Recent advances in reinforcement learning (RL) have significantly enhanced the agentic capabilities of large language models (LLMs). In long-term and multi-turn agent tasks, existing approaches driven solely by outcome rewards often suffer from the problem of sparse supervision. To address the challenge, we propose Tree-based Group Relative Policy Optimization (Tree-GRPO), a grouped agent RL method based on tree search, where each tree node represents the complete agent interaction step. By sharing common prefixes, the tree search sampling increases the number of rollouts achievable within a fixed budget of tokens or tool calls. Moreover, we find that the tree-structured trajectory naturally allows the construction of step-wise process supervised signals even using only the outcome reward. Based on this, Tree-GRPO estimates the grouped relative advantages both on intra-tree and inter-tree levels. Through theoretical analysis, we demonstrate that the objective of intra-tree level group relative policy optimization is equivalent to that of step-level direct preference learning. Experiments across 11 datasets and 3 types of QA tasks demonstrate the superiority of the proposed tree-based RL over the chain-based RL method.",
+    "year": 2025,
+    "venue": "arXiv",
+    "authors": [
+      "Yuxiang Ji",
+      "Ziyu Ma",
+      "Yong Wang",
+      "Guanhua Chen",
+      "Xiangxiang Chu",
+      "Liaoni Wu"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2509.21240v3",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2509.21240v3",
+    "published_iso": "2025-09-25T14:37:09Z",
+    "retrieved_via": "host_web",
+    "host_why": "2025-09, squarely in the under-sampled window: builds step-level process supervision from outcome-only reward via prefix-sharing tree rollouts and proves intra-tree group-relative optimization equals step-level direct preference learning — the nearest competing mechanism to any new step-credit method.",
+    "relevance": "core",
+    "paper_id": "arxiv:2509.21240v3"
+  },
+  {
+    "title": "PAIR: Prefix-Aware Internal Reward Model for Multi-Turn Agent Optimization",
+    "title_norm": "pair prefix aware internal reward model for multi turn agent optimization",
+    "abstract": "A significant hurdle for current LLMs is the execution of complex, multi-stage tasks. Group Relative Policy Optimization (GRPO) has been emerging as a leading choice, but its reliance on sparse outcome rewards severely limits credit assignment across intermediate steps. Existing remedies such as running full rollouts to assign step-level advantages, calling external LLM judges at each step, or computing intrinsic rewards that require ground-truth answers at every evaluation introduce significant costs or practical constraints. We hypothesize that internal correctness probing over LLM hidden states can be repurposed as a step-level reward signal, potentially addressing all of these limitations at once. However, existing probing research assumes clean inputs, and we first show that this assumption breaks down in multi-step settings: hidden-state probes degrade severely under prefix contamination tracking coherence with the (possibly corrupted) prefix rather than grounded correctness, while attention-based features remain robust to contamination but underperform on clean prefixes. Building on this complementary relationship, we propose the Prefix-Aware Internal Reward (PAIR), a two-stage model with a frozen hidden-state probe estimating belief-consistency and a lightweight attention-based head correcting it toward grounded correctness. Experimental results show that PAIR achieves the highest AUROC on contaminated trajectories while operating at negligible inference cost, enabling dense step-level reward signals for GRPO training without external model calls, ground-truth dependencies, or full-trajectory rollouts.",
+    "year": 2026,
+    "venue": "arXiv",
+    "authors": [
+      "Wonjoong Kim",
+      "Yeonjun In",
+      "Sangwu Park",
+      "Dongha Lee",
+      "Chanyoung Park"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2605.17877v2",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2605.17877v2",
+    "published_iso": "2026-05-18T05:39:30Z",
+    "retrieved_via": "host_web",
+    "host_why": "2026-05, directly attacks the stated failure mode — scoring trajectory prefixes with an internal reward derived from outcome-only labels, i.e. not collectively punishing a correct prefix inside a failed rollout.",
+    "relevance": "core",
+    "paper_id": "arxiv:2605.17877v2"
+  },
+  {
+    "title": "Group-in-Group Policy Optimization for LLM Agent Training",
+    "title_norm": "group in group policy optimization for llm agent training",
+    "abstract": "Recent advances in group-based reinforcement learning (RL) have driven frontier large language models (LLMs) in single-turn tasks like mathematical reasoning. However, their scalability to multi-turn LLM agent training remains limited. Unlike static tasks, agent-environment interactions unfold over many steps and often yield sparse or delayed rewards, making credit assignment across individual steps significantly more challenging. In this work, we propose Group-in-Group Policy Optimization (GiGPO), a novel RL algorithm that achieves fine-grained credit assignment for LLM agents while preserving the appealing properties of group-based RL: critic-free, low memory, and stable convergence. GiGPO introduces a two-level structure for estimating relative advantage: (i) At the episode-level, GiGPO computes macro relative advantages based on groups of complete trajectories; (ii) At the step-level, GiGPO introduces an anchor state grouping mechanism that retroactively constructs step-level groups by identifying repeated environment states across trajectories. Actions stemming from the same state are grouped together, enabling micro relative advantage estimation. This hierarchical structure effectively captures both global trajectory quality and local step effectiveness without relying on auxiliary models or additional rollouts. We evaluate GiGPO on challenging agent benchmarks, including ALFWorld and WebShop, as well as tool-integrated reasoning on search-augmented QA tasks, using Qwen2.5-1.5B/3B/7B-Instruct. Crucially, GiGPO delivers fine-grained per-step credit signals, achieves performance gains of > 12% on ALFWorld and > 9% on WebShop over GRPO, and obtains superior performance on QA tasks (42.1% on 3B and 47.2% on 7B): all while maintaining the same GPU memory overhead, identical LLM rollout, and incurring little to no additional time cost.",
+    "year": 2025,
+    "venue": "arXiv",
+    "authors": [
+      "Lang Feng",
+      "Zhenghai Xue",
+      "Tingcong Liu",
+      "Bo An"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2505.10978v3",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2505.10978v3",
+    "published_iso": "2025-05-16T08:26:59Z",
+    "retrieved_via": "host_recall",
+    "host_why": "Older (2025-05) but load-bearing: the canonical critic-free step-level credit baseline (episode-level + anchor-state step-level grouping) that a GRPO-family step-credit proposal is required to beat; the corpus has Turn-PPO and AT^2PO but not the method they both benchmark against.",
+    "relevance": "core",
+    "paper_id": "arxiv:2505.10978v3"
+  },
+  {
+    "title": "SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution",
+    "title_norm": "spa rl reinforcing llm agents via stepwise progress attribution",
+    "abstract": "Reinforcement learning (RL) holds significant promise for training LLM agents to handle complex, goal-oriented tasks that require multi-step interactions with external environments. However, a critical challenge when applying RL to these agentic tasks arises from delayed rewards: feedback signals are typically available only after the entire task is completed. This makes it non-trivial to assign delayed rewards to earlier actions, providing insufficient guidance regarding environmental constraints and hindering agent training. In this work, we draw on the insight that the ultimate completion of a task emerges from the cumulative progress an agent makes across individual steps. We propose Stepwise Progress Attribution (SPA), a general reward redistribution framework that decomposes the final reward into stepwise contributions, each reflecting its incremental progress toward overall task completion. To achieve this, we train a progress estimator that accumulates stepwise contributions over a trajectory to match the task completion. During policy optimization, we combine the estimated per-step contribution with a grounding signal for actions executed in the environment as the fine-grained, intermediate reward for effective agent training. Extensive experiments on common agent benchmarks (including Webshop, ALFWorld, and VirtualHome) demonstrate that SPA consistently outperforms the state-of-the-art method in both success rate (+2.5\\% on average) and grounding accuracy (+1.9\\% on average). Further analyses demonstrate that our method remarkably provides more effective intermediate rewards for RL training. Our code is available at https://github.com/WangHanLinHenry/SPA-RL-Agent.",
+    "year": 2025,
+    "venue": "arXiv",
+    "authors": [
+      "Hanlin Wang",
+      "Chak Tou Leong",
+      "Jiashuo Wang",
+      "Jian Wang",
+      "Wenjie Li"
+    ],
+    "citations": null,
+    "source": "arxiv",
+    "source_id": "2505.20732v1",
+    "doi": "",
+    "paper_url": "https://arxiv.org/abs/2505.20732v1",
+    "published_iso": "2025-05-27T05:21:04Z",
+    "retrieved_via": "host_recall",
+    "host_why": "Older (2025-05) but load-bearing prior art: the reference reward-redistribution framework that decomposes a single delayed terminal reward into per-step progress contributions for LLM agents — the exact operator the candidate would extend, so it is a required baseline and novelty boundary.",
+    "relevance": "core",
+    "paper_id": "arxiv:2505.20732v1"
+  }
+]

@@ -1,0 +1,37 @@
+  arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 'state-mutating environment credit assignment' failed: IncompleteRead(98304 bytes read, 12689 more expected)
+    arxiv: 60 in-window across 5 queries -> 60 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/arxiv_collision.json with 60 unique papers
+  openalex: 125 BM25 hits across 5 queries -> 124 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/openalex_collision.json with 124 unique papers
+  semanticscholar 'terminal-artifact counterfactual step credit' failed: HTTP Error 500: Internal Server Error
+    semanticscholar 'last-writer provenance over agent trajectories' failed: HTTP Error 500: Internal Server Error
+    semanticscholar 'identified-step rate degeneracy diagnostic' failed: HTTP Error 429: 
+    semanticscholar 'critic-free group-relative step advantage' failed: HTTP Error 429: 
+    semanticscholar 'state-mutating environment credit assignment' failed: HTTP Error 429: 
+    semanticscholar: 0 hits across 5 queries -> 0 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/semanticscholar_collision.json with 0 unique papers
+  openreview: ICLR.cc/2027/Conference not yet open — falling back to ICLR.cc/2026/Conference
+    openreview: NeurIPS.cc/2026/Conference not yet open — falling back to NeurIPS.cc/2025/Conference
+    openreview: ICML.cc/2027/Conference not yet open — falling back to ICML.cc/2026/Conference
+    openreview: widening window 10mo -> 18mo to cover fallback venues
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/openreview_collision.json with 108 unique papers
+  arxiv 'counterfactual off-policy evaluation structural model' failed: IncompleteRead(98304 bytes read, 16156 more expected)
+    arxiv: 169 in-window across 10 queries -> 169 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/arxiv_alias_collision.json with 169 unique papers
+  openalex: 234 BM25 hits across 10 queries -> 224 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/openalex_alias_collision.json with 224 unique papers
+  semanticscholar 'resettable simulator state restoration backtracking' failed: HTTP Error 429: 
+    semanticscholar 'counterfactual off-policy evaluation structural model' failed: HTTP Error 500: Internal Server Error
+    semanticscholar 'temporal value transport memory attention' failed: HTTP Error 500: Internal Server Error
+    semanticscholar 'causal mediation direct indirect effects' failed: HTTP Error 429: 
+    semanticscholar: 151 hits across 10 queries -> 151 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/semanticscholar_alias_collision.json with 151 unique papers
+  openreview: ICLR.cc/2027/Conference not yet open — falling back to ICLR.cc/2026/Conference
+    openreview: NeurIPS.cc/2026/Conference not yet open — falling back to NeurIPS.cc/2025/Conference
+    openreview: ICML.cc/2027/Conference not yet open — falling back to ICML.cc/2026/Conference
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/openreview_alias_collision.json with 237 unique papers
+  channels: signature=287 hits (10mo), alias=+719 unique hits (48mo)
+  truncation[signature]: kept 120/287 (dropped 10 zero-relevance + 108 below adaptive floor + 49 over cap 120; min kept score 3)
+  truncation[alias]: kept 120/719 (dropped 12 zero-relevance + 123 below adaptive floor + 464 over cap 120; min kept score 6)
+✅ Phase 3.1 collision retrieval complete. collision_hits.json has 240 hits. retrieved at: 2026-09-01T13:00:09.245348+00:00

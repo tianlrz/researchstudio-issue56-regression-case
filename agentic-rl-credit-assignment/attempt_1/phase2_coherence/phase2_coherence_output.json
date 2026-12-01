@@ -1,0 +1,537 @@
+{
+  "trace_report": {
+    "likely_fatal_step_picked_first": "Before checking anything I picked core_mechanism item (5) / step 4 -- 'value_t = c_t = V(S_T(tau)) - V(S_T(tau) with footprint(t) removed)' -- as the step most likely to be structurally broken. Reason for the pick (not adopted from core_mechanism_reasoning, which points at replay executability instead): the hook stakes the entire contribution on the all-fail regime carrying the DENSEST step credit, while c_t is a difference of a bounded test-count readout whose value is pinned by the terminal artifact's test vector. If a failing artifact's test vector equals the base commit's, every removal difference is forced to zero by arithmetic, so the mechanism would be silent exactly where it claims maximal signal. That is a magnitude/algebra question, i.e. exactly what an executed dry run settles.",
+    "formalized_procedure": [
+      {
+        "step": "S1",
+        "consumes": [
+          "agentic rollout loop over SWE-Gym / SWE-bench-train / tau-bench tasks"
+        ],
+        "produces": [
+          "trajectory record tau: per step t the raw action string, parsed tool call, observation o_t, and for writes the pre/post images of each touched file range or DB key",
+          "terminal artifact S_T (final patch vs base commit | (final DB, emitted messages))"
+        ],
+        "note": "Verbatim: '1. Instrument the rollout harness to log, per step, the raw action string, the parsed tool call, the observation, and for write actions the pre- and post-images of every file range or database key touched.' No undefined symbols. Types: |tau| = 10-50 steps (P3)."
+      },
+      {
+        "step": "S2",
+        "consumes": [
+          "frozen base checkpoint Qwen3-4B-Instruct-2507",
+          "250 tasks/env"
+        ],
+        "produces": [
+          "empirical distribution of effectful-step counts per trajectory",
+          "the value that fixes B_ver"
+        ],
+        "note": "N=8, 250 tasks are evaluation-campaign SCALE, exempt from the unbound-parameter rule. Producer/consumer OK: B_ver's selection rule ('smallest budget covering the median effectful-step count measured in the pilot pass') consumes S2, and S2 runs before S4 -- no circularity."
+      },
+      {
+        "step": "S3",
+        "consumes": [
+          "trajectory record tau",
+          "initial state (base commit / initial DB)"
+        ],
+        "produces": [
+          "footprint(t) for every t: a set of terminal diff hunks (SWE-bench) or terminal DB keys + required-output checks (tau-bench); empty for reads/searches/test runs and for overwritten or reverted writes"
+        ],
+        "note": "Verbatim: '3. Build the provenance map: replay only the recorded WRITE actions of a trajectory onto a shadow copy of the initial state, tagging each terminal diff hunk ... with the index of the last step that set it.' Well-formed: consumes only S1 output. This is the piece the whole design rests on and it formalizes cleanly."
+      },
+      {
+        "step": "S4",
+        "consumes": [
+          "S_T",
+          "footprint(t)",
+          "B_ver = 8",
+          "the SAME verifier call that produces the terminal reward"
+        ],
+        "produces": [
+          "c_t = V(S_T) - V(S_T minus footprint(t)) in [-1, 1], verifier units",
+          "status_t = censored where the reduced artifact fails to apply or a later replayed write raises"
+        ],
+        "note": "DATAFLOW HOLE (patched, revision A): the step orders effectful steps by decreasing footprint size 'until B_ver harness calls are spent' and offers a pooled fallback, but no clause assigns status_t or value_t to an effectful step that is neither individually evaluated nor covered by a pooled evaluation. As written value_t is UNDEFINED for those steps. ESTIMAND-MATCH NOTE (T1d): the declared estimand is Delta_t, an INDIVIDUAL footprint-removal effect; the pooled fallback measures a SET-level effect and hands the same joint number to every member step, so for pooled steps the estimator targets a different quantity than the declared estimand and produces values that are tied by construction."
+      },
+      {
+        "step": "S5",
+        "consumes": [
+          "policy weights",
+          "tau",
+          "K_max = 12 footprint-free steps sampled uniformly at random",
+          "P_elide"
+        ],
+        "produces": [
+          "Xi_{t->s} in nats/token for each sampled footprint-free t and each recorded effectful a_s with s > t",
+          "Xi_t = mean_s Xi_{t->s}"
+        ],
+        "note": "DATAFLOW HOLE (patched, revision A): Xi_t is produced ONLY for the K_max sampled steps, but S6 partitions 'among footprint-free steps' by comparing Xi_t to a percentile, so footprint-free steps outside the sample have no Xi_t and therefore no defined status_t. Missing producer."
+      },
+      {
+        "step": "S6",
+        "consumes": [
+          "footprint(t) sizes",
+          "Xi_t",
+          "Xi_{t->s}",
+          "c_s",
+          "kappa = 0.5",
+          "q_inf = 50"
+        ],
+        "produces": [
+          "status_t in {effectful, epistemic, inert, censored}",
+          "value_t: (1-kappa) c_t | kappa * sum_{s>t} w_{t->s} c_s | 0",
+          "the step-credit ledger"
+        ],
+        "note": "AMBIGUOUS OPERATIVE TERM (dual-reading, patched, revision B): 'w_{t->s} = softmax over the epistemic steps of Xi_{t->s}'. Reading A = normalize over epistemic t for each fixed effectful s (column-stochastic), under which sum over epistemic t of value_t = kappa * sum_s c_s and the ledger conserves credit against 'Effectful steps keep (1 - kappa) c_t'. Reading B = normalize over effectful s for each fixed epistemic t (row-stochastic), under which each epistemic step receives kappa times a weighted AVERAGE of the c_s and total transported credit scales with the NUMBER of epistemic steps. Executed: total transported = 0.15 (A) vs 0.2752 (B), ratio 1.83, on 5 epistemic / 3 effectful steps with sum c = 0.3. Only Reading A is consistent with the (1-kappa)/kappa split the same sentence states, so the text is patched to Reading A. TIE HOLE (patched, revision C): 'epistemic when the elision influence Xi_t EXCEEDS the q_inf-th percentile' -- with tied Xi values strict '>' selects nobody (executed: Xi = [0.3,0.3,0.3,0.3], median 0.3, 0 of 4 selected), emptying the epistemic channel."
+      },
+      {
+        "step": "S7",
+        "consumes": [
+          "ledger",
+          "A^E(tau) from unchanged GRPO",
+          "omega = 0.5",
+          "F_norm = 1",
+          "n_min = 2"
+        ],
+        "produces": [
+          "A(a_t) = A^E(tau) + omega*(value_t - mean over identified steps of value)/F_norm, applied to every token of a_t"
+        ],
+        "note": "UNDEFINED SYMBOL (patched, revision A): 'identified steps' is used as the centering population and again inside IDR but is never defined in the method fields. TOKEN/STEP MISMATCH (patched, revision D): the deviation is centered over STEPS but added to every TOKEN of a_t, so the quantity actually added to the surrogate is sum_t n_t*(value_t - mean), which is not zero for unequal action lengths."
+      },
+      {
+        "step": "S8",
+        "consumes": [
+          "same data, same seeds, >= 3 seeds"
+        ],
+        "produces": [
+          "checkpoints + per-run ledgers for arms A (outcome-only), B (ported GiGPO over the state-key grid), C (ours), D (provenance-permuted), E (kappa = 0)"
+        ],
+        "note": "Arm D reads the ledger of arm C, which S6 produces -- no circularity. Sweep grids are campaign scale, exempt."
+      },
+      {
+        "step": "S9",
+        "consumes": [
+          "per-run ledgers"
+        ],
+        "produces": [
+          "IDR per arm per env, split by terminal verdict R=0 vs R=1; censored fraction"
+        ],
+        "note": "IDR = fraction of updated steps whose value is identified and not tied to the trajectory's other identified values. Leg B is a pure read of S6's output -- the two legs genuinely share one object, as BLOCK 3 claims."
+      },
+      {
+        "step": "S10",
+        "consumes": [
+          "checkpoints"
+        ],
+        "produces": [
+          "SWE-bench Verified pass@1, tau-bench pass^1, covariance(per-run IDR, per-run end-task delta over arm A)"
+        ],
+        "note": "Well-formed."
+      },
+      {
+        "step": "S11",
+        "consumes": [
+          "100-task subset",
+          "uncapped B_ver"
+        ],
+        "produces": [
+          "upper bound on achievable gain; price of the P4 censoring bias"
+        ],
+        "note": "Well-formed; 100 tasks is campaign scale."
+      },
+      {
+        "step": "S12",
+        "consumes": [
+          "task groups where all N rollouts failed"
+        ],
+        "produces": [
+          "end-task delta of arm C vs arm A in the regime where A^E is identically zero"
+        ],
+        "note": "This is the hook's direct test and is the step the blocking finding below bears on."
+      },
+      {
+        "step": "T1b-UNBOUND-PARAMETER-SWEEP",
+        "consumes": [
+          "core_mechanism",
+          "core_mechanism_steps"
+        ],
+        "produces": [
+          "NO FINDINGS"
+        ],
+        "note": "Every number the METHOD fields read as a parameter carries a name with a default and a selection rule: omega=0.5, kappa=0.5, q_inf=50, F_norm=1, n_min=2, B_ver=8, p_cf=0.25, K_max=12, V_max=60000. Numbers checked and correctly classified as non-parameters: N=8 rollouts, 250 tasks, 100-task subset, >=3 seeds, 10-50 step trajectories, the sweep grids (campaign scale); 'group of size >= 2' in the ported-GiGPO IDR definition (definitional -- a variance needs two points); 'split only if the joint removal moves V' (an exact != 0 comparison on a rational readout, not a threshold). Numbers inside falsification_prediction (78-83%, 14 points) were NOT examined -- audit check 5's territory."
+      }
+    ],
+    "dry_run": {
+      "instance": "One SWE-bench-shaped task: |FAIL_TO_PASS| = 3, |PASS_TO_PASS| = 7, so V(S) = (#passing of 10)/10 in exact tenths. One trajectory of 6 steps: 3 write steps with surviving footprints h1, h2, h3 (12, 5 and 30 surviving changed lines respectively) and 3 read/search steps with empty footprints. Verifier semantics taken straight from P1/P7: a P2P test passes unless some PRESENT hunk breaks it (the base commit passes all P2P by definition); an F2P test passes iff some PRESENT hunk fixes it (the base commit passes none). Three variants of the same task were run: R0a = the modal weak-agent outcome, a patch that fixes no F2P test and breaks no P2P test; R0b = a failing patch in which h2 breaks one previously-passing P2P test; R1 = a success in which h1 fixes two F2P tests, h2 fixes the third, and h3 is cosmetic. Then a 20000-draw sweep over p_fix x p_brk (per-hunk probability of fixing an F2P / breaking a P2P) with 2-5 hunks per trajectory, to show what the R=0 credit actually rests on. Parameters at their stated defaults: omega = 0.5, F_norm = 1, kappa = 0.5.",
+      "execution": {
+        "mode": "executed",
+        "script": "### FILE 1 (trace.py) ###\nimport random, itertools\ndef V(present, F2P, P2P, fixes, breaks):\n    p = sum(1 for i in F2P if any(i in fixes[h] for h in present))\n    p += sum(1 for j in P2P if not any(j in breaks[h] for h in present))\n    return p / (len(F2P) + len(P2P))\ndef resolved(present, F2P, P2P, fixes, breaks):\n    return (all(any(i in fixes[h] for h in present) for i in F2P)\n            and all(not any(j in breaks[h] for h in present) for j in P2P))\ndef credits(H, F2P, P2P, fixes, breaks):\n    full = set(H); v = V(full, F2P, P2P, fixes, breaks)\n    return v, [round(v - V(full - {h}, F2P, P2P, fixes, breaks), 4) for h in H]\ndef IDR(c):\n    return sum(1 for x in c if c.count(x) == 1) / len(c) if c else 0.0\ndef step_term(c, omega=0.5):\n    m = sum(c)/len(c); return [round(omega*(x-m), 4) for x in c]\nF2P, P2P = [0,1,2], list(range(3,10))\nH = ['h1','h2','h3']\ncases = {\n 'R0a incomplete patch, breaks nothing': (dict(h1=set(),h2=set(),h3=set()), dict(h1=set(),h2=set(),h3=set())),\n 'R0b patch breaks one P2P (h2)':        (dict(h1=set(),h2=set(),h3=set()), dict(h1=set(),h2={5},h3=set())),\n 'R1  success h1,h2 load-bearing':       (dict(h1={0,1},h2={2},h3=set()), dict(h1=set(),h2=set(),h3=set())),\n}\nfor name,(fixes,breaks) in cases.items():\n    v,c = credits(H,F2P,P2P,fixes,breaks)\n    print(f'{name:38s} R={int(resolved(set(H),F2P,P2P,fixes,breaks))} V={v:.2f} c={c} IDR={IDR(c):.2f} step_term={step_term(c)}')\n# PART 3 -- P5, per-token application of a per-step centered term\nc=[0.2,0.1,0.0]; ntok=[40,12,8]; m=sum(c)/len(c)\nprint('per-step deviations:',[round(x-m,3) for x in c],' unweighted sum =',round(sum(x-m for x in c),12))\nprint('token-weighted sum added to the surrogate =', round(sum(n*(x-m) for n,x in zip(ntok,c)),4))\ninert=3; print('with', inert, 'inert steps also receiving (0-mean):', round(sum(n*(x-m) for n,x in zip(ntok,c)) + inert*10*(0-m),4))\n# PART 4 -- softmax normalization ambiguity\nimport math\ncs=[0.2,0.1,0.0]; K=5; kappa=0.5\nXi=[[random.uniform(-1,1) for _ in cs] for _ in range(K)]\ndef sm(v): e=[math.exp(x) for x in v]; s=sum(e); return [x/s for x in e]\ncolA=[[sm([Xi[t][s] for t in range(K)])[t] for s in range(len(cs))] for t in range(K)]\nrowB=[sm(Xi[t]) for t in range(K)]\nvalA=[kappa*sum(colA[t][s]*cs[s] for s in range(len(cs))) for t in range(K)]\nvalB=[kappa*sum(rowB[t][s]*cs[s] for s in range(len(cs))) for t in range(K)]\nprint('reading A total transported =',round(sum(valA),4))\nprint('reading B total transported =',round(sum(valB),4),' ratio B/A =',round(sum(valB)/sum(valA),2))\n\n### FILE 2 (trace3.py) -- what the R=0 credit actually rests on ###\nimport random\nF2P,P2P=[0,1,2],list(range(3,10))\ndef V(pr,fx,bk): return (sum(1 for i in F2P if any(i in fx[h] for h in pr))\n                       + sum(1 for j in P2P if not any(j in bk[h] for h in pr)))/10.0\ndef cvec(H,fx,bk):\n    f=set(H); v=V(f,fx,bk); return [round(v-V(f-{h},fx,bk),4) for h in H]\ndef res(pr,fx,bk): return all(any(i in fx[h] for h in pr) for i in F2P) and \\\n                          all(not any(j in bk[h] for h in pr) for j in P2P)\nfor pf in (0.0,0.02,0.10):\n  for pb in (0.0,0.02,0.05,0.15):\n    random.seed(2); z=0;n=0;idr=[];neg=0;pos=0\n    for _ in range(20000):\n        H=[f'h{i}' for i in range(random.randint(2,5))]\n        fx={h:{i for i in F2P if random.random()<pf} for h in H}\n        bk={h:{j for j in P2P if random.random()<pb} for h in H}\n        if res(set(H),fx,bk): continue\n        c=cvec(H,fx,bk); n+=1; z+= all(x==0 for x in c)\n        idr.append(sum(1 for x in c if c.count(x)==1)/len(c))\n        neg+=sum(1 for x in c if x<0); pos+=sum(1 for x in c if x>0)\n    nz=neg+pos\n    print(f' {pf:5.2f} {pb:5.2f} | {z/n:29.3f} | {sum(idr)/n:8.3f} | {(neg/nz if nz else float(\"nan\")):.3f}  (nonzero c_t = {nz})')\nimport itertools\nH=['h1','h2','h3']; fx={h:set() for h in H}; bk={h:set() for h in H}\nvals={frozenset(s):V(set(s),fx,bk) for r in range(4) for s in itertools.combinations(H,r)}\nprint('   V over ALL subsets of the patch:',sorted(set(round(v,4) for v in vals.values())))\nprint('   c =',cvec(H,fx,bk))\n\n### FILE 3 (t5.py) -- independent naive comparison: see naive_comparison below ###",
+        "output": "== PART 1: three hand-built trajectories, same task, 3 effectful steps ==\nR0a incomplete patch, breaks nothing   R=0 V=0.70 c=[0.0, 0.0, 0.0] IDR=0.00 step_term=[0.0, 0.0, 0.0]\nR0b patch breaks one P2P (h2)          R=0 V=0.60 c=[0.0, -0.1, 0.0] IDR=0.33 step_term=[0.0167, -0.0333, 0.0167]\nR1  success h1,h2 load-bearing         R=1 V=1.00 c=[0.2, 0.1, 0.0] IDR=1.00 step_term=[0.05, -0.0, -0.05]\n\n== PART 3: 'aggregate advantage mass unchanged' (P5) under per-TOKEN application ==\nper-step deviations: [0.1, -0.0, -0.1]  unweighted sum = -0.0\ntoken-weighted sum added to the surrogate = 3.2 (should be 0 if mass were preserved)\nwith 3 inert steps also receiving (0-mean): 0.2\n\n== PART 4: epistemic softmax normalization ambiguity ==\nreading A (softmax over epistemic t, per effectful s): total transported = 0.15\nreading B (softmax over effectful s, per epistemic t): total transported = 0.2752   ratio B/A = 1.83\n\n== trace2.py: mean IDR by terminal verdict, sweeping p_fix, n=20000 per cell ==\n p_fix |  n(R=0)  meanIDR  P(c==0 vec) |  n(R=1)  meanIDR  P(c==0 vec)\n  0.02 |  20000    0.411        0.066 |      0      nan          nan\n  0.05 |  19999    0.435        0.067 |      1    1.000        0.000\n  0.10 |  19986    0.462        0.066 |     14    0.550        0.000\n  0.20 |  19933    0.484        0.065 |     67    0.517        0.000\n  0.40 |  19719    0.481        0.065 |    281    0.479        0.093\n\n== trace3.py PART A: R=0 rollouts only, 20000 draws per cell ==\n p_fix p_brk | P(credit vector identically 0) | mean IDR | frac of nonzero c_t that are NEGATIVE\n  0.00  0.00 |                         1.000 |    0.000 | nan  (nonzero c_t = 0)\n  0.00  0.02 |                         0.625 |    0.133 | 1.000  (nonzero c_t = 8766)\n  0.00  0.05 |                         0.328 |    0.244 | 1.000  (nonzero c_t = 18591)\n  0.00  0.15 |                         0.066 |    0.393 | 1.000  (nonzero c_t = 35064)\n  0.02  0.00 |                         0.818 |    0.064 | 0.000  (nonzero c_t = 3827)\n  0.02  0.02 |                         0.529 |    0.184 | 0.711  (nonzero c_t = 11679)\n  0.02  0.05 |                         0.293 |    0.284 | 0.862  (nonzero c_t = 20526)\n  0.02  0.15 |                         0.067 |    0.415 | 0.946  (nonzero c_t = 35601)\n  0.10  0.00 |                         0.429 |    0.205 | 0.000  (nonzero c_t = 13015)\n  0.10  0.02 |                         0.312 |    0.297 | 0.372  (nonzero c_t = 18993)\n  0.10  0.05 |                         0.202 |    0.371 | 0.592  (nonzero c_t = 25674)\n  0.10  0.15 |                         0.068 |    0.466 | 0.801  (nonzero c_t = 37096)\n\n== trace3.py PART B: exact identity check ==\n   V over ALL subsets of the patch: [0.7] -> every removal difference is exactly 0, for ANY B_ver, ANY footprint partition.\n   c = [0.0, 0.0, 0.0]  step_term = [0.0, 0.0, 0.0]  => arm C is bit-identical to arm A on this trajectory.\n\n== degenerate probes ==\nall-inert trajectory (no effectful steps): c= []  IDR= 0.0\nall-tied c= [0.1, 0.1, 0.1]  step_term= [-0.0, -0.0, -0.0]  IDR= 0.0\nties at q_inf: Xi= [0.3, 0.3, 0.3, 0.3]  strict '> median' selects 0 epistemic steps"
+      },
+      "computed_quantities": [
+        {
+          "quantity": "V over every subset of a patch that fixes no F2P and breaks no P2P test",
+          "value": "0.7 for all 8 subsets",
+          "arithmetic": "7 P2P pass, 0 F2P pass, regardless of which hunks are present => V = 7/10 identically; hence c_t = 0.7 - 0.7 = 0 for every t."
+        },
+        {
+          "quantity": "step term on the R0a trajectory",
+          "value": "[0.0, 0.0, 0.0]",
+          "arithmetic": "mean(c) = 0; omega*(0 - 0)/1 = 0 for every step. A(a_t) = A^E(tau) exactly, i.e. arm C == arm A."
+        },
+        {
+          "quantity": "P(credit vector identically zero | R=0), p_fix = 0, p_brk = 0",
+          "value": "1.000",
+          "arithmetic": "20000/20000 draws; forced by the identity above."
+        },
+        {
+          "quantity": "P(credit vector identically zero | R=0), p_fix = 0.02, p_brk = 0",
+          "value": "0.818",
+          "arithmetic": "16360/20000 draws with 2-5 hunks each."
+        },
+        {
+          "quantity": "fraction of nonzero c_t that are NEGATIVE at p_fix = 0, p_brk = 0.15 (R=0 only)",
+          "value": "1.000 of 35064",
+          "arithmetic": "with no F2P test ever passing, removing a hunk can only restore a broken P2P test, so V(S_T minus footprint(t)) >= V(S_T) and c_t <= 0."
+        },
+        {
+          "quantity": "mean IDR on R=0 vs R=1 at p_fix = 0.40",
+          "value": "0.481 (n=19719) vs 0.479 (n=281)",
+          "arithmetic": "unique-value fraction per trajectory, averaged; the hook predicts R=0 strictly higher."
+        },
+        {
+          "quantity": "token-weighted sum of the step term on one trajectory",
+          "value": "3.2",
+          "arithmetic": "values c = [0.2, 0.1, 0.0], mean 0.1, deviations [0.1, 0, -0.1]; action token counts [40, 12, 8]; 40*0.1 + 12*0 + 8*(-0.1) = 4.0 - 0.8 = 3.2, versus an unweighted per-step sum of exactly 0."
+        },
+        {
+          "quantity": "total transported epistemic credit, Reading B / Reading A",
+          "value": "0.2752 / 0.15 = 1.83",
+          "arithmetic": "5 epistemic steps, 3 effectful with c = [0.2, 0.1, 0.0], kappa = 0.5; Reading A is column-stochastic so the total is kappa*sum(c) = 0.15 for any Xi, while Reading B's total grows with the epistemic count."
+        },
+        {
+          "quantity": "epistemic steps selected by strict '> median' under tied Xi",
+          "value": "0 of 4",
+          "arithmetic": "Xi = [0.3, 0.3, 0.3, 0.3], median 0.3, no element exceeds it."
+        }
+      ],
+      "anomalies": [
+        {
+          "anomaly": "The entire credit ledger is identically zero -- c_t = 0 for every t, step term [0.0, 0.0, 0.0], arm C bit-identical to arm A -- on every trajectory whose terminal artifact leaves the test vector equal to the base commit's (fixes no F2P test, breaks no P2P test). Executed: V takes the single value 0.7 across ALL 8 subsets of the patch, so every removal difference is exactly 0 for any B_ver and any footprint partition; P(zero vector | R=0) = 1.000 at p_fix = p_brk = 0 and still 0.818 at p_fix = 0.02, p_brk = 0.",
+          "kind": "structural",
+          "why": "It follows from the algebra of V, not from my numbers: c_t is a difference of a readout that is a function of which tests pass, so if no test's status differs between the terminal artifact and the base commit, no subset of that artifact can produce a different readout, and every difference is forced to zero. Any instance with this property gives the same result. What IS instance-contingent is how often that class occurs, which my sweep deliberately reports as a dependence on p_fix and p_brk rather than as a single number."
+        },
+        {
+          "anomaly": "In the all-fail regime the signal that does survive is predominantly a REGRESSION detector, not a progress signal: at p_fix = 0, p_brk = 0.15, 1.000 of 35064 nonzero c_t values are negative, and even at p_fix = 0.02, p_brk = 0.15 the figure is 0.946. Since value_t = (1-kappa) c_t is then mean-centered, the step term in that regime pushes DOWN the hunks that broke a previously-passing test and pushes UP everything else by an equal share -- including steps that accomplished nothing.",
+          "kind": "structural",
+          "why": "On a rollout where no F2P test passes, removing a hunk cannot lose an F2P pass and can only restore a broken P2P test, so c_t <= 0 by the sign of the readout. The magnitude mix (how much comes from partial F2P fixes) is instance-contingent, but the sign restriction holds for any instance in which the failing artifact passes no F2P test."
+        },
+        {
+          "anomaly": "The hook's directional prediction (IDR higher on R=0 than on R=1) does not reproduce on this instance in either direction: mean IDR was 0.411 / 0.435 / 0.462 / 0.484 / 0.481 on R=0 against 0.479-1.000 on R=1 across p_fix in {0.02 ... 0.40}, i.e. R=1 was equal or higher at every setting.",
+          "kind": "instance_contingent",
+          "why": "The R=1 sample is tiny (n = 0 to 281) and the split depends entirely on the fix/break rates I chose. This motivates the grading of that claim as `empirical` but cannot settle it, and it is NOT used as support for any blocking finding. It is reported only so the report does not silently omit a computed value that ran against the candidate."
+        },
+        {
+          "anomaly": "A quantity that COULD NOT have come out otherwise, flagged as forced rather than banked as confirmation: on the R1 instance the mechanism ranks h1 > h2 > h3, which matches the ground truth I built into the instance (h1 fixes two F2P tests, h2 one, h3 none). That agreement is an identity -- c_t is defined as the verifier's response and my verifier model is the ground truth -- so it confirms nothing about the real system. The R0a result, by contrast, is not forced by my ground truth: I built a patch with THREE distinct hunks of different sizes and different content, and the mechanism still returned a constant vector.",
+          "kind": "structural",
+          "why": "Flagged per the forced-results rule; the R1 agreement is excluded from the evidence base for every finding below."
+        }
+      ]
+    },
+    "degenerate_probes": [
+      {
+        "probe": "Trajectory with zero effectful steps (all reads/searches/test runs -- explicitly allowed by P3, which says effectful steps are a minority of 10-50 steps)",
+        "behavior": "All c_s = 0, so every epistemic value kappa * sum_s w_{t->s} c_s = 0 and every inert value = 0; the ledger is uniformly zero and the step term vanishes. Executed: c = [], IDR = 0.0.",
+        "finding": "Not a defect in itself (nothing to credit), but it composes with the blocking finding: the mechanism has two independent routes to a uniformly-zero ledger, and neither is detected at training time except through IDR."
+      },
+      {
+        "probe": "All identified values tied (every effectful step contributes equally, e.g. c = [0.1, 0.1, 0.1] -- the case core_mechanism_reasoning itself predicts for successful trajectories, 'nearly all load-bearing and therefore nearly tied')",
+        "behavior": "value_t - mean = 0 for every step, so the step term is exactly [-0.0, -0.0, -0.0] and arm C reduces to arm A. IDR = 0.0, which correctly reports the collapse.",
+        "finding": "No defect: the diagnostic leg detects exactly this. Recorded as positive confirmation that IDR is a real instrument, not a restatement -- it fires on the two collapse modes I could construct."
+      },
+      {
+        "probe": "Ties at the q_inf threshold: all footprint-free steps have equal Xi_t",
+        "behavior": "Xi = [0.3, 0.3, 0.3, 0.3], median = 0.3, strict 'exceeds' selects 0 of 4 steps. The epistemic channel is silently empty and every footprint-free step is labelled inert.",
+        "finding": "Silent branch skip. PATCHED (revision C)."
+      },
+      {
+        "probe": "k = 0 style limits: B_ver = 0, or an effectful count exceeding B_ver with no pooling applied; K_max = 0 or a trajectory with more footprint-free steps than K_max",
+        "behavior": "No c_t and no Xi_t are produced for the uncovered steps. status_t and value_t then have no defining clause: the step is not effectful-with-a-value, not censored (the removal did not fail -- it was never attempted), and its Xi_t does not exist to compare against the percentile.",
+        "finding": "Undefined state, and it silently changes the centering population. PATCHED (revision A)."
+      },
+      {
+        "probe": "Single identified step (n_min = 2 boundary)",
+        "behavior": "The trajectory does not fire -- correct by the stated rule. At exactly n_min = 2 with equal values the term is zero, so the effective firing floor is 'two identified steps with DIFFERENT values', not two identified steps.",
+        "finding": "No defect; the stated rationale for n_min ('the floor at which a within-trajectory deviation can differ at all') is accurate."
+      },
+      {
+        "probe": "Maximum the spec allows: 50-step trajectory with all steps effectful and B_ver = 8",
+        "behavior": "42 effectful steps get no individual harness call; the pooled fallback assigns them shared joint values, which are tied by construction and therefore excluded from IDR by IDR's own definition. IDR then measures at most 8/50 = 0.16 of the trajectory even when every counterfactual is informative.",
+        "finding": "IDR's ceiling is set by B_ver, not by the signal -- a property of the instrument that must be stated where IDR is defined so the diagnostic leg is not read as measuring the credit signal's density. PATCHED (revision E)."
+      },
+      {
+        "probe": "Empty epistemic set with a non-empty effectful set",
+        "behavior": "No w_{t->s} weights are required (the sum over epistemic steps is empty), so no division by zero occurs under Reading A; under Reading B a softmax would still be well-defined per epistemic step and simply never evaluated. The kappa fraction of every c_s is then discarded: effectful steps keep only (1-kappa) c_t = 0.5 c_t and the remaining half is transported nowhere.",
+        "finding": "Credit leakage: with kappa = 0.5 and no epistemic steps, half the measured credit silently disappears from the ledger rather than remaining with the effectful steps. Since the term is subsequently mean-centered and scaled by omega, this rescales the whole trajectory's step term by (1-kappa) relative to a trajectory that does have epistemic steps, making the term's magnitude depend on the epistemic-set size. Recorded as a NOTE in unrepaired[] -- fixing it requires choosing a renormalization, which is a design decision this gate must not make for the candidate."
+      }
+    ],
+    "claim_step_map": [
+      {
+        "claim": "'the counterfactual is evaluable WITHOUT re-running agent or environment, because the verifier is a function of the terminal artifact and that artifact carries per-step write provenance'",
+        "established_by": "S3 + S4",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "footprint(t) is 'automatically zero for steps that were overwritten or reverted'",
+        "established_by": "S3",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "'each of our per-step values is separately MEASURED by a verifier call on a counterfactual terminal artifact, so the split is not a free parameter'",
+        "established_by": "S4",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "the step is non-censored",
+          "the step received an INDIVIDUAL harness call rather than a pooled joint evaluation -- a pooled step's value is a set-level effect shared across members, which is a split, and an arbitrary one",
+          "the terminal artifact's test vector differs from the base commit's; where it does not, every measured value is exactly 0 and 'measured' is vacuously true while carrying no information (executed: V constant at 0.7 over all 8 subsets)"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "'Because the step term is mean-zero over each trajectory's identified steps, it redistributes emphasis across the steps of a trajectory without changing that trajectory's aggregate advantage mass - a construction property of the centering'",
+        "established_by": "S7 -- but the step as written does not establish it",
+        "strength_grade": "overclaim",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "token-weighted sum = 3.2 against a claimed 0; with inert steps also receiving the (0 - mean) term, 0.2"
+      },
+      {
+        "claim": "'No LLM is invoked and the agent is never re-run; the only cost is one additional harness call' (per effectful step)",
+        "established_by": "S4",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "'IDR ... is a direct read of the same ledger' and is 'reported as 0 by definition for the imputation methods'",
+        "established_by": "S6 + S9",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "hook: 'IDR ... predicted to be HIGHER on R=0 rollouts than on R=1 rollouts'",
+        "established_by": "UNESTABLISHED -- no step constructs this; it is a prediction about the world",
+        "strength_grade": "empirical",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "'a designed per-turn reward can disagree in direction with the terminal objective, whereas a verifier difference cannot'",
+        "established_by": "S4",
+        "strength_grade": "conditional",
+        "assumptions_missing": [
+          "the step's value is an individual, non-pooled measurement -- a pooled joint removal hands one sign to every member step, including members whose individual effects have the opposite sign",
+          "kappa = 0, or the reader accepts that transported epistemic values carry the sign of OTHER steps' effects rather than their own"
+        ],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "'no advantage-level analogue of the potential-based shaping theorem is known' (the candidate's own hedge on P5)",
+        "established_by": "n/a -- an explicit non-claim",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": null
+      },
+      {
+        "claim": "ANTI-CLAIM-AVOIDANCE CHECK",
+        "established_by": "n/a",
+        "strength_grade": "established",
+        "assumptions_missing": [],
+        "arbitration": "argument",
+        "measured": "Not applicable as a weakness: this candidate makes strong, checkable, falsifiable claims (a named directional prediction, a named load-bearing variable, a permutation control) and hedges only where the hedge is correct (P5, the shaping-theorem disclaimer). No finding below pushes any claim toward vagueness; the single wording downgrade (revision D) replaces a false statement with a true and still-specific one."
+      }
+    ],
+    "naive_comparison": {
+      "declared_branch": "(i) false-premise -- BLOCK 2 states the naive log-replay version 'silently relies on a premise that is FALSE here, namely P4's optimistic form: that the recorded suffix stays executable and semantically unchanged once a step is removed'",
+      "naive_version": "SURVIVING-FOOTPRINT-SIZE CREDIT: build exactly the same last-writer provenance map (step 3), then set value_t = |footprint(t)| / sum_t' |footprint(t')| -- the share of the terminal artifact's surviving content that this step wrote -- zero for footprint-free steps, and feed it into the identical centered step term omega*(value_t - mean)/F_norm. No verifier call, no policy forward pass, no counterfactual artifact, no epistemic channel.",
+      "naive_fairness": "It respects every constraint the candidate operates under and relaxes none: it uses ONE completed rollout with no re-run of agent or environment (the anchor gap's binding constraint), it needs no state recurrence and no prefix re-entry, it needs no gold token target and no correctness supervision, and it consumes strictly LESS budget than the mechanism -- zero counterfactual harness calls against B_ver*p_cf per batch, and zero prefill passes against K_max = 12 per credited trajectory. It is simpler by deletion, not by substitution: it removes the two entire channels (counterfactual verifier query, elision intervention) and replaces measurement with a size rule, leaving only the provenance map the candidate must build anyway. I did NOT adopt the candidate's own log-replay naive, which relaxes the no-re-execution constraint and is therefore a strawman for this purpose -- it is more expensive than the mechanism, not simpler.",
+      "instance_behavior": {
+        "naive": "step_term = [-0.039, -0.1135, 0.1525] on h1/h2/h3 -- IDENTICAL across all three variants of the task, because it never queries the verifier. Its top-weighted step is h3 in every case.",
+        "mechanism": "R1: c = [0.2, 0.1, 0.0], step_term = [0.05, -0.0, -0.05], top-weighted step h1. R0b: c = [0.0, -0.1, 0.0], step_term = [0.0167, -0.0333, 0.0167], correctly isolating h2 as the only harmful hunk. R0a: c = [0.0, 0.0, 0.0], step_term = [0.0, 0.0, 0.0].",
+        "divergence": "On R1, Spearman rank correlation between the mechanism's and the naive's step terms = -0.5, and the naive assigns its LARGEST positive weight (+0.1525) to h3, the step whose measured causal contribution is exactly 0.0, while assigning its most negative weight (-0.1135) to h2, whose measured contribution is +0.1. On R0b, Spearman = 0.75 but the top-1 still disagrees (naive h3, mechanism h1) and the naive gives h2 -- the only hunk that broke a test -- a negative weight only by accident of its small size. On R0a the divergence is 'none in the informative direction': the mechanism's vector is constant, so a rank correlation against it is degenerate and the printed -0.25 is NOT cited as evidence; the fact is that the mechanism emits nothing while the naive emits a differentiated (and unvalidated) vector.",
+        "kind": "structural"
+      },
+      "verdict": "confronts_obstacle",
+      "reasoning": "Where the terminal test vector moves, the mechanism demonstrably beats the independently-built naive for exactly the reason the candidate names: the naive's ranking is a size heuristic that is constant across three trajectories with completely different causal structure and is rank-anticorrelated (-0.5) with the measured contributions on the success instance, whereas the mechanism's values are the verifier's own response and correctly isolate the load-bearing and the regression-inducing hunks. The confrontation is real but it is EMPTY on the class where the test vector does not move -- there the mechanism's output is not the naive's, it is the null baseline's -- and that vacuity is recorded separately as a blocking obstacle hole rather than being folded into this verdict, since it is not a statement about the naive."
+    }
+  },
+  "verdict": "patched",
+  "unrepaired": [
+    {
+      "finding": "The counterfactual credit channel is identically zero -- and the mechanism therefore reduces exactly to the outcome-only GRPO baseline it exists to beat -- on every trajectory whose terminal artifact leaves the verifier's test vector equal to the base commit's, i.e. every rollout that fixes no FAIL_TO_PASS test and breaks no PASS_TO_PASS test. This is the modal shape of an all-fail rollout, which is precisely the regime the hook declares to be where the step-credit vector is 'DENSEST' and 'the only signal'. Moreover, the credit that does survive in the all-fail regime is predominantly a regression detector rather than a progress signal: with no F2P test passing, removing a hunk can only restore a broken P2P test, so c_t <= 0 and the centered step term rewards every step that did nothing at the expense of the steps that broke something.",
+      "severity": "blocking",
+      "why_not_repaired": "This is an OBSTACLE HOLE on two independent counts. (1) It coincides with the obstacle the candidate declares it exists to solve: the anchor gap's own stakes clause is 'a practitioner ... can spend the entire budget on a method that has silently reduced to the plain GRPO baseline it was adopted to beat, and will read the null result as step-level credit does not help here', and that is exactly what the executed identity produces on the no-movement class. (2) The honest fix is a redesign, not a patch: the credit channel would need a readout with finer resolution than the pass/fail test vector, which changes what the mechanism IS. Every patch available to me here would be an avoidance repair of the forbidden kind -- restricting the method to trajectories whose test vector moves, or abstaining on the all-fail class, would sidestep the declared obstacle rather than solve it, and would additionally gut step 12, the hook's own direct test. I therefore left the candidate unchanged on this point and did not touch the hook, which remains as written.",
+      "verbatim_step_quote": "(5) For an effectful, non-censored step, value_t = c_t = V(S_T(tau)) - V(S_T(tau) with footprint(t) removed), where removal means dropping exactly those hunks from the patch (SWE-bench) or replaying the recorded write calls in order with call t skipped against a fresh copy of the initial database and marking the step censored if any later recorded write then raises (tau-bench).",
+      "executed_evidence": "MODELING (checkable from this entry alone): V is taken exactly as the candidate defines it -- 'the fraction of that instance's FAIL_TO_PASS union PASS_TO_PASS tests that pass'. Instance: |F2P| = 3, |P2P| = 7, so V = (#passing)/10. Verifier semantics from premise P1: a P2P test passes unless some PRESENT hunk breaks it (the base commit passes all P2P by definition); an F2P test passes iff some PRESENT hunk fixes it (the base commit passes none). Trajectory: three write steps with distinct surviving footprints h1, h2, h3 (12, 5, 30 changed lines).\nSCRIPT (stdlib only):\n  def V(present, F2P, P2P, fixes, breaks):\n      p  = sum(1 for i in F2P if any(i in fixes[h] for h in present))\n      p += sum(1 for j in P2P if not any(j in breaks[h] for h in present))\n      return p / (len(F2P) + len(P2P))\n  H = ['h1','h2','h3']; F2P = [0,1,2]; P2P = list(range(3,10))\n  fixes = {h:set() for h in H}; breaks = {h:set() for h in H}   # fixes nothing, breaks nothing\n  full = set(H); v = V(full,F2P,P2P,fixes,breaks)\n  c = [round(v - V(full-{h},F2P,P2P,fixes,breaks), 4) for h in H]\n  m = sum(c)/len(c); step_term = [round(0.5*(x-m),4) for x in c]   # omega=0.5, F_norm=1\nOUTPUT: V = 0.70 over ALL 8 subsets of the patch; c = [0.0, 0.0, 0.0]; step_term = [0.0, 0.0, 0.0]; IDR = 0.00. So A(a_t) = A^E(tau) exactly -- arm C is bit-identical to arm A on this trajectory, for ANY B_ver and ANY footprint partition, since no subset of the artifact can change a readout that no test distinguishes.\nARITHMETIC BY HAND (same numbers): 7 of 10 tests pass with the patch; 7 of 10 pass with any hunk removed; 0.7 - 0.7 = 0.\nFREQUENCY SWEEP (20000 draws per cell, 2-5 hunks per trajectory, R=0 rollouts only; p_fix = per-hunk probability of fixing an F2P test, p_brk = per-hunk probability of breaking a P2P test): P(credit vector identically zero) = 1.000 at (0.00, 0.00); 0.818 at (0.02, 0.00); 0.625 at (0.00, 0.02); 0.429 at (0.10, 0.00); 0.066 at (0.00, 0.15). SIGN: fraction of nonzero c_t that are NEGATIVE = 1.000 of 35064 at (0.00, 0.15) and 0.946 of 35601 at (0.02, 0.15).\nWHAT IS STRUCTURAL vs NOT: the zero identity and the c_t <= 0 sign restriction are structural -- they follow from V being a function of which tests pass, so any instance with an unmoved test vector yields the same result. The FREQUENCY of that class is instance-contingent, which is why it is reported as a dependence on (p_fix, p_brk) rather than as a single number; the blocking severity rests on the identity, not on the frequencies.",
+      "reading_dependence": "reading_robust -- the identity holds under every defensible reading of 'removal' (dropping the hunks from the patch, or replaying writes with call t skipped), under every value of B_ver, kappa, q_inf, F_norm and n_min, and under both readings of the epistemic softmax, since the epistemic values are kappa * sum_s w_{t->s} c_s and are therefore zero whenever every c_s is zero.",
+      "structural_requirement": "(a) IDENTIFYING CONDITION. Any mechanism attacking this bottleneck must possess a per-step contrast with strictly finer resolution than the terminal pass/fail test vector -- a readout that separates two terminal artifacts the harness scores identically. This is not a restatement of the defect: the defect is that c_t = 0 on the no-movement class; the requirement is a signal channel that is non-constant across artifacts within a single verifier-equivalence class. Any candidate whose only readout is a function of which tests pass inherits this wall regardless of how its provenance map, budget or transport is designed.\n(b) SOURCES. AVAILABLE at low cost in this exact setting: (i) the test-EXECUTION trace rather than the test-outcome vector -- which tests error versus fail, the stack-trace locus, how far execution proceeded before the assertion, whether the patch even imports. The harness already runs the tests and already writes this log, so it is obtainable at the same zero marginal cost premise P7 claims for the per-test breakdown; the candidate's P7 buys only the coarser outcome vector and stops one layer too high. (ii) The candidate's OWN epistemic channel Xi_t is the one signal in this design that is defined without any verifier movement -- it reads the policy's log-probs, not the tests. But it is currently gated behind the effectful credits it transports (value_t = kappa * sum_s w_{t->s} c_s), so it is identically zero exactly when it is needed, and it is confined to footprint-FREE steps, so it says nothing about the write steps on a no-movement trajectory. Un-gating it (an instrumental value that does not multiply c_s, and extending it to effectful steps) is the cheapest direction the executed evidence points to, and it costs prefill passes, not harness calls. EXCLUDED, with the reason priced independently rather than inherited from the candidate: re-running the agent or restoring a prefix (the gap's own binding premise -- container re-execution, and the candidate's own accounting puts a SWE-bench harness call at ~2 minutes, so per-step replay across a training campaign is genuinely out of reach on 2xA100/60 GPU-days); a learned progress estimator or critic (excluded by the 2.1 occupied-source constraint against n1/n4/n5, not merely by cost); gold-answer or offline correctness supervision (a pass/fail suite does not supply it -- this is the constraint that rules out the IG-Search/PAIR alternatives and it still binds).\n(c) SALVAGE. Carry forward: the LAST-WRITER PROVENANCE MAP (step 3) is sound, needs no replay, and is the only construct here that yields a well-defined removal unit over an interleaved read/write sequence -- it survives this finding completely intact and would be reusable under any finer readout. The TERMINAL-ARTIFACT COUNTERFACTUAL is sound and demonstrably beats a size-based naive wherever the test vector moves (Spearman -0.5 against the naive on the success instance; correct isolation of the single regression-inducing hunk on R0b) -- keep it as the credit channel for the moving class, not as the whole mechanism. IDR is the single most valuable object in the candidate and is worth more than the credit rule it was built to instrument: it is exactly the measurement that detects this collapse, and it can be computed on FROZEN-POLICY PILOT ROLLOUTS (step 2 already runs that pass) before any training compute is committed -- the executed identity above says a pilot-pass IDR split by R would have exposed the wall for the price of step 2 alone. DISCARD: the hook's directional claim that IDR is higher on R=0 than on R=1; the degeneracy identity argues the other way for the no-movement class, and my instance did not reproduce the predicted direction at any setting (though that measurement is instance-contingent and does not by itself refute the claim)."
+    },
+    {
+      "finding": "With kappa > 0 and an empty epistemic set, the kappa fraction of every measured credit is discarded rather than retained: effectful steps keep only (1-kappa) c_t and the remaining kappa * sum_s c_s is transported nowhere. The magnitude of a trajectory's whole step term therefore depends on whether that trajectory happened to have any footprint-free step above the q_inf percentile, which is unrelated to the credit being measured.",
+      "severity": "note",
+      "why_not_repaired": "Fixing it requires CHOOSING a renormalization -- return the orphaned mass to the effectful steps, or renormalize kappa by the epistemic count, or leave it discarded as an implicit shrinkage. That is a design decision about what the mechanism is, not a correction of what it says, and the repair contract forbids me from making it on the candidate's behalf. Flagged so Phase 4.1.5 resolves it explicitly rather than by accident of implementation.",
+      "verbatim_step_quote": "Effectful steps keep (1 - kappa) c_t.",
+      "executed_evidence": "With kappa = 0.5 and c = [0.2, 0.1, 0.0]: a trajectory with epistemic steps distributes kappa*sum(c) = 0.5*0.3 = 0.15 of credit mass to them and keeps 0.15 on the effectful steps; a trajectory with no epistemic step keeps 0.15 and discards 0.15. Because the step term is subsequently mean-centered and scaled by omega, the second trajectory's entire step term is scaled by (1-kappa) = 0.5 relative to the first. Executed sub-case: at Xi ties (Xi = [0.3,0.3,0.3,0.3]) the strict '> median' rule selects 0 of 4 epistemic steps, so the empty-epistemic case is reachable and not merely hypothetical.",
+      "reading_dependence": "reading_robust -- holds under both readings of the epistemic softmax, since neither reading defines any weight when the epistemic set is empty.",
+      "structural_requirement": null
+    },
+    {
+      "finding": "Estimand mismatch on pooled steps: the declared estimand is Delta_t, an INDIVIDUAL footprint-removal effect, but the pooled fallback measures a set-level joint effect and assigns it to member steps, so for those steps the estimator targets a different quantity than the one the premises declare.",
+      "severity": "note",
+      "why_not_repaired": "Partially repaired -- revision E states that pooled steps carry a shared set-level value and are excluded from IDR, which removes the bookkeeping error and stops a set-level number being read as an individual one. What is NOT repaired is the underlying fact that under a B_ver cap the mechanism cannot estimate Delta_t for most steps of a long trajectory; changing that requires changing the budget or the estimator, which is out of patch scope.",
+      "verbatim_step_quote": "Use the pooled fallback (evaluate a set jointly, split only when the joint removal moves V) when the effectful count exceeds B_ver.",
+      "executed_evidence": "Degenerate probe at the spec maximum: a 50-step trajectory with all steps effectful and B_ver = 8 yields at most 8 individually-measured values, so at most 8/50 = 0.16 of the trajectory's steps can ever be counted as identified by IDR, regardless of how informative the counterfactuals are. Pooled members receive equal values and are therefore tied by IDR's own definition ('not tied to the trajectory's other identified values'), which is why the exclusion in revision E is a clarification rather than a change of the number.",
+      "reading_dependence": "reading_robust",
+      "structural_requirement": null
+    }
+  ],
+  "applied_revisions": [
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "Definitional closure of the ledger, so that every step of every trajectory has exactly one status and one value: the IDENTIFIED steps of tau are the effectful, non-censored steps that received their own individual counterfactual verifier call, together with the epistemic steps -- these and only these form the population over which the step term is centered and over which IDR is computed, and the step term is applied only to them (all other steps receive A^E(tau) unmodified rather than a nonzero -mean offset); an effectful step that is neither individually evaluated within B_ver nor covered by a pooled evaluation is labelled censored with value_t = 0; and a footprint-free step that was not among the K_max steps sampled for an elision pass has no Xi_t, is never compared against the q_inf percentile, and is labelled inert with value_t = 0.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1(a) dataflow findings at S4/S5/S7 -- the undefined symbol 'identified steps', the missing producer for Xi_t outside the K_max sample, and the missing status/value clause for effectful steps beyond B_ver (T3 probe: 'B_ver = 0 / K_max = 0 -> status_t and value_t have no defining clause')."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "Disambiguation of the transport weights: w_{t->s} is normalized over the EPISTEMIC index t for each fixed effectful step s -- that is, for each effectful s the quantities {Xi_{t->s}} over the epistemic steps t < s form one softmax that sums to 1 across t -- so that the total credit transported to the epistemic steps is exactly kappa * sum_s c_s and the ledger conserves credit against the (1 - kappa) c_t retained by the effectful steps; normalizing instead over s for each fixed t would make the total transported credit grow with the number of epistemic steps and is not the intended reading.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1(c) dual-reading finding at S6: 'softmax over the epistemic steps of Xi_{t->s}' admits column- and row-normalized readings whose totals differ by a factor of 1.83 on the executed instance (0.15 vs 0.2752 with 5 epistemic and 3 effectful steps), and only the column-normalized reading is consistent with the (1-kappa)/kappa split stated in the same sentence."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "The q_inf rule is a rank rule with an explicit tie convention: among the footprint-free steps that received an elision pass, those in the top (100 - q_inf) percent by Xi_t are epistemic, ties at the cut are broken by ascending step index, and at least one step is selected whenever the sampled set is non-empty -- a strict 'exceeds the percentile' comparison would select nobody when the Xi values tie and would silently empty the epistemic channel.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T3 tie probe at the q_inf threshold: executed, Xi = [0.3, 0.3, 0.3, 0.3] with median 0.3 selects 0 of 4 steps under the text's strict 'exceeds' wording, silently skipping the epistemic branch that step 6 depends on."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism",
+      "value": "Precise statement of what the centering does and does not preserve: the step term sums to exactly zero over the identified STEPS of a trajectory, so it redistributes emphasis among those steps without changing their unweighted aggregate; it does NOT leave the trajectory's token-level advantage mass unchanged, because the deviation is added to every token of a_t and actions differ in length, so the quantity actually added to the PPO surrogate is sum_t n_t (value_t - mean), which is nonzero whenever the identified steps have unequal token counts -- a per-step, unweighted conservation property only, and still not a policy-invariance guarantee.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T4 overclaim on P5 ('redistributes emphasis across the steps of a trajectory without changing that trajectory's aggregate advantage mass - a construction property of the centering'): executed, the token-weighted sum is 3.2, not 0, for values [0.2, 0.1, 0.0] with action lengths [40, 12, 8]. Wording downgraded to the defensible grade; the construction is unchanged."
+    },
+    {
+      "scope": "coherence",
+      "op": "append_sentence",
+      "field": "core_mechanism_steps",
+      "value": "13. Bookkeeping for the pooled fallback and for what IDR can measure: steps credited through a pooled joint removal share one set-level value that is not an individual Delta_t, so they are recorded as pooled, are excluded from the identified population for both the centering and IDR, and are reported as a separate pooled fraction alongside the censored fraction; consequently IDR's ceiling on any trajectory is bounded by B_ver rather than by the informativeness of the counterfactuals, and the coverage table of step 9 reports IDR, the censored fraction and the pooled fraction together so that a low IDR cannot be read as an absent signal when it is a spent budget.",
+      "outcome": "applied",
+      "delta_summary": "Repairs the T1(d) estimand mismatch at S4 (the pooled fallback targets a set-level effect while the declared estimand is the individual Delta_t) and the T3 maximum-input probe (50 effectful steps with B_ver = 8 caps IDR at 0.16 for reasons unrelated to the credit signal)."
+    }
+  ],
+  "final_candidate": {
+    "title": "Credit Without Recurrence: Terminal-Artifact Counterfactuals for Step-Level Agentic RL",
+    "hook": "In state-mutating agentic environments, per-step credit turns out to be DENSER in failed rollouts than in successful ones: because the task's own verifier responds to removing a step's surviving footprint from the terminal artifact, a failing trajectory yields a differentiated step-credit vector precisely where the group-relative advantage is uniformly zero. The all-fail regime the field treats as the dead zone is therefore where a step-level term carries the most signal, and the only signal.",
+    "hook_shape_rationale": "(i) Shape (a), surprising empirical reveal: the named metric is IDR, the identified-and-distinguishing step rate (fraction of updated steps carrying a non-tied, non-imputed credit value), predicted to be HIGHER on R=0 rollouts than on R=1 rollouts and the end-task gain over outcome-only GRPO predicted to be largest when training is restricted to all-fail groups - a direction that is sharply non-obvious to someone fluent in VeriGate (arxiv:2605.30451v1), whose entire construction treats the all-equal-zero group as the regime with no usable signal and documents it covering 78-83% of DAPO-MATH prompts after a full epoch. (ii) Shape (c) was viable - the method adds no learned parameters, no extra generation and no extra rollouts, so it is strictly <= SPA-RL's progress estimator + GAE critic + BC warm start (arxiv:2505.20732v1) and Tree-GRPO's branching budget (arxiv:2509.21240v3) on the new-objects axis - but it was rejected because that minimalism is a property of the implementation cost rather than of the claim, and stacking it would blunt the directional prediction that actually carries the mechanism.",
+    "gap_closure": [
+      {
+        "gap": "(additive) No retrieved leaf produces a per-step credit signal that stays non-degenerate when the environment state never recurs and the trajectory prefix cannot be cheaply re-entered: GiGPO's step groups (arxiv:2505.10978v3) collapse to singletons whose advantage numerator is identically zero, Tree-GRPO's branching (arxiv:2509.21240v3) prices generation but not environment restoration, and the intrinsic/probe alternatives (arxiv:2604.15148v1, arxiv:2605.17877v2) require a gold token target or offline correctness supervision that a pass/fail test-suite verdict does not supply - stakes: a practitioner with the user's exact envelope (2xA100 40GB, ~60 GPU-days, SWE-bench Verified + tau-bench) can spend the entire budget on a method that has silently reduced to the plain GRPO baseline it was adopted to beat, and will read the null result as 'step-level credit does not help here' rather than 'the step term was never computed'; intellectually, the reported step-level gains of this whole family were measured in loop-rich or stateless environments (ALFWorld, WebShop, QA search) and are therefore not evidence about state-mutating environments at all, so the field's headline claim that step-level credit assignment is solved for agentic RL does not transfer to the setting practitioners most want it for.",
+        "main_pattern": "heterogeneous_decomposition",
+        "sub_pattern": "C04 (Decompose for Differentiated Treatment)",
+        "companion_pattern": "self_supervised_signal_engineering",
+        "how_closed": "Closed by discriminating the trajectory's steps into a high-impact minority whose writes survive into the exact artifact the terminal verifier reads and a near-redundant bulk that does not (the framing move: a provenance-based partition instead of one uniform estimator over every indexed step), and then by the companion's deliverable - the credit VALUES themselves, manufactured with no new supervision by re-querying the task's own verifier on the terminal artifact with one step's surviving footprint removed, and by an elision-intervention log-ratio for the footprint-free steps. Corpus support is thin in this domain: C04's exemplars are all model-compression / quantization papers, so the entry is built on the cluster's abstract move (characterize the component distribution, partition on a criterion tied to the downstream objective, treat each partition differently, show the differentiated treatment beats the strongest uniform baseline) rather than on exemplar surface match. (Deferred binding resolved: the Phase 2.1 anchor_alternate architectural_operator_substitution was dropped in sub-step a because none of its four sub-clusters matches this problem - C09 bounded per-element sensitivity for privacy, C12 staged-network plumbing, C14 dense pairwise-interaction operators, C30 second-order training dynamics - so the anchor binds to heterogeneous_decomposition / C04, whose singleton roster does carry the runnable-mechanism grade intake.contribution_type = method demands.)"
+      },
+      {
+        "gap": "(additive) No retrieved leaf reports, for its own method on its own training data, what fraction of the steps it updated on actually received a distinguishing credit value - a non-tied contrast, a non-imputed score - nor how the end-task gain covaries with that fraction; every paper in the step-level family reports only downstream success rates, and even VeriGate (arxiv:2605.30451v1), which does measure degeneracy, measures it at the GROUP level (all-equal rewards) and never at the step level inside a trajectory - stakes: with only end-task success reported, the 14-point degradation that arxiv:2604.02869v1 observed on tau-bench from a mis-specified dense per-turn reward is empirically indistinguishable from a bad learning rate, an unlucky seed, or a weak base model, so each group that ports a step-level method into a state-mutating environment must re-discover the same negative result at full training cost; intellectually, without this measurement no ablation in this literature can separate 'the step signal helped' from 'the extra term acted as a regularizer', which means the causal claim every one of these papers makes about its own mechanism is currently unfalsifiable.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "companion_pattern": null,
+        "how_closed": "Closed by turning the step-credit ledger into a measuring instrument: the named confound is 'the added step term acted as a regularizer or variance reducer rather than as causal attribution', it is blocked by a provenance-permuted control arm that preserves the term's magnitude, support and variance while destroying only the step-to-value correspondence, and it is scored by an oracle independent of the estimator under test - the task's own verifier (the SWE-bench Verified harness, the tau-bench reward function). The headline number is the divergence: IDR reported per method per environment alongside the end-task delta."
+      }
+    ],
+    "core_mechanism": "The shared object both legs read from and write to is the STEP-CREDIT LEDGER of a rollout: a table with one row per step t of a completed trajectory tau, carrying a status label status_t in {effectful, epistemic, inert, censored} and a scalar value_t in the units of the task's own graded verifier readout. Leg A (heterogeneous_decomposition) builds the partition; its chained companion (self_supervised_signal_engineering) fills in the values; leg B (controlled_diagnostic_design) reads the ledger as an instrument. Constituent quantities. (1) V is the GRADED VERIFIER READOUT, computed by the existing harness call that already produces the binary terminal reward, at no extra cost: for SWE-bench Verified it is the fraction of that instance's FAIL_TO_PASS union PASS_TO_PASS tests that pass (the harness already emits per-test results); for tau-bench it is the fraction of that task's reward checks satisfied (final-database match plus each required output string, already enumerated by tau_bench.envs.*.calculate_reward). V is an EXTERNAL ORACLE, never a model output, and it is used only inside differences - the training reward itself stays the user's binary terminal verdict. (2) S_T(tau) is the TERMINAL ARTIFACT: for SWE-bench the final working-tree patch against the base commit; for tau-bench the pair (final database, list of emitted assistant messages). (3) footprint(t) is the LAST-WRITER PROVENANCE SET of step t, computed by replaying the recorded write actions of tau onto a shadow copy of the initial state - for SWE-bench, the diff hunks of S_T whose last modifying action was step t (a git-blame over the action log rather than over a commit history); for tau-bench, the database keys whose terminal value was last set by step t plus the reward checks whose satisfying string first appears in step t's emitted message. Reads, searches and test invocations have empty footprints by construction, as do writes that were later overwritten or reverted. (4) status_t = effectful when |footprint(t)| > 0; among footprint-free steps, epistemic when the elision influence Xi_t exceeds the q_inf-th percentile of that trajectory's own Xi values (q_inf = 50, i.e. the per-trajectory median - a RANK rule, so no cross-environment recalibration) and inert otherwise; censored when the counterfactual artifact for an effectful step cannot be built or evaluated. (5) For an effectful, non-censored step, value_t = c_t = V(S_T(tau)) - V(S_T(tau) with footprint(t) removed), where removal means dropping exactly those hunks from the patch (SWE-bench) or replaying the recorded write calls in order with call t skipped against a fresh copy of the initial database and marking the step censored if any later recorded write then raises (tau-bench). No LLM is invoked and the agent is never re-run; the only cost is one additional harness call. (6) For an epistemic step, value_t = kappa * sum over effectful s > t of w_{t->s} * c_s, where w_{t->s} = softmax over the epistemic steps of Xi_{t->s}, and Xi_{t->s} is the per-token teacher-forced log-probability of the recorded action a_s under the real history minus its log-probability under the same history with observation o_t replaced by the fixed placeholder P_elide = '<tool output elided>'; Xi_t is the mean of Xi_{t->s} over s. This is an interventional influence measure on the model's own conditioning - a do-operation on the context, computable from log-probs of the open-weight policy, not an attention read-out. Effectful steps keep (1 - kappa) c_t. (7) Inert and censored steps get value_t = 0. The ledger enters the trainer as an ADDITIVE, WITHIN-TRAJECTORY-CENTERED step term on top of the unchanged GRPO episode advantage: A(a_t) = A^E(tau) + omega * (value_t - mean over identified steps of tau of value) / F_norm, fired only when tau has at least n_min identified steps. Because the step term is mean-zero over each trajectory's identified steps, it redistributes emphasis across the steps of a trajectory without changing that trajectory's aggregate advantage mass - a construction property of the centering, NOT a policy-invariance guarantee (no advantage-level analogue of the potential-based shaping theorem is known). This closes the anchor gap because every quantity it needs - the terminal artifact, the write log, the verifier, the policy's own log-probs - exists in a single completed rollout: nothing requires two rollouts to meet at a common state (GiGPO's precondition), nothing requires the world to be returned to a prefix (Tree-GRPO's), and nothing requires a gold token target or offline correctness labels (IG-Search's, PAIR's). Leg B needs no separate module: IDR, the fraction of updated steps whose value_t is identified and not tied to the trajectory's other identified values, is a direct read of the same ledger, and it is computed identically for the ported GiGPO baseline (fraction of steps sitting in an anchor-state group of size >= 2 with non-zero within-group variance, swept over the state-key grid) and reported as 0 by definition for the imputation methods, which is what makes the comparison across the family meaningful at all. Named parameters, all with defaults and selection rules: omega = 0.5 swept over {0.1, 0.25, 0.5, 1.0}; kappa = 0.5 swept over {0, 0.25, 0.5} (kappa = 0 is the effect-channel-only arm); q_inf = 50 swept over {25, 50, 75}; F_norm = 1 (values are already in verifier units) swept over {1, std, mean-absolute-deviation}; n_min = 2, the floor at which a within-trajectory deviation can differ at all, swept over {1, 2, 4}; B_ver = 8, the per-trajectory cap on counterfactual verifier calls, allocated to effectful steps in decreasing footprint size with a pooled fallback (evaluate a set jointly and split only if the joint removal moves V), selection rule: the smallest budget covering the median effectful-step count measured in the pilot pass, swept over {4, 8, 16}; p_cf = 0.25, the fraction of each collected batch that receives counterfactual credit, selection rule: the largest value keeping total harness calls under the campaign cap V_max = 60000; K_max = 12, the cap on footprint-free steps per trajectory receiving an elision pass, drawn UNIFORMLY AT RANDOM among them (never by recency, which would import an eligibility-trace prior). No discount factor is used anywhere: value_t is not a discounted return-to-go. Definitional closure of the ledger, so that every step of every trajectory has exactly one status and one value: the IDENTIFIED steps of tau are the effectful, non-censored steps that received their own individual counterfactual verifier call, together with the epistemic steps -- these and only these form the population over which the step term is centered and over which IDR is computed, and the step term is applied only to them (all other steps receive A^E(tau) unmodified rather than a nonzero -mean offset); an effectful step that is neither individually evaluated within B_ver nor covered by a pooled evaluation is labelled censored with value_t = 0; and a footprint-free step that was not among the K_max steps sampled for an elision pass has no Xi_t, is never compared against the q_inf percentile, and is labelled inert with value_t = 0. Disambiguation of the transport weights: w_{t->s} is normalized over the EPISTEMIC index t for each fixed effectful step s -- that is, for each effectful s the quantities {Xi_{t->s}} over the epistemic steps t < s form one softmax that sums to 1 across t -- so that the total credit transported to the epistemic steps is exactly kappa * sum_s c_s and the ledger conserves credit against the (1 - kappa) c_t retained by the effectful steps; normalizing instead over s for each fixed t would make the total transported credit grow with the number of epistemic steps and is not the intended reading. The q_inf rule is a rank rule with an explicit tie convention: among the footprint-free steps that received an elision pass, those in the top (100 - q_inf) percent by Xi_t are epistemic, ties at the cut are broken by ascending step index, and at least one step is selected whenever the sampled set is non-empty -- a strict 'exceeds the percentile' comparison would select nobody when the Xi values tie and would silently empty the epistemic channel. Precise statement of what the centering does and does not preserve: the step term sums to exactly zero over the identified STEPS of a trajectory, so it redistributes emphasis among those steps without changing their unweighted aggregate; it does NOT leave the trajectory's token-level advantage mass unchanged, because the deviation is added to every token of a_t and actions differ in length, so the quantity actually added to the PPO surrogate is sum_t n_t (value_t - mean), which is nonzero whenever the identified steps have unequal token counts -- a per-step, unweighted conservation property only, and still not a policy-invariance guarantee.",
+    "core_mechanism_reasoning": "BLOCK 1 - PREMISES. (P1) The terminal verifier is a function of the terminal environment state alone, not of the trajectory that produced it - believed true because the SWE-bench harness applies a model patch to the base commit and runs the instance's FAIL_TO_PASS/PASS_TO_PASS lists without inspecting the agent's actions, and tau-bench's calculate_reward compares the final database against a goal database and checks required output strings. (P2) The terminal artifact carries recoverable per-step write provenance - believed true because both environments' write actions are logged as structured, replayable operations (file edits with explicit content, tool calls with explicit arguments), so a last-writer map over terminal diff hunks / database keys is computable by re-applying the recorded writes to a shadow copy. (P3) Steps with a surviving footprint are a MINORITY of a 10-50 step tool trajectory, most steps being reads, searches and test invocations - 'untested - falsification target' in the exact form needed (the effectful fraction is measured in the pilot pass and reported as part of the diagnostic). (P4) OBSERVATION-MODEL premise: the counterfactual readout is observable only for steps whose surviving footprint can be removed leaving an artifact the verifier still evaluates; removal fails (CENSORED) when hunks overlap, when a later write is structurally dependent on the removed one, or when the reduced artifact does not apply - and this censoring is NOT random, it correlates with step type, so the identified subset is a biased view of the step population and the credit estimate is defined only on that subset. 'untested - falsification target'. (P5) A within-trajectory mean-zero additive step term leaves each trajectory's aggregate advantage mass unchanged - true by construction of the centering, not by any invariance theorem. (P6) Teacher-forced conditional log-probabilities under an elided observation measure that observation's influence on the actions actually taken - 'untested - falsification target', ablated by the kappa = 0 arm. (P7) A graded per-test / per-check readout is emitted by the same harness call that produces the binary reward, at zero marginal cost - believed true of both harnesses as currently released. ESTIMAND: for step t of trajectory tau under pi_old on task x, Delta_t = V(S_T(tau)) - V(S_T(tau) \\ footprint(t)), the individual footprint-removal contribution of step t to the task's own graded verifier readout, defined over the population of steps of on-policy rollouts collected during training and restricted to the non-censored subset. This is explicitly an artifact-level individual causal effect holding the rest of the trajectory fixed; it is NOT the policy-counterfactual 'how would P(success) change had the agent acted differently from t onward', and the narrowing is deliberate - Delta_t is exactly the quantity that separates a redundant or lucky step from a decisive one inside a completed trajectory, which is the user's stated failure mode. The instrumental value of a footprint-free step is a SEPARATE declared estimand, Xi_t = the mean per-token teacher-forced log-probability drop of the trajectory's own effectful actions when observation o_t is elided from their context, in nats per token. BLOCK 2 - NAIVE-BASELINE AUDIT. The most naive runnable version: for each step t of a completed rollout, delete step t from the recorded action log, replay the remaining recorded actions in a fresh container, re-run the test suite, and set the step's credit to the change in the terminal verdict. Branch (i) - it silently relies on a premise that is FALSE here, namely P4's optimistic form: that the recorded suffix stays executable and semantically unchanged once a step is removed. Agentic edit actions are context-computed (a str_replace anchor string, a patch's line numbers, a returned reservation id are all derived from the state the agent observed), so removing almost any write desynchronizes the log and the later actions fail to apply; the replay then reports 'verdict flipped' for essentially every write step regardless of causal relevance, and it mis-scores steps that were later undone, because deleting a wrong edit breaks the revert that removed it and a useless step is scored as necessary. The verdict is observable only along logs whose remaining actions stay valid, and that validity is correlated with the very property being measured. The mechanism confronts this head-on by NOT REPLAYING THE TRAJECTORY AT ALL: since the verifier reads only the terminal artifact (P1), the write channel's effect is evaluated by removing the step's SURVIVING footprint from that artifact - well-defined regardless of log executability, automatically zero for steps that were overwritten or reverted, and paid for with one harness call instead of a full re-execution; where even that removal is not evaluable the step is labelled censored and receives no step term rather than an imputed one, and the censored fraction is reported. STANDARD-TOOL FOLLOW-UP: the confrontation reaches for textbook tools - delta debugging / ddmin and test-suite minimization from software engineering, difference rewards from multi-agent RL, adaptive group testing. Domain-specific structure that keeps this from being their application: (a) the removal unit is not a contiguous chunk of a static input but a provenance class over an interleaved read/write action sequence, so the last-writer map, which has no counterpart in ddmin, is what defines the units at all; (b) ddmin returns ONE minimal failure-inducing subset, whereas a policy-gradient step term needs a value on EVERY step, including all steps outside that subset, under a per-trajectory query budget B_ver; (c) delta debugging has no notion of the epistemic channel - a footprint-free step with real instrumental value would simply be minimized away, whereas here it must receive transported credit or the policy learns to stop reading before editing; (d) the resulting values must be inserted into a critic-free group-relative advantage as a within-trajectory deviation, which forces the centering and normalization choices (F_norm, n_min) that the standard tools never have to make. BLOCK 3 - DESIGN RATIONALE. The two gaps share machinery rather than needing separate modules, and the evidence is that leg B's headline statistic IDR is a projection of leg A's own ledger: once status_t exists, the identified-and-distinguishing fraction is a one-line reduction, and the only additional cost is instrumenting the ported GiGPO arm's step-group sizes offline plus one extra training arm for the permutation control - so a separate module would have duplicated the ledger. Alternatives considered and rejected: (1) loosening GiGPO's state-equality key until step groups become non-singleton - rejected because a permissive key buys group size at the cost of exchangeability, so the return-to-go difference is then driven by the state difference rather than the action; it survives only as a mandated baseline arm swept across the strict / intermediate / permissive key grid; (2) training a progress estimator whose per-step scores are constrained to sum to the return - rejected as landing directly on lineage node n5 (RUDDER / return decomposition), already occupied by SPA-RL, whose split is unidentified by construction, and as requiring the BC warm start and GAE critic the 2xA100 envelope cannot afford; (3) prefix re-extension in the style of Tree-GRPO - rejected because it prices generation only while SWE-bench prefix restoration means container re-execution; (4) attention-based transport for the epistemic channel - rejected as collateral node c6 (Temporal Value Transport) carrying c6's own unanswered objection that attention weights are unvalidated as causal, and replaced by an explicit elision intervention. AVOIDED LINEAGE NODES, recorded for audit: n2 (eligibility traces) is avoided by using no discount and by selecting elision candidates uniformly at random rather than by recency; n5 is avoided because sum_t value_t is not constrained to the return - each value is separately measured, and the sum is whatever the verifier says; n1/n4 are avoided because no critic or value network is introduced; n3 (potential-based / hand-designed dense shaping) is the closest call and is confronted explicitly - the graded readout V is never added to the reward, it appears only inside a DIFFERENCE between the realized terminal artifact and a counterfactual one, mean-centered within the trajectory, so this is an attribution of an already-achieved verdict across steps rather than a designed per-step reward, and a step that coincides with many passing tests but whose removal changes none of them receives exactly zero; c1 (difference rewards / Wonderful Life Utility) is the family this belongs to and is named as such - the contribution is not the difference-reward idea but the observation that in outcome-verified agentic settings the counterfactual is evaluable WITHOUT re-running agent or environment, because the verifier is a function of the terminal artifact and that artifact carries per-step write provenance; c3 (Go-Explore-style snapshot-and-replay) is avoided rather than inherited, since no state is ever restored and no action is ever re-executed.",
+    "core_mechanism_steps": "1. Instrument the rollout harness to log, per step, the raw action string, the parsed tool call, the observation, and for write actions the pre- and post-images of every file range or database key touched. Input: existing verl-style agentic rollout loop over SWE-Gym / SWE-bench train instances and tau-bench retail+airline tasks. Output: a trajectory record per rollout plus the terminal artifact S_T (final patch, or final database + emitted messages). 2. Run a PILOT pass with the frozen base policy (Qwen3-4B-Instruct-2507, no training): collect N = 8 rollouts on each of 250 tasks per environment, build last-writer provenance maps, and report the distribution of effectful-step counts per trajectory. Input: base checkpoint. Output: the empirical component distribution that fixes B_ver and licenses premise P3; this is the evidence the partition rests on, not an assertion. 3. Build the provenance map: replay only the recorded WRITE actions of a trajectory onto a shadow copy of the initial state, tagging each terminal diff hunk (SWE-bench) or database key and required-output check (tau-bench) with the index of the last step that set it. Input: trajectory record. Output: footprint(t) for every t, empty for reads/searches/test runs and for overwritten or reverted writes. 4. Compute effectful credit: for each effectful step, in decreasing footprint size until B_ver harness calls are spent, construct S_T minus footprint(t) (drop those hunks from the patch; or replay the recorded write calls skipping call t against a fresh initial database) and call the SAME verifier the terminal reward comes from - swebench.harness.run_evaluation for SWE-bench, tau_bench's calculate_reward for tau-bench - reading the per-test / per-check breakdown. Input: S_T + footprint(t). Output: c_t = V(S_T) - V(S_T minus footprint(t)); if the reduced artifact fails to apply or a later recorded write raises, emit status_t = censored and c_t = 0. Use the pooled fallback (evaluate a set jointly, split only when the joint removal moves V) when the effectful count exceeds B_ver. 5. Compute epistemic influence: sample K_max footprint-free steps uniformly at random; for each, run ONE teacher-forced forward pass of the policy over the whole trajectory with observation o_t replaced by P_elide, and read off the per-token log-probabilities of every recorded effectful action a_s with s > t. Input: policy weights + trajectory. Output: Xi_{t->s} and Xi_t in nats/token, at |K_max| prefill passes per trajectory and zero generation. 6. Assemble the step-credit ledger: status_t from footprint size and the q_inf-th percentile rule on Xi_t; value_t = (1 - kappa) c_t for effectful steps, kappa * sum_s w_{t->s} c_s for epistemic steps with w = softmax over epistemic steps of Xi_{t->s}, and 0 for inert and censored steps. Output: the ledger, persisted next to the trajectory. 7. Modify the GRPO advantage assembly in the trainer: keep A^E(tau) exactly as the outcome-only baseline computes it, and add omega * (value_t - mean over identified steps of value) / F_norm to every token of action a_t, firing only when the trajectory has at least n_min identified steps. This propagates to the task output through the PPO-clipped surrogate: the per-token advantage on the decisive edit tokens is raised relative to the redundant ones inside the same trajectory, which changes the gradient, which changes the next batch's sampled actions, which changes the final patch the harness scores - not merely a bookkeeping value. 8. Train the arms: (A) outcome-only GRPO baseline; (B) ported GiGPO, swept over the state-key grid {strict = full repo-tree hash + full observation, intermediate = working-tree diff hash, permissive = current file path or tool name only} x F_norm in {std, 1, MAD} x singleton rule in {contribute 0, skip step, fall back to episode advantage} x omega x gamma over a coarse range; (C) ours at defaults; (D) provenance-permuted control; (E) kappa = 0 effect-channel-only. Input: same data, same seeds, >= 3 seeds each. Output: checkpoints + per-run ledgers. 9. Compute the diagnostic: IDR per arm per environment as the fraction of updated steps whose credit value is identified and not tied to the trajectory's other identified values - for arm B this is the fraction of steps in an anchor-state group of size >= 2 with non-zero within-group variance, and it is 0 by definition for imputation methods. Report IDR split by terminal verdict (R = 0 versus R = 1) and the censored fraction. Output: the coverage table that is the sibling leg's headline. 10. Evaluate: SWE-bench Verified resolve rate (pass@1, official harness) and tau-bench pass^1 on retail and airline, per arm, plus the covariance between per-run IDR and the per-run end-task delta over arm A. 11. Run the full-observation oracle on a 100-task subset: uncapped B_ver (every effectful step gets its own harness call), no pooled fallback, trajectories with any uncomputable counterfactual discarded, to upper-bound the achievable gain and to quantify how much the censoring bias in P4 costs. 12. Run the all-fail-group ablation: restrict training to task groups where all N rollouts failed - the regime where A^E is identically zero for every arm - and measure whether arm C moves the end-task metric at all relative to arm A, which is the hook's direct test. 13. Bookkeeping for the pooled fallback and for what IDR can measure: steps credited through a pooled joint removal share one set-level value that is not an individual Delta_t, so they are recorded as pooled, are excluded from the identified population for both the centering and IDR, and are reported as a separate pooled fraction alongside the censored fraction; consequently IDR's ceiling on any trajectory is bounded by B_ver rather than by the informativeness of the counterfactuals, and the coverage table of step 9 reports IDR, the censored fraction and the pooled fraction together so that a low IDR cannot be read as an absent signal when it is a spent budget.",
+    "falsification_prediction": "Minimal experiment: train Qwen3-4B-Instruct-2507 with a verl-style critic-free GRPO trainer (LoRA, vLLM rollouts, N = 8 rollouts per task) on tau-bench retail+airline train tasks and on SWE-Gym / the non-Verified SWE-bench train instances, and evaluate SWE-bench Verified resolve rate (official harness, pass@1) and tau-bench pass^1, with >= 3 seeds per arm. If the candidate works, both end-task metrics INCREASE relative to the identical outcome-only GRPO baseline, the increase is LARGEST in the all-fail-group ablation where the episode advantage is identically zero for every arm, and the diagnostic shows IDR near zero for the ported GiGPO arm across the entire state-key grid on these two environments while it is substantially positive for ours - with the non-obvious direction that our IDR is HIGHER on R = 0 rollouts than on R = 1 rollouts, because a successful trajectory's surviving footprint is nearly all load-bearing and therefore nearly tied, whereas a failed trajectory's graded readout spreads across its steps. The single load-bearing variable is c_t, the footprint-removal credit; the negative control is PROVENANCE PERMUTATION - recompute every c_t exactly as before, then permute the last-writer attribution within each trajectory so each measured value is assigned to a uniformly random step of the same trajectory, which preserves the step term's magnitude, variance, support and the number of steps it touches while destroying only the step-to-value correspondence. Predicted effect of that control on the DOWNSTREAM task outcome: SWE-bench Verified resolve rate and tau-bench pass^1 fall back to the outcome-only GRPO arm, whereas the unpermuted arm exceeds it - a result that cannot be explained by the term acting as a regularizer or a variance reducer, since the permuted term has the same distribution. Positive control (constructive identification): the kappa = 0 arm, using only effectful-step credit with no epistemic transport, should recover most of the downstream gain if the mechanism claim is right; full-observation oracle: the uncapped-B_ver, no-censoring-fallback run on a 100-task subset upper-bounds the gain and prices the P4 censoring bias. Contextual anchors, tagged: the all-equal-zero group covers 78-83% of DAPO-MATH prompts after a full epoch (measured in arxiv:2605.30451v1), and a mis-specified dense per-turn reward costs up to 14 percentage points on tau-bench (measured in arxiv:2604.02869v1); no numeric bar is asserted for our own metrics - the direction plus the permutation control is the falsifier.",
+    "compute_budget": "~55 A100-40GB GPU-days against the user's stated ~60 GPU-day / 2xA100 40GB envelope: tight but feasible, with no headroom for a second full campaign. Breakdown: pilot instrumentation pass with a frozen policy, ~3; five training arms on tau-bench (short trajectories, 4B + LoRA), ~1.5 each = ~8; three arms (A, B, C) on the SWE-bench train split at ~10 each = ~30; omega / F_norm / q_inf sweeps at reduced step counts on tau-bench only, ~8; evaluation passes over SWE-bench Verified (500 instances) and tau-bench for all arms and checkpoints, ~6. In 80GB-class units this is roughly 30-35 GPU-days, i.e. comfortable against the 150 GPU-day default envelope but genuinely tight against the user's own. Model size is bounded by the envelope, not by preference: Qwen3-4B-Instruct-2507 with LoRA is the primary policy (and matches the 4B arm of arxiv:2604.02869v1 for comparability); a 7B run is out of scope, and the absolute SWE-bench Verified numbers will be low - the claim is the delta over the identical outcome-only baseline, not a leaderboard position. SECOND COST LINE, non-GPU and load-bearing: counterfactual verifier calls. The GPU cost of the mechanism is ~1.0x the baseline (the elision passes are K_max = 12 prefills per credited trajectory, comparable to one rollout's generation); the ENVIRONMENT cost is ~1 + B_ver * p_cf = 3x the baseline's harness time. Capped at V_max = 60000 SWE-bench harness calls for the whole campaign, at ~2 minutes each on 32 parallel CPU workers, that is ~60 wall-hours of CPU, run concurrently with GPU training on the same box; tau-bench counterfactuals are pure Python replays of recorded write calls and cost milliseconds. No paid API is required: both benchmarks' verifiers are local, the policy is open-weight, and the tau-bench user simulator can be served by the same local model (if a hosted user simulator is preferred for comparability with published tau-bench numbers, budget ~$1.5k of API for the evaluation passes only, never for training).",
+    "differentiation_from_lit": [
+      {
+        "paper_id": "arxiv:2505.10978v3",
+        "delta": "GiGPO constructs its comparison population by exact equality of the environment state at time t across already-collected rollouts and compares discounted returns-to-go inside it, so the population is non-empty only where states literally recur; we construct the comparison from a single trajectory by removing one step's surviving footprint from the TERMINAL artifact and re-querying the verifier, which yields a non-empty, per-step comparison exactly in the environments where no state ever recurs."
+      },
+      {
+        "paper_id": "arxiv:2509.21240v3",
+        "delta": "Tree-GRPO manufactures the missing contrast at an INTERIOR node by re-generating continuations from a sampled prefix, pricing tokens and tool calls but presupposing the world can be returned to that prefix state; we manufacture the contrast at the TERMINAL state by editing the artifact the verifier reads, so the contrast exists for trajectories whose prefixes are physically unreachable and costs one harness call with zero new generation."
+      },
+      {
+        "paper_id": "arxiv:2505.20732v1",
+        "delta": "SPA-RL's per-step contributions are pinned only by an MSE constraint that their sum matches the observed terminal reward, so infinitely many splits fit and the decomposition is unidentified, and recovering usable advantages additionally requires a BC warm start and a GAE critic; each of our per-step values is separately MEASURED by a verifier call on a counterfactual terminal artifact, so the split is not a free parameter, its sum is unconstrained, and no critic, warm start, or new learned parameter is introduced."
+      },
+      {
+        "paper_id": "arxiv:2604.15148v1",
+        "delta": "IG-Search's intrinsic signal requires a gold answer token sequence to score against and an observation channel that can be counterfactually swapped without changing the world; we require neither - the counterfactual is a removal of a provenance-attributed WRITE from the terminal artifact, which is precisely the object a pass/fail test suite reads, so no gold token target and no side-effect-free observation swap is needed."
+      },
+      {
+        "paper_id": "arxiv:2605.17877v2",
+        "delta": "PAIR imputes step correctness from the agent's hidden states via a probe plus an offline-supervised attention correction head, so correctness is predicted and its calibration on unseen histories is unmeasured; we impute nothing - each value is the response of the same verifier that defines the terminal reward, and a step whose counterfactual is not evaluable is labelled censored and receives zero step term rather than a predicted score, with the censored fraction reported."
+      },
+      {
+        "paper_id": "arxiv:2605.30451v1",
+        "delta": "VeriGate measures and acts on degeneracy at the GROUP level (all rewards equal, hence every GRPO advantage zero) and gates PRM supervision on the all-zero case; we measure degeneracy at the STEP level inside a single trajectory and predict the opposite sign for it - that the all-fail regime VeriGate treats as the dead zone is where our within-trajectory credit vector is MOST differentiated and is the only nonzero gradient source."
+      },
+      {
+        "paper_id": "arxiv:2604.02869v1",
+        "delta": "MT-GRPO/GTPO recovers from its own dense per-turn reward's 14-point degradation by Iterative Reward Calibration, a per-task hand procedure with no automatic transfer and no account of why the uncalibrated reward inverts the gradient; our per-step values are differences of the task's OWN verifier evaluated on counterfactual terminal artifacts, so they carry the terminal objective's units and sign by construction and need no per-task calibration, and we supply the missing account - a designed per-turn reward can disagree in direction with the terminal objective, whereas a verifier difference cannot, though this is a statement about the term's units, not a policy-invariance guarantee. [abstract-only inference: this paper is outside the 25-paper fulltext pool]"
+      },
+      {
+        "paper_id": "arxiv:2608.01667v1",
+        "delta": "TCPO converts an existing per-turn verifier SCORE into per-turn credit through retrospective, hindsight and fixed-history comparisons; we construct the per-turn value where no per-turn score exists at all, by querying the terminal verifier on a provenance-edited terminal artifact, so the input TCPO presupposes is exactly the object we produce. [abstract-only inference: this paper is outside the 25-paper fulltext pool]"
+      },
+      {
+        "paper_id": "arxiv:2604.10493v1",
+        "delta": "SWE-Shepherd derives its step rewards from hand-specified heuristics (successful execution, relevant file access, target file modification, repetition avoidance), discounts them into cumulative labels and distills them into a 1.5B PRM used for inference-time action selection; we compute step values by measuring the terminal test suite's own response to removing that step's surviving footprint, use no heuristic reward and no learned scorer, and insert the values into the RL advantage rather than into a search."
+      }
+    ],
+    "almost_prior_paper_id": "arxiv:2505.10978v3",
+    "what_step_was_missed": "GiGPO defines its step-group membership predicate as equality of the environment state at time t across rollouts (Eq. 4), i.e. a map from a moment in one trajectory to moments in others. What our contribution requires instead is a map in the opposite direction and at the opposite end of the trajectory: a last-writer provenance map from the units of the TERMINAL artifact - the diff hunks the test suite is run against, the database keys the reward function compares - back to the individual steps that set them, together with the observation that removing one such unit is a well-defined edit of an object the verifier already accepts as input. That map converts 'which other rollout visited this state' into 'which part of the graded verdict this step is responsible for', and it is non-empty exactly in the environments where states never recur, which is where GiGPO's Eq. 4 group degenerates to a singleton and Eq. 7's numerator becomes identically zero. GiGPO never constructs it, and its own state-equality key, F_norm, and singleton rule are left unspecified precisely because the paper's environments made the question moot.",
+    "signature_terms": [
+      "terminal-artifact counterfactual step credit",
+      "last-writer provenance over agent trajectories",
+      "identified-step rate degeneracy diagnostic",
+      "critic-free group-relative step advantage",
+      "state-mutating environment credit assignment"
+    ],
+    "alias_terms": [
+      "wonderful life utility difference rewards",
+      "hindsight goal relabeling from failure",
+      "resettable simulator state restoration backtracking",
+      "semi-MDP option value decomposition",
+      "counterfactual off-policy evaluation structural model",
+      "temporal value transport memory attention",
+      "delta debugging failure-inducing input minimization",
+      "dynamic program slicing patch provenance",
+      "adaptive combinatorial group testing pooling",
+      "causal mediation direct indirect effects"
+    ],
+    "composition_note": ""
+  },
+  "falsification_rewritten": false
+}

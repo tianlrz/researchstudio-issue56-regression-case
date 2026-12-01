@@ -1,0 +1,335 @@
+{
+  "_meta": {
+    "source_file": "<run_root>/routing-sign-representability/phase0/fulltext_cache.json",
+    "fields_available_per_paper": "only 'intro' and 'method' strings were cached; no appendices, no full experiment sections beyond what the 'method' string happens to include",
+    "convention": "Quoted strings are copied character-for-character from the cached text. The scrape interleaves rendered-unicode math with its LaTeX source; where a contiguous LaTeX string exists it is quoted, otherwise the rendered fragment is quoted as-is. 'NOT_IN_FULLTEXT' = the cached intro+method does not contain it. 'UNSTATED' = the paper text present never gives a value."
+  },
+
+  "IAPO": {
+    "paper_id": "arxiv:2608.24588",
+    "advantage_formula_verbatim": [
+      "Base episode advantage (Eq. 2): \"ˆAτ = Rτ −µG\\nσG + ε ,\\n(2)\\nthen broadcasts ˆAτ to every action token.\"",
+      "Graph features (Eq. 3): \"ϕ+\\ni = log(1 + d+\\ni + din\\ni ),\\nϕ−\\ni = log\\n 1 + ei(1 + d−\\ni + din\\ni )\\n\\n.\\n(3)\"",
+      "Feature-to-weight map (Eq. 4): \"mi =\\nexp\\n clip(zi, −c, c)\\n\\n1\\nL\\nP\\nj Lj exp\\n clip(zj, −c, c)\\n,\\nzi = ϕi −¯ϕ\\nσϕ + ε,\\n(4)\\nwhere ¯ϕ = 1\\nL\\nP\\ni Liϕi, σ2\\nϕ = 1\\nL\\nP\\ni Li(ϕi −¯ϕ)2, and ε = 10−6.\"",
+      "Positive branch (Eq. 5): \"w+\\ni (β+) =\\nL m+\\ni exp(−β+ψ−\\ni )\\nP\\nj Lj m+\\nj exp(−β+ψ−\\nj ).\\n(5)\"",
+      "Negative branch (Eq. 6): \"w−\\ni = m−\\ni .\\n(6)\"",
+      "PER-TOKEN ADVANTAGE ACTUALLY USED (Eq. 7): \"The final weight follows the trajectory’s sign, w = w+ when ˆAτ > 0 and w = w−when\\nˆAτ < 0, so the token advantage\\nAi,ℓ= ˆAτ wi\\n(7)\\nis zero when ˆAτ=0 and is passed to the same clipped-loss implementation, replacing the flat per-token advantage used\\nby GRPO.\""
+    ],
+    "symbol_definitions": [
+      "\"τ = (o1, a1, o2, a2, . . . , oT , aT ),\\n(1)\\nwhere ot is an observation, at is an assistant action, Li is the token length of action i, and L = P\\ni Li. The environment\\nreturns terminal reward Rτ. GRPO samples G = {τk}K\\nk=1 for the same task and computes\"  -- so the GROUP for the normalization in Eq. (2) is G = {τk}K_{k=1}, the K rollouts of the SAME TASK; L is the total trainable token count of the single trajectory τ.",
+      "\"IAPO redistributes this scalar using only dependency evidence in the completed\\nrollout: Ai,ℓ= ˆAτwi, with wi > 0, P\\ni Liwi = L, and wi = 1 for an uninformative graph. The annotator extracts\\ndependency labels but neither scores success nor creates an additional reward.\"",
+      "\"IAPO builds the influence-dependency graph Gτ = (Vτ, E+\\nτ , E−\\nτ ), where E+\\nτ , E−\\nτ ⊆\\n{(i, j) : 1 ≤i < j ≤T} and the sign of an edge is independent of the sign of ˆAτ.\"",
+      "\"An edge i →+\\nj is a support-use edge: aj consumes information supplied or elicited by ai and the annotation type is input or\\nsuccess_utilization. An edge i→−j is a failed-use edge: aj repeats an observable error from ai, uses its invalid\\noutput, or must fall back because of it, with annotation type failed_utilization. The error indicator ei ∈{0, 1}\\nmarks whether ai is error-bearing\"",
+      "\"Writing d+\\ni = |{j : i\\n+\\n−→j}| and d−\\ni = |{j :\\ni\\n−\\n−→j}| for the number of outgoing support-use and failed-use edges from ai, and din\\ni = udir\\ni\\n+ |{k : k\\n+\\n−→i}| for the\\nsupport evidence ai consumes\"",
+      "\"it discounts a step by its above-average error evidence ψ−\\ni = ϕ−\\ni −¯ϕ−, with ¯ϕ−= 1\\nL\\nP\\ni Liϕ−\\ni ,\\nand renormalizes\"",
+      "\"Every token in action\\ni receives the same wi, so the action carries token mass Liwi.\"",
+      "Normalization structure: Eq. (2) normalizes OVER THE GROUP of K rollouts of one task; Eq. (4) standardizes the graph feature OVER THE ACTIONS WITHIN ONE TRAJECTORY using a length-weighted mean/deviation; Eq. (5)/(6) renormalize the weights so the length-weighted mean over actions of one trajectory is one."
+    ],
+    "conservation_identity": {
+      "stated": true,
+      "verbatim": "\"Proposition 1 (Mass conservation). P\\ni\\nP\\nℓ∈ai Ai,ℓ= L ˆAτ. IAPO redistributes the existing rollout advantage without\\nchanging its total token mass.\"",
+      "sum_is_over": "ALL TRAINABLE TOKENS OF ONE SINGLE TRAJECTORY tau (outer sum over actions i, inner sum over tokens ell in a_i). It is NOT a sum over rollouts in a group and NOT a sum over a batch.",
+      "sum_equals": "L * hat{A}_tau, where L = sum_i L_i is the total trainable token count of that one trajectory and hat{A}_tau is that trajectory's GRPO group-normalized scalar advantage. NOT zero.",
+      "note": "This is a WITHIN-TRAJECTORY mass identity (equals L*A_hat), not a zero-sum / across-group identity. Equivalent form given in the setup: \"P\\ni Liwi = L\". Zero-sum across the group holds only insofar as GRPO's own hat{A}_tau is mean-centered across the group; IAPO itself makes no such claim.",
+      "related_props": "\"Proposition 2 (Uniform fallback). If the active graph features are constant, then m±\\ni\\n= 1, wi = 1, and Eq. (7)\\nassigns the same advantage to every token. With no observable error, ϕ−\\ni is constant and the negative branch remains\\nuniform.\" ; \"Proposition 4 (Optimization-interface preservation). IAPO preserves the terminal reward, group normalization,\\nprompts, tools, rollout sampling, and optimization interface while intentionally changing the token-weighted policy-\\ngradient estimator.\""
+    },
+    "sign_property": {
+      "stated": true,
+      "verbatim": "\"Proposition 3 (Sign preservation). Because all routing multipliers are positive, every token advantage has the same\\nsign as ˆAτ.\"",
+      "supporting_prose_verbatim": "\"Additive token corrections can change the sign or the total of the advantage, so IAPO uses multiplicative weights and\\nturns each feature into a bounded weight around one.\" ; \"w is positive, bounded, and length-normalized, so routing reshapes how\\nthe advantage is shared without changing its total or its sign.\" ; \"The error score ϕ−is nonzero only after an observable error, and the normalizer keeps every multiplier positive\""
+    },
+    "sign_property_source": "ALGEBRAIC",
+    "sign_property_source_reasoning": "The map is purely multiplicative, A_{i,ell} = hat{A}_tau * w_i, and w_i is built only from exp(clip(z, -c, c)) and exp(-beta_plus * psi^-) divided by a length-weighted sum of the same strictly positive exponentials. Every such quotient is strictly positive for ALL real values of c, beta_plus, and all real feature values -- no coefficient restriction, clamp, ReLU, or abs is needed. The paper's separate declaration 'with wi > 0' is redundant with, not the source of, the property.",
+    "coefficient_ranges": {
+      "beta_plus": {
+        "default": "0.05",
+        "quote_default": "\"IAPO defaults: β+=0.05, w−=m−, c=0.25.\"",
+        "sweep": "0, 0.05 (default), 0.1, 0.3",
+        "quote_sweep": "\"β+\\n0\\n32.50\\n20.92\\n27.58\\n.05 def.\\n42.18 ± 2.55 24.44 ± 0.15 30.44 ± 2.20\\n.1\\n33.96\\n25.33\\n30.92\\n.3\\n31.39\\n24.08\\n28.83\" ; \"At β+=0\\nit is w+\\ni =m+\\ni (support only); a larger β+ moves credit off repaired-error steps\"",
+        "declared_range": "no formal range declared; only nonnegative values are exercised"
+      },
+      "c": {
+        "default": "0.25",
+        "quote_default": "\"IAPO defaults: β+=0.05, w−=m−, c=0.25.\" ; \"The default c=0.25 gives the strongest joint in-domain and transfer profile.\"",
+        "sweep": "0.125, 0.25 (default), 0.5",
+        "quote_sweep": "\"c\\n.125\\n32.92\\n19.11\\n30.17\\n.25 def.\\n42.18 ± 2.55 24.44 ± 0.15 30.44 ± 2.20\\n.5\\n42.29\\n17.78\\n25.67\""
+      },
+      "epsilon": {
+        "default": "1e-6",
+        "quote": "\"and ε = 10−6\""
+      },
+      "negative_branch_variant": {
+        "default": "w- = m- (conservative)",
+        "quote": "\"w−\\ncons. def.\\n42.18 ± 2.55 24.44 ± 0.15 30.44 ± 2.20\\nproj. 0\\n41.88\\n23.87\\n28.33\\nproj. .05\\n41.46\\n23.16\\n28.58\"",
+        "note": "\"A projected support-prior alternative is\\nevaluated in ablation and defined in Appendix B.\" -- Appendix B is NOT_IN_FULLTEXT."
+      },
+      "K_group_size": {"default": "16", "quote": "\"N=16 samples/prompt, max 30 turns\""}
+    },
+    "uses_learned_critic_or_external_signal": {
+      "answer": "No learned critic and no extra reward; but YES an external frozen LLM annotator supplies the graph STRUCTURE (not the magnitude or sign).",
+      "evidence_verbatim": [
+        "\"The annotator extracts\\ndependency labels but neither scores success nor creates an additional reward.\"",
+        "\"After each\\nrollout, a frozen annotator extracts the dependency graph, cached for the corresponding policy update.\"",
+        "\"Dependency annotation uses Qwen3-32B at temperature 0.\"",
+        "\"Since this dependency structure is already realized in the transcript and tool log, it can redistribute the same trajectory-level advantage without changing the reward, rollout process, group normalization, or clipped-loss implementation.\"",
+        "\"User turns and tool returns provide evidence but never receive advantage.\""
+      ]
+    },
+    "in_redistribution_class": {
+      "verdict": "IN",
+      "reasoning": "The entire scalar magnitude and the sign of every per-token advantage come from hat{A}_tau, which is the GRPO group-normalized terminal reward R_tau -- nothing else enters multiplicatively-invariant quantities. Proposition 1 gives an exact within-trajectory mass identity (sum = L*hat{A}_tau), so no advantage mass is created or destroyed, and Proposition 3 (algebraically forced) means no token can be pushed to the opposite polarity from the terminal verdict. Caveat for the audit: the routing WEIGHTS are produced by an external frozen LLM annotator (Qwen3-32B), so the map is not computable from the verifier output alone -- but the annotator emits only dependency labels ('neither scores success nor creates an additional reward'), so it injects no reward signal. Redistribution class: IN, with an external-structure-extractor caveat."
+    },
+    "notes": "Method text was 're-extracted from PDF' per the cache warning ('contains Propositions 1-4 verbatim'), so the quoted propositions are reliable but line-wrapped. Appendix B (proofs, length-aware properties, the closed-form derivation of Eq. 5, the projected negative branch) and Appendix F (full hyperparameters) are NOT_IN_FULLTEXT."
+  },
+
+  "GiGPO": {
+    "paper_id": "arxiv:2505.10978v3",
+    "advantage_formula_verbatim": [
+      "Episode-level (Eq. 3): \"A^{E}(\\\\bm{\\\\tau}_{i})=\\\\frac{R(\\\\bm{\\\\tau}_{i})-\\\\text{mean}\\\\bigl(\\\\{R(\\\\bm{\\\\tau}_{j})\\\\}_{j=1}^{N}\\\\bigr)}{F_{\\\\text{norm}}\\\\bigl(\\\\{R(\\\\bm{\\\\tau}_{j})\\\\}_{j=1}^{N}\\\\bigr)}.\" (numbered (3))",
+      "Discounted step return (Eq. 5): \"R_{t}^{(i)}=\\\\sum\\\\nolimits_{k=t}^{T}\\\\gamma^{\\\\,k-t}\\\\,r_{k}^{(i)}.\" (numbered (5))",
+      "Step-level (Eq. 7): \"A^{S}(\\\\bm{a}_{t}^{(i)})=\\\\frac{R_{t}^{(i)}-\\\\text{mean}\\\\left(\\\\bigl\\\\{R_{t}^{(j)}\\\\bigm|(\\\\bm{a}_{t}^{(j)},R_{t}^{(j)})\\\\in G^{S}(\\\\tilde{\\\\bm{s}})\\\\bigr\\\\}\\\\right)}{F_{\\\\text{norm}}\\\\left(\\\\bigl\\\\{R_{t}^{(j)}\\\\bigm|(\\\\bm{a}_{t}^{(j)},R_{t}^{(j)})\\\\in G^{S}(\\\\tilde{\\\\bm{s}})\\\\bigr\\\\}\\\\right)}.\" (numbered (7))",
+      "PER-STEP ADVANTAGE ACTUALLY USED (Eq. 8): \"A(\\\\bm{a}_{t}^{(i)})=A^{E}(\\\\bm{\\\\tau}_{i})+\\\\omega\\\\cdot A^{S}(\\\\bm{a}_{t}^{(i)}),\" (numbered (8)) -- prose: \"We finally combine the two levels of advantage signals into a single\\ngroup-in-group advantage\\nto assign credit at both global (episode) and local (step) scales\"",
+      "Loss (Eq. 9): \"=\\\\mathbb{E}_{\\\\begin{subarray}{c}x\\\\sim p(X)\\\\\\\\\\n\\\\{\\\\bm{\\\\tau}_{i}\\\\}_{i=1}^{N}\\\\sim\\\\pi_{\\\\theta_{\\\\text{old}}}\\\\end{subarray}}\\\\biggl[\\\\frac{1}{NT}\\\\sum_{i=1}^{N}\\\\sum_{t=1}^{T}\\\\min\\\\Bigl(\\\\rho_{\\\\theta}(\\\\bm{a}_{t}^{(i)})A(\\\\bm{a}_{t}^{(i)}),\\\\,\\\\text{clip}\\\\bigl(\\\\rho_{\\\\theta}(\\\\bm{a}_{t}^{(i)}),1\\\\pm\\\\epsilon\\\\bigr)A(\\\\bm{a}_{t}^{(i)})\\\\Bigr)\\\\biggr]\""
+    ],
+    "symbol_definitions": [
+      "Episode group: \"We roll out the agent’s policy ... in the environment to collect\\nN\\ncomplete trajectories under a fixed task\\nx\\nand identical initial states.\" ; group object \"G^{E}=\\\\Bigl\\\\{\\\\bigl(\\\\bm{\\\\tau}_{1},R(\\\\bm{\\\\tau}_{1})\\\\bigr),\\\\bigl(\\\\bm{\\\\tau}_{2},R(\\\\bm{\\\\tau}_{2})\\\\bigr),\\\\dots,\\\\bigl(\\\\bm{\\\\tau}_{N},R(\\\\bm{\\\\tau}_{N})\\\\bigr)\\\\Bigr\\\\}.\" (Eq. 2). So A^E is normalized OVER THE N ROLLOUTS OF ONE TASK.",
+      "Return: \"we utilize the total return\\nR(\\\\bm{\\\\tau}_{i})=\\\\sum_{t}r^{(i)}_{t}\\nas a holistic measure of how effectively the agent completes the task. In settings where only a binary reward is given at the end of the episode, this simplifies to\\nR(\\\\bm{\\\\tau}_{i})=1\\nfor success and\\nR(\\\\bm{\\\\tau}_{i})=0\\nfor failure.\"",
+      "Step group (anchor state): \"G^{S}(\\\\tilde{\\\\bm{s}})=\\\\bigl\\\\{\\\\bigl(\\\\bm{a}^{(i)}_{t},R^{(i)}_{t}\\\\bigr)\\\\;\\\\bigm|\\\\;\\\\bm{s}^{(i)}_{t}=\\\\tilde{\\\\bm{s}},\\\\;1\\\\leq i\\\\leq N,\\\\;1\\\\leq t\\\\leq T\\\\bigr\\\\}.\" (Eq. 6). So A^S is normalized OVER ALL (rollout, timestep) PAIRS THAT VISITED THE SAME ANCHOR STATE -- a group that cuts across both trajectories AND timesteps, not within one trajectory.",
+      "Anchor set: \"let\\n\\\\mathcal{U}=\\\\{\\\\tilde{\\\\bm{s}}_{1},\\\\tilde{\\\\bm{s}}_{2},\\\\dots,\\\\tilde{\\\\bm{s}}_{U}\\\\}\\ndenote the set of all distinct environment states appearing in the trajectory group\"",
+      "Normalization factor: \"In GRPO\\n[\\n18\\n]\\n, the default normalization factor is defined as the standard deviation, i.e.,\\nF_{\\\\text{norm}}=\\\\text{std}\\n. ... As an alternative, we also consider a fixed normalization factor\\nF_{\\\\text{norm}}=1\\n, which yields an unbiased Leave-One-Out estimator\"",
+      "Weighting: \"where\\n\\\\omega\\\\in\\\\mathbb{R}_{\\\\geq 0}\\nis a weighting coefficient that balances episode relative advantage and step relative advantage.\"",
+      "Discount: \"Let\\n\\\\gamma\\\\in(0,1]\\nbe the standard RL discount factor.\""
+    ],
+    "conservation_identity": {
+      "stated": false,
+      "verbatim": "NOT_IN_FULLTEXT",
+      "sum_is_over": "The paper states NO conservation / mass / zero-sum proposition anywhere in the cached intro+method. There is no proposition, lemma, or theorem environment in the text at all.",
+      "sum_equals": "N/A -- not claimed.",
+      "note_on_implicit_structure": "Structurally (NOT claimed by the paper): A^E is mean-centered across the N rollouts of the task, and A^S is mean-centered across each anchor-state group, so each mean-centered quantity sums to zero over ITS OWN group. But the per-step advantage actually used, A = A^E + omega*A^S, summed over the T steps of one trajectory equals T*A^E(tau_i) + omega*sum_t A^S(a_t^(i)), which the paper never claims to equal anything. Any conservation statement attributed to GiGPO is a reconstruction, not a quotation."
+    },
+    "sign_property": {
+      "stated": false,
+      "verbatim": "NOT_IN_FULLTEXT",
+      "note": "The only ordering claim is a worked example, not a property: \"By aggregating these actions into the same step-level group based on their shared anchor state, GiGPO computes their relative advantages and yields a clear preference ordering:\\nA^{S}(\\\\textit{1st Item})>A^{S}(\\\\textit{2nd Item})>A^{S}(\\\\textit{Next Page})\\n.\" This is a relative ordering within one step group, not sign preservation relative to the episode advantage."
+    },
+    "sign_property_source": "NONE",
+    "sign_property_source_reasoning": "Eq. (8) is ADDITIVE: A = A^E + omega*A^S. For any omega > 0 there exist A^S values (which are mean-centered and can be arbitrarily negative or positive) that flip the sign of A relative to A^E(tau_i). Nothing in the formula, no coefficient restriction (omega >= 0 does not help), and no clamp prevents polarity inversion. A successful trajectory's step can receive a negative advantage and vice versa.",
+    "coefficient_ranges": {
+      "omega": {
+        "default": "UNSTATED (no numeric default appears in the cached intro+method)",
+        "declared_range": "\"\\\\omega\\\\in\\\\mathbb{R}_{\\\\geq 0}\"",
+        "sweep": "NOT_IN_FULLTEXT"
+      },
+      "gamma": {"default": "UNSTATED", "declared_range": "\"\\\\gamma\\\\in(0,1]\""},
+      "F_norm": {"default": "std (inherited GRPO default), with F_norm = 1 offered as an alternative", "quote": "\"the default normalization factor is defined as the standard deviation, i.e.,\\nF_{\\\\text{norm}}=\\\\text{std}\" and \"we also consider a fixed normalization factor\\nF_{\\\\text{norm}}=1\""},
+      "beta_KL": {"default": "UNSTATED", "quote": "\"\\\\beta\\ncontrols the strength of the KL penalty\""},
+      "epsilon_clip": {"default": "UNSTATED"},
+      "N": {"default": "UNSTATED in method text"}
+    },
+    "uses_learned_critic_or_external_signal": {
+      "answer": "No.",
+      "evidence_verbatim": [
+        "\"As such, GiGPO remains fully critic-free and requires no auxiliary value models while dramatically introducing finer credit signals for training LLM agents.\"",
+        "\"Unlike per-state rollout, this procedure incurs no extra rollouts: it is entirely offline and requires only lightweight key-based grouping using hashmaps.\"",
+        "\"GiGPO efficiently achieves fine-grained credit assignment by aggregating distinct actions ... taken from the same environment state\\n\\\\tilde{s}\\nacross the trajectories.\""
+      ]
+    },
+    "in_redistribution_class": {
+      "verdict": "IN (no new signal) but NON-CONSERVATIVE and NON-SIGN-PRESERVING",
+      "reasoning": "Every input to Eq. (8) is an environment reward r_t^(i) from the same sampled rollouts -- no critic, no reward model, no external grounding signal, no extra rollouts. In the binary terminal-reward setting the paper names, R(tau_i) in {0,1} IS the terminal verifier's output, so the map injects nothing the verifier did not produce. It qualifies as terminal-signal-only. However it is NOT a mass-preserving redistribution of the episode advantage: the additive omega*A^S term changes the trajectory total and can invert polarity (see sign_property_source). For an audit that defines the redistribution class as CONSERVATIVE + SIGN-PRESERVING, GiGPO fails both sub-conditions while still injecting no external signal."
+    },
+    "notes": "Appendix C (Leave-One-Out estimator details) and Appendix D (pseudo code) are NOT_IN_FULLTEXT. No numeric hyperparameter value for omega appears anywhere in the cached text."
+  },
+
+  "VICT": {
+    "paper_id": "arxiv:2608.28128",
+    "advantage_formula_verbatim": [
+      "Verifier-derived correction (Eq. 7): \"A^{\\\\mathrm{VICT}}_{i,t}=\\\\sum_{j\\\\in C_{i}^{\\\\star}}\\\\hat{\\\\delta}_{i,j}\\\\omega_{i,t,j}/Z_{i,j}\" (numbered (7))",
+      "PER-ACTION ADVANTAGE ACTUALLY USED (Eq. 9): \"A_{i,t}^{\\\\mathrm{final}}=A_{i}^{\\\\mathrm{base}}+\\\\lambda\\\\,\\\\mathrm{clip}(A^{\\\\mathrm{VICT}}_{i,t},-c,c)\" (numbered (9)) -- prose: \"The final action advantage keeps the outcome signal as the anchor and adds only a clipped verifier-derived correction\"",
+      "Composed variant (Eq. 10): \"A_{i,t}^{M+\\\\mathrm{VICT}}=A^{M}_{i,t}+\\\\lambda_{M}\\\\,\\\\mathrm{clip}(A^{\\\\mathrm{VICT}}_{i,t},-c_{M},c_{M}),\" (numbered (10))",
+      "Sign gate (Eq. 5): \"q_{i}=\\\\begin{cases}+1,&A_{i}^{\\\\mathrm{base}}>\\\\epsilon_{q},\\\\\\\\\\n-1,&A_{i}^{\\\\mathrm{base}}<-\\\\epsilon_{q},\\\\\\\\\\n0,&|A_{i}^{\\\\mathrm{base}}|\\\\leq\\\\epsilon_{q}.\\\\end{cases}\" (numbered (5))",
+      "Verifier displacement (Eq. 6): \"\\\\Delta_{x}(C)=q_{i}\\\\!\\\\left[F_{x}(\\\\bar{\\\\mathbf{z}}_{i})-F_{x}\\\\!\\\\left(\\\\mathrm{cf}^{q_{i}}_{D_{x}}(\\\\bar{\\\\mathbf{z}}_{i},C)\\\\right)\\\\right]\" (numbered (6))"
+    ],
+    "symbol_definitions": [
+      "Base advantage: \"the environment returns a terminal verifier score\\nR_{i}=V_{x}(\\\\tau_{i})\\n. Standard group-based optimization yields a task-level base advantage\\nA_{i}^{\\\\mathrm{base}}\\nand usually broadcasts it to all actions\"",
+      "Group for normalization: \"Core marginals are normalized within the same-task rollout group\\n\\\\mathcal{G}_{x}\\nused by the base group optimizer; historical rollouts are not mixed into the statistics. We use a robust group scale defined in Appendix\\nD\\n. If the scale is zero or the group has too few supported rollouts, the normalized value is set to zero.\" -- so hat{delta}_{i,j} (the normalized atom marginal) is normalized OVER THE SAME-TASK ROLLOUT GROUP G_x.",
+      "Witness weight: \"Here\\n\\\\omega_{i,t,j}=\\\\sum_{r:(t,j,r)\\\\in E_{i}}\\\\beta_{r}\\n, where\\n\\\\beta_{r}\\nis a fixed nonnegative relation weight set before training; the default uses\\n\\\\beta_{r}=1\\nfor direct verifier witnesses and splits evidence-path credit uniformly over the support path. Thus\\n\\\\omega_{i,t,j}=0\\nwhen no witness edge links\\n(t,j)\\n, and the denominator bounds each atom’s total contribution.\"",
+      "Denominator: \"Let\\nZ_{i,j}\\ndenote the total witness weight for atom\\nj\\nplus smoothing.\"",
+      "Core: \"The core\\nC_{i}^{\\\\star}\\nis a compact dependency-closed set returned by budgeted greedy search such that\\n\\\\Delta_{x}(C_{i}^{\\\\star})\\\\geq\\\\rho_{i}\\nunder budget\\nB\\n\" ; \"Core atoms receive leave-one-out marginals, while atoms outside the core receive zero marginal.\"",
+      "Credit trace: \"\\\\Gamma_{i}=(\\\\mathbf{z}_{i},G_{i},C_{i}^{\\\\star},\\\\mathcal{P}_{i}),\\\\quad\\\\mathbf{z}_{i}=(z_{i,j,t})_{j,t}\" ; \"Here\\n\\\\mathbf{z}_{i}\\nis the temporal atom trace,\\nG_{i}\\nis an action-to-atom proof graph,\\nC_{i}^{\\\\star}\\nis a dependency-closed verifier core, and\\n\\\\mathcal{P}_{i}\\nstores proof records.\"",
+      "Atom status: \"Each atom has a typed status\\nz_{i,j,t}\\\\in\\\\{\\\\mathrm{sat},\\\\mathrm{unsat},\\\\mathrm{unk},\\\\mathrm{viol}\\\\}\\n. The aggregator\\nF_{x}\\nmaps terminal atom assignments to the verifier score\"",
+      "Sign gate rationale: \"Rather than introducing a separate success/failure heuristic,\\nVICT\\nuses the sign of the same group-normalized base advantage used by the underlying optimizer\" ; \"When\\nq_{i}=0\\n, the verifier correction abstains.\""
+    ],
+    "conservation_identity": {
+      "stated": false,
+      "verbatim": "NOT_IN_FULLTEXT",
+      "sum_is_over": "No conservation / mass / zero-sum property is stated anywhere in the cached intro+method. The paper's only numbered proposition is Proposition 1 (Eligibility soundness), which is an existence guarantee about non-zero corrections, NOT a conservation identity.",
+      "sum_equals": "N/A -- not claimed. Structurally, Eq. (9) is additive (A_base + lambda*clip(...)), so the sum over the actions of a trajectory equals T_i * A_i^base + lambda * sum_t clip(A^VICT_{i,t}, -c, c), which the paper never claims to equal T_i * A_i^base or anything else. The denominator Z_{i,j} is described only as bounding, not conserving: \"the denominator bounds each atom’s total contribution.\"",
+      "closest_related_claim_verbatim": "\"Proposition 1 (Eligibility soundness).\\nFor any task instance\\nx\\n, rollout\\n\\\\tau_{i}\\n, and action\\na_{i,t}\\n, if\\nA^{\\\\mathrm{VICT}}_{i,t}\\\\neq 0\\n, then there exists at least one atom\\nj\\nand witness relation\\nr\\nsuch that: (i) the verifier interface reconstructs the terminal verifier within tolerance; (ii)\\nj\\nbelongs to a dependency-valid core\\nC_{i}^{\\\\star}\\n; (iii)\\n(t,j,r)\\nis an observed proof edge; (iv) the atom marginal is non-zero; and (v) the proof record satisfies the dependency constraints in\\nD_{x}\\n.\" -- plus the disclaimer \"This proposition does not claim causal necessity or optimality of the action; it guarantees only verifier-backed eligibility.\""
+    },
+    "sign_property": {
+      "stated": false,
+      "verbatim": "NOT_IN_FULLTEXT",
+      "note": "There is no claim that A^final has the same sign as A^base. The sign of A_i^base is CONSUMED as a gate (Eq. 5, q_i) to decide which kind of core to search for, but the paper never asserts that the resulting per-action advantage preserves that sign. Anchoring prose stops short of a sign claim: \"The final action advantage keeps the outcome signal as the anchor and adds only a clipped verifier-derived correction\" and \"The method keeps the original terminal reward as the outcome anchor, changes only the training-time advantage tensor, and abstains when no reliable verifier proof exists.\""
+    },
+    "sign_property_source": "NONE",
+    "sign_property_source_reasoning": "Eq. (9) is ADDITIVE with a symmetric clip at [-c, c]. For any lambda > 0 and any |A_i^base| < lambda*c, the correction term can invert the polarity of the final advantage relative to the terminal verdict. Nothing in the functional form, no stated coefficient restriction, and no one-sided clamp prevents this. The only sign-related machinery (q_i, and the q_i multiplier inside Eq. 6) orients the CORE SEARCH, not the output advantage.",
+    "coefficient_ranges": {
+      "lambda": {"default": "UNSTATED", "note": "Eq. (9) coefficient; no numeric value appears in the cached intro+method."},
+      "c": {"default": "UNSTATED", "note": "clip bound in Eq. (9); no numeric value in fulltext."},
+      "lambda_M_and_c_M": {"default": "UNSTATED", "quote": "\"where\\n\\\\lambda_{M}\\nand\\nc_{M}\\nare calibrated from\\nA^{M}\\nbefore adding\\nVICT\\n. This calibrates numerical scale without assuming that the two credit signals are statistically independent.\""},
+      "beta_r": {"default": "1 for direct verifier witnesses", "declared_range": "\"a fixed nonnegative relation weight set before training\"", "quote": "\"the default uses\\n\\\\beta_{r}=1\\nfor direct verifier witnesses and splits evidence-path credit uniformly over the support path\""},
+      "epsilon_q": {"default": "UNSTATED", "quote": "\"let\\n\\\\epsilon_{q}\\nbe the pre-specified tie margin in base-advantage units\""},
+      "rho_i": {"default": "UNSTATED", "quote": "\"The functional form of\\n\\\\rho_{i}\\nis fixed before training, while its value is computed from the current rollout group’s base preference magnitude (Appendix\\nD\\n).\""},
+      "eta_x": {"default": "0 for exact verifiers", "quote": "\"The interface is accepted when\\n\\\\epsilon_{x}^{\\\\mathrm{conf}}\\\\leq\\\\eta_{x}\\n. For exact verifiers\\n\\\\eta_{x}=0\\n; for graded verifiers the tolerance is fixed before training.\""},
+      "B": {"default": "UNSTATED", "note": "greedy core-search budget"}
+    },
+    "uses_learned_critic_or_external_signal": {
+      "answer": "No -- explicitly no critic, no process labels, no extra rollouts, and no learned relevance model. The extra structure comes from INSTRUMENTING the terminal verifier itself.",
+      "evidence_verbatim": [
+        "\"This advantage is plugged into the standard clipped policy-gradient objective with KL regularization.\\nVICT\\nchanges only the advantage tensor: it trains no critic, requires no process labels, adds no branch rollouts, and exposes no verifier atoms at inference time.\"",
+        "\"Other witnesses use the same pattern: they must be computed from logged history, extracted evidence, and verifier metadata, rather than from a learned relevance model.\"",
+        "\"Counterfactuals are verifier-assignment edits, not new environment rollouts, and ambiguous dependency projections trigger abstention.\"",
+        "\"The adapter may reveal atoms from final-state differences, verifier branches, rule predicates, or evidence extractors, but it cannot introduce policy-visible subgoals or new preferences.\"",
+        "\"Rollout collection and inference-time policy behavior are unchanged.\""
+      ]
+    },
+    "in_redistribution_class": {
+      "verdict": "IN (no new signal) but NON-CONSERVATIVE and NON-SIGN-PRESERVING",
+      "reasoning": "Per point 6, every quantity feeding Eq. (7) is derived from the terminal verifier V_x's own internal atoms and aggregator F_x (conformance-checked to reconstruct V_x within tolerance eta_x), from logged trajectory evidence, and from the base group advantage -- no learned critic, no separate reward model, no additional rollouts. So it injects nothing the terminal verifier never produced; it is the strictest terminal-signal-only map of the five. But per point 3 it states no conservation identity and its additive clipped form (Eq. 9) neither preserves the trajectory's advantage mass nor guarantees polarity. Verdict: IN the terminal-signal-only class; OUT of a strict conservative-sign-preserving redistribution class."
+    },
+    "notes": "Appendices C (domain instantiations), D (proof sketch, robust group scale, core-search details, reward-shaping scope), and F (WebShop proof trace) are NOT_IN_FULLTEXT -- which is exactly where lambda, c, epsilon_q, rho_i and the group scale would be pinned down. The definition of hat{delta}_{i,j} in Eq. (7) is given only descriptively (\"Core atoms receive leave-one-out marginals\" + normalized within G_x); its exact formula is NOT_IN_FULLTEXT."
+  },
+
+  "CVT-RL": {
+    "paper_id": "dblp:journals/corr/abs-2606-05263",
+    "advantage_formula_verbatim": [
+      "PER-STEP ADVANTAGE ACTUALLY USED (Eq. 7, second half): \"\\\\widehat{A}^{\\\\mathrm{CVT}}_{t}=\\\\widehat{A}^{\\\\mathrm{GAE}}_{t}+0.7\\\\sum_{k}w_{k}\\\\widehat{\\\\Delta}^{k,\\\\mu}_{t}-0.9\\\\widehat{c}^{\\\\mathrm{hack}}_{t}.\" (numbered (7))",
+      "Companion shaped reward (also Eq. 7): \"We use\\nr_{t}^{\\\\mathrm{pccc}}=\\\\tanh(2\\\\sum_{k}w_{k}\\\\widehat{\\\\Delta}_{t}^{k,\\\\mu})\"",
+      "Dense reward (Eq. 3): \"r_{t}=\\\\lambda_{y}r_{t}^{\\\\mathrm{ans}}+\\\\lambda_{e}r_{t}^{\\\\mathrm{evi}}+\\\\lambda_{m}r_{t}^{\\\\mathrm{meta}}+\\\\lambda_{b}r_{t}^{\\\\mathrm{bel}}+\\\\lambda_{\\\\Delta}r_{t}^{\\\\mathrm{pccc}}-\\\\lambda_{h}r_{t}^{\\\\mathrm{hack}}.\" (numbered (3))",
+      "PCCC estimand (Eq. 4): \"\\\\Delta_{t}^{k,\\\\mu}(h_{t},a_{t})=\\\\mathbb{E}_{u,\\\\tau_{t+1:T}\\\\sim\\\\mu}\\\\left[Y\\\\{h_{t},a_{t},\\\\tau_{t+1:T}\\\\}\\\\right]-\\\\mathbb{E}_{u,\\\\tau_{t+1:T}\\\\sim\\\\mu}\\\\left[Y\\\\{h_{t},g_{k}(h_{t},a_{t},u),\\\\tau_{t+1:T}\\\\}\\\\right].\" (numbered (4))",
+      "Doubly robust estimator (Eq. 6): \"\\\\frac{S_{t}}{q_{\\\\omega}}\\\\Big[m_{\\\\phi}^{k}(h_{t},a_{t})-m_{\\\\phi}^{k}(h_{t},a_{t}^{0,k})+\\\\rho_{t}(Y-m_{\\\\phi}^{k}(h_{t},a_{t}))\" ... \"\\\\hskip 32.52127pt-\\\\rho_{t}^{0}(Y^{0,k}-m_{\\\\phi}^{k}(h_{t},a_{t}^{0,k}))\\\\Big].\" (numbered (6))",
+      "Loss (Eq. 10): \"\\\\mathcal{L}=-\\\\mathbb{E}_{t}\\\\left[\\\\frac{\\\\pi_{\\\\theta}(a_{t}|h_{t})}{\\\\pi_{\\\\theta_{k}}(a_{t}|h_{t})}\\\\widehat{A}^{\\\\mathrm{CVT}}_{t}\\\\right]+0.2\\\\mathcal{L}_{V}+\\\\sum_{j}\\\\lambda_{j}(J_{C_{j}}-d_{j})+\\\\frac{\\\\rho}{2}\\\\sum_{j}[J_{C_{j}}-d_{j}]_{+}^{2}.\" (numbered (10))"
+    ],
+    "symbol_definitions": [
+      "Frozen continuation policy: \"Let\\n\\\\mu\\nbe a frozen continuation policy, usually the reference model from the previous outer iteration. For intervention family\\nk\\\\in\\\\mathcal{K}\\n,\\ng_{k}(h_{t},a_{t},u)\\nproduces a counterfactual action\\na_{t}^{0,k}\\nwith randomness\\nu\\n. We use four families: deletion, neutral semantic paraphrase, evidence substitution, and tool-output perturbation.\"",
+      "Outcome: \"Y\\\\in[0,1]\\nis final verified success.\"",
+      "Intervention weights: \"The aggregate reward uses\\n\\\\Delta_{t}^{\\\\mu}=\\\\sum_{k}w_{k}\\\\Delta_{t}^{k,\\\\mu}\\nwith\\nw=(0.25,0.20,0.30,0.25)\\n.\"",
+      "Outcome model (LEARNED): \"The outcome model\\nm_{\\\\phi}^{k}(h,a)=\\\\mathbb{E}[Y|h,a,\\\\mu,k]\\nis a DeBERTa-v3-base cross-encoder over compressed history, action, tool state, and verifier features, trained with BCE on frozen-continuation outcomes.\"",
+      "Selection model (LEARNED): \"Let\\nq_{\\\\omega}(S_{t}=1|h_{t},a_{t})\\nbe the calibrated selection probability, clipped to\\n[0.15,1]\\n.\"",
+      "Continuation ratio: \"\\\\rho_{t}=\\\\mathrm{clip}\\\\left(\\\\exp\\\\{\\\\sum_{s>t}\\\\log\\\\mu(a_{s}|h_{s})-\\\\sum_{s>t}\\\\log\\\\pi_{b}(a_{s}|h_{s})\\\\},0.2,5\\\\right),\" ; \"where\\n\\\\pi_{b}\\nis the behavior policy that generated the continuation\"",
+      "Hack detector: \"r^{\\\\mathrm{hack}}\\nis the maximum detector score for metadata leakage, evaluator modification, unsupported finalization, and suspicious tool edits.\"",
+      "GAE settings: \"and GAE\\n(\\\\gamma,\\\\lambda)=(0.99,0.95)\" -- so A^GAE_t requires a learned value function (its loss L_V appears in Eq. 10 with weight 0.2).",
+      "Group: there is NO group-relative normalization in the advantage; the only 'group' mentioned is sampling: \"G=8\\nsamples per prompt\". Normalization for the advantage is the GAE/critic baseline, not a group mean."
+    ],
+    "conservation_identity": {
+      "stated": false,
+      "verbatim": "NOT_IN_FULLTEXT",
+      "sum_is_over": "No conservation / mass / zero-sum property is stated anywhere in the cached intro+method. There are no numbered propositions, lemmas, or theorems.",
+      "sum_equals": "N/A -- not claimed. Structurally impossible for this map to conserve anything: Eq. (7) adds a scaled counterfactual term and SUBTRACTS a detector-derived hack cost, both computed independently of the GAE baseline; and there is no episode advantage to conserve, since A^GAE is a critic-baselined per-step quantity, not a broadcast trajectory scalar.",
+      "closest_related_claim_verbatim": "\"The PCCC reward term defines the shaped constrained objective, while the advantage augmentation is a stop-gradient credit-shaping term that changes the stochastic estimator used for optimization but not the verifier definitions or constraints. We therefore report reward-only and advantage-only ablations rather than relying on this engineering choice for the claim.\" -- an unbiasedness-adjacent claim is made only about the ESTIMATOR of Delta, not about the advantage map: \"Under the assumptions above, bounded weights, and either a correct outcome model or correct continuation-ratio model, Eq. (\\n6\\n) is unbiased for selected-step PCCC up to clipping bias\""
+    },
+    "sign_property": {
+      "stated": false,
+      "verbatim": "NOT_IN_FULLTEXT",
+      "note": "No sign, polarity, or preservation claim of any kind. The -0.9*hat{c}^hack_t term is explicitly designed to push advantages negative independently of the outcome."
+    },
+    "sign_property_source": "NONE",
+    "sign_property_source_reasoning": "Eq. (7) is a signed linear combination of three independently-computed terms, one of which is subtracted. There is no multiplicative structure, no clamp, and no coefficient restriction that could tie the output's sign to any outcome quantity. Indeed there is no episode-level polarity in this method to preserve.",
+    "coefficient_ranges": {
+      "pccc_advantage_weight": {"default": "0.7", "quote": "\"\\\\widehat{A}^{\\\\mathrm{CVT}}_{t}=\\\\widehat{A}^{\\\\mathrm{GAE}}_{t}+0.7\\\\sum_{k}w_{k}\\\\widehat{\\\\Delta}^{k,\\\\mu}_{t}-0.9\\\\widehat{c}^{\\\\mathrm{hack}}_{t}.\"", "sweep": "NOT_IN_FULLTEXT"},
+      "hack_advantage_weight": {"default": "0.9 (subtracted)", "quote": "same Eq. (7) string above", "sweep": "NOT_IN_FULLTEXT"},
+      "reward_weights_lambda": {"default": "(1.0, 0.45, 0.18, 0.25, 0.60, 0.80) for (lambda_y, lambda_e, lambda_m, lambda_b, lambda_Delta, lambda_h)", "quote": "\"Default weights are\\n(1.0,0.45,0.18,0.25,0.60,0.80)\\nand are varied in Section\\n4.5\\n.\"", "sweep": "\"varied in Section 4.5\" -- Section 4.5 itself is NOT_IN_FULLTEXT"},
+      "intervention_weights_w": {"default": "(0.25, 0.20, 0.30, 0.25)", "quote": "\"with\\nw=(0.25,0.20,0.30,0.25)\\n.\""},
+      "validity_gate": {"default": "s_sup >= 0.35, s_ent >= 0.55", "quote": "\"\\\\nu_{t}^{k}=\\\\mathbb{I}[\\\\mathrm{syntax}\\\\wedge\\\\mathrm{schema}\\\\wedge s_{\\\\mathrm{sup}}\\\\!\\\\geq\\\\!0.35\\\\wedge s_{\\\\mathrm{ent}}\\\\!\\\\geq\\\\!0.55]\""},
+      "L_candidate_steps": {"default": "8", "quote": "\"We select at most\\nL=8\\ncandidate steps\""},
+      "K_continuations": {"default": "4", "quote": "\"Each selected step receives\\nK=4\\ncounterfactual continuations per intervention family.\""},
+      "selection_clip": {"default": "[0.15, 1]", "quote": "\"clipped to\\n[0.15,1]\""},
+      "continuation_ratio_clip": {"default": "[0.2, 5]", "quote": "from Eq. (5) string: \"...,0.2,5\\\\right),\""},
+      "value_loss_weight": {"default": "0.2", "quote": "from Eq. (10): \"+0.2\\\\mathcal{L}_{V}\""},
+      "GAE": {"default": "(gamma, lambda) = (0.99, 0.95)", "quote": "\"and GAE\\n(\\\\gamma,\\\\lambda)=(0.99,0.95)\""},
+      "trust_region_delta": {"default": "0.025 reasoning tokens / 0.010 tool tokens", "quote": "\"We set\\n\\\\delta=0.025\\nfor reasoning tokens and\\n0.010\\nfor tool tokens.\""},
+      "augmented_lagrangian_rho": {"default": "2.0", "quote": "\"We use\\n\\\\rho=2.0\\n\""},
+      "cost_budgets_d": {"default": "(0.02, 0.04, 0.03, 0.06, 0.15)", "quote": "\"and\\nd=(0.02,0.04,0.03,0.06,0.15)\\nfor tampering, unsupported evidence, skipped verification, unsafe action, and budget overrun.\""},
+      "mu_refresh": {"default": "every 200 updates", "sweep": "\"we also test\\n100\\nand\\n400\\nupdate lags and an EMA teacher with decay\\n0.995\\n\""},
+      "M_topM": {"default": "256, expanded to 1024 if alpha < 0.98", "quote": "\"let\\n\\\\mathcal{V}_{M}\\nbe the top-\\nM=256\\ntokens\" ; \"If\\n\\\\alpha<0.98\\n, we expand to\\nM=1024\\n\""}
+    },
+    "uses_learned_critic_or_external_signal": {
+      "answer": "YES -- massively. A learned value function (GAE + L_V), a learned DeBERTa outcome model, a learned/calibrated selection model, extra counterfactual rollouts under a frozen continuation policy, and multiple detector/entailment scorers.",
+      "evidence_verbatim": [
+        "LEARNED CRITIC: \"and GAE\\n(\\\\gamma,\\\\lambda)=(0.99,0.95)\" together with the value loss in Eq. (10): \"+0.2\\\\mathcal{L}_{V}\"",
+        "LEARNED OUTCOME MODEL: \"The outcome model\\nm_{\\\\phi}^{k}(h,a)=\\\\mathbb{E}[Y|h,a,\\\\mu,k]\\nis a DeBERTa-v3-base cross-encoder over compressed history, action, tool state, and verifier features, trained with BCE on frozen-continuation outcomes.\"",
+        "EXTRA ROLLOUTS: \"Construct\\na_{t}^{0,k}=g_{k}(h_{t},a_{t},u)\\n; complete\\nK\\ncontinuations with frozen\\n\\\\mu\\n\" and \"Each selected step receives\\nK=4\\ncounterfactual continuations per intervention family.\"",
+        "SEPARATE DETECTORS: \"r^{\\\\mathrm{hack}}\\nis the maximum detector score for metadata leakage, evaluator modification, unsupported finalization, and suspicious tool edits.\" ; \"Intervention-validity gating uses a lightweight entailment scorer and schema checker before rollout\"",
+        "EXTRA SUPERVISED HEADS: \"The belief head\\nb_{t}=f_{\\\\psi}(h_{t})\\npredicts prefix-observable slots\" with \"r_{t}^{\\\\mathrm{bel}}=-\\\\mathrm{clip}(D_{\\\\mathrm{KL}}(b_{t}^{\\\\star}\\\\|b_{t}),0,2)\"",
+        "HAND-DESIGNED DENSE REWARD beyond the verifier: Eq. (3) with \"r^{\\\\mathrm{evi}}\\nis the harmonic mean of support-document F1 and entailment.\\nr^{\\\\mathrm{meta}}\\nrewards plan–explore–verify patterns only when they reduce verifier uncertainty.\""
+      ]
+    },
+    "in_redistribution_class": {
+      "verdict": "OUT",
+      "reasoning": "Unambiguously out. There is no terminal-verdict-derived episode advantage being redistributed at all: the base term is a critic-baselined GAE estimate, and the two correction terms are (a) a doubly-robust counterfactual contribution requiring K=4 EXTRA frozen-policy rollouts per intervention family plus a learned DeBERTa outcome model and a learned selection model, and (b) a subtracted hack-detector score from a separate detector. Every one of these is signal the terminal verifier never produced. It also states no conservation identity (point 3) and no sign property (point 4). Consistent with point 6: heavy external-signal injection."
+    },
+    "notes": "Section 4.5 (weight ablation) is NOT_IN_FULLTEXT. The paper itself distinguishes the reward-shaping use of r^pccc from the advantage-shaping use, and hedges: \"PCCC is a stable credit surrogate, not the exact policy-gradient causal effect.\" and \"We do not claim to recover an unconditional path-specific effect under the evolving training policy.\""
+  },
+
+  "SPA-RL": {
+    "paper_id": "arxiv:2505.20732v1",
+    "advantage_formula_verbatim": [
+      "PER-STEP FUSED REWARD (Eq. 8): \"r_{t}^{\\\\text{fused}}=\\\\alpha\\\\,c_{t}\\\\;+\\\\;\\\\beta\\\\,g_{t},\" (numbered (8)) -- with the immediately preceding prose: \"To ensure that each intermediate reward also reflects action executability, we introduce a\\ngrounding signal\\ng_{t}\\nthat takes the value 1 if\\na_{t}\\ncan be successfully executed in the environment and 0 otherwise. Finally, we define the fused immediate reward as:\"",
+      "PER-STEP ADVANTAGE ACTUALLY USED IN THE LOSS (stated under Eq. 10, no equation number of its own): \"where the advantages\\n\\\\hat{A}_{t}^{\\\\mathrm{fused}}\\nis computed via GAE using temporal-difference errors\\n\\\\delta_{t}^{\\\\mathrm{fused}}=r_{t}^{\\\\mathrm{fused}}+\\\\gamma\\\\,V_{\\\\phi}(s_{t+1})-V_{\\\\phi}(s_{t})\\n, following Eq. (\\n3\\n).\"",
+      "Loss (Eq. 10): \"\\\\mathcal{L}_{\\\\mathrm{fused}}^{\\\\mathrm{CLIP}}(\\\\theta)=\\\\mathbb{E}_{t}\\\\Bigl[\\\\min\\\\bigl(\\\\dfrac{\\\\pi_{\\\\theta}(a_{t}\\\\mid s_{t})}{\\\\pi_{\\\\theta_{\\\\mathrm{old}}}(a_{t}\\\\mid s_{t})},\\\\hat{A}_{t}^{\\\\mathrm{fused}},\\\\;\\\\mathrm{clip}(\\\\dfrac{\\\\pi_{\\\\theta}(a_{t}\\\\mid s_{t})}{\\\\pi_{\\\\theta_{\\\\mathrm{old}}}(a_{t}\\\\mid s_{t})},1-\\\\epsilon,1+\\\\epsilon)\\\\,\\\\hat{A}_{t}^{\\\\mathrm{fused}}\\\\bigr)\\\\Bigr],\" (numbered (10))",
+      "Objective (Eq. 9): \"J_{\\\\mathrm{fuse}}(\\\\theta)=\\\\mathbb{E}_{\\\\tau\\\\sim\\\\pi_{\\\\theta}}\\\\Bigl[\\\\sum_{t=1}^{n}\\\\gamma^{\\\\,t-1}\\\\,r_{t}^{\\\\mathrm{fused}}\\\\Bigr],\" (numbered (9))",
+      "Progress estimator (Eq. 5): \"\\\\hat{c}_{t}=\\\\mathrm{MLP}\\\\bigl(h_{t}\\\\bigr)\\\\,,\\\\quad h_{t}=f_{\\\\pi_{\\\\gamma}}(s_{t},a_{t})\\\\,,\" (numbered (5))",
+      "Predicted completion (Eq. 6): \"\\\\hat{R}=\\\\sum_{t=1}^{N}\\\\hat{c}_{t}\\\\,,\" (numbered (6))",
+      "Estimator loss (Eq. 7): \"\\\\mathcal{L}_{\\\\text{PE}}=\\\\frac{1}{|\\\\mathcal{D}|*\\\\,M}\\\\sum_{i=1}^{|\\\\mathcal{D}|}\\\\sum_{j=1}^{M}\\\\bigl(\\\\hat{R}_{i,j}-R_{i,j}\\\\bigr)^{2},\" (numbered (7))"
+    ],
+    "symbol_definitions": [
+      "\"where\\n\\\\alpha,\\\\beta>0\\nare the hyperparameters to balance contribution versus grounding.\"",
+      "GROUNDING SIGNAL (external to the verifier): \"we introduce a\\ngrounding signal\\ng_{t}\\nthat takes the value 1 if\\na_{t}\\ncan be successfully executed in the environment and 0 otherwise.\" -- motivated by: \"we note that this term only captures the contribution of a step action toward eventual task completion—it does not guarantee that the action can be successfully executed in the environment.\"",
+      "PROGRESS SCORE: \"we append a lightweight multilayer perceptron (MLP)\\n(\\n27\\n)\\nto the last hidden layer of a pre-trained LLM\\n\\\\pi_{\\\\gamma}\\n, enabling it to output a scalar contribution score for each state–action pair\" ; \"c_{t}\\nquantifies how much action\\na_{t}\\ncontributes to the eventual task completion.\"",
+      "\"where\\ns_{t}\\nrepresents the observed trajectory state\\n(u,\\\\hat{a}_{1},\\\\hat{o}_{1},...,\\\\hat{a}_{t-1},\\\\hat{o}_{t-1})\\nat step\\nt\\n,\\nf_{\\\\pi_{\\\\gamma}}\\ndenotes the encoding operation of\\n\\\\pi_{\\\\gamma}\\n, and\\n\\\\hat{c}_{t}\\nquantifies the estimated contribution of action\\na_{t}\\nat\\nt\\n-th step toward the overall task completion.\"",
+      "\"where\\n\\\\hat{c}_{t}\\nand\\nN\\ndenote the predicted\\nt\\n-th step contribution and the total number of steps in the trajectory\\n\\\\tau\\n, respectively.\"",
+      "\"where\\n\\\\hat{R}_{i,j}\\nand\\nR_{i,j}\\\\in[0,1]\\nR_{i,j}\\\\in[0,1]\\ndenote the predicted task completion score and the observed final reward in the\\nj\\n-th rollout of the\\ni\\n-th task, respectively.\"",
+      "EXPLORATION DATASET (extra rollouts): \"we employ our base agent\\n\\\\pi_{\\\\mathrm{base}}\\nto conduct\\nM\\nrollouts for each task in the expert trajectory dataset\\n\\\\mathcal{D}\\nwithout any demonstrations\\n. We then aggregates the resulting trajectories to obtain the exploration dataset\"",
+      "GROUP/NORMALIZATION: there is NO group-relative normalization anywhere. There is no group, no group mean, no group std. The baseline is a LEARNED VALUE FUNCTION V_phi inside the GAE TD error."
+    ],
+    "conservation_identity": {
+      "stated": true,
+      "verbatim": "\"Crucially, since\\n\\\\sum_{t=1}^{n}c_{t}=\\\\hat{R}\\\\;\\\\approx\\\\;R\\n, the sum of per-step contributions is expected to recover the delayed reward\\nR\\n, ensuring that the redistributed rewards preserve the overall outcome while providing dense, fine-grained feedback.\" ; also Eq. (6): \"\\\\hat{R}=\\\\sum_{t=1}^{N}\\\\hat{c}_{t}\\\\,,\" and the training objective's intent: \"This objective encourages the model to learn to redistribute the final reward across each step in proportion to its actual contribution to task completion.\"",
+      "sum_is_over": "The n STEPS OF ONE SINGLE TRAJECTORY tau. Not tokens, not rollouts in a group.",
+      "sum_equals": "hat{R}, the progress estimator's OWN predicted task completion, which only APPROXIMATELY equals the observed final reward R (the paper writes '= hat{R} approx R'). The identity is exact against the estimator's prediction and only approximate against the verifier's actual output -- the approximation error is whatever L_PE (Eq. 7) fails to drive to zero.",
+      "CRITICAL_SCOPE_LIMITATION": "This conservation identity holds for the RAW CONTRIBUTION SCORES c_t ONLY. It does NOT hold for the reward actually used, r_t^fused = alpha*c_t + beta*g_t, whose trajectory sum is alpha*hat{R} + beta*sum_t g_t -- inflated by the grounding term, which has nothing to do with R. And it emphatically does NOT hold for the advantage hat{A}_t^fused, which is a GAE estimate built on a learned critic V_phi and is never claimed to sum to anything. There is NO conservation identity on the advantage map in this paper.",
+      "no_proposition_number": "The statement is prose in Section 3.2, not a numbered proposition. Appendix A ('More detailed discussions are provided in Appendix A', 'see Appendix A for theoretical analysis') is NOT_IN_FULLTEXT."
+    },
+    "sign_property": {
+      "stated": false,
+      "verbatim": "NOT_IN_FULLTEXT",
+      "note": "No sign, polarity, or preservation claim of any kind appears in the cached intro+method. The only sign-adjacent statement is the coefficient restriction \"where\\n\\\\alpha,\\\\beta>0\\nare the hyperparameters to balance contribution versus grounding.\", which constrains the coefficients, not the output's sign."
+    },
+    "sign_property_source": "NONE",
+    "sign_property_source_reasoning": "There is nothing to classify as ALGEBRAIC or DECLARED because no sign property is claimed. Even if one were asserted, it would fail: c_t is the unconstrained scalar output of an MLP head and can be negative; g_t in {0,1} with beta>0 adds a strictly nonnegative term uncorrelated with the outcome, so r_t^fused can be positive on a failed episode (any executable action in a failed trajectory earns +beta); and hat{A}_t^fused is then a GAE combination of TD errors against a learned V_phi, which can take either sign regardless of the terminal verdict. alpha, beta > 0 does not constrain the sign of the advantage.",
+    "coefficient_ranges": {
+      "alpha": {"default": "UNSTATED", "declared_range": "\"\\\\alpha,\\\\beta>0\"", "sweep": "NOT_IN_FULLTEXT"},
+      "beta": {"default": "UNSTATED", "declared_range": "\"\\\\alpha,\\\\beta>0\"", "sweep": "NOT_IN_FULLTEXT"},
+      "gamma_discount": {"default": "UNSTATED"},
+      "epsilon_clip": {"default": "UNSTATED"},
+      "M_rollouts": {"default": "UNSTATED", "note": "\"to conduct\\nM\\nrollouts for each task\" -- M is never given a value in the cached text"},
+      "GAE_lambda": {"default": "UNSTATED"}
+    },
+    "uses_learned_critic_or_external_signal": {
+      "answer": "YES, on THREE independent counts: (1) a learned value function V_phi inside GAE; (2) a separately trained progress estimator E_gamma (LLM + MLP head) trained on M extra exploration rollouts; (3) a grounding signal g_t, an environment executability bit that the terminal verifier never emits.",
+      "evidence_verbatim": [
+        "LEARNED CRITIC: \"where the advantages\\n\\\\hat{A}_{t}^{\\\\mathrm{fused}}\\nis computed via GAE using temporal-difference errors\\n\\\\delta_{t}^{\\\\mathrm{fused}}=r_{t}^{\\\\mathrm{fused}}+\\\\gamma\\\\,V_{\\\\phi}(s_{t+1})-V_{\\\\phi}(s_{t})\\n, following Eq. (\\n3\\n).\"",
+        "EXTERNAL GROUNDING SIGNAL: \"we introduce a\\ngrounding signal\\ng_{t}\\nthat takes the value 1 if\\na_{t}\\ncan be successfully executed in the environment and 0 otherwise.\" and \"Injecting\\nr_{t}^{\\\\mathrm{fused}}\\ninto the RL training objective yields both task-success and environment-grounded learning signals.\"",
+        "SEPARATELY TRAINED ESTIMATOR + EXTRA ROLLOUTS: \"we employ our base agent\\n\\\\pi_{\\\\mathrm{base}}\\nto conduct\\nM\\nrollouts for each task in the expert trajectory dataset\\n\\\\mathcal{D}\\nwithout any demonstrations\" and the estimator loss Eq. (7); the estimator is a pre-trained LLM pi_gamma with an appended MLP head.",
+        "AUTHORS' OWN FRAMING: \"During agent policy training, we combine the predicted stepwise progress with a\\ngrounding signal\\nindicating whether each step is able to be executed in the environment as the final intermediate reward, to further enhance the learning effectiveness in RL.\"",
+        "AN SFT/BC STAGE IS ALSO REQUIRED: \"we ask LLM agents to perform behavior cloning (BC) via supervised fine-tuning (SFT) on successful expert trajectories\""
+      ]
+    },
+    "in_redistribution_class": {
+      "verdict": "OUT",
+      "reasoning": "SETTLING THE PRIOR CONTRADICTION: the prior pass's report is CONFIRMED verbatim by the source. The text says exactly \"r_{t}^{\\\\text{fused}}=\\\\alpha\\\\,c_{t}\\\\;+\\\\;\\\\beta\\\\,g_{t},\" (Eq. 8), \"where\\n\\\\alpha,\\\\beta>0\\nare the hyperparameters\", g_t is \"a\\ngrounding signal\\ng_{t}\\nthat takes the value 1 if\\na_{t}\\ncan be successfully executed in the environment and 0 otherwise\", and the advantage \"is computed via GAE using temporal-difference errors\\n\\\\delta_{t}^{\\\\mathrm{fused}}=r_{t}^{\\\\mathrm{fused}}+\\\\gamma\\\\,V_{\\\\phi}(s_{t+1})-V_{\\\\phi}(s_{t})\". SPA-RL is therefore OUT of the redistribution class, for two independent and individually sufficient reasons. (1) The beta*g_t term injects an environment executability bit that the terminal verifier never produces; the sum of r_t^fused over a trajectory is alpha*hat{R} + beta*sum_t g_t, which does not recover R under any coefficient choice with beta > 0, so even the paper's own conservation claim is broken by its own fused reward. (2) The advantage is a GAE estimate against a LEARNED CRITIC V_phi, so the per-step advantage is not a function of the episode advantage at all -- there is no episode advantage in this method to redistribute. The paper's conservation claim (sum_t c_t = hat{R} approx R) applies only to the intermediate c_t scores, one stage upstream of the map that actually feeds the policy gradient. The paper's self-description as 'a general reward redistribution framework' is accurate for the ESTIMATOR stage and inaccurate for the RL stage."
+    },
+    "notes": "Appendix A (the theoretical analysis backing the redistribution claim, and the 'more detailed discussions' of sum_t c_t = hat{R}) is NOT_IN_FULLTEXT -- no numbered proposition for the conservation claim exists in the cached text. Numeric values for alpha and beta appear NOWHERE in the cached intro+method: UNSTATED, not reconstructible."
+  }
+}

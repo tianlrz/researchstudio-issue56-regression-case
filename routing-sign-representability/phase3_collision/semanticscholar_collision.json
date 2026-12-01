@@ -1,0 +1,420 @@
+[
+ {
+  "title": "Establishing Maximal Outcome Improvement Threshold for SRS-22r in Patients with Moderate-to-Severe Spinal Deformity: An Anchor-Based Analysis with a Minimum of 2-Year Follow-up.",
+  "title_norm": "establishing maximal outcome improvement threshold for srs 22r in patients with ",
+  "abstract": "STUDY DESIGN\nRetrospective cohort study.\n\n\nOBJECTIVE\nTo establish the maximal outcome improvement (MOI) threshold for moderate-to-severe spinal deformity.\n\n\nBACKGROUND\nInterpretation of patient-reported outcome measures (PROMs) is often limited by ceiling effects and inadequate consideration of baseline status when determining clinically meaningful thresholds.\n\n\nMETHODS\nOne hundred and seven patients who underwent surgery for moderate-to-severe spinal deformity and completed ≥ 2-year follow-up were retrospectively included. The Scoliosis Research Society-22 revised (SRS-22r) was administered preoperatively and at ≥ 2-year follow-up to determine the MOI threshold using the anchor-based method. Anchor questions were derived from the SRS-22r satisfaction domain, with postoperative satisfaction defined as scores ≥ 4 on both questions. The MOI was calculated as the changes in SRS-22r scores relative to the total possible improvement. Receiver operating characteristic (ROC) curve analysis identified the optimal MOI threshold. Logistic regression analysis evaluated predictors associated with achieving the MOI threshold.\n\n\nRESULTS\nSignificant radiographic and clinical improvements were obtained at ≥ 2-year follow-up. Dissatisfied patients had lower postoperative SRS-22r satisfaction (3.1±0.4 vs. 4.5±0.4, P<0.001) and subtotal scores (3.7±0.4 vs. 4.0±0.3, P<0.001). The determined MOI threshold for the SRS-22r score was 43.5%. Adolescents demonstrated a significantly higher mean MOI percentage than adults (50.3% vs. 42.8%, P=0.001), although the proportion achieving the MOI threshold was comparable between groups (73.4% vs. 62.8%, P=0.242). Male sex (OR=0.8, P=0.022) and surgical complications (OR=0.7, P<0.001) significantly decreased the likelihood of achieving the MOI threshold. Conversely, preoperative neurological deficits were associated with increased odds of meeting this threshold (OR=1.6, P=0.041).\n\n\nCONCLUSIONS\nThe MOI threshold for the SRS-22r in moderate-to-severe spinal deformity was 43.5%. Male sex and perioperative complications were negative predictors, while preoperative neurological deficits increased the probability of achieving clinically meaningful improvement.",
+  "tldr": "The MOI threshold for the SRS-22r in moderate-to-severe spinal deformity was 43.5%, and male sex and perioperative complications were negative predictors, while preoperative neurological deficits increased the probability of achieving clinically meaningful improvement.",
+  "year": 2026,
+  "venue": "Spine",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Di Liu",
+   "Xiangjie Yin",
+   "Shengru Wang",
+   "Ning Zhang",
+   "A. Y. Xu",
+   "T. Zhang"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "2f520458ce6913327d117de1c91793c45b314033",
+  "paper_id": "doi:10.1097/BRS.0000000000005619",
+  "doi": "10.1097/BRS.0000000000005619",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1097/brs.0000000000005619",
+  "published_iso": "2026-01-16",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Unsupervised Indoor Relative Positioning and Group Proximity Prediction Based on CIR Graph Convolutional Network and MDS Embedding",
+  "title_norm": "unsupervised indoor relative positioning and group proximity prediction based on",
+  "abstract": "Accurate modeling of proximity relationships between individuals and groups in urban spaces is critical for public safety alerts, emergency evacuation planning, commercial flow analysis, and urban planning optimization. Existing indoor localization techniques-including TOA/TDOA/AoA geometry-based methods, visual SLAM, inertial navigation (PDR), and RSSI/UWB fingerprinting-achieve high accuracy in static environments but rely heavily on large-scale manual labeling, strict clock synchronization, or dense anchor deployment, and struggle to accommodate both trajectory continuity and dynamic environmental changes. To address these limitations, we propose a dual-modal deep learning framework based on Graph Convolutional Networks and Multidimensional Scaling embedding. First, channel feature similarities are computed from CIR sequences sampled continuously by mobile terminals, and an attentionenhanced proximity graph is constructed. Then, the graph adjacency matrix is fed into the MDS algorithm to recover the relative low-dimensional layout of observation points, enabling robust reconstruction of crowd density and flow topology. To mitigate class imbalance and manage positive and negative pair ratios both within and across trajectories, we introduce a spatiotemporal pair generation strategy and employ a weighted binary crossentropy loss during training. Simulation results demonstrate that under sparse sampling and dynamic conditions, our method significantly outperforms traditional thresholding and existing unsupervised baselines in both precision and recall, and approaches the performance of supervised methods under moderate label noise. This framework offers an efficient, annotation-free solution for indoor crowd density estimation and flow analysis.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "IEEE International Performance, Computing, and Communications Conference",
+  "publication_types": [
+   "JournalArticle",
+   "Conference"
+  ],
+  "authors": [
+   "Kaiqing Zhang",
+   "Xuemin Hong",
+   "Ao Peng"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "8b2346641a461e7fe51a6a5c085b8e2889197c7b",
+  "paper_id": "dblp:conf/ipccc/ZhangHP25",
+  "doi": "10.1109/IPCCC66453.2025.11304650",
+  "arxiv_id": "",
+  "dblp_key": "conf/ipccc/ZhangHP25",
+  "paper_url": "https://www.semanticscholar.org/paper/8b2346641a461e7fe51a6a5c085b8e2889197c7b",
+  "published_iso": "2025-11-15",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Classifying fat-taste sensitivity with repeated threshold testing and an additive-free emulsion: stability and association with PROP bitterness.",
+  "title_norm": "classifying fat taste sensitivity with repeated threshold testing and an additiv",
+  "abstract": "Individual variability in oral sensitivity to non-esterified fatty acids (NEFAs), especially oleic acid, is well documented, yet the influence of repeated testing on threshold-based classification has been underexamined. This study aimed to investigate whether repeated evaluations, accounting for learning effects, alter the grouping of fat-taste sensitivity and how this affects fat-taste sensitivity classification. Oleic acid detection thresholds were measured using a signal-detection-based descending-block Dual-Reminder A-Not A (DR A-Not A) method with an additive-free emulsion across eight visits (four two-visit blocks) in a phenotypically similar sample of healthy young Korean women. Participants were classified as hypo- or hypersensitive relative to a 2.8 mM criterion using either a single baseline or the repeated-visits data. After repeated testing, 13 of 40 participants (∼33 %) were reclassified, whereas the remainder retained their original classification-consistent with possible practice/learning effects at the individual level. When classification accounted for these effects, PROP bitterness sensitivity was higher in the hypersensitive group; this association was not evident with single-visit classification. The use of an additive-free emulsion minimized potential confounds in fat-taste assessment. Overall, these findings suggest that brief familiarization or reference anchoring, combined with limited targeted repetition in individuals who show practice-related changes, may yield more stable classifications of fat-taste sensitivity and clearer associations with other individual traits.",
+  "tldr": "",
+  "year": 2025,
+  "venue": "Food Research International",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Ji-Yun Hong",
+   "Seo-Jung Noh",
+   "Ji-Yun Yang",
+   "Myoung-Jin Kim",
+   "Jin-Byung Park",
+   "Hye-Seong Lee"
+  ],
+  "citations": 1,
+  "source": "semanticscholar",
+  "source_id": "6e524e81eaa2f109dab00b443d6745529037b6ef",
+  "paper_id": "doi:10.1016/j.foodres.2025.118074",
+  "doi": "10.1016/j.foodres.2025.118074",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1016/j.foodres.2025.118074",
+  "published_iso": "2025-12-01",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Experimental Investigation of the Performance of an Artificial Backfill Rock Layer Against Anchor Impacts for Submarine Pipelines",
+  "title_norm": "experimental investigation of the performance of an artificial backfill rock lay",
+  "abstract": "Subsea pipelines are critical lifelines for marine resource development, yet they face severe threats from accidental ship anchor impacts. This study addresses the scientific challenge of quantifying the “protection margin” of artificial rock-dumping layers, moving beyond traditional passive structural response to a “Critical Failure Intervention” logic. Based on the energy criteria of DNV-RP-F107, a critical velocity required to trigger Concrete Weight Coating (CWC) failure for a bare pipe was derived and established as the Safety Factor baseline (S = 1). Two groups of scaled model tests (1:15) were conducted using a Hall anchor to simulate impact scenarios, where impact forces were measured via force sensors beneath the pipeline under varying backfill thicknesses and configurations. Results show that artificial backfill provides a significant protective redundancy; a 10 cm coarse rock layer increases the safety factor to 3.69 relative to the H0 baseline, while a multi-layer configuration (sand bedding plus coarse rock) elevates S to 27. Analysis reveals a non-linear relationship between backfill thickness and cushioning efficiency, characterized by diminishing marginal utility once a specific thickness threshold is reached. These findings indicate that while thickness is critical for extreme impacts, the protection efficiency optimizes at specific depths, providing a quantifiable framework to reduce small-particle layers in engineering projects without compromising safety.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Journal of Marine Science and Engineering",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Yang He",
+   "Chunhong Hu",
+   "Kunming Ma",
+   "Guixi Jiang",
+   "Yunrui Han",
+   "Long Yu"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "edc7a920f2aefc1a22fd1cc93f56e936df09eec8",
+  "paper_id": "doi:10.3390/jmse14020228",
+  "doi": "10.3390/jmse14020228",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.mdpi.com/2077-1312/14/2/228/pdf",
+  "published_iso": "2026-01-21",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Patient Acceptable Symptom State (PASS) Threshold in the Oxford Hip Score 12 Months Following Primary Total Hip Arthroplasty: Factors Associated with Failure to Achieve the Threshold and the Impact on Hip-Specific Outcomes, Quality of Life, and Satisfaction",
+  "title_norm": "patient acceptable symptom state pass threshold in the oxford hip score 12 month",
+  "abstract": "Background: The Oxford Hip Score (OHS) is a widely used hip-specific patient-reported outcome measure (PROM) following primary total hip arthroplasty (THA). This measure is calculated from answers to a 12-item questionnaire and can provide indices that indicate clinically meaningful success, such as patient acceptable symptom state (PASS). There were three purposes of the present single-cohort retrospective study: first, to determine the threshold PASS; second, to determine the influence of patient characteristics (age, gender, and body mass index (BMI)) and preoperative OHS and other PROMs of patients (namely, EQ-5D-3L, EQ-VAS, and pain VAS) who did not achieve this threshold; and third, to establish whether failure to achieve the PASS could still be associated with meaningful clinical improvement. Methods: This single-centre retrospective cohort study was conducted over 10 years from January 2013 to December 2022, during which 3997 patients completed pre- and postoperative OHS. The mean age was 68.3 years (standard deviation 11.7), and there were 2375 (59.4%) females in the cohort. Patient satisfaction was used as the anchor to define the PASS. Results: An OHS at 12 months postoperative of ≥36 points was identified as the threshold PASS (area under the curve 88.5%, 95% confidence interval [CI] 87.0 to 90.1, p < 0.001). Overall, 3002 (75.1%) achieved the PASS at 12 months. Lower BMI (odds ratio [OR] 0.96, 95% CI 0.95 to 0.98, p < 0.001) and higher preoperative OHS (OR 1.05, 95% CI 1.03 to 1.06, p < 0.001), EQ-5D (OR 1.88, 95% CI 1.33 to 2.65, p < 0.001) and EQ-VAS (OR 1.02, 95% 1.01 to 1.02, p < 0.001) were independently associated with achieving the PASS at 12 months. A total of 995 patients (24.9%) did not achieve this threshold. Patients not achieving the PASS had clinically meaningful worse (p < 0.001) postoperative outcomes and improvement relative to baseline in OHS, EQ-5D and EQ-VAS when compared to those achieving a PASS. Patients achieving the PASS were more likely to be satisfied with their THA (OR 16.8, 95% CI 12.8 to 22.1, p < 0.001); however, patients not achieving the PASS still had significant (p < 0.001) improvements relative to baseline in their OHS (9.6, 95% CI 9.0 to 10.2), EQ-5D (0.254, 95% CI 0.229 to 0.278), EQ-VAS (1.4, 95% CI −0.3 to 3.1) and pain VAS (8.2, 95% CI 6.1 to 10.3) and were more likely to be satisfied (70.8%) than not (29.2%). Conclusions: An OHS of ≥36 at 12 months was defined as the PASS. In total, 995 patients (29.4%) did not achieve this threshold, and in this group, patients were more likely to be female and have a high BMI and low preoperative OHS, EQ-5D, EQ-VAS, and pain VAS. Despite not achieving the PASS, they reported meaningful clinical improvements in OHS, EQ-5D, and pain VAS, and were satisfied with their THA (70.8%).",
+  "tldr": "This single-centre retrospective cohort study was conducted over 10 years from January 2013 to December 2022, during which 3997 patients completed pre- and postoperative OHS and identified the threshold PASS, which was an OHS of ≥36 points and was defined as the PASS.",
+  "year": 2026,
+  "venue": "Journal of Clinical Medicine",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Aiman Fatima",
+   "Anissa Hameed",
+   "Gillian Leitch",
+   "N. Clement"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "0e22abf33e3dfb4332cfbc1c630b24bc5a797c13",
+  "paper_id": "doi:10.3390/jcm15166338",
+  "doi": "10.3390/jcm15166338",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/jcm15166338",
+  "published_iso": "2026-08-01",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Reproducible Processing and Validation of Wearable Eye-Tracking Data for Cognitive Task Analysis",
+  "title_norm": "reproducible processing and validation of wearable eye tracking data for cogniti",
+  "abstract": "Head-mounted wearable eye trackers enable noninvasive measurement of oculomotor behavior during cognitive tasks, but the resulting data are difficult to reuse due to scene-camera-relative coordinates, head-motion artifacts, and inconsistent time alignment across trials. We present a reproducible, configurable pipeline that converts raw 200 hertz Pupil Labs Neon recordings into analysis-ready trial-level and block-level tables through anchor-event synchronization, automated quality control, event-driven trial reconstruction, and AprilTag-based stimulus-space mapping. We evaluate the pipeline on eight clinical sessions (five oculomotor tasks, approximately 2.18 million samples: $\\mathbf{1. 0 8 ~ M}$ gaze and $\\mathbf{1. 1 0 ~ M}$ IMU) and complement the pipeline description with three additional analyses. First, a split-half bootstrap reliability study shows that the extracted oculomotor metrics exhibit low median relative differences and narrow $\\mathbf{9 5 \\%}$ confidence intervals, confirming their stability as biosignals. Second, a task-type classification experiment on 800 trials using logistic regression and random forest with four-fold group crossvalidation (recordings as groups) yields mean balanced accuracies of 0.73 and 0.86, respectively, demonstrating that triallevel features discriminate between task paradigms (Prediction, Gap, Overlap, Decision, Antisaccade) with predictable confusion between structurally similar conditions. Third, a configuration sensitivity ablation confirms that pipeline outputs remain robust under $\\pm 20 \\%$ perturbations of key detection thresholds, with the reaction-time hold parameter being the most influential. Together, these results support the pipeline’s utility as a reproducible foundation for wearable eye-tracking research in laboratory and exploratory clinical settings, pending further validation on larger and more diverse cohorts.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "2026 IEEE Ural-Siberian Conference on Biomedical Engineering, Radioelectronics and Information Technology (USBEREIT)",
+  "publication_types": [
+   "Conference"
+  ],
+  "authors": [
+   "Dmitrii Serdyukov",
+   "Dmitriy Fedorov",
+   "L. Safonova"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "747a3db9f765998e2a68edfd6a54fbd6fdc097b5",
+  "paper_id": "doi:10.1109/USBEREIT70063.2026.11580548",
+  "doi": "10.1109/USBEREIT70063.2026.11580548",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/747a3db9f765998e2a68edfd6a54fbd6fdc097b5",
+  "published_iso": "2026-05-14",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Defining Effect Size Thresholds for OR, RR, and η² in Physiotherapy Studies",
+  "title_norm": "defining effect size thresholds for or rr and η² in physiotherapy studies",
+  "abstract": "(1) Background: Effect size interpretation in physiotherapy research varies across statistical models, hindering comparability between studies using linear, logistic, and variance-based analyses. Unified, discipline-specific thresholds are needed to harmonise interpretation and support consistent sample size planning in clinical trials. The aim is to estimate physiotherapy-specific reference values for odds ratio (OR), relative risk (RR), and η2/ηp2 based on empirically established thresholds for Cohen’s d (0.1, 0.4, and 0.8). (2) Methods: Cohen’s d values were transformed into corresponding effect size metrics using deterministic algebraic relationships. Specifically, OR, RR, and η2 were derived from Cohen’s d under selected baseline risks (p0 = 0.1, 0.2, and 0.5). Calculations were performed in R 4.3.1 assuming equal group sizes and homogeneity of variances. (3) Results: OR thresholds were 1.20 (small), 2.07 (medium), and 4.27 (large). For RR, at p0 = 0.1, thresholds were 1.18, 1.95, and 3.22; at p0 = 0.5, they were 1.09, 1.35, and 1.62. Corresponding η2/ηp2 values were 0.003, 0.039, and 0.138. (4) Conclusions: The derived thresholds form a coherent, numerically anchored framework linking linear, logistic, and variance-based effect sizes. This approach standardises interpretation across statistical models and strengthens methodological consistency in physiotherapy clinical research.",
+  "tldr": "The derived thresholds form a coherent, numerically anchored framework linking linear, logistic, and variance-based effect sizes that standardises interpretation across statistical models and strengthens methodological consistency in physiotherapy clinical research.",
+  "year": 2026,
+  "venue": "Stats",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Grzegorz Zieliński"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "89cf2f115dbd473182b7e0f65e7318213a16c9a5",
+  "paper_id": "doi:10.3390/stats9030049",
+  "doi": "10.3390/stats9030049",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/stats9030049",
+  "published_iso": "2026-05-19",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Prehypertension in young physically active adults: early vascular alterations and implications for exercise-intensity prescription",
+  "title_norm": "prehypertension in young physically active adults early vascular alterations and",
+  "abstract": "Background Prehypertension represents an early stage of vascular dysfunction and an important precursor of cardiovascular disease. It remains unclear whether early vascular alterations are already present in young, physically active adults and whether these alterations are accompanied by changes in aerobic capacity or inaccuracies in commonly used exercise-intensity prescription methods. Methods Participants included 51 recreationally active young adults (age, 24.5 ± 2.6 years). They were categorized as normotensive (n = 26) or prehypertensive (n = 25). Central and peripheral hemodynamics were assessed using oscillometric pulse wave analysis and pulse wave velocity. Participants performed a maximal cardiopulmonary exercise test to determine maximal oxygen uptake (V˙O2max) and ventilatory thresholds. Fixed relative intensity anchors based on percentage of maximal heart rate, heart rate reserve, and maximal oxygen uptake were evaluated for their ability to estimate exercise-intensity domains corresponding to ventilatory thresholds. Results Prehypertensive participants exhibited higher aortic pulse pressure and carotid–femoral pulse wave velocity (both p < 0.001), indicating less favourable central vascular characteristics. In contrast, aerobic V˙O2max, ventilatory thresholds, and exercise heart-rate responses were comparable between groups (all p > 0.05). Fixed relative intensity anchors showed limited accuracy in approximating exercise-intensity domains defined by ventilatory thresholds, with pronounced misclassification at the first ventilatory threshold (VT1) and better agreement at the second ventilatory threshold (VT2). Among the evaluated approaches, population-derived %V˙O2max anchors showed the lowest estimation error at VT1, whereas %HRmax anchors demonstrated the best agreement at VT2. Conclusion In young, physically active adults, prehypertension is associated with early central vascular alterations despite preserved aerobic capacity. Commonly used fixed relative intensity anchors do not accurately reflect physiological exercise-intensity domains, highlighting the need for more individualized approaches to exercise prescription in this population.",
+  "tldr": "Commonly used fixed relative intensity anchors do not accurately reflect physiological exercise-intensity domains, highlighting the need for more individualized approaches to exercise prescription in this population of young, physically active adults.",
+  "year": 2026,
+  "venue": "Frontiers in Cardiovascular Medicine",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Gašper Turnšek",
+   "Simon Iskra",
+   "Armin H. Paravlić"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "158ab78b0184de2a7536eba53ed1cae391f56631",
+  "paper_id": "doi:10.3389/fcvm.2026.1853384",
+  "doi": "10.3389/fcvm.2026.1853384",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3389/fcvm.2026.1853384",
+  "published_iso": "2026-06-29",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Auditing iRAP’s ViDA Risk Engine: A Two-Stage Surrogate Learning and Orthogonalized Heterogeneity Framework for Modelled Road Safety",
+  "title_norm": "auditing irap s vida risk engine a two stage surrogate learning and orthogonaliz",
+  "abstract": "Road safety studies commonly use machine learning to predict crashes or to estimate crash-based treatment effects. This study instead audits the modelled fatal-and-serious-injury (FSI) risk produced by the iRAP ViDA risk engine. We analyse 147,466 segments (100 m each) from 12 surveys grouped into four European reporting groups. In Stage 1, gradient-boosted trees reproduce the engine’s risk surface under road-grouped cross-validation(R2 ≈ 0.92 with flows and survey identifiers), and Shapley-based attributions identify which coded attributes drive modelled risk at 396 hotspots (top-three segments per road). In Stage 2, a causal-forest double machine learning estimator adjusts for 38 covariates to estimate segment-level conditional contrasts between modelled risk and six retrofittable treatments across all eligible segments. Simple absolute and relative reduction thresholds translate these associations into 1170 association-based candidate upgrades. On 321 over-lapping hotspots, the candidate upgrades show moderate agreement with iRAP’s Safer Roads Investment Plan (Recall = 0.77; Precision = 0.66; Cohen’s κ = 0.40). All results are conditional associations on a calibrated risk engine whose totals are anchored to project- or network-level fatality totals or fatality estimates used in calibration, not causal effects on observed crashes.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Infrastructures",
+  "publication_types": [
+   "JournalArticle",
+   "Review"
+  ],
+  "authors": [
+   "Amirhossein Hassani",
+   "B. Abramović",
+   "Muhammad Shahid",
+   "Marko Ševrović"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "6ca87cd185b9e6d384552afb71374d2a1d06afac",
+  "paper_id": "doi:10.3390/infrastructures11040129",
+  "doi": "10.3390/infrastructures11040129",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.mdpi.com/2412-3811/11/4/129/pdf?version=1775383761",
+  "published_iso": "2026-04-05",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Assess the Fidelity, Validity and Responsiveness of the Brief Observation of Social Communication Change (BOSCC) to Measure Changes in the Social Interactions of Preschool Children With Autism Spectrum Disorder",
+  "title_norm": "assess the fidelity validity and responsiveness of the brief observation of soci",
+  "abstract": "Accurately measuring changes in core autism symptoms following early intervention is challenging. The Brief Observation of Social Communication Change (BOSCC) is a promising tool for assessing social interactions in preschoolers with autism spectrum disorder (ASD). However, data on its responsiveness remain limited, warranting validation to support its use in evaluating treatment-related changes. This study aimed to assess the reliability, validity, and sensitivity to change of the BOSCC based on international recommendations from the COSMIN expert group. The BOSCC was rated using 414 video observations from a large multicenter randomized controlled trial including 177 preschoolers with ASD between 19 and 36 months. Videos were coded using the original BOSCC protocol by trained, blinded raters. Analyses addressed reliability, structural and convergent validity, and responsiveness over a 2-year follow-up. Interrater, intrarater, and test–retest reliability were consistently high, with good internal consistency (Cronbach’s α = 0.88–0.98). Factor analysis supported a three-factor structure. Convergent validity was modest with Autism Diagnostic Observation Scale (ADOS) change scores (r = 0.05–0.20) but stronger with global ratings of improvement on the Clinical Global Impression–Improvement (CGI-I; r = 0.40–0.60, p < 0.001). ROC analyses confirmed acceptable to good responsiveness when anchored to the CGI-I, but poor discrimination relative to the ADOS. The BOSCC is a reliable and responsive measure of change in preschoolers with ASD. Its naturalistic format supports its use as an outcome measure in early intervention trials. Establishing thresholds for clinically meaningful change will be a critical next step for both research and clinical practice. Lay Abstract Early intervention may improve social interaction and communication in young children with autism spectrum disorder (ASD). However, it is often difficult to measure changes in core autism symptoms over time. Many commonly used assessment tools were developed for diagnosis and are not always sensitive to treatment-related change. The Brief Observation of Social Communication Change (BOSCC) was specifically designed to address this gap by using short, naturalistic observations of children’s social communication. This study examined how well the BOSCC works as a tool to capture change. We assessed its reliability (whether it gives consistent results), validity (whether it measures what it is intended to measure), and responsiveness (whether it can detect change over time). The study included 414 video observations from a large multicenter randomized controlled trial involving 177 preschool children with ASD, aged 19–36 months, followed up for over a 2-year period. Videos were rated by trained, independent observers using the original BOSCC coding system. Results showed that BOSCC is a highly reliable measure, with strong agreement between different raters and good consistency over time. The structure of the scale was supported, and BOSCC scores were meaningfully related to clinicians’ overall judgments of improvement. In contrast, changes in BOSCC scores were less closely related to changes measured by standard diagnostic tools. Overall, these findings support the BOSCC as a useful and sensitive outcome measure for evaluating change in early autism interventions. Future research should define thresholds for clinically meaningful change to strengthen its use in research, clinical practice, and service evaluation.",
+  "tldr": "Findings support the BOSCC as a useful and sensitive outcome measure for evaluating change in early autism interventions and define thresholds for clinically meaningful change to strengthen its use in research, clinical practice, and service evaluation.",
+  "year": 2026,
+  "venue": "Autism",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Agathe Jay",
+   "L. Jurek",
+   "Riham Hamadeh",
+   "M. Oreve",
+   "C. Schröder",
+   "V. Delvenne"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "4be15455b6e12821385762daa8966ebe135da1d6",
+  "paper_id": "doi:10.1177/13623613261442618",
+  "doi": "10.1177/13623613261442618",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://journals.sagepub.com/history/e09313f4-4258-4cdb-9af6-3614d8c73565/13623613261442618.37727704.pdf",
+  "published_iso": "2026-06-01",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Closing Neglected Foundational Skill Gaps in Hydraulic Engineering Education: A Deliberate Practice Approach and Its Implications for Sustainable Development",
+  "title_norm": "closing neglected foundational skill gaps in hydraulic engineering education a d",
+  "abstract": "The creation of innovative learning environments in courses to provide sustained talent support has long remained a central research concern for high-quality social development. Neglected foundational skills in professional course clusters are often a hidden barrier to higher education for sustainable development (HESD). To close five persistent foundational skill gaps across improper citation (J1), ineffective figure use (J2), poor analysis (J3), irresponsible AI use (J4), and comprehensive application (J5) within the hydraulic engineering course cluster, a four-stage deliberate practice module (5Di-40Pr-5Tr-3Cm) has been embedded into a two-week hydraulic model experiment course, and its learning outcomes are systematically evaluated. A systematic analysis of its achievement levels across neglected foundational skill indicators of J1~J5 at each stage was conducted, stratified by the overall cohort and subgroups (P: objective demand, T: behavior type, G: optimization methods). The key findings include: ① deliberate practice demonstrates better teaching outcomes than lecture-based instruction, which can be evidenced in 2026, when J5’s achievement levels at the 3Cm stage yielded a moderate effect size relative to the 2025 lecture-based condition (d = 0.42); compared with the 2024 no-intervention baseline, the cumulative effect is a obvious increasing trend (d = 1.43); ② In far-transfer subgroup diagnosis, P2 (medium objective demand) shows a rank-order reversal, low at 40Pr but higher at 3Cm, and is identified as the “partial understanding” group and providing a diagnostic anchor for tiered intervention; ③ In near-transfer pathway diagnosis, J5’s low performance in 5Tr (65.35%, below overall mean of 83.09%; CV = 7%) stems from two distinct pathways: a “knowledge-deficit pathway” (max-decay subgroups) and a “processing-load pathway” (subgroups where J1, J2 do not exhibit max decay). In addition, stage-specific thresholds (40Pr: 90%, range 60~99%; 5Tr and 3Cm: 83% ± 3%, range of for 40Pr, mean = 90%, recommended range = 60~99%; for 5Tr, mean = 83% ± 3%, range = 65~96% and 75~90%) provide quantitative benchmarks for targeted intervention. These cumulative findings are intended to advance the evaluation paradigm of engineering practice courses from “total score attainment” toward “structural diagnosis” and align with the competency-oriented philosophy of higher education for sustainable development (HESD).",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Sustainability",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Dan Liu",
+   "Jizhong Shi",
+   "Liang Deng",
+   "L. Yu",
+   "Yongye Li",
+   "S. Mei"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "8909a2da3d94105fc20cec559c5d138acf92d4bf",
+  "paper_id": "doi:10.3390/su18168215",
+  "doi": "10.3390/su18168215",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.3390/su18168215",
+  "published_iso": "2026-08-11",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Is Arm Dominance Associated With Clinically Meaningful Differences in Outcomes After Shoulder Arthroplasty?",
+  "title_norm": "is arm dominance associated with clinically meaningful differences in outcomes a",
+  "abstract": "BACKGROUND\nLimited available evidence seems to suggest that the increased use of the dominant (versus nondominant) limb may allow for earlier return to function and better ROM in the dominant limb at 12-month follow-up after anatomic or reverse total shoulder arthroplasty (TSA). Nevertheless, whether the earlier achievement of physical therapy milestones is associated with a clinically meaningful difference in patient-reported outcome measures (PROMs) is yet to be determined.\n\n\nQUESTIONS/PURPOSES\n(1) What are the 12-month minimum clinically important difference (MCID) and patient acceptable symptom state (PASS) thresholds for the Shoulder Pain and Disability Index (SPADI), QuickDASH, numeric rating scale (NRS) for pain, and Constant-Murley score? (2) Is there a difference between the dominant- and nondominant-side TSAs in terms of the proportions of patients achieving an MCID or PASS at 12-month follow-up?\n\n\nMETHODS\nThis retrospective, comparative study analyzed data from a longitudinally maintained shoulder arthroplasty registry at a specialized orthopaedic institution. Patients were eligible for inclusion if they underwent primary anatomic or reverse TSA from 2006 to 2024 for cuff tear arthropathy or primary osteoarthritis and had 12-month follow-up for at least one PROM. We collected relevant baseline patient-related and procedure-related characteristics. The main association of interest was operated limb relative to limb dominance, and shoulders were stratified into the dominant-side or nondominant-side group. A total of 2152 shoulders, 65% (1404) of which were in the dominant-side group, were analyzed. The mean age was 73 years, and the majority of patients were women in both groups. In the dominant group, more patients were treated for cuff tear arthropathy, and a larger proportion received a reverse TSA. Loss to follow-up at 12 months did not differ between groups, reaching 13% for the dominant group and 16% for the nondominant group. The PROMs collected were the SPADI, QuickDASH, NRS for pain, and Constant-Murley score. These were administered at baseline and at 12 months postoperatively. The MCID and PASS thresholds for the PROMs of interest were estimated using a distribution-based approach. A sensitivity analysis was performed using the best available evidence for anchor-based MCIDs (20 for the SPADI, 12 for the QuickDASH, 2.2 for the NRS for pain, and 9 for the Constant-Murley score). Adjusted comparisons of distribution-based MCID estimates and PASS proportions between dominant- and nondominant-side procedures were conducted using generalized linear mixed-effects logistic regression models. Models were adjusted for admission type, surgical indication, procedure type, cuff tear severity, BMI, baseline ROM (forward flexion, abduction, external rotation), and baseline QuickDASH, with a random intercept for patient ID to account for within-patient clustering. Results are reported as ORs with 95% confidence intervals (CIs).\n\n\nRESULTS\nDistribution-based absolute MCID estimates were 16 for SPADI, 13 for QuickDASH, 1.5 (reduction) for NRS for pain, and 12 for Constant-Murley score. Distribution-based absolute PASS estimates were 19 for SPADI, 5 for QuickDASH, 1.8 (reduction) for NRS for pain, and 20 for Constant-Murley score. At 12 months, MCID and PASS responder proportions did not differ in clinically important ways between dominant and nondominant shoulders, but approximately 25% (509 of 2120) of shoulders did not achieve the MCID for the QuickDASH, more than 10% (247 of 2123) did not achieve it for pain, and approximately 15% did not achieve a PASS for one or more outcomes tool. All absolute risk differences and 95% CIs fell within the prespecified ± 10% smallest important difference margin, indicating no clinically important dominance effect. In adjusted mixed-effects logistic regression models, dominance was not associated with meaningful differences in the odds of achieving MCID or PASS for SPADI, QuickDASH, NRS for pain, or Constant-Murley score (ORs near 1.0, with all CIs crossing unity). Across all sensitivity analyses, arm dominance demonstrated no association with 12-month MCID or PASS after TSA.\n\n\nCONCLUSION\nArm dominance was not meaningfully associated with an increased or decreased likelihood of achieving MCID or PASS across multiple PROMs. However, as many as 1 in 4 patients did not reach MCID or PASS thresholds after TSA, irrespective of arm dominance. These findings indicate that, in typical clinical practice, dominance should not be considered a major determinant of postoperative recovery expectations.\n\n\nLEVEL OF EVIDENCE\nLevel III, therapeutic study.",
+  "tldr": "This retrospective, comparative study analyzed data from a longitudinally maintained shoulder arthroplasty registry at a specialized orthopaedic institution to determine the 12-month minimum clinically important difference and patient acceptable symptom state (PASS) thresholds for the Shoulder Pain and Disability Index, QuickDASH, numeric rating scale (NRS) for pain, and Constant-Murley score.",
+  "year": 2026,
+  "venue": "Clinical Orthopaedics and Related Research",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "A. Lazaridou",
+   "P. Giannakis",
+   "Timothy M. Schneller",
+   "C. Hofer",
+   "J. Poeran",
+   "Alexandra Sideris"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "2bb443c9d0cc4ee9d0615b630eab08797834e3df",
+  "paper_id": "doi:10.1097/CORR.0000000000003869",
+  "doi": "10.1097/CORR.0000000000003869",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://www.semanticscholar.org/paper/2bb443c9d0cc4ee9d0615b630eab08797834e3df",
+  "published_iso": "2026-02-24",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Teacher and Student Perceptions of Jump Quality: Deriving Objective Thresholds and Examining Rating Agreement in Adolescent Ballet Dancers.",
+  "title_norm": "teacher and student perceptions of jump quality deriving objective thresholds an",
+  "abstract": "Background: Jumping is fundamental to vocational ballet training, yet physiological metrics are rarely assessed, leaving teachers and students reliant on subjective appraisals of jump quality. The accuracy of these perceptual judgements and their relationship to objective performance remain largely unexplored in young dancers. Purpose: To establish teacher-referenced countermovement jump (CMJ) thresholds corresponding to 1-5 ordinal ratings of jump quality in adolescent ballet dancers, and to examine student-teacher agreement patterns across sex and developmental stages. Methods: In a cross-sectional study of 133 vocational ballet students (84 females, 49 males; aged 11-19 years), teachers rated jump quality (1-5 scale) during standardized ballet sequences while students self-rated their abilities. CMJ height was assessed via Optojump. Receiver operating characteristic analysis with Youden's J optimization derived sex- and age-specific thresholds mapping teacher ratings to CMJ cut-points (cm). Student-teacher agreement was evaluated using quadratically weighted Cohen's k, confusion matrices, and McNemar tests. Analyses were stratified by sex and year-group (Y7-9, Y10-11, Y12-14). Results: Teacher-anchored thresholds increased with age and were higher in males (M Y10-11: 31.5-37.6 cm across rating categories; F Y10-11: 25.6 cm for ratings ≥4). CMJ demonstrated moderate discriminative ability (AUCs 0.41-0.88), indicating meaningful but incomplete correspondence with teacher ratings. Student-teacher agreement was partial (kw = 0.05-0.55), with no directional bias in females but systematic patterns in males: teachers rated older males approximately one category higher than self-ratings (median difference = 1, P < .01). DeLong tests confirmed consistent discriminative ability across groups (P > .05). Sensitivity analyses verified robustness to leg-length adjustment, teacher clustering, and outlier exclusion. Conclusions: Sex- and age-specific CMJ thresholds provide practical benchmarks for calibrating subjective judgements in ballet pedagogy. Moderate AUCs reflect the multi-dimensional nature of jump quality, encompassing aesthetic and technical elements beyond vertical displacement. Systematic student under-rating relative to teacher assessment, particularly among older males, highlights the need for pedagogical strategies supporting realistic self-appraisal alongside technical development.",
+  "tldr": "",
+  "year": 2026,
+  "venue": "Journal of Dance Medicine & Science",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "R. Mihaila",
+   "Anna Schrefl",
+   "Scarlet Brass",
+   "Ella Dennehy",
+   "Matthew A Wyon",
+   "G. Metsios"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "c6905bc0d943939007569aa920681bae26758343",
+  "paper_id": "doi:10.1177/1089313x261431883",
+  "doi": "10.1177/1089313x261431883",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://doi.org/10.1177/1089313x261431883",
+  "published_iso": "2026-03-26",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ },
+ {
+  "title": "Clinical significance of exercise‐induced hypoalgesia in individuals with temporomandibular disorders and neck pain: A clinical trial protocol",
+  "title_norm": "clinical significance of exercise induced hypoalgesia in individuals with tempor",
+  "abstract": "Evidence reports positive effects of neck motor control and aerobic exercises (AEs) to improve pain in individuals with temporomandibular disorders (TMD) and neck pain. A single bout of exercise typically leads to an increase in pain thresholds up to 30 min post‐exercise, known as exercise‐induced hypoalgesia (EIH). Studies evaluating the effects of aerobic and neck motor control exercises on EIH in individuals with chronic neck pain and TMD are limited. Measuring treatment effects and determining the clinical significance based on exercise types and loads and EIH response can improve clinical outcomes and adherence to exercise programmes. This study was designed to determine the clinical significance of EIH after neck motor control and aerobic training in participants with TMD and neck pain. Participants between 18 and 60 years with neck pain and/or TMD will be randomized to neck motor control or aerobic training groups. Participants will be assessed before, immediately after and 15 min after three treatment sessions within a 12‐week exercise programme. Assessments will include pain intensity, pressure pain thresholds and tolerance of masticatory and neck muscles, and the Global Rating of Change Scale. EIH response will be calculated in absolute and relative changes by subtracting the post‐ from the pre‐exercise values. Distribution‐based (e.g., effect size) and anchor‐based (e.g., receiver operating characteristics) methods will be performed to determine the clinical significance of EIH (minimal important difference).",
+  "tldr": "This study was designed to determine the clinical significance of EIH after neck motor control and aerobic training in participants with TMD and neck pain and randomized to neck motor control or aerobic training groups.",
+  "year": 2025,
+  "venue": "Experimental Physiology",
+  "publication_types": [
+   "JournalArticle"
+  ],
+  "authors": [
+   "Luiz Felipe Tavares",
+   "A. I. S. de Oliveira-Souza",
+   "V. Aron",
+   "A. Oliveira",
+   "H. Vaegter",
+   "S. Armijo-Olivo"
+  ],
+  "citations": 0,
+  "source": "semanticscholar",
+  "source_id": "9f161068bbb00c5bf1cc1fe1f4aa30eb9647f040",
+  "paper_id": "doi:10.1113/EP091879",
+  "doi": "10.1113/EP091879",
+  "arxiv_id": "",
+  "dblp_key": "",
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1113/EP091879",
+  "published_iso": "2025-02-24",
+  "from_query": [
+   "group-relative anchor admissibility threshold"
+  ]
+ }
+]

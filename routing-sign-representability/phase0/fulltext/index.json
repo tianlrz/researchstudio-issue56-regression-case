@@ -1,0 +1,272 @@
+{
+  "arxiv:2505.10978v3": {
+    "file": "fulltext/arxiv_2505.10978v3.md",
+    "title": "Group-in-Group Policy Optimization for LLM Agent Training",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 4982,
+    "method_chars": 14576,
+    "warning": null
+  },
+  "openalex:W7125351920": {
+    "file": "fulltext/openalex_W7125351920.md",
+    "title": "Towards Robust Process Reward Modeling via Noise-aware Learning",
+    "tier": "T2",
+    "source_used": "pdf_paper_url_pymupdf",
+    "intro_chars": 89,
+    "method_chars": 4241,
+    "warning": null
+  },
+  "arxiv:2510.14545v1": {
+    "file": "fulltext/arxiv_2510.14545v1.md",
+    "title": "Agentic Entropy-Balanced Policy Optimization",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 8424,
+    "method_chars": 18265,
+    "warning": null
+  },
+  "arxiv:2505.20732v1": {
+    "file": "fulltext/arxiv_2505.20732v1.md",
+    "title": "SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 5456,
+    "method_chars": 8942,
+    "warning": null
+  },
+  "arxiv:2509.21240v3": {
+    "file": "fulltext/arxiv_2509.21240v3.md",
+    "title": "Tree Search for LLM Agent Reinforcement Learning",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 6322,
+    "method_chars": 12184,
+    "warning": null
+  },
+  "openalex:W4415241275": {
+    "file": "fulltext/openalex_W4415241275.md",
+    "title": "Fin-PRM: A Domain-Specialized Process Reward Model for Financial Reasoning in Large Language Models",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 3402,
+    "method_chars": 3703,
+    "warning": null
+  },
+  "openalex:W7092285489": {
+    "file": "fulltext/openalex_W7092285489.md",
+    "title": "GroundedPRM: Tree-Guided and Fidelity-Aware Process Reward Modeling for Step-Level Reasoning",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 5720,
+    "method_chars": 12048,
+    "warning": null
+  },
+  "arxiv:2606.11209v1": {
+    "file": "fulltext/arxiv_2606.11209v1.md",
+    "title": "ProcessThinker: Enhancing Multi-modal Large Language Models Reasoning via Rollout-based Process Reward",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 5731,
+    "method_chars": 4566,
+    "warning": null
+  },
+  "openalex:W4412877046": {
+    "file": "fulltext/openalex_W4412877046.md",
+    "title": "Rewarding Graph Reasoning Process makes LLMs more Generalized Reasoners",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 10423,
+    "method_chars": 18871,
+    "warning": null
+  },
+  "openalex:W4412888562": {
+    "file": "fulltext/openalex_W4412888562.md",
+    "title": "The Lessons of Developing Process Reward Models in Mathematical Reasoning",
+    "tier": "T2",
+    "source_used": "pdf_acl_pymupdf",
+    "intro_chars": 4313,
+    "method_chars": 2971,
+    "warning": null
+  },
+  "arxiv:2604.10493v1": {
+    "file": "fulltext/arxiv_2604.10493v1.md",
+    "title": "SWE-Shepherd: Advancing PRMs for Reinforcing Code Agents",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 3205,
+    "method_chars": 2030,
+    "warning": null
+  },
+  "arxiv:2606.04560v2": {
+    "file": "fulltext/arxiv_2606.04560v2.md",
+    "title": "Rollout-Level Advantage-Prioritized Experience Replay for GRPO",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4773,
+    "method_chars": 7325,
+    "warning": null
+  },
+  "arxiv:2605.17877v2": {
+    "file": "fulltext/arxiv_2605.17877v2.md",
+    "title": "PAIR: Prefix-Aware Internal Reward Model for Multi-Turn Agent Optimization",
+    "tier": "H",
+    "source_used": "html_arxiv",
+    "intro_chars": 7541,
+    "method_chars": 18478,
+    "warning": null
+  },
+  "openalex:W4414281281": {
+    "file": "fulltext/openalex_W4414281281.md",
+    "title": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4472,
+    "method_chars": 10551,
+    "warning": null
+  },
+  "arxiv:2604.15148v1": {
+    "file": "fulltext/arxiv_2604.15148v1.md",
+    "title": "IG-Search: Step-Level Information Gain Rewards for Search-Augmented Reasoning",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 6617,
+    "method_chars": 13512,
+    "warning": null
+  },
+  "arxiv:2605.17570v1": {
+    "file": "fulltext/arxiv_2605.17570v1.md",
+    "title": "How Off-Policy Can GRPO Be? Mu-GRPO for Efficient LLM Reinforcement Learning",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 5238,
+    "method_chars": 7453,
+    "warning": null
+  },
+  "openalex:W4417086737": {
+    "file": "fulltext/openalex_W4417086737.md",
+    "title": "Efficient Reinforcement Learning with Semantic and Token Entropy for LLM Reasoning",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 6896,
+    "method_chars": 23628,
+    "warning": null
+  },
+  "arxiv:2607.05199v1": {
+    "file": "fulltext/arxiv_2607.05199v1.md",
+    "title": "Reason, Reward, Refine: Step-Level Errors Corrections with Structured Feedback for Physics Reasoning in Small Language Models",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 4223,
+    "method_chars": 10266,
+    "warning": null
+  },
+  "arxiv:2605.29697v1": {
+    "file": "fulltext/arxiv_2605.29697v1.md",
+    "title": "Beyond Trajectory Rewards: Step-level Credit Assignment for Agentic Search via Graph Modeling",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 6601,
+    "method_chars": 8491,
+    "warning": null
+  },
+  "openalex:W4407174758": {
+    "file": "fulltext/openalex_W4407174758.md",
+    "title": "Process Reinforcement through Implicit Rewards",
+    "tier": "T2",
+    "source_used": "html_arxiv",
+    "intro_chars": 4400,
+    "method_chars": 6558,
+    "warning": null
+  },
+  "openalex:W7166807240": {
+    "file": "fulltext/openalex_W7166807240.md",
+    "title": "Reinforcement Learning for Self-Improving Agent with Skill Library",
+    "tier": "T2",
+    "source_used": "pdf_acl_pymupdf",
+    "intro_chars": 7034,
+    "method_chars": 1214,
+    "warning": null
+  },
+  "openalex:W4416095469": {
+    "file": "fulltext/openalex_W4416095469.md",
+    "title": "Reward-SQL: Boosting Text-to-SQL via Stepwise Execution-Aware Reasoning and Process-Supervised Rewards",
+    "tier": "T2",
+    "source_used": "pdf_paper_url_pymupdf",
+    "intro_chars": 927,
+    "method_chars": 20000,
+    "warning": null
+  },
+  "arxiv:2603.21972v1": {
+    "file": "fulltext/arxiv_2603.21972v1.md",
+    "title": "Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 5233,
+    "method_chars": 5112,
+    "warning": null
+  },
+  "arxiv:2605.30451v1": {
+    "file": "fulltext/arxiv_2605.30451v1.md",
+    "title": "VeriGate: Verifier-Gated Step-Level Supervision for GRPO",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 6326,
+    "method_chars": 5455,
+    "warning": null
+  },
+  "arxiv:2603.18079v1": {
+    "file": "fulltext/arxiv_2603.18079v1.md",
+    "title": "SLEA-RL: Step-Level Experience Augmented Reinforcement Learning for Multi-Turn Agentic Training",
+    "tier": "T3",
+    "source_used": "html_arxiv",
+    "intro_chars": 5875,
+    "method_chars": 11632,
+    "warning": null
+  },
+  "arxiv:2608.28128": {
+    "file": "fulltext/arxiv_2608.28128.md",
+    "title": "VICT: Verifier-Instrumented Credit Tracing for Long-Horizon LLM Agent Reinforcement Learning",
+    "tier": "A",
+    "source_used": "html_arxiv",
+    "intro_chars": 5188,
+    "method_chars": 11269,
+    "warning": null
+  },
+  "arxiv:2608.24588": {
+    "file": "fulltext/arxiv_2608.24588.md",
+    "title": "IAPO: Influence-Aware Policy Optimization for Credit Assignment in Multi-Turn Service Agents",
+    "tier": "A",
+    "source_used": "pdf_arxiv_manual",
+    "intro_chars": 5760,
+    "method_chars": 47549,
+    "warning": "method re-extracted from PDF (html_arxiv path yielded only 1348 chars); contains Propositions 1-4 verbatim"
+  },
+  "arxiv:2608.19760": {
+    "file": "fulltext/arxiv_2608.19760.md",
+    "title": "Credit Without Ground Truth: Auditing Step-Level Credit Assignment in LLM Agents Against Executed Replay",
+    "tier": "A",
+    "source_used": "html_arxiv",
+    "intro_chars": 4879,
+    "method_chars": 6115,
+    "warning": null
+  },
+  "dblp:journals/corr/abs-2606-05263": {
+    "file": "fulltext/dblp_journals_corr_abs-2606-05263.md",
+    "title": "Policy-Conditioned Counterfactual Credit for Verifiable Reinforcement Learning of Long-Horizon Language Agents",
+    "tier": "A",
+    "source_used": "html_arxiv",
+    "intro_chars": 3044,
+    "method_chars": 11229,
+    "warning": null
+  },
+  "dblp:journals/corr/abs-2606-29238": {
+    "file": "fulltext/dblp_journals_corr_abs-2606-29238.md",
+    "title": "On the Policy Gradient Foundations of Group Relative Policy Optimization: Credit Assignment, Gradient Sparsity, and Rank Collapse",
+    "tier": "A",
+    "source_used": "html_arxiv",
+    "intro_chars": 2407,
+    "method_chars": 8509,
+    "warning": null
+  }
+}

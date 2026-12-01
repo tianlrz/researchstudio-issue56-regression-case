@@ -1,0 +1,160 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "No retrieved leaf reports, for the advantage tensor it actually trains on, how the credit it assigns to a step composes in sign with that trajectory's terminal verdict — so the corpus cannot distinguish a method whose algebra makes an opposing-sign step unrepresentable (IAPO's positive cone) from one whose algebra permits it but whose published coefficients never realize it (GiGPO's omega, VICT's lambda and c), and 'we redistribute credit more finely' is a claim about weighting and expressive class at once, with no quantity in the record separating the two.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions. A third is the confirmatory benchmark — the instrument re-derives an already-documented limitation and surfaces nothing that was not knowable in advance, leaving reviewers without an actionable new finding.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "borderline",
+            "reasoning": "The headline deliverable `rho_M` at published coefficients is obtainable by substituting a binary reward into each published map and reading the sign algebraically — knowable in advance of the instrument at zero compute — though the specific conclusion (GiGPO is sign-locked too) is not documented anywhere in the retrieved corpus, so 'already known' holds in the derivability sense but not in the published sense.",
+            "note": "This is the lesson that carries the most weight against the anchor, but I decline to mark it 'yes' because the fired reading is contestable and a hard floor should not rest on a contestable reading."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "The corpus is real collected tau-bench and SWE-bench Verified rollouts scored by the benchmarks' own checkers, not synthetic instances."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "borderline",
+            "reasoning": "The target property 'opposing polarity' is operationalized as `sign(A_M(t)) * v < 0`, and for every return-based map that quantity is an algebraic identity of the definition rather than a contingent property of the method, so the instrument cannot separate a method's behaviour from its own definitional framing on the family it audits."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "The oracle is the benchmarks' own programmatic verifier (SWE-bench F2P/P2P, tau-bench task check), external to every audited map — column (1) is explicitly independent."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "borderline",
+            "reasoning": "The downstream mechanism claim rests on four short LoRA-GRPO arms on tau-bench retail alone and the replay leg on 60 tau-bench plus 20 SWE trajectories, while the hook claims a result about 'the entire family's sign channel'; `compute_budget` scope-limits CVT-RL explicitly but the family-level claim is not correspondingly narrowed."
+          }
+        ],
+        "verdict": "borderline"
+      },
+      {
+        "gap": "No retrieved leaf establishes whether steps whose causal contribution to the terminal verdict runs opposite to that verdict exist at a non-negligible rate in real long-horizon tool trajectories — the motivating example the whole family invokes (a correct prefix step inside a failed trajectory, a harmful step inside a successful one) is asserted in intros and never counted.",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "A second recurring shape is circularity: the diagnostic is validated against the same definition, assumption, or system population it was built to interrogate. Finally, scope-claim mismatch (a single-task or small-N instrument carrying broad capability claims) reads as insufficient contribution.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "no",
+            "reasoning": "The opposing-demand rate delta from executed replay against the terminal verdict is genuinely not derivable in advance — arxiv:2608.19760 built A_replay but reduced it to rank fidelity and a zero/non-zero pivotality split, never carrying v into the per-step table."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "Ground truth here is executed environment replay on real trajectories, not a synthetic construction."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "no",
+            "reasoning": "A_replay is a causal contrast defined by intervention and re-execution, independent of the maps under audit and of the polarity definition being tested."
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "No system judges another; outcomes come from the environment's terminal verifier."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "borderline",
+            "reasoning": "delta is measured on 60 tau-bench plus 20 SWE trajectories with a minimum cell size of 30 measurable turns and a 69.5%-zero resolution bound carried from arxiv:2608.19760, yet the stakes clause draws a conclusion about 'the entire redistribution family'; the 24-cell grid and the censoring bracket mitigate but do not close the gap between N and claim."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "No lesson reaches `candidate_match: yes`, so the hard floor does not fire here. The aggregate is driven by gap_closure entry 1 (the anchor gap, `controlled_diagnostic_design`) and by the lesson 'A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution' — the anchor's headline `rho_M` is reproducible by algebraic substitution at zero compute, which is the substance of the executed blocking evidence and is dispositioned there rather than being forced through a contestable reading of this lesson. The circularity lesson is a second borderline on the same entry, since `sign(A_M) * v` is an identity of the definition for every return-based map."
+  },
+
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "No retrieved leaf reports, for the advantage tensor it actually trains on, how the credit it assigns to a step composes in sign with that trajectory's terminal verdict — so the corpus cannot distinguish a method whose algebra makes an opposing-sign step unrepresentable (IAPO's positive cone) from one whose algebra permits it but whose published coefficients never realize it.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "Construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result rather than an aggregate leaderboard score; the load-bearing artifact is always the controlled instance set paired with an oracle independent of the system under test.",
+        "instantiation_in_core_mechanism": "The isolation move IS performed and performed well: `core_mechanism_steps` 1-4 hold policy snapshot, rollout group, decision-point index and terminal verifier fixed while varying only the advantage-computation code path, with the benchmarks' own checkers as an oracle independent of every audited map — this is a textbook Step-2/Step-3 instantiation. Where the cluster's signature move is NOT completed is Step 4 of the card, 'report the divergence between apparent and de-confounded performance ... and ensure it reveals something not knowable in advance': the de-confounded quantity for every return-based map is fixed by algebra before the instances are built, so the controlled instance set does not produce the divergence, it only displays a constant. The move is applied to a target on which it has no purchase.",
+        "verdict": "borderline"
+      },
+      {
+        "gap": "No retrieved leaf establishes whether steps whose causal contribution to the terminal verdict runs opposite to that verdict exist at a non-negligible rate in real long-horizon tool trajectories.",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "Supply ground truth that is independent of the system under evaluation; verifiability must come from how the instance was constructed — a known derivation path, a planted failure region, a mechanistic pass/fail criterion, an exchangeability-based null distribution — never from the evaluand's own consensus.",
+        "instantiation_in_core_mechanism": "Applied. Steps 5-7 supply a causally-constructed oracle (re-execution of K distinct admissible alternatives, R factual replicas, scored by the environment's own terminal check), a stated censoring model with a signed orientation, and the exchangeability null of step 8 (within-trajectory marginal-preserving shuffle with Holm correction). The divergence reported — the opposing-demand rate delta against the terminal verdict sign — is not knowable in advance, satisfying card Step 4 for this entry.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "Entry 2 (the executed-replay leg) fully instantiates the cluster's move. Entry 1 drives the aggregate: the confound-blocking construction is genuine and well-built, but the card's Step-4 requirement that the measured divergence reveal something not knowable in advance is not met, because the de-confounded value is an algebraic constant for the family the instrument is pointed at."
+  },
+
+  "anti_pattern_check": {
+    "composition_set": ["controlled_diagnostic_design", "heterogeneous_decomposition"],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "The only companion is `heterogeneous_decomposition` paired with `controlled_diagnostic_design`, which is not one of the three documented reject-favored 2-way compositions (they pair heterogeneous_decomposition with self_supervised_signal_engineering, structural_prior_encoding, or architectural_operator_substitution respectively), so no anti-pattern mitigation is owed; I note in passing that the decomposition axis here — partitioning the polarity table by algebraic form — is the axis the executed evidence shows to be empty, but that is a blocking-findings issue, not an anti-pattern one."
+  },
+
+  "paper_pointed_threat": {
+    "threat_paper_id": "openalex:W7162149573",
+    "threat_source": "collision_hits",
+    "threat_channel": "signature",
+    "subsumption_argument": "'Advantage Collapse in Group Relative Policy Optimization: Diagnosis and Mitigation' (2026) introduces the Advantage Collapse Rate, described as the first diagnostic metric quantifying the proportion of training batches whose group rewards are homogeneous and whose advantages therefore vanish. That is precisely the artifact the candidate proposes to publish as its own audited quantity — `core_mechanism_reasoning`'s SCOPE CORRECTION commits to reporting the outcome-homogeneous share (85.1% at p = 0.02, 27.2% at p = 0.15) alongside every rho, and blocking finding 2's salvage names 'the explicit accounting of which rows are computable' as the reusable artifact. A contemporaneous signature-channel paper already owns that metric, so the one piece of the polarity table that survives the algebra as a reportable statistic is scooped, and it also demonstrates that the degeneracy the candidate treats as a caveat is a recognized, separately-published failure mode. Two alias-channel hits pressure the framing rather than the artifact: arxiv:2608.07118v1 (FACTOR) states that its per-action normalization 'prevents token-level sign flips', and arxiv:2604.11056v2 (HAPO) builds a Four Quadrant Decomposition separating updates by reward polarity and proposes a 'sign-preserving modification to GRPO'. Both show the credit-assignment field already treats sign preservation as an explicit, engineered design axis — weakening the candidate's premise that IAPO's safeguard is a lone tacit one and that the sign channel is an unexamined dimension. Neither is exact-mechanism overlap: neither audits realized polarity of published step-advantage maps against an external terminal verdict on a fixed corpus, and neither measures a causal opposing-demand rate. The hard floor therefore does not fire on this check.",
+    "addressable_via": "Reframe the homogeneous-group accounting as a cited precondition (crediting openalex:W7162149573's ACR) rather than as a contributed artifact, and drop the hook's implicit claim that the sign channel is unexamined, citing arxiv:2604.11056v2 and arxiv:2608.07118v1 as prior sign-aware design work.",
+    "parametric_family_concern": "The surviving empirical leg (opposing-demand rate from executed replay under non-random censoring) sits inside the older 'difference rewards / counterfactual baselines in multi-agent credit assignment' family and the 'off-policy evaluation with positivity violations' family; a scoop-check should query 'difference reward sign', 'aggregate vs individual utility alignment', and 'positivity violation partial identification bounds' before investing, since the pool surfaced the Shapley and hindsight relatives but not the difference-reward/positivity-bound line."
+  },
+
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "the polarity margin m(t) = omega*|A^S(a_t)| - |A^E(tau_i)|",
+    "negative_control_target": "outcome_metric",
+    "numeric_bar_provenance": "derived",
+    "verdict": "sound",
+    "reasoning": "Structurally the field is complete and unusually well-built: a named minimal experiment (Qwen2.5-7B-Instruct on tau-bench retail, G = 8 at T_col = 0.7, four short GiGPO arms), a downstream outcome metric with direction (tau-bench retail pass^1 must fall back to the omega_lo level under the permuted-grouping control), a single named load-bearing variable, a non-tautological negative control that predicts the downstream metric rather than the variable's own value, and a positive control; the only numeric content is the derived ceiling `1 - delta`, instantiated from the corpus's own audit. The structure is sound and I flag no falsification revision target — but I record the across-checks concern that this sound structure is defined entirely on a quantity the blocking evidence shows is identically zero, so step 9's own guard ('run this step only if step 4 found a non-empty set of rows satisfying the full inversion condition') fires and steps 10-12 self-report as not executable. A plan whose arms are provably empty is not repaired by a structure edit, which is why this check's `sound` verdict does not lift the verdict."
+  },
+
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "rho_GiGPO(omega) is identically zero for every omega >= 0 on a binary-verifier corpus, so the anchor's",
+      "status": "upheld",
+      "basis": "I re-derived the algebra independently and it holds. With a binary terminal reward and gamma = 1, return-to-go at every step equals R_i, so both A^E (z-scored over the rollout group) and A^S (z-scored over any anchor subset) are strictly increasing affine images of the same R_i; z-scoring is centring plus a positive scaling, so on any outcome-mixed subset sign(R_i - mean) = v, and on any homogeneous subset the value is 0/0 and excluded. Hence sign(A^S) is in {0, v} always, |A^E + omega*A^S| = |A^E| + omega*|A^S| for omega >= 0, and no sum crosses zero — the 0 / 599,808 exhaustive count is exactly what this predicts, and the numbers check. I found no formalization-vs-text mismatch: `core_mechanism_steps` step 3 itself binds gamma = 1.0 as the default, so the primary reading is the candidate's own. The gamma < 1 horn is equally fatal by a different route — 24,540 / 646,308 inversions, 100% of them successful rollouts (v = +1) pushed negative and 94.9% inside outcome-homogeneous anchor groups, i.e. remaining-length dispersion gamma^(L-t), not credit polarity. One consequence the finding leaves implicit and which I confirm sharpens it: because a failed rollout has R_i = 0 hence return-to-go 0 at every step, a 'correct prefix step inside a failed trajectory' — the family's own motivating example — is unrepresentable by GiGPO at every gamma and every omega. Implication for the verdict: the anchor gap's stated distinction (unrepresentable vs permitted-but-unrealized) is empty for the maps carried into steps 9-12, and the load-bearing variable m(t), the threshold omega*(t), omega*_q, the omega_lo/omega_hi straddle and the entire training campaign are all downstream of a quantity that is identically zero."
+    },
+    {
+      "finding_ref": "The polarity table's own anchor column A_hat_tau(i) = (R_i - mean_g R)/F_norm with F_norm = std_g(R) is 0/0",
+      "status": "upheld",
+      "basis": "The arithmetic checks: 0.98^8 = 0.851, 0.95^8 = 0.663, 0.85^8 = 0.272, and a homogeneous group gives std = 0 under both the population and sample conventions, so the 0/0 event is convention-independent. I did find ONE concrete inaccuracy: the finding asserts 'The procedure never states whether NaN rows are dropped or zero-banded' and that the rows 'enter rho's denominator but can never enter its numerator', which is contradicted by `core_mechanism_steps` step 4 — 'they are reported as a separate UNDEFINED class with its own count and are excluded from both the numerator and the denominator of rho'. That defeats the finding's deflation mechanism but not the finding, because its own `why_not_repaired` already anticipates the drop rule and rests on the second horn: dropping deletes the target population. Under the candidate's stated rule, at a Qwen2.5-7B SWE-bench Verified pass rate near 0.02 roughly 85% of task instances contribute no computable row at all, and the deletion is non-random and concentrated on all-fail groups — exactly the class the family's motivating example ('a correct prefix step inside a failed trajectory') is about. So the estimand is defined almost nowhere on the population of interest, and the two available repairs (use v instead of the z-scored anchor; use a graded per-test score) each change what the audited maps ARE. Upheld on that horn; the deflation-direction claim is superseded and should not be carried forward verbatim."
+    },
+    {
+      "finding_ref": "The anchor-state grouping that A^S is 'mean-centered within' has almost no non-degenerate support",
+      "status": "upheld",
+      "basis": "The load-bearing part is an exact identity independent of the modelled instance: at gamma = 1 the root state is shared by all G rollouts by construction, so the root anchor group IS the full rollout group, the root return-to-go set IS the episode-return set, A^S = A^E exactly, and omega*(t) = |A^E|/|A^S| = 1.0 on every root row of every corpus. It could not come out otherwise, so there is no illegal instance and no arithmetic to dispute. The prevalence figures (32/64 singletons under S_exact, 54/64 A^S undefined-or-zero, 10/64 finite omega*) do rest on an assumed state-recurrence profile rather than measured tau-bench trajectories — the one place a refutation could have been sought — but that assumption is corroborated rather than contradicted by the record: the lit_table's own limitation line for arxiv:2505.10978v3 reads that anchor-state grouping 'depends on repeated states recurring across rollouts, limiting applicability in low-state-revisitation environments', and the executed S_coarse arm (groups of size 4 everywhere, maximally generous) produced the identical all-zero rho curve, showing group size is not the binding constraint. Implication: omega*_0.05 is a percentile of a distribution that is +inf on most rows, 0/0 on many, and a construction-forced 1.0 on the rows guaranteed to exist, and steps 9-12 set the whole downstream campaign from it, yielding two arms whose sign columns are identical."
+    }
+  ],
+
+  "verdict": "abandon",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "No hard-floor rule fired (`gap_closure_reject_check.verdict` = borderline with no lesson at `candidate_match: yes`; `anti_pattern_check.matched_pattern_id` = null; the paper-pointed threat is partial, not exact-mechanism overlap), so this is the blocking-obstacle route: all three executed findings are upheld, which forbids advance, and the confrontation required is a redesign of what the mechanism IS rather than a field-level rework, which routes to abandon rather than revise. Concretely, finding 1 empties the anchor gap's own distinction — for every map whose offset is a return-to-go image of the same binary R_i (GiGPO, and by the same argument CVT-RL and SPA-RL), the algebra does not merely fail to realize opposing polarity, it forbids it — so `recipe_application_check.entries[0].verdict` = borderline is not a repairable presentation flaw but the observation that the confound-isolating instrument is pointed at a target where the de-confounded value is an algebraic constant, exactly the shape of the lesson 'A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution'. Finding 2 removes the anchor column on the modal group, finding 3 removes the anchor-state support, and together they delete the load-bearing variable m(t), omega*(t), omega*_q, the omega_lo/omega_hi straddle and steps 9-12 — i.e. every arm of a `falsification_structure_check` that is otherwise sound, whose step 9 guard now self-reports as not executable. Phase 3.3 can edit fields and swap a sub_pattern; it cannot change the family under audit, replace the load-bearing variable, replace the anchor column, and rebuild both controls, and hard rule 4 forbids routing gap-level changes through revision_targets. The salvageable material — the analytical sign-representability result, the executed-replay instrument with its censoring bracket, and VICT's per-atom outcome vectors as the one available non-monotone step signal — is real and should be carried as a positive directive into a regenerated Phase 2.1 + 2.2, not patched into this framing.",
+
+  "revision_targets": [],
+
+  "non_blocking_concerns_for_phase_4": [
+    "openalex:W7162149573 already publishes the Advantage Collapse Rate for the homogeneous-group degeneracy any successor would otherwise claim as its own audit artifact.",
+    "arxiv:2604.11056v2 (Four Quadrant Decomposition by reward polarity; 'sign-preserving modification to GRPO') and arxiv:2608.07118v1 (FACTOR, 'prevents token-level sign flips') show the sign channel is already an explicit design axis in the field, so any successor's framing must not present it as unexamined.",
+    "The `hook` asserts the marginal-matched shuffle invariance is a property of sign-lockedness, but `core_mechanism` itself corrects this to a property of any within-trajectory-constant column; the corrected reading must lead in any successor.",
+    "`falsification_prediction` still states the ceiling as 1 - delta while `core_mechanism` corrects it to 1 - delta - z (0.900 -> 0.205 at the cited 69.5% zero rate); the uncorrected value must not survive into a successor."
+  ],
+
+  "answer_to_phase1_premise_question": "The executed evidence contradicts the Phase 1 premise this candidate is built on. The premise was that GiGPO/VICT/CVT-RL are additive and therefore not sign-locked, in contrast to IAPO's multiplicative positive cone. Under a binary terminal verifier that is false for the return-based maps: GiGPO's A^S is a z-score of return-to-go, which at gamma = 1 equals R_i, the same variable A^E is a z-score of, so sign(A^S) is in {0, sign(A^E)} on every subset and A^E + omega*A^S cannot cross zero for any omega >= 0. GiGPO is sign-locked — not by a positive-multiplier safeguard, but by the monotonicity of its own offset in the terminal return — and the same argument applies to CVT-RL's and SPA-RL's return-decomposition terms. The additive-vs-multiplicative algebraic split is therefore NOT the sign-free/sign-locked split. The correct partition under a binary verifier is one-versus-rest: VICT alone can genuinely oppose, because its leave-one-out marginal over the verifier's proof atoms is not a monotone image of the aggregate pass bit; IAPO, GiGPO, CVT-RL, SPA-RL and GRPO are all sign-locked, by two different routes. The sharpest form of this: because a failed rollout has R_i = 0 and hence return-to-go 0 at every step, the family's own motivating example — a correct prefix step inside a failed trajectory — is unrepresentable by GiGPO at every gamma and every omega.",
+
+  "answer_to_equivalent_to_naive_question": "Honest reading: (i) with a real remainder that is (ii) but belongs to a different paper — not (iii). The headline question ('which published maps can emit credit opposing the terminal verdict?') is settled by substituting a binary reward into each published map and reading the sign, at zero compute, and that short analytical result is BETTER than the 155-GPU-hour audit in every respect that matters: it is exact rather than estimated, it covers all coefficients rather than a grid, it is not censored by the degenerate-group and degenerate-anchor problems findings 2 and 3 document, and it yields a cleaner claim (the field's additive-vs-multiplicative intuition is not the sign-representability partition under binary verifiers) than 'rho is near zero at published coefficients' does. What the algebra genuinely cannot reach is delta: the rate at which real long-horizon trajectories causally DEMAND opposing polarity, measured by executed replay against the terminal verdict under a censoring bracket. That is a real empirical contribution, it is the candidate's second gap, and it becomes more valuable under the corrected algebra rather than less — it now prices a constraint binding almost the entire return-based family instead of half of it. But it needs a different anchor gap, a different load-bearing variable, a corpus design not built around anchor-state groups, and a defence against arxiv:2608.19760, which owns the replay instrument. That is a regeneration, not a revision. I am not softening this and I am not manufacturing a threat: the paper-pointed threat is explicitly partial, the anti-pattern check is null, and no reject lesson is marked 'yes' — the verdict rests solely on three upheld executed findings and on the routing rule that a redesign is abandon."
+}

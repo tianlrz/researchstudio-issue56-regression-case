@@ -1,0 +1,33 @@
+  arxiv: 60 in-window across 5 queries -> 59 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/arxiv_collision.json with 59 unique papers
+  openalex: 125 BM25 hits across 5 queries -> 123 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/openalex_collision.json with 123 unique papers
+  semanticscholar 'realized step-advantage polarity rate' failed: HTTP Error 429: 
+    semanticscholar 'group-structured rollout advantage tensor bench' failed: HTTP Error 429: 
+    semanticscholar 'executed replay sign agreement contingency' failed: HTTP Error 429: 
+    semanticscholar: 27 hits across 5 queries -> 27 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/semanticscholar_collision.json with 27 unique papers
+  openreview: ICLR.cc/2027/Conference not yet open — falling back to ICLR.cc/2026/Conference
+    openreview: NeurIPS.cc/2026/Conference not yet open — falling back to NeurIPS.cc/2025/Conference
+    openreview: ICML.cc/2027/Conference not yet open — falling back to ICML.cc/2026/Conference
+    openreview: widening window 10mo -> 18mo to cover fallback venues
+  wrote <run_root>/routing-sign-representability/phase3_collision/openreview_collision.json with 60 unique papers
+  arxiv 'per-decision importance weighting positivity' failed: IncompleteRead(81346 bytes read, 15952 more expected)
+    arxiv 'return decomposition monotonicity constraint' failed: IncompleteRead(81920 bytes read, 10024 more expected)
+    arxiv: 116 in-window across 7 queries -> 109 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/arxiv_alias_collision.json with 109 unique papers
+  openalex: 175 BM25 hits across 7 queries -> 162 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/openalex_alias_collision.json with 162 unique papers
+  semanticscholar 'efficiency axiom negative payoff allocation' failed: HTTP Error 429: 
+    semanticscholar 'difference reward counterfactual baseline sign' failed: HTTP Error 429: 
+    semanticscholar 'attribution sanity check randomization test' failed: HTTP Error 429: 
+    semanticscholar: 200 hits across 7 queries -> 200 kept (round-robin)
+  wrote <run_root>/routing-sign-representability/phase3_collision/semanticscholar_alias_collision.json with 200 unique papers
+  openreview: ICLR.cc/2027/Conference not yet open — falling back to ICLR.cc/2026/Conference
+    openreview: NeurIPS.cc/2026/Conference not yet open — falling back to NeurIPS.cc/2025/Conference
+    openreview: ICML.cc/2027/Conference not yet open — falling back to ICML.cc/2026/Conference
+  wrote <run_root>/routing-sign-representability/phase3_collision/openreview_alias_collision.json with 133 unique papers
+  channels: signature=267 hits (10mo), alias=+574 unique hits (48mo)
+  truncation[signature]: kept 120/267 (dropped 14 zero-relevance + 129 below adaptive floor + 4 over cap 120; min kept score 3)
+  truncation[alias]: kept 120/574 (dropped 18 zero-relevance + 173 below adaptive floor + 263 over cap 120; min kept score 5)
+✅ Phase 3.1 collision retrieval complete. collision_hits.json has 240 hits. retrieved at: 2026-09-02T12:01:56.004503+00:00

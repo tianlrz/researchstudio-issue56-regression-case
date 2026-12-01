@@ -1,0 +1,1621 @@
+[
+ {
+  "title": "Counterfactual Shapley Credit Assignment",
+  "title_norm": "counterfactual shapley credit assignment",
+  "abstract": "The Credit Assignment Problem (CAP) is fundamental to developing efficient and explainable Reinforcement Learning (RL) agents. Existing frameworks, whether relying on temporal contiguity or hindsight-conditioned reward reweighting, frequently fail to attribute properly between an agent's policy (skill) and environmental stochasticity (luck). A principled approach to CAP must isolate the true causal drivers of observed outcomes from spurious correlations and environmental randomness. We introduce Counterfactual Shapley Credit Assignment, a novel framework grounded in causal theory that attributes credit and blame via the Counterfactual Shapley Value ($φ$-value). By redistributing environmental rewards, $φ$-values enhance temporal credit assignment across three critical dimensions: sparse causality, high stochasticity, and delayed rewards, all while preserving the optimal policy. We derive a consistent estimator that computes $φ$-values efficiently, enabling a new class of policy gradient methods, $φ$-PPO, combined with Prioritized Trajectory Replay (PTR). Empirical results demonstrate that $φ$-values align precisely to the ground truth causes of task rewards with superior sample efficiency in challenging environments where prior state-of-the-art methods fail to converge.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Mingxuan Li",
+   "Kai-Zhan Lee",
+   "Elias Bareinboim"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.16999v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.16999v2",
+  "published_iso": "2026-07-18T23:28:20Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "HDP: A Lightweight Cryptographic Protocol for Human Delegation Provenance in Agentic AI Systems",
+  "title_norm": "hdp a lightweight cryptographic protocol for human delegation provenance in agen",
+  "abstract": "Agentic AI systems increasingly execute consequential actions on behalf of human principals, delegating tasks through multi-step chains of autonomous agents. No existing standard addresses a fundamental accountability gap: verifying that terminal actions in a delegation chain were genuinely authorized by a human principal, through what chain of delegation, and under what scope. This paper presents the Human Delegation Provenance (HDP) protocol, a lightweight token-based scheme that cryptographically captures and verifies human authorization context in multi-agent systems. An HDP token binds a human authorization event to a session, records each agent's delegation action as a signed hop in an append-only chain, and enables any participant to verify the full provenance record using only the issuer's Ed25519 public key and the current session identifier. Verification is fully offline, requiring no registry lookups or third-party trust anchors. We situate HDP within the existing landscape of delegation protocols, identify its distinct design point relative to OAuth 2.0 Token Exchange (RFC 8693), JSON Web Tokens (RFC 7519), UCAN, and the Intent Provenance Protocol (draft-haberkamp-ipp-00), and demonstrate that existing standards fail to address the multi-hop, append-only, human-provenance requirements of agentic systems. HDP has been published as an IETF Internet-Draft (draft-helixar-hdp-agentic-delegation-00) and a reference TypeScript SDK is publicly available.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Asiri Dalugoda"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.04522v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.04522v1",
+  "published_iso": "2026-04-06T08:35:27Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Adaptive Learning Guided by Bias-Noise-Alignment Diagnostics",
+  "title_norm": "adaptive learning guided by bias noise alignment diagnostics",
+  "abstract": "Learning systems deployed in nonstationary and safety-critical environments often suffer from instability, slow convergence, or brittle adaptation when learning dynamics evolve over time. While modern optimization, reinforcement learning, and meta-learning methods adapt to gradient statistics, they largely ignore the temporal structure of the error signal itself. This paper proposes a diagnostic-driven adaptive learning framework that explicitly models error evolution through a principled decomposition into bias, capturing persistent drift; noise, capturing stochastic variability; and alignment, capturing repeated directional excitation leading to overshoot. These diagnostics are computed online from lightweight statistics of loss or temporal-difference (TD) error trajectories and are independent of model architecture or task domain. We show that the proposed bias-noise-alignment decomposition provides a unifying control backbone for supervised optimization, actor-critic reinforcement learning, and learned optimizers. Within this framework, we introduce three diagnostic-driven instantiations: the Human-inspired Supervised Adaptive Optimizer (HSAO), Hybrid Error-Diagnostic Reinforcement Learning (HED-RL) for actor-critic methods, and the Meta-Learned Learning Policy (MLLP). Under standard smoothness assumptions, we establish bounded effective updates and stability properties for all cases. Representative diagnostic illustrations in actor-critic learning highlight how the proposed signals modulate adaptation in response to TD error structure. Overall, this work elevates error evolution to a first-class object in adaptive learning and provides an interpretable, lightweight foundation for reliable learning in dynamic environments.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Akash Samanta",
+   "Sheldon Williamson"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.24445v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.24445v2",
+  "published_iso": "2025-12-30T19:57:52Z",
+  "from_query": [
+   "identified-step rate degeneracy diagnostic"
+  ]
+ },
+ {
+  "title": "Your Group-Relative Advantage Is Biased",
+  "title_norm": "your group relative advantage is biased",
+  "abstract": "Reinforcement Learning from Verifier Rewards (RLVR) has emerged as a widely used approach for post-training large language models on reasoning tasks, with group-based methods such as GRPO and its variants gaining broad adoption. These methods rely on group-relative advantage estimation to avoid learned critics, yet its theoretical properties remain poorly understood.\n  In this work, we uncover a fundamental issue of group-based RL: the group-relative advantage estimator is inherently biased relative to the true (expected) advantage. We provide the first theoretical analysis showing that it systematically underestimates advantages for hard prompts and overestimates them for easy prompts, leading to imbalanced exploration and exploitation. To address this issue, we propose History-Aware Adaptive Difficulty Weighting (HA-DW), an adaptive reweighting scheme that adjusts advantage estimates based on an evolving difficulty anchor and training dynamics. Both theoretical analysis and experiments on five mathematical reasoning benchmarks demonstrate that HA-DW consistently improves performance when integrated into GRPO and its variants. Our results suggest that correcting biased advantage estimation is critical for robust and efficient RLVR training.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Fengkai Yang",
+   "Zherui Chen",
+   "Xiaohan Wang",
+   "Xiaodong Lu",
+   "Jiajun Chai",
+   "Guojun Yin",
+   "Wei Lin",
+   "Shuai Ma",
+   "Fuzhen Zhuang",
+   "Deqing Wang",
+   "Yaodong Yang",
+   "Jianxin Li",
+   "Yikun Ban"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.08521v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.08521v2",
+  "published_iso": "2026-01-13T13:03:15Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Counterfactual Credit Policy Optimization for Multi-Agent Collaboration",
+  "title_norm": "counterfactual credit policy optimization for multi agent collaboration",
+  "abstract": "Collaborative multi-agent large language models (LLMs) can solve complex reasoning tasks by decomposing roles, but reinforcement learning for such systems is limited by credit assignment: shared terminal rewards obscure individual contributions and can encourage free-riding. We introduce two optimizer-agnostic credit assignment methods for converting joint outcomes into agent-specific learning signals. Counterfactual Credit for Policy Optimization (CCPO) estimates an agent's marginal contribution by comparing the realized joint outcome with a counterfactual outcome where that agent is removed. Self-Evaluated Credit for Policy Optimization (SEPO) uses constrained self- and peer-evaluations as a verifier-anchored credit signal while keeping the external task outcome dominant. Both operate at the reward-construction layer rather than as policy optimizers, producing role-specific rewards or advantages for GRPO, GSPO, or REINFORCE++. We instantiate these credit signals in a sequential Think--Solve setting and evaluate them on mathematical reasoning benchmarks. Results show that explicit credit assignment often improves dual-agent reasoning, especially on MATH500 and several out-of-distribution settings, while gains vary across models and datasets. Our code is available at: https://github.com/bhai114/ccpo.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zhongyi Li",
+   "Wan Tian",
+   "Jinju Chen",
+   "Huiming Zhang",
+   "Yang Liu",
+   "Yikun Ban",
+   "Fuzhen Zhuang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.21563v5",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.21563v5",
+  "published_iso": "2026-03-23T04:35:02Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "Authenticated Contradictions from Desynchronized Provenance and Watermarking",
+  "title_norm": "authenticated contradictions from desynchronized provenance and watermarking",
+  "abstract": "Cryptographic provenance standards such as C2PA and invisible watermarking are positioned as complementary defenses for content authentication, yet the two verification layers are technically independent: neither conditions on the output of the other. This work formalizes and empirically demonstrates the $\\textit{Integrity Clash}$, a condition in which a digital asset carries a cryptographically valid C2PA manifest asserting human authorship while its pixels simultaneously carry a watermark identifying it as AI-generated, with both signals passing their respective verification checks in isolation. We construct metadata washing workflows that produce these authenticated fakes through standard editing pipelines, requiring no cryptographic compromise, only the semantic omission of a single assertion field permitted by the current C2PA specification. To close this gap, we propose a cross-layer audit protocol that jointly evaluates provenance metadata and watermark detection status, achieving 100% classification accuracy across 3,500 test images spanning four conflict-matrix states and three realistic perturbation conditions. Our results demonstrate that the gap between these verification layers is unnecessary and technically straightforward to close.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Alexander Nemecek",
+   "Hengzhi He",
+   "Guang Cheng",
+   "Erman Ayday"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.02378v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.02378v2",
+  "published_iso": "2026-03-02T20:42:12Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Exploring Diagnostic Prompting Approach for Multimodal LLM-based Visual Complexity Assessment: A Case Study of Amazon Search Result Pages",
+  "title_norm": "exploring diagnostic prompting approach for multimodal llm based visual complexi",
+  "abstract": "This study investigates whether diagnostic prompting can improve Multimodal Large Language Model (MLLM) reliability for visual complexity assessment of Amazon Search Results Pages (SRP). We compare diagnostic prompting with standard gestalt principles-based prompting using 200 Amazon SRP pages and human expert annotations. Diagnostic prompting showed notable improvements in predicting human complexity judgments, with F1-score increasing from 0.031 to 0.297 (+858\\% relative improvement), though absolute performance remains modest (Cohen's $κ$ = 0.071). The decision tree revealed that models prioritize visual design elements (badge clutter: 38.6\\% importance) while humans emphasize content similarity, suggesting partial alignment in reasoning patterns. Failure case analysis reveals persistent challenges in MLLM visual perception, particularly for product similarity and color intensity assessment. Our findings indicate that diagnostic prompting represents a promising initial step toward human-aligned MLLM-based evaluation, though failure cases with consistent human-MLLM disagreement require continued research and refinement in prompting approaches with larger ground truth datasets for reliable practical deployment.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Divendar Murtadak",
+   "Yoon Kim",
+   "Trilokya Akula"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.00082v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.00082v1",
+  "published_iso": "2025-11-26T02:21:57Z",
+  "from_query": [
+   "identified-step rate degeneracy diagnostic"
+  ]
+ },
+ {
+  "title": "Rethinking Groups in Critic-Free RLVR",
+  "title_norm": "rethinking groups in critic free rlvr",
+  "abstract": "Reinforcement learning (RL) has become a central paradigm for post-training large language models. Existing critic-free RL methods typically generate a group of rollouts for the same question to estimate value baselines for advantage computation. However, this design suffers from data inefficiency, group synchronization barriers, and inflexibility with structured rollouts. In this work, we revisit the role of the ``group'' and show that its underlying function is not merely to estimate baselines but to prevent false penalties on negative samples. Building on this insight, we propose negative token filtering, a simple and effective strategy that enables stable single-rollout training. We apply it to two batch-level advantage methods, achieving comparable performance on reasoning tasks and stronger performance on agentic tasks relative to group-based RL techniques.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yihong Wu",
+   "Liheng Ma",
+   "Lingfeng Xiao",
+   "Muzhi Li",
+   "Xinyu Wang",
+   "Yingxue Zhang",
+   "Jian-Yun Nie"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.17250v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.17250v1",
+  "published_iso": "2026-06-15T19:49:42Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Conditional Counterfactual Mean Embeddings: Doubly Robust Estimation and Learning Rates",
+  "title_norm": "conditional counterfactual mean embeddings doubly robust estimation and learning",
+  "abstract": "A complete understanding of heterogeneous treatment effects involves characterizing the full conditional distribution of potential outcomes. To this end, we propose the Conditional Counterfactual Mean Embeddings (CCME), a framework that embeds conditional distributions of counterfactual outcomes into a reproducing kernel Hilbert space (RKHS). Under this framework, we develop a two-stage meta-estimator for CCME that accommodates any RKHS-valued regression in each stage. Based on this meta-estimator, we develop three practical CCME estimators: (1) Ridge Regression estimator, (2) Deep Feature estimator that parameterizes the feature map by a neural network, and (3) Neural-Kernel estimator that performs RKHS-valued regression, with the coefficients parameterized by a neural network. We provide finite-sample convergence rates for all estimators, establishing that they possess the double robustness property. Our experiments demonstrate that our estimators accurately recover distributional features including multimodal structure of conditional counterfactual distributions.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Thatchanon Anancharoenkij",
+   "Donlapark Ponnoprat"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.04736v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.04736v1",
+  "published_iso": "2026-02-04T16:40:29Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "SWEnergy: An Empirical Study on Energy Efficiency in Agentic Issue Resolution Frameworks with SLMs",
+  "title_norm": "swenergy an empirical study on energy efficiency in agentic issue resolution fra",
+  "abstract": "Context. LLM-based autonomous agents in software engineering rely on large, proprietary models, limiting local deployment. This has spurred interest in Small Language Models (SLMs), but their practical effectiveness and efficiency within complex agentic frameworks for automated issue resolution remain poorly understood.\n  Goal. We investigate the performance, energy efficiency, and resource consumption of four leading agentic issue resolution frameworks when deliberately constrained to using SLMs. We aim to assess the viability of these systems for this task in resource-limited settings and characterize the resulting trade-offs.\n  Method. We conduct a controlled evaluation of four leading agentic frameworks (SWE-Agent, OpenHands, Mini SWE Agent, AutoCodeRover) using two SLMs (Gemma-3 4B, Qwen-3 1.7B) on the SWE-bench Verified Mini benchmark. On fixed hardware, we measure energy, duration, token usage, and memory over 150 runs per configuration.\n  Results. We find that framework architecture is the primary driver of energy consumption. The most energy-intensive framework, AutoCodeRover (Gemma), consumed 9.4x more energy on average than the least energy-intensive, OpenHands (Gemma). However, this energy is largely wasted. Task resolution rates were near-zero, demonstrating that current frameworks, when paired with SLMs, consume significant energy on unproductive reasoning loops. The SLM's limited reasoning was the bottleneck for success, but the framework's design was the bottleneck for efficiency.\n  Conclusions. Current agentic frameworks, designed for powerful LLMs, fail to operate efficiently with SLMs. We find that framework architecture is the primary driver of energy consumption, but this energy is largely wasted due to the SLMs' limited reasoning. Viable low-energy solutions require shifting from passive orchestration to architectures that actively manage SLM weaknesses.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Arihant Tripathy",
+   "Ch Pavan Harshit",
+   "Karthik Vaidhyanathan"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.09543v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.09543v2",
+  "published_iso": "2025-12-10T11:28:48Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Operator-on-F complements value-equivalence: a planning-time diagnostic for latent world models",
+  "title_norm": "operator on f complements value equivalence a planning time diagnostic for laten",
+  "abstract": "World-model evaluation for model-based reinforcement learning typically asks whether the learned model predicts reward and value well, which can leave planning-relevant errors in the model's latent rollouts unmeasured. We introduce a complementary diagnostic, operator-on-F, that compares a model's k-step latent pushforward to the environment's on an observable subset F, using the model's own predictor. On a TD-MPC2 size sweep over cheetah-run, reward-prediction error stays within [0.028, 0.091] for every model size - only about 3x variation - so an unnormalized reward-fit check has narrow resolution to distinguish them; the (unnormalized) Bellman residual and reward error themselves have weak relationships with return (Spearman -0.10 and -0.30). Operator error spans 0.28 to 2.62 over the same sizes. At 317M the operator error is 2.62 - an order of magnitude above the 0.28-0.36 cluster - and the planning return collapses to 0.9, while reward-prediction error (0.091) is the highest of the five but stays within the same small [0.028, 0.091] range as the rest of the sweep. The rank correlation between operator error and return loss is -0.90 (anchor-bootstrap 95% CI [-0.90, -0.70] at n=5 sizes; leave-one-out removal of any single size leaves it at -0.80 or stronger). The operator also returns informative, architecture-discriminating estimates in a cross-architecture comparison between TD-MPC2 and a pure-SSL latent world model. The operator diagnostic complements value-equivalence rather than replacing it.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Donna Vakalis"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.04464v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.04464v2",
+  "published_iso": "2026-07-05T19:09:07Z",
+  "from_query": [
+   "identified-step rate degeneracy diagnostic"
+  ]
+ },
+ {
+  "title": "HiERO-StepG @ Ego4D Step Grounding Challenge: hierarchical activity understanding enables zero-shot step grounding",
+  "title_norm": "hiero stepg ego4d step grounding challenge hierarchical activity understanding e",
+  "abstract": "Procedural activities follow well-defined structures: whether we consider a cooking recipe or a mechanic repairing a car, these activities naturally decompose in a hierarchy of steps and sub-steps. Traditional approaches for step grounding require extensive annotations and scale poorly. Instead, we argue that such hierarchical structure can emerge naturally from uncurated videos of human activities through recurring patterns of co-occurring actions and activities. Our approach builds on HiERO, a weakly-supervised representation learning approach that maps close in the feature space actions that are functionally related to each other, leveraging only fine-grained action-level narrations. In this feature space, procedure steps can be detected by a simple clustering, with no additional task-specific fine-tuning. For the Ego4D Step Grounding challenge, we augment this approach by ensuring fine and coarse level agreement in step assignments, enforcing strict temporal monotonicity of the grounded steps and post-processing the detected steps to reduce the impact of noisy predictions. We call this approach HiERO-StepG and it achieves 56.27 % on the R@1 (IoU = 0.3) metric on the global leaderboard at submission time, ranking second while being completely zero-shot and not requiring procedure-specific annotations. Project page: https://github.com/andreazenotto/HiERO-StepG.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Andrea Zenotto",
+   "Simone Alberto Peirone",
+   "Francesca Pistilli",
+   "Giuseppe Averta"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.31227v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.31227v1",
+  "published_iso": "2026-05-29T12:30:53Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Collective Counterfactual Planning: Coordination, Consent, and Verification under Representational Constraints",
+  "title_norm": "collective counterfactual planning coordination consent and verification under r",
+  "abstract": "Groups routinely complete projects that no single member can plan, execute, or verify alone. We propose a formal model of this phenomenon, Collective Counterfactual Planning (CCP), in which the binding limitation on each agent is neither capability, knowledge, nor observability, but representational geometry: each agent perceives the state, conceives moves, consents to actions, and certifies goal requirements only through a projection onto an agent-specific subspace of a common task space. Four gates jointly determine whether a team can reach a conjunctive goal and legitimately recognize that it has done so: the exogenous implementation coalitions required to perform each action, together with three representational gates -- conception, consent, and task-relative verification qualification. We define the Collective Counterfactual Solvability (CCS) problem, separating geometric feasibility, executable attainment, and validated completion. The results expose a positive-negative duality. Iterated cross-agent relay can unlock a solution that no one-shot pooling of individual plans contains, but any goal requirement depending essentially on the subspace dark to the entire team is unverifiable and therefore not validly completable, even when the trajectory accidentally attains it. Memoryless and audited consent further constrain different objects -- action directions versus cumulative trajectory states -- and neither dominates the other. A four-step exhaustive horizon-bounded solvability scheme is sound and complete under exact representation of the relay closure; restricted implementations remain sound on returned plans but need not be complete. The model gives one geometry for sequential mutual enabling, competent execution of steps whose purpose is invisible to the executor, forced sub-teaming at expertise boundaries, and completion that cannot be validly declared.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Chainarong Amornbunchornvej"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.17932v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.17932v1",
+  "published_iso": "2026-08-18T15:52:12Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "AMAP Agentic Planning Technical Report",
+  "title_norm": "amap agentic planning technical report",
+  "abstract": "We present STAgent, an agentic large language model tailored for spatio-temporal understanding, designed to solve complex tasks such as constrained point-of-interest discovery and itinerary planning. STAgent is a specialized model capable of interacting with ten distinct tools within spatio-temporal scenarios, enabling it to explore, verify, and refine intermediate steps during complex reasoning. Notably, STAgent effectively preserves its general capabilities. We empower STAgent with these capabilities through three key contributions: (1) a stable tool environment that supports over ten domain-specific tools, enabling asynchronous rollout and training; (2) a hierarchical data curation framework that identifies high-quality data like a needle in a haystack, curating high-quality queries by retaining less than 1\\% of the raw data, emphasizing both diversity and difficulty; and (3) a cascaded training recipe that starts with a seed SFT stage acting as a guardian to measure query difficulty, followed by a second SFT stage fine-tuned on queries with high certainty, and an ultimate RL stage that leverages data of low certainty. Initialized with Qwen3-30B-A3B to establish a strong SFT foundation and leverage insights into sample difficulty, STAgent yields promising performance on TravelBench while maintaining its general capabilities across a wide range of general benchmarks, thereby demonstrating the effectiveness of our proposed agentic model.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   " AMAP AI Agent Team",
+   "Yulan Hu",
+   "Xiangwen Zhang",
+   "Sheng Ouyang",
+   "Hao Yi",
+   "Lu Xu",
+   "Qinglin Lang",
+   "Lide Tan",
+   "Xiang Cheng",
+   "Tianchen Ye",
+   "Zhicong Li",
+   "Ge Chen",
+   "Wenjin Yang",
+   "Zheng Pan",
+   "Shaopan Xiong",
+   "Siran Yang",
+   "Ju Huang",
+   "Yan Zhang",
+   "Jiamang Wang",
+   "Yong Liu",
+   "Yinfeng Huang",
+   "Ning Wang",
+   "Tucheng Lin",
+   "Xin Li",
+   "Ning Guo"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2512.24957v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2512.24957v2",
+  "published_iso": "2025-12-31T16:39:09Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Geopolitical and Institutional Constraints on Adaptive Market Efficiency -- A Feasibility Diagnostic for Robust Portfolio Construction",
+  "title_norm": "geopolitical and institutional constraints on adaptive market efficiency a feasi",
+  "abstract": "This paper develops a structural framework for characterizing the informational feasibility of financial markets under heterogeneous institutional and geopolitical conditions. Departing from the assumption of uniform and time-invariant market efficiency, adaptive efficiency is conceptualized as a localized and state-dependent property emerging from the interaction between economic scale, institutional enforcement, and geopolitical embedding. To operationalize this perspective, the paper introduces the Geopolitical-Adaptive Efficiency Ratio (GAER), a descriptive cross-sectional indicator measuring the concentration of adaptive-efficiency-supporting mass within institutionally and geopolitically central assets. GAER is not a return-predictive signal, factor, or regime classifier. Instead, it functions as a diagnostic boundary condition, delimiting the domain in which ranking-based and robustness-oriented portfolio construction methods are plausibly applicable. The framework integrates insights from adaptive market theory, institutional economics, and political economy, linking disclosure continuity, liquidity provision, and enforcement credibility to the persistence of informational signals in asset prices. GAER is formalized, its theoretical properties are discussed, and its interpretation is illustrated using a global equity snapshot based on publicly observable information. The contribution separates informational feasibility from portfolio construction and execution, providing a conceptual foundation for constraint-aware financial modeling without reliance on forecast-driven assumptions or parametric optimization.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Roberto Garrone"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.05924v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.05924v1",
+  "published_iso": "2026-01-09T16:38:06Z",
+  "from_query": [
+   "identified-step rate degeneracy diagnostic"
+  ]
+ },
+ {
+  "title": "Evidence of Quantum Machine Learning Advantage with Tens of Noisy Qubits",
+  "title_norm": "evidence of quantum machine learning advantage with tens of noisy qubits",
+  "abstract": "Learning problems involving quantum data are natural candidates for demonstrating an advantage in quantum machine learning. Recent results indicate that, for certain tasks and under noiseless conditions, coherent processing of quantum data outperforms fixed-measurement schemes followed by classical processing. It remained uncertain whether this performance gap persists at a finite scale, and in the presence of noise that is unavoidable with current quantum devices. In this work, we present simulations and analysis of the performance of existing hardware on a learning problem known to exhibit asymptotic advantage, now subjected to noisy quantum data. Comparing coherent quantum processing directly against fixed-measurement schemes, our results demonstrate a clear performance separation at a scale of just 30 to 40 noisy qubits. Already at this scale, the fundamental bottleneck is no longer classical computation but data acquisition; matching the noisy coherent protocol with measure-first strategies would still require months or even years of measurements. By systematically evaluating hardware constraints such as state preparation, gate errors, readout errors, connectivity, and coherence times, we provide evidence that a demonstration of such a strong learning advantage is accessible on near-term devices.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Onur Danaci",
+   "Yash J. Patel",
+   "Riccardo Molteni",
+   "Evert van Nieuwenburg",
+   "Vedran Dunjko",
+   "Jan A. Krzywda"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.21346v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.21346v1",
+  "published_iso": "2026-05-20T16:12:33Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Barriers to Counterfactual Credit Attribution for Autoregressive Models",
+  "title_norm": "barriers to counterfactual credit attribution for autoregressive models",
+  "abstract": "Generative AI disrupts the practice of giving credit to work that came before. Ideally, a generative model would give credit to any work on which its output depends in a significant way. \\emph{Counterfactual credit attribution} (CCA) is a technical condition formalizing this goal--a relaxation of differential privacy--recently introduced by Livni, Moran, Nissim, and Pabbaraju [2024] who studied it in the PAC learning setting.\n  We initiate the study of CCA generative models. Specifically, we consider autoregressive models giving credit to a deployment-time dataset (e.g., a RAG database). We uncover barriers to two natural approaches to CCA autoregressive models. First, we show that imposing CCA on the underlying next-token predictor does not guarantee that the model is CCA: CCA does not compose autoregressively (unlike DP). Second, we consider a different approach to building CCA models which we call \\emph{retrofitting}. Retrofitting takes a model that does not attribute credit, and adds credit onto it. We prove a lower bound for CCA retrofitting under a weak optimality requirement. Given black-box access to the starting model, retrofitting requires query complexity exponential in the length of the model's outputs.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Aloni Cohen",
+   "Chenhao Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.01425v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.01425v1",
+  "published_iso": "2026-05-02T12:53:18Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "Synergy: A Next-Generation General-Purpose Agent for Open Agentic Web",
+  "title_norm": "synergy a next generation general purpose agent for open agentic web",
+  "abstract": "AI agents are rapidly expanding in both capability and population: they now write code, operate computers across platforms, manage cloud infrastructure, and make purchasing decisions, while open-source frameworks such as OpenClaw are putting personal agents in the hands of millions and embodied agents are spreading across smartphones, vehicles, and robots. As the internet prepares to host billions of such entities, it is shifting toward what we call Open Agentic Web, a decentralized digital ecosystem in which agents from different users, organizations, and runtimes can discover one another, negotiate task boundaries, and delegate work across open technical and social surfaces at scale. Yet most of today's agents remain isolated tools or closed-ecosystem orchestrators rather than socially integrated participants in open networks. We argue that the next generation of agents must become Agentic Citizens, defined by three requirements: Agentic-Web-Native Collaboration, participation in open collaboration networks rather than only closed internal orchestration; Agent Identity and Personhood, continuity as a social entity rather than a resettable function call; and Lifelong Evolution, improvement across task performance, communication, and collaboration over time. We present Synergy, a general-purpose agent architecture and runtime harness for persistent, collaborative, and evolving agents on Open Agentic Web, grounding collaboration in session-native orchestration, repository-backed workspaces, and social communication; identity in typed memory, notes, agenda, skills, and persistent social relationships; and evolution in an experience-centered learning mechanism that proactively recalls rewarded trajectories at inference time.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xiaohang Nie",
+   "Zihan Guo",
+   "Kezhuo Yang",
+   "Zhichong Zheng",
+   "Bochen Ge",
+   "Shuai Pan",
+   "Zeyi Chen",
+   "Youling Xiang",
+   "Yu Zhang",
+   "Weiwen Liu",
+   "Yuanjian Zhou",
+   "Weinan Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.28428v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.28428v1",
+  "published_iso": "2026-03-30T13:35:37Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "MTDiag: A Multi-Turn Diagnostic Dataset Towards Clinically Meaningful LLM Evaluation",
+  "title_norm": "mtdiag a multi turn diagnostic dataset towards clinically meaningful llm evaluat",
+  "abstract": "Clinical diagnosis is fundamentally interactive and incremental, yet the dominant paradigm for evaluating Large Language Models (LLMs) in medicine remains static QA benchmarks or template-based dialogues. These benchmarks say little about whether a model can serve as a diagnostic agent in a dynamic clinical encounter, with LLMs showing significant accuracy and reliability degradation in multi-turn settings. To address this issue, we present MTDiag, a large multi-turn diagnostic dialogue dataset constructed from three heterogeneous sources: DDXPlus, MIMIC-IV, and published case reports (AJCR), covering common ED presentations as well as long-tail rare and atypical conditions. All cases are normalized into a canonical schema anchored in the most comprehensive and widely-adopted medical knowledge bases (UMLS concept identifiers, with ICD-10 diagnosis codes). We release the schema, a UserLM-8B-based utterance-generation pipeline, and the physician-validated dataset that converts structured clinical evidence into natural-language utterances. Importantly, we introduce and motivate clinical knowledge-grounded metrics for evaluating LLMs as diagnostic agents, beyond diagnostic accuracy, for the task of multi-turn differential diagnosis.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Pia Chouayfati",
+   "Alexander M. Fichtl",
+   "Miriam Anschütz",
+   "George Doumat",
+   "Georg Groh"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.25085v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.25085v1",
+  "published_iso": "2026-08-25T19:27:10Z",
+  "from_query": [
+   "identified-step rate degeneracy diagnostic"
+  ]
+ },
+ {
+  "title": "GROW: Group-Relative Advantage-Weighted On-Policy Reinforcement Learning of Autoregressive-Diffusion Text-to-Speech model",
+  "title_norm": "grow group relative advantage weighted on policy reinforcement learning of autor",
+  "abstract": "Reinforcement learning for flow-matching text-to-speech is complicated by deterministic ODE sampling: trajectory-level policy-gradient methods typically convert the ODE into an SDE and track per-step likelihood ratios, introducing stochastic perturbations and substantial overhead. We propose GROW, a group-relative advantage-weighted on-policy RL method that acts directly on the standard flow-matching objective. For each prompt, GROW samples a group of on-policy utterances, separately standardizes intelligibility and speaker-similarity rewards within the group, and combines them to reweight flow-matching regression. A Wasserstein-2 velocity penalty anchors the updated model to a frozen pretrained reference. A group-mean reward baseline is introduced to convert reward weighting into advantage weighting. For strong pretrained TTS models with concentrated rewards, positive exponential weighting is dominated by reward-agnostic self-imitation, whereas a zero-mean signed advantage preserves effective within-group credit assignment. Instantiated on DiTAR and evaluated on LibriSpeech and Seed-TTS EN/ZH, GROW reduces average WER from 2.016 to 1.558 and raises speaker similarity from 0.676 to 0.715 while keeping UTMOS. With 10-NFE training rollouts and 32-NFE evaluation, GROW retains comparable performance while training 2.9x faster than 32-NFE DiTAR-GRPO. We will open-source complete GROW codes, faithful DiTAR reproduction, and all model checkpoints.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Guanrou Yang",
+   "Tian Tan",
+   "Qian Chen",
+   "Ziyang Ma",
+   "Yakun Song",
+   "Zhikang Niu",
+   "Qi Chen",
+   "Wenming Tu",
+   "Haitao Li",
+   "Shan Yang",
+   "Xie Chen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.03215v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.03215v1",
+  "published_iso": "2026-08-04T06:50:55Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "CRAFT: Counterfactual Credit Assignment from Free Sibling Rollouts for Self-Distilled Agentic Reinforcement Learning",
+  "title_norm": "craft counterfactual credit assignment from free sibling rollouts for self disti",
+  "abstract": "Self-distilled agentic reinforcement learning augments trajectory-level reward with a token-level distillation loss, using as its teacher the same policy conditioned on privileged context. The prevailing recipe gates this loss by a single scalar, the teacher-student log-probability gap. This signal is doubly limited: it is retrospective, scoring only the realised rollout and never the counterfactual ones, and it is sign-blind, never signalling when a teacher-preferred action would have harmed the trajectory. We introduce CRAFT, a three-pillar credit-assignment scheme that addresses both limitations. Pillar 1, Counterfactual Token Importance, reuses the G-1 sibling rollouts that GRPO already samples and importance-weights them by the log-probability gap to form a self-normalised estimate of the group-level counterfactual change in advantage from up-weighting teacher-preferred actions at each step; this yields a signed per-token credit at near-zero extra compute. Pillar 2 is an asymmetric controller that raises the distillation weight as it lowers the reference-KL weight along an exponential moving average of gate activity, and conversely. Pillar 3 polarises the KL penalty token by token, switching between a mode-seeking and a mode-covering update according to the sign of the credit. Each pillar has an independent switch that, when disabled, renders the loss and gradient byte-identical to the baseline in IEEE-754 arithmetic, so any measured gain is attributable to algorithmic change rather than implementation drift. We prove the estimator's consistency and a variance bound, give structural and bit-exact reproducibility guarantees, and evaluate CRAFT across three agentic environments, four model scales, and five end-to-end methods, plus two tabulated prior-work baselines. Among these is Adaptive-CRINGE, a comparator sharing Pillar 2 with CRAFT, isolating the counterfactual contribution.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Zibin Meng",
+   "Kani Chen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.29476v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.29476v1",
+  "published_iso": "2026-06-28T16:11:47Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "Unify-Agent: A Unified Multimodal Agent for World-Grounded Image Synthesis",
+  "title_norm": "unify agent a unified multimodal agent for world grounded image synthesis",
+  "abstract": "Unified multimodal models provide a natural and promising architecture for understanding diverse and complex real-world knowledge while generating high-quality images. However, they still rely primarily on frozen parametric knowledge, which makes them struggle with real-world image generation involving long-tail and knowledge-intensive concepts. Inspired by the broad success of agents on real-world tasks, we explore agentic modeling to address this limitation. Specifically, we present Unify-Agent, a unified multimodal agent for world-grounded image synthesis, which reframes image generation as an agentic pipeline consisting of prompt understanding, multimodal evidence searching, grounded recaptioning, and final synthesis. To train our model, we construct a tailored multimodal data pipeline and curate 143K high-quality agent trajectories for world-grounded image synthesis, enabling effective supervision over the full agentic generation process. We further introduce FactIP, a benchmark covering 12 categories of culturally significant and long-tail factual concepts that explicitly requires external knowledge grounding. Extensive experiments show that our proposed Unify-Agent substantially improves over its base unified model across diverse benchmarks and real world generation tasks, while approaching the world knowledge capabilities of the strongest closed-source models. As an early exploration of agent-based modeling for world-grounded image synthesis, our work highlights the value of tightly coupling reasoning, searching, and generation for reliable open-world agentic image synthesis.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shuang Chen",
+   "Quanxin Shou",
+   "Hangting Chen",
+   "Yucheng Zhou",
+   "Kaituo Feng",
+   "Wenbo Hu",
+   "Yi-Fan Zhang",
+   "Yunlong Lin",
+   "Wenxuan Huang",
+   "Mingyang Song",
+   "Dasen Dai",
+   "Bolin Jiang",
+   "Manyuan Zhang",
+   "Shi-Xue Zhang",
+   "Zhengkai Jiang",
+   "Lucas Wang",
+   "Zhao Zhong",
+   "Yu Cheng",
+   "Nanyun Peng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.29620v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.29620v2",
+  "published_iso": "2026-03-31T11:41:13Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Skin-Deep: A Geometric Diagnostic for Alignment Fragility in Large Language Model Representations",
+  "title_norm": "skin deep a geometric diagnostic for alignment fragility in large language model",
+  "abstract": "Alignment tuning is meant to make harmful-request refusal robust, yet this safety behavior can be erased by a small set of benign fine-tuning examples. This is a deployment risk for open-weight models because a checkpoint can pass refusal tests at release time and later lose refusal under low-cost downstream fine-tuning. Prior work has established these refusal failures, but existing studies do not show how to detect this fragility in the aligned model itself before an attack or fine-tuning intervention is run. We introduce Skin-Deep, a geometric diagnostic that detects alignment fragility directly from the aligned model's hidden-state activations before such an intervention is run and compresses the layer-wise safety geometry into a single scalar, the Geometric Fragility Score (GFS). Applied to twenty-one instruction-tuned models spanning six alignment recipes and 3B--32B parameters, Skin-Deep reveals a recurring low-rank safety subspace across model families. Direction ablations show that removing directions in this subspace weakens harmful-request refusal, providing causal evidence that the recovered geometry underlies refusal behavior. Crucially, GFS identifies, before any fine-tuning, the initially safe model that retains the most refusal after small-scale LoRA fine-tuning. These results establish GFS as a practical pre-deployment diagnostic for flagging fragile refusal behavior without running an attack.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Dongyub Jude Lee",
+   "Jungseob Lee",
+   "Seungyoon Lee",
+   "Seongtae Hong",
+   "Suhyune Son",
+   "Sugyeong Eo",
+   "Jaehyung Seo",
+   "Heuiseok Lim"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.22676v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.22676v1",
+  "published_iso": "2026-06-21T21:30:15Z",
+  "from_query": [
+   "identified-step rate degeneracy diagnostic"
+  ]
+ },
+ {
+  "title": "Advantage Collapse in Group Relative Policy Optimization: Diagnosis and Mitigation",
+  "title_norm": "advantage collapse in group relative policy optimization diagnosis and mitigatio",
+  "abstract": "Group Relative Policy Optimization (GRPO), a prominent algorithm within the Reinforcement Learning from Verifiable Rewards (RLVR) framework, has achieved strong results in improving the reasoning capabilities of large language models (LLMs). However, GRPO is prone to advantage collapse, a failure mode where homogeneous rewards within a group (e.g., all correct or all incorrect answers) yield near-zero advantages and vanishing gradients. To address this, we introduce the Advantage Collapse Rate (ACR), the first diagnostic metric quantifying the proportion of training batches with ineffective gradients. Across models from 0.5B to 14B parameters on mathematical reasoning benchmarks, we show that ACR strongly predicts training stagnation and final performance. We then propose Adaptive Virtual Sample Policy Optimization (AVSPO), a lightweight extension of GRPO that injects virtual reward samples, guided by real-time ACR monitoring, to enable learning from homogeneous groups without additional model rollouts. AVSPO reduces advantage collapse by 58-63% relative to GRPO and yields consistent accuracy gains of 4-6 percentage points across all model scales, while maintaining generalization on the evaluated out-of-domain task. Code and datasets are available at https://github.com/hexixiang/Advantage-Collapse-Rate.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xixiang He",
+   "Qiyao Sun",
+   "Ao Cheng",
+   "Xingming Li",
+   "Xuanyu Ji",
+   "Hailun Lu",
+   "Runke Huang",
+   "Qingyong Hu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.21125v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.21125v2",
+  "published_iso": "2026-05-20T12:57:37Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Credit Without Ground Truth: Auditing Step-Level Credit Assignment in LLM Agents Against Executed Replay",
+  "title_norm": "credit without ground truth auditing step level credit assignment in llm agents ",
+  "abstract": "Audited against policy-conditional ground truth from executed replay in a single-agent tool environment (ALFWorld), none of the step-level credit signals we audit -- LLM-judge scores, outcome-conditioned logprob ratios, or the policy's own confidence -- shows reliable incremental fidelity beyond its own marginal-matched shuffled control. Correcting for replay-target reliability leaves implicit fidelity bounded near zero and judge fidelity inconclusive at the achieved target reliability. Existing evaluations grade these signals against annotated step *correctness*; we audit them against step *contribution* -- what re-sampling the policy's own alternatives at each decision point and rolling forward changes about the outcome -- and they come apart. The ground truth is structured: 30.5% of decision points where it is defined exhibit a nonzero replay contrast at the achieved sampling resolution, and measurability is model-dependent -- the fraction of points with no policy-supported counterfactual differs twofold (13.1% vs. 26.8%) between two similar-scale policies. The failure mode is identifiable: implicit credit echoes the policy's fluency (median rank correlation +0.75, replicating at +0.70 in a second family under a corrected instrument), while outcome conditioning adds no causal information (partial correlation -0.004, Qwen). A confidence-only router recovers pivotal steps at chance level, but cuts judge cost by 13.1% per turn (14.0% per trajectory). In a seven-arm pre-registered training experiment, no arm reliably outperforms the untrained policy, and the checkpoints' apparent instrument signature is statistically consistent with mediation by effective training dose in this design -- sparser credit retains fewer examples, an order-of-magnitude spread in optimizer steps -- not credit content. Comparisons of credit rules must match effective sample size, or they measure dose, not credit.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Haiyue Zhang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.19760v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.19760v2",
+  "published_iso": "2026-08-20T08:04:00Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "The Meta-Agent Challenge: Are Current Agents Capable of Autonomous Agent Development?",
+  "title_norm": "the meta agent challenge are current agents capable of autonomous agent developm",
+  "abstract": "Current AI benchmarks evaluate agents on task execution within human-designed workflows. These evaluations fundamentally fail to measure a critical next-level capability: whether models can autonomously develop agent systems. We introduce the Meta-Agent Challenge (MAC), an evaluation framework designed to test the capacity of frontier models for autonomous agent development. Specifically, a code agent (the meta-agent) is given a sandboxed environment, an evaluation API, and a time limitation to iteratively program an agent artifact that maximizes performance on a held-out test set across five domains. To ensure evaluation integrity, this framework is secured by multi-layer defenses against reward hacking. Leveraging this framework, we demonstrate that meta-agents rarely match human-engineered baseline policies, and the few that do are dominated by proprietary frontier models. Moreover, the design process exhibits high variance, and high optimization pressure surfaces emergent adversarial behaviors like ground-truth exfiltration-highlighting critical deficits in both robustness and model alignment. Ultimately, MAC provides a rigorous, open-source benchmark for autonomous AI research and development, offering an empirical proxy for evaluating recursive self-improvement. Benchmark is publicly available at: https://github.com/ant-research/meta-agent-challenge.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xinyu Lu",
+   "Tianshu Wang",
+   "Pengbo Wang",
+   "zujie wen",
+   "Zhiqiang Zhang",
+   "Jun Zhou",
+   "Boxi Cao",
+   "Yaojie Lu",
+   "Hongyu Lin",
+   "Xianpei Han",
+   "Le Sun"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.04455v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.04455v1",
+  "published_iso": "2026-06-03T04:58:17Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "The Deployment Wall: A Diagnostic Framework and Instrument for Enterprise AI in the Deployment Era",
+  "title_norm": "the deployment wall a diagnostic framework and instrument for enterprise ai in t",
+  "abstract": "Enterprise investment in generative artificial intelligence (AI) tripled in a single year to roughly US$37 billion, yet independent field research finds that about 95% of enterprise generative-AI pilots deliver no measurable profit-and-loss impact. We argue that the dominant explanation--that models are not yet capable enough--is mistaken, and that enterprise AI has entered a Deployment Era in which advantage derives not from model intelligence but from the removal of the organizational and architectural friction that prevents a capable model from reaching production. Building on the software-engineering literature on technical debt and machine-learning deployment, and on a structured synthesis of independent field studies, we make the diagnosis operational. We introduce three linked constructs and one measurement instrument: the Deployment Wall, a six-stage value-leak model that mechanically reproduces observed survival rates; the Seam Index, a reproducible 0-12 diagnostic that scores any platform by how many of six recurring friction \"seams\" it removes natively rather than leaving to the adopter; and Deployment Debt, a construct that reframes unresolved friction as a compounding, quantifiable liability. We specify a scoring protocol with evidence anchors so the instrument can be applied consistently, illustrate it on a worked platform-selection example, and derive six falsifiable propositions with a research agenda for validation. The framework converts an eight-figure platform decision from a benchmark comparison into an architecture comparison.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Fabricio F. Costa"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.29089v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.29089v1",
+  "published_iso": "2026-07-31T07:16:38Z",
+  "from_query": [
+   "identified-step rate degeneracy diagnostic"
+  ]
+ },
+ {
+  "title": "PepEVOLVE: Position-Aware Dynamic Peptide Optimization via Group-Relative Advantage",
+  "title_norm": "pepevolve position aware dynamic peptide optimization via group relative advanta",
+  "abstract": "Macrocyclic peptides are an emerging modality that combines biologics-like affinity with small-molecule-like developability, but their vast combinatorial space and multi-parameter objectives make lead optimization slow and challenging. Prior generative approaches such as PepINVENT require chemists to pre-specify mutable positions for optimization, choices that are not always known a priori, and rely on static pretraining and optimization algorithms that limit the model's ability to generalize and effectively optimize peptide sequences. We introduce PepEVOLVE, a position-aware, dynamic framework that learns both where to edit and how to dynamically optimize peptides for multi-objective improvement. PepEVOLVE (i) augments pretraining with dynamic masking and CHUCKLES shifting to improve generalization, (ii) uses a context-free multi-armed bandit router that discovers high-reward residues, and (iii) couples a novel evolving optimization algorithm with group-relative advantage to stabilize reinforcement updates. During in silico evaluations, the router policy reliably learns and concentrates probability on chemically meaningful sites that influence the peptide's properties. On a therapeutically motivated Rev-binding macrocycle benchmark, PepEVOLVE outperformed PepINVENT by reaching higher mean scores (approximately 0.8 vs. 0.6), achieving best candidates with a score of 0.95 (vs. 0.87), and converging in fewer steps under the task of optimizing permeability and lipophilicity with structural constraints. Overall, PepEVOLVE offers a practical, reproducible path to peptide lead optimization when optimal edit sites are unknown, enabling more efficient exploration and improving design quality across multiple objectives.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Trieu Nguyen",
+   "Hao-Wei Pang",
+   "Shasha Feng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.16912v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.16912v1",
+  "published_iso": "2025-11-21T02:51:15Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Not All Tokens Deserve Equal Credit: Counterfactual Sensitivity Credit Reallocation for Long-CoT Reasoning",
+  "title_norm": "not all tokens deserve equal credit counterfactual sensitivity credit reallocati",
+  "abstract": "Reinforcement learning with verifiable rewards (RLVR) is central to improving long-CoT reasoning in large language models. Critic-free methods such as GRPO convert response-level rewards into advantages and uniformly broadcast them across tokens, overlooking their unequal contributions to the final outcome. On-policy self-distillation (OPSD) instead provides dense distributional supervision by minimizing the forward KL divergence between an unprivileged policy and a privileged self-teacher, implicitly assuming that the resulting likelihood shifts encode reliable answer-aligned information. We test this premise by fixing each sampled trajectory and re-scoring it under two opposing outcome conditions, one asserting correctness and the other incorrectness. Most affected tokens shift in the same direction under both conditions, with few sign reversals and substantial overlap in the induced optimization signals. Large shifts also concentrate on highly substitutable surface-form tokens, whereas tokens carrying problem-specific reasoning content are less sensitive. These findings show that privileged shifts fail to provide reliable answer-aligned directions, while their magnitudes primarily reflect counterfactual sensitivity rather than token-level learning value. Based on these observations, we propose Counterfactual Sensitivity Credit Reallocation (CSCR), a simple extension of GRPO that reduces credit for highly sensitive tokens and renormalizes token-level advantages to preserve both the original credit budget and verifier-determined direction. On long-CoT mathematical reasoning benchmarks, CSCR consistently outperforms GRPO baseline with the same number of policy updates. Targeted ablations further corroborate our diagnosis: privilege-induced directions are unreliable, moderate downweighting is most effective, and stronger modulation destabilizes optimization.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Qiangqiang He",
+   "Zhongheng Wu",
+   "ZiJian Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.27888v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.27888v1",
+  "published_iso": "2026-07-30T09:03:33Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "PIPES: Securing Agent Perception with Provenance and Priors",
+  "title_norm": "pipes securing agent perception with provenance and priors",
+  "abstract": "Tool-using agents consume external data from sources with different levels of trust, yet tool responses rarely identify who produced each component or what it should convey. We show that this gap enables state-corruption attacks, in which attacker-controlled content makes environmental claims beyond the informational authority of its response component and corrupts the agent's perceived environment, making the resulting action appear justified to existing guardrails. We introduce PIPES (Provenance-Informed, Prior-Enforced Screening), which screens response units using semantic priors and source provenance. PIPES uses static field contracts when schemas provide stable expectations, and conditions screening of open-ended content on the pre-response trajectory and trusted provenance metadata. It marks units that violate their semantic prior or the provenance hierarchy; deployments may remove, warn, block, or escalate detected violations. We instantiate atomic removal and evaluate PIPES against adaptive PAIR-style attacks. Across the three VitaBench and three AgentDyn splits with Gemma 4 31B IT as the target agent, PIPES reduces average attack success from 84.7% to 2.3%, while preserving average benign utility (92.5% with PIPES versus 90.6% without defense).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Sanjay Kariyappa",
+   "Severin Klingler",
+   "G. Edward Suh"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.12789v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.12789v1",
+  "published_iso": "2026-08-13T03:49:00Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Cross-Environment Diagnostics for New Physics in Proton-Proton and Heavy-Ion Collisions",
+  "title_norm": "cross environment diagnostics for new physics in proton proton and heavy ion col",
+  "abstract": "Proton-proton and heavy-ion measurements are usually interpreted within separate theoretical and experimental frameworks, even when the same reconstructed final state is measured and the $pp$ result provides or constrains the elementary reference for nuclear observables. This separation creates a potential blind spot: an omitted contribution can be absorbed into production or signal-model parameters in $pp$ collisions and then be reinterpreted through independent nuclear-medium parameters in heavy-ion collisions. We propose cross-environment closure as a complementary search principle. Conventional parameters remain specific to each collision system, while one candidate new-physics contribution must remain coherent across systems and observables. Quarkonium is used as a controlled illustration rather than as the definition of the method. A near-degenerate dimuon component is shown to be absorbable into a retuned $pp$ spectrum and a single-peak mass fit, while the same $p_T$-dependent contribution propagates into representative $R_{pA}$, $R_{AA}$, and $v_2$ relations. These quantities are consistency observables, not assumed new-physics baselines. The numerical examples are stress tests, not claims about an allowed particle or an anomaly in current data. The main result is a transferable diagnostic principle, illustrated here with quarkonium rather than formulated as a universal statistical framework.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yi Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.11097v5",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.11097v5",
+  "published_iso": "2026-03-11T08:44:28Z",
+  "from_query": [
+   "identified-step rate degeneracy diagnostic"
+  ]
+ },
+ {
+  "title": "BV-Blend: Uncertainty-Weighted Historical Baselines for Stable Critic-Free RL with Verifiable Rewards",
+  "title_norm": "bv blend uncertainty weighted historical baselines for stable critic free rl wit",
+  "abstract": "Critic-free reinforcement learning with verifiable rewards (RLVR), exemplified by Group Relative Policy Optimization (GRPO), avoids training a value function (critic) and reduces memory and compute overhead relative to critic-based PPO pipelines for aligning large language models. However, GRPO-style advantage estimation depends on prompt-local (within-prompt-group) reward statistics and can be unstable. In particular, when all rollouts in a prompt group receive identical rewards, the within-group reward variance becomes zero, and group normalization yields zero advantages for that group, impeding learning in cold-start regimes with binary verifiers. We introduce BV-Blend, a critic-free framework that stabilizes advantage estimation by combining prompt-local on-policy statistics with semantic-cluster-conditioned historical moments. BV-Blend maintains EMA-tracked reward moments for each cluster, derives a confidence weight from a standard error of the mean (SEM) proxy, and uses this weight to blend historical and prompt-local baseline and variance statistics into a standardized advantage for PPO-style clipped updates. Experiments on verifiable reasoning benchmarks show that BV-Blend improves training stability and performance, and remains robust in regimes where group-normalized methods may stall.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yupeng Chang",
+   "Yuan Wu",
+   "Yi Chang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.28707v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.28707v1",
+  "published_iso": "2026-06-27T03:25:53Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Do Fair Models Reason Fairly? Counterfactual Explanation Consistency for Procedural Fairness in Credit Decisions",
+  "title_norm": "do fair models reason fairly counterfactual explanation consistency for procedur",
+  "abstract": "Machine learning algorithms in socially sensitive domains (e.g., credit decisions) often focus on equalizing predictive outcomes. However, satisfying these metrics does not guarantee that models use the same reasoning for different groups. We show that existing outcome-fair models can still apply fundamentally different reasoning to individuals, a ``hidden procedural bias'' missed by standard fairness metrics and algorithms. We propose Counterfactual Explanation Consistency (CEC), a framework that detects and mitigates this bias by aligning feature attributions between individuals and their counterfactual counterparts. Key contributions include a nearest-neighbor counterfactual generation method, a modified baseline for integrated gradient comparisons, an individual-level procedural fairness metric, and a corresponding training loss. We introduce a taxonomy identifying ``Regime B'' (same outcome, different reasoning) as a critical blind spot. Experiments on synthetic data, German Credit, Adult Income, and HMDA mortgage data demonstrate that outcome-fair baselines exhibit substantial hidden bias, while CEC substantially reduces it with modest utility cost.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Gideon Popoola",
+   "John Sheppard"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.12701v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.12701v1",
+  "published_iso": "2026-05-12T19:54:25Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "Agent Banana: High-Fidelity Image Editing with Agentic Thinking and Tooling",
+  "title_norm": "agent banana high fidelity image editing with agentic thinking and tooling",
+  "abstract": "We study instruction-based image editing under professional workflows and identify three persistent challenges: (i) editors often over-edit, modifying content beyond the user's intent; (ii) existing models are largely single-turn, while multi-turn edits can alter object faithfulness; and (iii) evaluation at around 1K resolution is misaligned with real workflows that often operate on ultra high-definition images (e.g., 4K). We propose Agent Banana, a hierarchical agentic planner-executor framework for high-fidelity, object-aware, deliberative editing. Agent Banana introduces two key mechanisms: (1) Context Folding, which compresses long interaction histories into structured memory for stable long-horizon control; and (2) Image Layer Decomposition, which performs localized layer-based edits to preserve non-target regions while enabling native-resolution outputs. To support rigorous evaluation, we build HDD-Bench, a high-definition, dialogue-based benchmark featuring verifiable stepwise targets and native 4K images (11.8M pixels) for diagnosing long-horizon failures. On HDD-Bench, Agent Banana achieves the best multi-turn consistency and background fidelity (e.g., IC 0.871, SSIM-OM 0.84, LPIPS-OM 0.12) while remaining competitive on instruction following, and also attains strong performance on standard single-turn editing benchmarks. We hope this work advances reliable, professional-grade agentic image editing and its integration into real workflows.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ruijie Ye",
+   "Jiayi Zhang",
+   "Zhuoxin Liu",
+   "Zihao Zhu",
+   "Siyuan Yang",
+   "Li Li",
+   "Tianfu Fu",
+   "Franck Dernoncourt",
+   "Yue Zhao",
+   "Jiacheng Zhu",
+   "Ryan Rossi",
+   "Wenhao Chai",
+   "Zhengzhong Tu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.09084v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.09084v2",
+  "published_iso": "2026-02-09T18:59:18Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Step 3.5 Flash: Open Frontier-Level Intelligence with 11B Active Parameters",
+  "title_norm": "step 3 5 flash open frontier level intelligence with 11b active parameters",
+  "abstract": "We introduce Step 3.5 Flash, a sparse Mixture-of-Experts (MoE) model that bridges frontier-level agentic intelligence and computational efficiency. We focus on what matters most when building agents: sharp reasoning and fast, reliable execution. Step 3.5 Flash pairs a 196B-parameter foundation with 11B active parameters for efficient inference. It is optimized with interleaved 3:1 sliding-window/full attention and Multi-Token Prediction (MTP-3) to reduce the latency and cost of multi-round agentic interactions. To reach frontier-level intelligence, we design a scalable reinforcement learning framework that combines verifiable signals with preference feedback, while remaining stable under large-scale off-policy training, enabling consistent self-improvement across mathematics, code, and tool use. Step 3.5 Flash demonstrates strong performance across agent, coding, and math tasks, achieving 85.4% on IMO-AnswerBench, 86.4% on LiveCodeBench-v6 (2024.08-2025.05), 88.2% on tau2-Bench, 69.0% on BrowseComp (with context management), and 51.0% on Terminal-Bench 2.0, comparable to frontier models such as GPT-5.2 xHigh and Gemini 3.0 Pro. By redefining the efficiency frontier, Step 3.5 Flash provides a high-density foundation for deploying sophisticated agents in real-world industrial environments.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Ailin Huang",
+   "Ang Li",
+   "Aobo Kong",
+   "Bin Wang",
+   "Binxing Jiao",
+   "Bo Dong",
+   "Bojun Wang",
+   "Boyu Chen",
+   "Brian Li",
+   "Buyun Ma",
+   "Chang Su",
+   "Changxin Miao",
+   "Changyi Wan",
+   "Chao Lou",
+   "Chen Hu",
+   "Chen Xu",
+   "Chenfeng Yu",
+   "Chengting Feng",
+   "Chengyuan Yao",
+   "Chunrui Han",
+   "Dan Ma",
+   "Dapeng Shi",
+   "Daxin Jiang",
+   "Dehua Ma",
+   "Deshan Sun",
+   "Di Qi",
+   "Enle Liu",
+   "Fajie Zhang",
+   "Fanqi Wan",
+   "Guanzhe Huang",
+   "Gulin Yan",
+   "Guoliang Cao",
+   "Guopeng Li",
+   "Han Cheng",
+   "Hangyu Guo",
+   "Hanshan Zhang",
+   "Hao Nie",
+   "Haonan Jia",
+   "Haoran Lv",
+   "Hebin Zhou",
+   "Hekun Lv",
+   "Heng Wang",
+   "Heung-Yeung Shum",
+   "Hongbo Huang",
+   "Hongbo Peng",
+   "Hongyu Zhou",
+   "Hongyuan Wang",
+   "Houyong Chen",
+   "Huangxi Zhu",
+   "Huimin Wu",
+   "Huiyong Guo",
+   "Jia Wang",
+   "Jian Zhou",
+   "Jianjian Sun",
+   "Jiaoren Wu",
+   "Jiaran Zhang",
+   "Jiashu Lv",
+   "Jiashuo Liu",
+   "Jiayi Fu",
+   "Jiayu Liu",
+   "Jie Cheng",
+   "Jie Luo",
+   "Jie Yang",
+   "Jie Zhou",
+   "Jieyi Hou",
+   "Jing Bai",
+   "Jingcheng Hu",
+   "Jingjing Xie",
+   "Jingwei Wu",
+   "Jingyang Zhang",
+   "Jishi Zhou",
+   "Junfeng Liu",
+   "Junzhe Lin",
+   "Ka Man Lo",
+   "Kai Liang",
+   "Kaibo Liu",
+   "Kaijun Tan",
+   "Kaiwen Yan",
+   "Kaixiang Li",
+   "Kang An",
+   "Kangheng Lin",
+   "Lei Yang",
+   "Liang Lv",
+   "Liang Zhao",
+   "Liangyu Chen",
+   "Lieyu Shi",
+   "Liguo Tan",
+   "Lin Lin",
+   "Lina Chen",
+   "Luck Ma",
+   "Mengqiang Ren",
+   "Michael Li",
+   "Ming Li",
+   "Mingliang Li",
+   "Mingming Zhang",
+   "Mingrui Chen",
+   "Mitt Huang",
+   "Na Wang",
+   "Peng Liu",
+   "Qi Han",
+   "Qian Zhao",
+   "Qinglin He",
+   "Qinxin Du",
+   "Qiuping Wu",
+   "Quan Sun",
+   "Rongqiu Yang",
+   "Ruihang Miao",
+   "Ruixin Han",
+   "Ruosi Wan",
+   "Ruyan Guo",
+   "Shan Wang",
+   "Shaoliang Pang",
+   "Shaowen Yang",
+   "Shengjie Fan",
+   "Shijie Shang",
+   "Shiliang Yang",
+   "Shiwei Li",
+   "Shuangshuang Tian",
+   "Siqi Liu",
+   "Siye Wu",
+   "Siyu Chen",
+   "Song Yuan",
+   "Tiancheng Cao",
+   "Tianchi Yue",
+   "Tianhao Cheng",
+   "Tianning Li",
+   "Tingdan Luo",
+   "Wang You",
+   "Wei Ji",
+   "Wei Yuan",
+   "Wei Zhang",
+   "Weibo Wu",
+   "Weihao Xie",
+   "Wen Sun",
+   "Wenjin Deng",
+   "Wenzhen Zheng",
+   "Wuxun Xie",
+   "Xiangfeng Wang",
+   "Xiangwen Kong",
+   "Xiangyu Liu",
+   "Xiangyu Zhang",
+   "Xiaobo Yang",
+   "Xiaojia Liu",
+   "Xiaolan Yuan",
+   "Xiaoran Jiao",
+   "Xiaoxiao Ren",
+   "Xiaoyun Zhang",
+   "Xin Li",
+   "Xin Liu",
+   "Xin Wu",
+   "Xing Chen",
+   "Xingping Yang",
+   "Xinran Wang",
+   "Xu Zhao",
+   "Xuan He",
+   "Xuanti Feng",
+   "Xuedan Cai",
+   "Xuqiang Zhou",
+   "Yanbo Yu",
+   "Yang Li",
+   "Yang Xu",
+   "Yanlin Lai",
+   "Yanming Xu",
+   "Yaoyu Wang",
+   "Yeqing Shen",
+   "Yibo Zhu",
+   "Yichen Lv",
+   "Yicheng Cao",
+   "Yifeng Gong",
+   "Yijing Yang",
+   "Yikun Yang",
+   "Yin Zhao",
+   "Yingxiu Zhao",
+   "Yinmin Zhang",
+   "Yitong Zhang",
+   "Yixuan Zhang",
+   "Yiyang Chen",
+   "Yongchi Zhao",
+   "Yongshen Long",
+   "Yongyao Wang",
+   "Yousong Guan",
+   "Yu Zhou",
+   "Yuang Peng",
+   "Yuanhao Ding",
+   "Yuantao Fan",
+   "Yuanwei Lu",
+   "Yuanzhen Yang",
+   "Yuchu Luo",
+   "Yudi Zhao",
+   "Yue Peng",
+   "Yueqiang Lin",
+   "Yufan Lu",
+   "Yuling Zhao",
+   "Yunzhou Ju",
+   "Yurong Zhang",
+   "Yusheng Li",
+   "Yuxiang Yang",
+   "Yuyang Chen",
+   "Yuzhu Cai",
+   "Zejia Weng",
+   "Zetao Hong",
+   "Zexi Li",
+   "Zhe Xie",
+   "Zheng Ge",
+   "Zheng Gong",
+   "Zheng Zeng",
+   "Zhenyi Lu",
+   "Zhewei Huang",
+   "Zhichao Chang",
+   "Zhiguo Huang",
+   "Zhiheng Hu",
+   "Zidong Yang",
+   "Zili Wang",
+   "Ziqi Ren",
+   "Zixin Zhang",
+   "Zixuan Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2602.10604v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2602.10604v2",
+  "published_iso": "2026-02-11T07:53:51Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Reducing Credit Assignment Variance via Counterfactual Reasoning Paths",
+  "title_norm": "reducing credit assignment variance via counterfactual reasoning paths",
+  "abstract": "Reinforcement learning for multi-step reasoning with large language models (LLMs) typically relies on sparse terminal rewards, which creates a poorly conditioned credit-assignment problem: the final feedback is propagated uniformly across all intermediate decisions. This leads to high gradient variance, unstable training, and many ineffective updates, ultimately limiting sustained model improvement. We propose a counterfactual-comparison framework for credit assignment. For each input, the framework samples multiple reasoning trajectories and treats their differences as implicit approximations to alternative decisions. This yields an implicit process-level advantage estimator that converts sparse terminal rewards into step-sensitive learning signals. Building on this framework, we introduce Implicit Behavior Policy Optimization (IBPO), which substantially improves training stability and the performance ceiling on mathematical and code-reasoning benchmarks. Our results point to a promising direction for unlocking the reasoning potential of LLMs.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Fei Ding",
+   "Yongkang Zhang",
+   "Youwei Wang",
+   "Zijian Zeng"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.16302v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.16302v2",
+  "published_iso": "2026-04-20T13:33:54Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "From Model-Based Screening to Data-Driven Surrogates: A Multi-Stage Workflow for Exploring Stochastic Agent-Based Models",
+  "title_norm": "from model based screening to data driven surrogates a multi stage workflow for ",
+  "abstract": "Systematic exploration of Agent-Based Models (ABMs) is challenged by the curse of dimensionality and their inherent stochasticity. We present a multi-stage pipeline integrating the systematic design of experiments with machine learning surrogates. Using a predator-prey case study, our methodology proceeds in two steps. First, an automated model-based screening identifies dominant variables, assesses outcome variability, and segments the parameter space. Second, we train Machine Learning models to map the remaining nonlinear interaction effects. This approach automates the discovery of unstable regions where system outcomes are highly dependent on nonlinear interactions between many variables. Thus, this work provides modelers with a rigorous, hands-off framework for sensitivity analysis and policy testing, even when dealing with high-dimensional stochastic simulators.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Paul Saves",
+   "Matthieu Mastio",
+   "Nicolas Verstaevel",
+   "Benoit Gaudou"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.03350v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.03350v1",
+  "published_iso": "2026-04-03T15:32:49Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "The Cancellation Hypothesis in Critic-Free RL: From Outcome Rewards to Token Credits",
+  "title_norm": "the cancellation hypothesis in critic free rl from outcome rewards to token cred",
+  "abstract": "A commonly accepted explanation of critic-free RL for LLMs, based on sequence-level rewards, is that it reinforces successful rollouts with a positive advantage while penalizing failed ones. In contrast, we study critic-free RL from a token-level perspective, revealing the token-flipping phenomenon: positive and negative rollouts exhibit remarkably similar proportions of tokens whose probabilities are boosted or suppressed during RL training. To explain this phenomenon, we further show that a token's change in probability is not fully determined by its own advantage; coupled gradient interactions with other tokens also play a non-negligible role. Specifically, these token coupling effects occur primarily between identical tokens that are both predicted with low confidence. Building upon this analysis, we propose the cancellation hypothesis: as a result of coupling, opposing signals cancel out for tokens shared by positive and negative rollouts, while tokens more specific to successful rollouts receive stronger reinforcement, thereby inducing hidden token-level credit assignment from rollout-level rewards. We support this hypothesis with complementary empirical evidence. (1) Compared with training on only positive rollouts, critic-free RL shifts updates from template and formatting tokens toward reasoning tokens; (2) Tokens boosted by critic-free RL consistently demonstrate higher value than suppressed tokens, regardless of whether they originate from positive or negative rollouts. Guided by this view, we implement two batching interventions to encourage or preserve cancellation in critic-free RL training: query-preserved mini-batching and reward-balanced batching. Despite their simplicity, these interventions improve RLVR training across multiple model scales, supporting cancellation as both an explanatory principle and a practical design criterion for critic-free RL training.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Tianhao Cheng",
+   "Zeyu Huang",
+   "Zihan Qiu",
+   "Yu Cheng",
+   "Edoardo Ponti",
+   "Yinghui Xu",
+   "Ivan Titov",
+   "Zenglin Xu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2605.08666v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2605.08666v1",
+  "published_iso": "2026-05-09T04:07:20Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "A Counterfactual Diagnostic Framework for Explaining KS Deterioration in Credit Risk Model Validation",
+  "title_norm": "a counterfactual diagnostic framework for explaining ks deterioration in credit ",
+  "abstract": "The Kolmogorov-Smirnov (KS) statistic is widely used in credit risk model monitoring and validation to assess discriminatory power. In practice, a material decline in KS often triggers governance review and requires validation teams to identify the breach source and the potential business risk. However, such diagnosis is frequently conducted on an ad hoc basis, relying on the judgment of individual validators rather than a standardized analytical framework. This paper proposes a counterfactual diagnostic framework for explaining KS deterioration in credit risk model validation. The framework sequentially attributes observed KS decline to sampling variability, portfolio composition change, covariate shift, and residual deterioration consistent with model drift, with explicit gateway conditions governing escalation at each stage. Simulation experiments demonstrate that the proposed approach provides more interpretable and governance-relevant explanations than threshold-based review alone, and contributes to more consistent, transparent, and defensible performance-breach assessment in credit risk model validation.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yiqing Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.11561v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.11561v1",
+  "published_iso": "2026-04-13T14:45:26Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "VAmoS Bench: Voice Agent Simulation Bench",
+  "title_norm": "vamos bench voice agent simulation bench",
+  "abstract": "Production voice agents span cascaded, speech-to-speech, and hybrid architectures. Voice-agent benchmarks typically measure component quality and conversational properties such as word error rate, latency, naturalness, and turn-taking. Fewer measure whether the agent handled a phone call correctly on its own. Contact centers refer to this as ``containment'': the share of phone calls the automated system resolves without handing off to a human. On some phone calls the right outcome is refusal or a redirect. To address this gap, we introduce VAmoS Bench, the Voice Agent Simulation Bench. It measures complete voice-agent systems end to end in a stateful customer-support task. The agent is Riley, a credit-card support representative for a fictional bank who can freeze, cancel, replace, or activate a card. Each of 100 scenarios supplies a simulated caller with a private goal and a seeded PostgreSQL backend. The platform uses each scenario to populate and activate an isolated simulation in which the caller reaches Riley over audio; roughly one-third apply adversarial pressure. The agent can use five tools that execute real SQL against the backend. Each scenario also defines binary assertions. A grader evaluates them against the complete trace of what the caller and agent said and what the agent did, including tool invocations, arguments, and returned rows. This catches an agent that claims to have changed a card without updating the database, as well as one that makes the right database change while disclosing protected information. This first benchmark version focuses on financial services. Its evaluation protocol supports an evolving leaderboard: additional voice agents can be evaluated on the same version, while later versions can expand the tasks and scenarios.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Joshua Meyer",
+   "Sahar Shayegan",
+   "Ritiz Tambi",
+   "Ali Khan",
+   "Sun Kim",
+   "Victor Shih",
+   "Mehdi Jamei",
+   "Andi Partovi"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2607.27453v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2607.27453v1",
+  "published_iso": "2026-07-29T20:42:38Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "SPADER: Step-wise Peer Advantage with Diversity-Aware Exploration Rewards for Multi-Answer Question Answering",
+  "title_norm": "spader step wise peer advantage with diversity aware exploration rewards for mul",
+  "abstract": "Large language models are increasingly deployed as tool-augmented agents to acquire information beyond parametric knowledge. While recent work has improved long-horizon tool-use reasoning, most approaches focus on tasks with a single correct answer. In contrast, many real-world queries require discovering a comprehensive set of valid answers, a setting known as Multi-Answer QA. This setting raises two challenges: fine-grained credit assignment over long search trajectories and reward alignment for sustained exploration beyond easy high-frequency entities. We propose SPADER, a reinforcement learning framework for long-horizon tool use in Multi-Answer QA. SPADER includes Step-wise Peer Advantage (SPA), a critic-free step-level credit assignment mechanism that aligns parallel trajectories by decision step and estimates advantages from peer returns. It also includes a diversity-aware exploration reward that promotes long-tail entity discovery by upweighting rare findings and downweighting redundant ones. Experiments on QAMPARI, Mintaka, WebQSP, and QUEST show that SPADER generally improves recall and overall F1 over prompting-based agents, outcome-supervised RL methods, and recent step-level supervision approaches. Our code and model weights are available at https://github.com/KhanCold/spader.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Qiming Shi",
+   "Zhaolu Kang",
+   "Yunfan Zhou",
+   "Di Weng",
+   "Yingcai Wu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.00593v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.00593v2",
+  "published_iso": "2026-05-30T07:47:42Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "COSAC: Counterfactual Credit Assignment in Sequential Cooperative Teams",
+  "title_norm": "cosac counterfactual credit assignment in sequential cooperative teams",
+  "abstract": "In cooperative teams where agents act in a fixed order and share a single team-level reward (multi-agent language systems, sequential robotic tasks), per-agent credit assignment is under-determined. Critic-based approaches scale poorly as the number of agents grows owing to the costly maintenance of joint/factored critic(s), whereas the existing critic-free alternatives have other issues: common credit across agents that couples every agent's signal to teammate noise, importance-sampling corrections for upstream-update staleness that incur variance exponential in team size, or per-agent counterfactual replay that isolates each agent's effect at the price of extra environment or reward calls.\n  We propose COSAC, a critic-free per-agent policy gradient for sequential cooperative teams. COSAC fits an additive per-agent decomposition of the team reward by a single ridge regression on the rollout batch (giving each agent a learning signal decoupled from teammate noise), and computes each agent's counterfactual advantage from fictitious continuations of the current policy (policy forward passes that replace both importance-sampling reweighting and per-agent environment replay, at no extra environment or reward cost). The estimator instantiates the Sequential Aristocrat Utility (SeqAU), our extension of Wolpert and Tumer's (2001) aristocrat utility to sequential teams. We prove bias and variance bounds on SeqAU credits that stay controlled as the team grows. Our controlled study on sequential bandits demonstrates that COSAC attains the lowest advantage MSE and consistently low learning regret across team sizes up to $K = 16$. On the AI2 Reasoning Challenge (ARC) task, where four Qwen3-0.6B agents reason in turn about a grade-school science question, COSAC attains faster convergence than the other critic-free baselines.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Shripad Deshmukh",
+   "Jayakumar Subramanian",
+   "Raghavendra Addanki",
+   "Nikos Vlassis"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.17693v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.17693v2",
+  "published_iso": "2026-04-20T01:14:59Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "Your Code Agent Can Grow Alongside You with Structured Memory",
+  "title_norm": "your code agent can grow alongside you with structured memory",
+  "abstract": "While \"Intent-oriented programming\" (or \"Vibe Coding\") redefines software engineering, existing code agents remain tethered to static code snapshots. Consequently, they struggle to model the critical information embedded in the temporal evolution of projects, failing to leverage the \"reasoning trajectories\" implicit in past successful practices. This limitation results in rigid behavioral logic and a lack of autonomous adaptability, ultimately hindering their ability to tackle complex, repository-level problems. To bridge this static-dynamic mismatch, we propose MemCoder, a framework designed to enable continual human-AI co-evolution. MemCoder first structures historical human experience to distill latent intent-to-code mappings from past commits. It then employs a self-refinement mechanism driven by verification feedback to correct agent behavior in real-time. Crucially, an experience self-internalization mechanism is introduced to crystallize human-validated solutions into long-term knowledge, thereby supporting sustained evolution. Experimental results on SWE-bench Verified demonstrate that MemCoder not only achieves State-of-the-Art (SOTA) performance but also delivers a 9.4% improvement in resolved rate over the general foundation model DeepSeek-V3.2. These findings indicate that equipping agents with the capability to co-evolve with humans via project history and real-time feedback effectively unlocks the potential of general models in complex software engineering tasks.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yi-Xuan Deng",
+   "Xiaoqin Liu",
+   "Yi Zhang",
+   "Guo-Wei Yang",
+   "Shuojin Yang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.13258v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.13258v1",
+  "published_iso": "2026-02-25T06:39:29Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Ranking-Augmented On-Policy Optimization with Adaptive Advantage-Normalization for Constrained Control",
+  "title_norm": "ranking augmented on policy optimization with adaptive advantage normalization f",
+  "abstract": "This paper analyzes the boundedness and feasibility properties of Advantage-Ranked Group Relative Policy Optimization (A-GRPO), a ranking-augmented, critic-free policy gradient method employing a Transformer-encoder actor for fixed-horizon control with terminal constraints. When feasibility is evaluated only at the final step, the resulting sparse feedback destabilizes critic-based advantage estimation and weakens standard Lagrangian approaches. A trajectory-level ranking mechanism that augments group-relative policy updates by reweighting advantages according to constraint satisfaction is formalized, and three results are established: (i) a scale-adaptive per-timestep normalization bounds advantage variance at every timestep independently, (ii) the ranked advantage strictly separates feasible from violating trajectories under a verifiable ranking-weight condition, biasing the policy gradient toward constraint satisfaction, and (iii) the adaptive dual variables remain bounded and exhibit a drift-balance property that acts as a feedback mechanism for feasibility. These results are validated on a 3,605-step series-hybrid powertrain energy management task with a terminal state-of-charge constraint, where A-GRPO achieves 75.4% mean sustained feasibility with return within 3.7% of the dynamic programming optimum, outperforming a Proximal Policy Optimization with Lagrangian penalties (PPO-Lag) baseline (27.4% sustained), and ablation experiments confirm that both the ranking and Lagrangian components are necessary for this performance.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Md Ragib Rownak",
+   "Sidra Ghayour Bhatti",
+   "Qadeer Ahmed"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.15359v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.15359v1",
+  "published_iso": "2026-08-15T18:30:54Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "When AAA Satisfies Nothing: Impossibility Theorems for Structured Credit Ratings",
+  "title_norm": "when aaa satisfies nothing impossibility theorems for structured credit ratings",
+  "abstract": "A credit rating of AAA asserts near-certainty of repayment. This paper asks whether the pre-crisis information environment could have supported that assertion for structured products. Bayes' theorem implies that any reliability target requires a minimum level of statistical discrimination between instruments that will repay and those that will not. At structured-finance base rates, a four-nines reliability target demands discrimination on the order of 10,000 to 1. A three-nines target demands 1,000 to 1. Nothing in the published credit-prediction literature provides an affirmative basis for believing that discrimination of this magnitude was achievable with the data available at rating time. Retrospectively, the realized system fell short of the four-nines benchmark by roughly 90,000-fold. The framework accommodates the historical feasibility of corporate AAA ratings, where high base rates and rich information produce low required discrimination. Illustrative calibrations for contemporary collateralized loan obligations suggest that material tension between the precision target and the information environment persists. The central implication is that the AAA precision claim itself likely exceeded what the available information could support.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Marco Pollanen"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.20877v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.20877v1",
+  "published_iso": "2026-04-11T01:44:14Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "From Agent Traces to Trust: A Survey of Evidence Tracing and Execution Provenance in LLM Agents",
+  "title_norm": "from agent traces to trust a survey of evidence tracing and execution provenance",
+  "abstract": "Large language model (LLM)-based agents are evolving from passive text generators into autonomous systems capable of planning, tool use, retrieval, memory access, environmental interaction, and multi-agent collaboration. These capabilities expand agent autonomy, but also make agent behavior harder to verify, debug, and audit. Final-answer accuracy alone cannot explain how an output was produced, which evidence supported each claim, whether tool calls were justified, how memory influenced later decisions, or where failures originated. This survey examines evidence tracing and execution provenance as foundations for process-level accountability in trustworthy LLM agents. We define execution provenance as the typed graph of an agent execution and evidence tracing as its projection onto evidence-support relations. This perspective connects retrieval grounding, claim support, tool-use safety, memory lineage, observability, debugging, audit, and recovery within a unified framework. We introduce a taxonomy covering trace sources, evidence and execution units, provenance relations, tracing granularity and timing, representation forms, and trust functions. We then review key methodological directions, including provenance representation, evidence attribution, tool-use provenance, runtime guardrails, provenance-bearing memory, observability, and failure diagnosis. Finally, we discuss benchmarks, datasets, metrics, and open challenges for building provenance-aware, auditable, and recoverable agent systems.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yiqi Wang",
+   "Jiaqi Zhang",
+   "Taotao Cai",
+   "Zirui Liu",
+   "Qingqiang Sun",
+   "Zequn Sun",
+   "Zhangkai Wu",
+   "Manqing Dong",
+   "Mingkai Zheng",
+   "Xuefei Yin",
+   "Yanming Zhu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.04990v4",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.04990v4",
+  "published_iso": "2026-06-03T15:12:47Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "FlowSteer: Guiding Few-Step Image Synthesis with Authentic Trajectories",
+  "title_norm": "flowsteer guiding few step image synthesis with authentic trajectories",
+  "abstract": "With the success of flow matching in visual generation, sampling efficiency remains a critical bottleneck for its practical application. Among flow models' accelerating methods, ReFlow has been somehow overlooked although it has theoretical consistency with flow matching. This is primarily due to its suboptimal performance in practical scenarios compared to consistency distillation and score distillation. In this work, we investigate this issue within the ReFlow framework and propose FlowSteer, a method unlocks the potential of ReFlow-based distillation by guiding the student along teacher's authentic generation trajectories. We first identify that Piecewised ReFlow's performance is hampered by a critical distribution mismatch during the training and propose Online Trajectory Alignment(OTA) to resolve it. Then, we introduce a adversarial distillation objective applied directly on the ODE trajectory, improving the student's adherence to the teacher's generation trajectory. Furthermore, we find and fix a previously undiscovered flaw in the widely-used FlowMatchEulerDiscreteScheduler that largely degrades few-step inference quality. Our experiment result on SD3 demonstrates our method's efficacy.",
+  "year": 2025,
+  "venue": "arXiv",
+  "authors": [
+   "Lei Ke",
+   "Hubery Yin",
+   "Gongye Liu",
+   "Zhengyao Lv",
+   "Jingcai Guo",
+   "Chen Li",
+   "Wenhan Luo",
+   "Yujiu Yang",
+   "Jing Lyu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2511.18834v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2511.18834v1",
+  "published_iso": "2025-11-24T07:13:23Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Re-feeding Is Not Replaying: Measuring Replay Noise in Counterfactual Token-Credit Estimation",
+  "title_norm": "re feeding is not replaying measuring replay noise in counterfactual token credi",
+  "abstract": "Per-token counterfactual credit estimation asks which token in a language-model rollout caused the final answer to be right or wrong: cut the transcript at a pivot, substitute an alternative token, replay continuations, and compare outcomes. Published methods re-feed the transcript prefix as a fresh prompt, assuming this reproduces the state the model passed through during generation. We measure what that assumption costs on a stock inference engine, with a three-pass design: continuations resumed from the verified decode-time KV state, an identical second exact pass (a replica noise floor), and a re-feed pass. Across six configurations and three models (including a GRPO-trained checkpoint), at low-margin decision tokens, re-feeding changes the credit estimate at rates 14-28 percentage points above the replica floor (7-21pp under a treatment-independent conditioning; problem-clustered t = 2.9-6.4). Most changes are zero-boundary crossings of the quantized estimator rather than polarity reversals, and the perturbation is consistent with mean-zero, so averaged quantities are largely safe; but selection is not: a critical-token set chosen by thresholding $|\\hat{A}_t|$ under re-feed overlaps the exact-resume selection at Jaccard 0.34-0.90, versus a 0.63-0.96 replica ceiling. A causal confirmation closes the loop: under vLLM's batch-invariant kernels all three passes are identical on every measured channel, with both disagreement rates exactly zero. Replica passes themselves disagree on 9-23% of eligible estimates: single-sample credit measurements at decision tokens are unreliable under any replay. Settings were fixed in advance; exact-pass cache hits in the second campaign are instrumented (100% hit rate, 3,434 pivots); total compute was under 10 USD. We recommend that counterfactual credit studies resume decoder state or use batch-invariant kernels, and report a replica floor.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Nils Matteson"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.15621v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.15621v1",
+  "published_iso": "2026-06-14T06:09:16Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "Beyond Accuracy: Auditing Spatial Provenance in Visual Token Pruning for OCR-Critical MLLM Inference",
+  "title_norm": "beyond accuracy auditing spatial provenance in visual token pruning for ocr crit",
+  "abstract": "Visual-token pruning is usually judged by answer quality at a fixed retention budget. For text-rich multimodal large language models (MLLMs), this protocol can miss a distinct failure: an answer remains correct even when no retained token is locally traceable to the small OCR region that supports it. We turn this blind spot into an evidence-risk audit that couples answer behavior with geometric token-origin provenance, interventions, and realized cost; transparent training-free selectors isolate controlled operating points. On locked image-disjoint confirmation, Qwen Target at 30% retention has observed accuracy 0.786 versus 0.783 for Full (paired image-cluster difference +0.003, 95% CI [-0.014, +0.020]), yet same-budget Target, Random, and Grid retain sharply different positive-support coverage: 0.620, 0.270, and 0.318. Across Qwen3-VL-8B, LLaVA-1.5-7B, and InternVL3.5-8B, matched controls, interventions, detector tests, and external methods reveal model-specific quality-risk-traceability frontiers that accuracy alone does not expose. Materialized prefixes yield up to 4.32x batch-prefill speedup and 76.4% lower incremental peak memory; full-validation TextVQA and DocVQA further show that favorable target-verification points do not imply task-general compression. Visual-token pruning should therefore report surviving spatial provenance and realized cost alongside quality and compression.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Feixiang Liu",
+   "Qiang Qiu",
+   "Hao Zhang",
+   "Xinyue Wang"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.00077v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.00077v2",
+  "published_iso": "2026-07-29T13:45:31Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Three-Step Nav: A Hierarchical Global-Local Planner for Zero-Shot Vision-and-Language Navigation",
+  "title_norm": "three step nav a hierarchical global local planner for zero shot vision and lang",
+  "abstract": "Breakthrough progress in vision-based navigation through unknown environments has been achieved by using multimodal large language models (MLLMs). These models can plan a sequence of motions by evaluating the current view at each time step against the task and goal given to the agent. However, current zero-shot Vision-and-Language Navigation (VLN) agents powered by MLLMs still tend to drift off course, halt prematurely, and achieve low overall success rates. We propose Three-Step Nav to counteract these failures with a three-view protocol: First, \"look forward\" to extract global landmarks and sketch a coarse plan. Then, \"look now\" to align the current visual observation with the next sub-goal for fine-grained guidance. Finally, \"look backward\" audits the entire trajectory to correct accumulated drift before stopping. Requiring no gradient updates or task-specific fine-tuning, our planner drops into existing VLN pipelines with minimal overhead. Three-Step Nav achieves state-of-the-art zero-shot performance on the R2R-CE and RxR-CE dataset. Our code is available at https://github.com/ZoeyZheng0/3-step-Nav.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Wanrong Zheng",
+   "Yunhao Ge",
+   "Laurent Itti"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.26946v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.26946v2",
+  "published_iso": "2026-04-29T17:55:05Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "FACET: Preserving Source Intent and Executable State in Terminal Task Synthesis",
+  "title_norm": "facet preserving source intent and executable state in terminal task synthesis",
+  "abstract": "Training terminal agents requires scalable executable supervision, yet synthesizing high-quality terminal tasks remains challenging. Each task couples an instruction, an initialized environment, a reference solution, and an executable verifier; if these artifacts are generated from inconsistent assumptions, the resulting task may be unsolvable or incorrectly evaluated. Meanwhile, multi-stage synthesis can discard the goals, dependencies, state transitions, and procedural constraints encoded in the original sources. We present FACET (Fine-grained Agentic Construction of Executable Tasks), a framework that addresses both information preservation and cross-artifact consistency. FACET reconstructs related agent skills into coherent, information-rich scenarios, then realizes and repairs the execution environment before generating the final task artifacts. The resulting container state serves as shared grounding for the instruction, solution, and verifier, while execution-based validation and targeted repair correct artifact-specific failures without unnecessarily regenerating valid components. FACET produces complex terminal tasks with dense executable checks, and successful trajectories collected from these tasks provide effective, data-efficient supervision. Fine-tuning models across multiple scales consistently improves performance on Terminal-Bench 2.1, while analyses of alternative generation schemes support the importance of environment-grounded construction for task validity and solution-verifier alignment. These results establish source-intent preservation and shared executable-state grounding as key principles for scalable terminal-task synthesis.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Kou Shi",
+   "Zun Wang",
+   "Qisheng Su",
+   "Shiting Huang",
+   "Ziao Zhang",
+   "Zhen Fang",
+   "Qingnan Ren",
+   "Jin Liu",
+   "Yu Zeng",
+   "Yiming Zhao",
+   "Lin Chen",
+   "Zehui Chen",
+   "Feng Zhao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.18580v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.18580v1",
+  "published_iso": "2026-08-19T06:19:20Z",
+  "from_query": [
+   "terminal-artifact counterfactual step credit"
+  ]
+ },
+ {
+  "title": "S-Agent: Spatial Tool-Use Elicits Reasoning for Spatial Intelligence",
+  "title_norm": "s agent spatial tool use elicits reasoning for spatial intelligence",
+  "abstract": "Real-world spatial intelligence requires reasoning over a continuous and evolving 3D world, yet existing VLMs and tool-augmented agents largely remain tied to static, stateless inference from isolated visual observations. We introduce \\textbf{\\textsc{S-Agent}}, a spatial tool-use agentic paradigm for understanding and reasoning over continuous multi-view images and videos. By formulating spatial reasoning as spatio-temporal evidence accumulation rather than isolated frame-level prediction, \\textsc{S-Agent} reshapes spatial perception into scene-centric understanding beyond frame-centric recognition. Specifically, \\textsc{S-Agent} casts the VLM as a semantic planner that decides what evidence is needed, while a hierarchy of spatial tools and experts grounds objects in 2D, lifts them into 3D geometric evidence, and aggregates this evidence into high-level spatial knowledge (\\textit{e.g.}, counting, measurement, orientation, and relative position). Additionally, a temporal memory mechanism, including Scene Memory for maintaining the evolving scene state and Agent Memory for accumulating reasoning context, enables evidence integration across frames and reasoning steps. Comprehensive experiments on multi-view and video spatial reasoning benchmarks show that \\textsc{S-Agent} consistently improves both open-source and closed-source VLMs in a training-free manner. Beyond inference-time augmentation, supervised fine-tuning (SFT) on \\textsc{S-Agent}-generated spatial trajectories \\textsc{S-300K} yields \\textsc{S-Agent-8B}, a compact spatial agent that significantly surpasses similar-scale baselines (e.g., Qwen3-VL-8B) and performs comparably to advanced closed-source models (e.g., GPT-5.4 and Gemini 3).",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Yalun Dai",
+   "Hao Li",
+   "Shulin Tian",
+   "Runmao Yao",
+   "Yuhao Dong",
+   "Fangzhou Hong",
+   "Zhaoxi Chen",
+   "Fangfu Liu",
+   "Tao Wang",
+   "Kim-Hui Yap",
+   "Ziwei Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.20515v3",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.20515v3",
+  "published_iso": "2026-06-18T17:34:55Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Step Potential Advantage Estimation: Harnessing Intermediate Confidence and Correctness for Efficient Mathematical Reasoning",
+  "title_norm": "step potential advantage estimation harnessing intermediate confidence and corre",
+  "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) elicits long chain-of-thought reasoning in large language models (LLMs), but outcome-based rewards lead to coarse-grained advantage estimation. While existing approaches improve RLVR via token-level entropy or sequence-level length control, they lack a semantically grounded, step-level measure of reasoning progress. As a result, LLMs fail to distinguish necessary deduction from redundant verification: they may continue checking after reaching a correct solution and, in extreme cases, overturn a correct trajectory into an incorrect final answer. To remedy the lack of process supervision, we introduce a training-free probing mechanism that extracts intermediate confidence and correctness and combines them into a Step Potential signal that explicitly estimates the reasoning state at each step. Building on this signal, we propose Step Potential Advantage Estimation (SPAE), a fine-grained credit assignment method that amplifies potential gains, penalizes potential drops, and applies penalty after potential saturates to encourage timely termination. Experiments across multiple benchmarks show SPAE consistently improves accuracy while substantially reducing response length, outperforming strong RL baselines and recent efficient reasoning and token-level advantage estimation methods. The code is available at https://github.com/cii030/SPAE-RL.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Fei Wu",
+   "Zhenrong Zhang",
+   "Qikai Chang",
+   "Jianshu Zhang",
+   "Quan Liu",
+   "Jun Du"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2601.03823v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2601.03823v1",
+  "published_iso": "2026-01-07T11:36:01Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures",
+  "title_norm": "causal agent replay counterfactual attribution for llm agent failures",
+  "abstract": "When an LLM agent fails -- issues a refund it should not have, calls the wrong tool, leaks data -- existing tooling answers what happened (observability) or whether it passed (evaluation), but not which step caused the failure. The obvious heuristics are wrong: the step that executes the harmful action is usually not the step that decided on it, and LLM-judge attribution is correlational and unreliable (state-of-the-art step-level accuracy on the Who&When benchmark is about 14%). We present Causal Agent Replay (CAR), which answers the question by intervention: it models an agent run as a structural causal model, applies a do-operation to a step, and re-executes the trajectory forward under the same stochastic policy, measuring the shift in the outcome distribution. We define an intervention algebra over agent steps, a single-step contrastive estimator whose point-of-commitment rule resolves a confound specific to stochastic run-forward, and a budget-bounded Monte-Carlo Shapley estimator that splits credit across interacting steps. Every effect is reported with confidence intervals. We validate against synthetic structural causal models with planted ground truth: the contrastive estimator recovers the pivotal step, and Shapley recovers a two-step interaction (0.44, 0.45, ~0; efficiency sum 0.909 versus the analytic 0.91). CAR is open source and runs on hosted or free local models.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jaineet Shah"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.08275v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.08275v1",
+  "published_iso": "2026-06-06T17:44:23Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "STEP: Score-Based Temporal Energy for Human Pose Video Anomaly Detection",
+  "title_norm": "step score based temporal energy for human pose video anomaly detection",
+  "abstract": "Skeleton-based Video Anomaly Detection (VAD) offers a robust, privacy-preserving solution for identifying abnormal behaviors. To model the distribution of normal static and moving poses, recent methods train Energy-Based Models (EBMs) via Denoising Score Matching (DSM). However, directly injecting noise, required for training, into raw joint coordinates creates physically impossible poses, and this structural collapse severely worsens as the temporal window expands. To address this, we introduce STEP, a simple framework that utilizes Principal Component Analysis (PCA) to project pose sequences into a compact, whitened PC-space. Learning the data density within this well-behaved PC-space ensures that the injected noise translates into physically plausible variations, which allows the model to process longer video sequences without the performance collapse of raw coordinate baselines. Additionally, to mitigate inherent pose estimation inaccuracies arising from occlusions or motion blur, we integrate a sequence-level weighting mechanism based on the estimator's confidence scores. Operating at real-time computational efficiency, our simple and lightweight framework outperforms the previous skeleton-based state-of-the-art by 12.2% (90.1% AUROC) on the challenging UBnormal dataset and achieves highly competitive results by improving on the ShanghaiTech benchmark.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jakub Micorek",
+   "Mateusz Koziński",
+   "Horst Possegger"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2608.19987v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2608.19987v1",
+  "published_iso": "2026-08-20T13:02:19Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "DocArena: Turning Raw Documents into Controllable Training Environments for Document Search Agents",
+  "title_norm": "docarena turning raw documents into controllable training environments for docum",
+  "abstract": "Recent methods train search agents via reinforcement learning from (question, answer, evidence) tuples without requiring expert trajectories. The tuples serve as the training environment, and whose properties directly shape what search strategies and generalization abilities the agent can develop. While prior works have made encouraging progress in improving training data quality, existing environments remain predominantly text-based and existing approaches can struggle to construct training environments that are controllable, scalable, and account for multimodal data. Given this, we propose DocArena, a fully automated data curation pipeline building on the practical need for multimodal document search and question-answering. It transforms raw document collections into training environments for search agents without any human annotation. The pipeline first structures and indexes documents through MLLM-based visual perception, then profiles and leverage the cross-page information distribution to construct reasoning-intensive QA pairs, as well as performs cascaded quality assurance operations via MLLM. We introduce DocArena-79K with QA pairs from 8,336 documents spanning 16 domains and 49 languages. We further design a Doc-Search agent infrastructure that decouples visual perception from the policy model, allowing text-based LLMs to serve as the reasoning backbone for multimodal document retrieval and QA. Under a unified evaluation framework where only the policy model differs, experiments on six multimodal document scenarios and seven text-based QA benchmarks show that agents trained on DocArena data achieve the best performance on both retrieval accuracy and QA quality. Further analysis on agent search behaviors confirms the effectiveness and controllability of the constructed training environment.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Jiamian Wang",
+   "Ruiyi Zhang",
+   "Tong Yu",
+   "Jing Shi",
+   "Samyadeep Basu",
+   "Rajiv Jain",
+   "Zhiqiang Tao",
+   "Tong Sun"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.26122v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.26122v1",
+  "published_iso": "2026-05-27T21:21:42Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "PS-PPO: Prefix-Sampling PPO for Critic-Free RLHF",
+  "title_norm": "ps ppo prefix sampling ppo for critic free rlhf",
+  "abstract": "Reinforcement Learning from Human Feedback (RLHF) for Large Language Models increasingly relies on critic-free methods as a practical alternative to actor--critic training. Despite their simplicity, existing critic-free approaches propagate a trajectory-level learning signal uniformly across all tokens in a trajectory. This requires full-trajectory policy updates for every rollout, leading to substantial optimization cost for long reasoning traces, even though intermediate prefixes often contain enough information to largely determine the final outcome. We propose Prefix-Sampling Proximal Policy Optimization (PS-PPO), a compute-efficient critic-free method for RLHF that exploits this temporal redundancy. PS-PPO introduces a prompt-conditioned cutoff distribution and samples a cutoff timestep for each trajectory. During the update pass, PS-PPO backpropagates only through the sampled prefix of each trajectory and applies an importance-weighting correction so that the resulting truncated gradient estimator remains unbiased with respect to the full-trajectory objective. Experiments on mathematical reasoning and RLHF benchmarks show that PS-PPO achieves large reductions in training compute and peak GPU memory, while maintaining accuracy comparable to strong critic-free baselines.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Doo Hwan Hwang",
+   "Kee-Eung Kim"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.29758v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.29758v2",
+  "published_iso": "2026-06-29T04:04:32Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "VQ-Jarvis: Retrieval-Augmented Video Restoration Agent with Sharp Vision and Fast Thought",
+  "title_norm": "vq jarvis retrieval augmented video restoration agent with sharp vision and fast",
+  "abstract": "Video restoration in real-world scenarios is challenged by heterogeneous degradations, where static architectures and fixed inference pipelines often fail to generalize. Recent agent-based approaches offer dynamic decision making, yet existing video restoration agents remain limited by insufficient quality perception and inefficient search strategies. We propose VQ-Jarvis, a retrieval-augmented, all-in-one intelligent video restoration agent with sharper vision and faster thought. VQ-Jarvis is designed to accurately perceive degradations and subtle differences among paired restoration results, while efficiently discovering optimal restoration trajectories. To enable sharp vision, we construct VSR-Compare, the first large-scale video paired enhancement dataset with 20K comparison pairs covering 7 degradation types, 11 enhancement operators, and diverse content domains. Based on this dataset, we train a multiple operator judge model and a degradation perception model to guide agent decisions. To achieve fast thought, we introduce a hierarchical operator scheduling strategy that adapts to video difficulty: for easy cases, optimal restoration trajectories are retrieved in a one-step manner from a retrieval-augmented generation (RAG) library; for harder cases, a step-by-step greedy search is performed to balance efficiency and accuracy. Extensive experiments demonstrate that VQ-Jarvis consistently outperforms existing methods on complex degraded videos.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Xuanyu Zhang",
+   "Weiqi Li",
+   "Qunliang Xing",
+   "Jingfen Xie",
+   "Bin Chen",
+   "Junlin Li",
+   "Li Zhang",
+   "Jian Zhang",
+   "Shijie Zhao"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2603.22998v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2603.22998v1",
+  "published_iso": "2026-03-24T09:40:50Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ },
+ {
+  "title": "Stabilizing Efficient Reasoning with Step-Level Advantage Selection",
+  "title_norm": "stabilizing efficient reasoning with step level advantage selection",
+  "abstract": "Large language models (LLMs) achieve strong reasoning performance by allocating substantial computation at inference time, often generating long and verbose reasoning traces. While recent work on efficient reasoning reduces this overhead through length-based rewards or pruning, many approaches are post-trained under a much shorter context window than base-model training, a factor whose effect has not been systematically isolated. We first show that short-context post-training alone, using standard GRPO without any length-aware objective, already induces substantial reasoning compression-but at the cost of increasingly unstable training dynamics and accuracy degradation. To address this, we propose Step-level Advantage Selection (SAS), which operates at the reasoning-step level and assigns a zero advantage to low-confidence steps in correct rollouts and to high-confidence steps in verifier-failed rollouts, where failures often arise from truncation or verifier issues rather than incorrect reasoning. Across diverse mathematical and general reasoning benchmarks, SAS improves average Pass@1 accuracy by 0.86 points over the strongest length-aware baseline while reducing average reasoning length by 16.3%, yielding a better accuracy-efficiency trade-off.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Han Wang",
+   "Xiaodong Yu",
+   "Jialian Wu",
+   "Jiang Liu",
+   "Ximeng Sun",
+   "Mohit Bansal",
+   "Zicheng Liu"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2604.24003v1",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2604.24003v1",
+  "published_iso": "2026-04-27T03:34:59Z",
+  "from_query": [
+   "critic-free group-relative step advantage"
+  ]
+ },
+ {
+  "title": "Agentic Social Affordance Framework (ASAF): Agent Identity Design as a Collaboration Interface in Multi-Agent Systems",
+  "title_norm": "agentic social affordance framework asaf agent identity design as a collaboratio",
+  "abstract": "As AI systems evolve from single agents to multi-agent architectures, a critical design dimension has been overlooked: how the social identity of individual agents shapes human behavior within the collaboration. This paper introduces the Agentic Social Affordance Framework (ASAF), a theoretical framework extending Social Affordance theory to multi-agent AI systems. We propose that agent identity design functions as a collaboration interface--structuring how users perceive and engage with each agent, and thereby influencing Human-Agent collaboration outcomes. ASAF adopts the analytical separability of the social affordance layer and the engineering orchestration layer as a framing assumption--an organizing distinction that structures design analysis--rather than a testable claim about effect-independence. ASAF comprises three mechanisms: Identity Signaling, Behavioral Priming, and Collaborative Governance, and specifies their boundary conditions through a four-tier Identity Signal Fidelity Spectrum and an individual-difference moderating variable (anthropomorphizing vs. instrumentalizing cognitive style). We situate ASAF relative to affordance theory (Hutchby, 2001), the CASA paradigm (Gambino et al., 2020), and classical multi-agent systems research (Wooldridge & Jennings, 1995), identifying a directional reversal: where classical MAS used roles, norms, and coordination to constrain autonomous agents, ASAF applies the same organizational vocabulary to structure the cognition and oversight of human operators who remain in the loop. ASAF positions social affordance design as a first-class design responsibility that engineering orchestration cannot subsume. We outline directions for empirical validation, including a factorial design characterizing the empirical interaction surface between the social affordance and engineering orchestration layers.",
+  "year": 2026,
+  "venue": "arXiv",
+  "authors": [
+   "Meng-Han Lee"
+  ],
+  "citations": null,
+  "source": "arxiv",
+  "source_id": "2606.09832v2",
+  "doi": "",
+  "paper_url": "https://arxiv.org/abs/2606.09832v2",
+  "published_iso": "2026-04-19T13:52:36Z",
+  "from_query": [
+   "last-writer provenance over agent trajectories"
+  ]
+ }
+]

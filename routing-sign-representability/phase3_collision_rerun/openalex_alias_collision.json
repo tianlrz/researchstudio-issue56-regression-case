@@ -1,0 +1,1842 @@
+[
+ {
+  "title": "Shapley value: from cooperative game to explainable artificial intelligence",
+  "title_norm": "shapley value from cooperative game to explainable artificial intelligence",
+  "abstract": "Abstract With the tremendous success of machine learning (ML), concerns about their black-box nature have grown. The issue of interpretability affects trust in ML systems and raises ethical concerns such as algorithmic bias. In recent years, the feature attribution explanation method based on Shapley value has become the mainstream explainable artificial intelligence approach for explaining ML models. This paper provides a comprehensive overview of Shapley value-based attribution methods. We begin by outlining the foundational theory of Shapley value rooted in cooperative game theory and discussing its desirable properties. To enhance comprehension and aid in identifying relevant algorithms, we propose a comprehensive classification framework for existing Shapley value-based feature attribution methods from three dimensions: Shapley value type, feature replacement method, and approximation method. Furthermore, we emphasize the practical application of the Shapley value at different stages of ML model development, encompassing pre-modeling, modeling, and post-modeling phases. Finally, this work summarizes the limitations associated with the Shapley value and discusses potential directions for future research.",
+  "year": 2024,
+  "venue": "Autonomous Intelligent Systems",
+  "authors": [
+   "Meng Li",
+   "Hengyang Sun",
+   "Yanjun Huang",
+   "Hong Chen"
+  ],
+  "citations": 196,
+  "source": "openalex",
+  "source_id": "W4391685200",
+  "doi": "10.1007/s43684-023-00060-8",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s43684-023-00060-8.pdf",
+  "published_iso": "2024-02-09",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Disagreement amongst counterfactual explanations: how transparency can be misleading",
+  "title_norm": "disagreement amongst counterfactual explanations how transparency can be mislead",
+  "abstract": "Abstract Counterfactual explanations are increasingly used as an Explainable Artificial Intelligence (XAI) technique to provide stakeholders of complex machine learning algorithms with explanations for data-driven decisions. The popularity of counterfactual explanations resulted in a boom in the algorithms generating them. However, not every algorithm creates uniform explanations for the same instance. Even though in some contexts multiple possible explanations are beneficial, there are circumstances where diversity amongst counterfactual explanations results in a potential disagreement problem among stakeholders. Ethical issues arise when for example, malicious agents use this diversity to fairwash an unfair machine learning model by hiding sensitive features. As legislators worldwide tend to start including the right to explanations for data-driven, high-stakes decisions in their policies, these ethical issues should be understood and addressed. Our literature review on the disagreement problem in XAI reveals that this problem has never been empirically assessed for counterfactual explanations. Therefore, in this work, we conduct a large-scale empirical analysis, on 40 data sets, using 12 explanation-generating methods, for two black-box models, yielding over 192,000 explanations. Our study finds alarmingly high disagreement levels between the methods tested. A malicious user is able to both exclude and include desired features when multiple counterfactual explanations are available. This disagreement seems to be driven mainly by the data set characteristics and the type of counterfactual algorithm. XAI centers on the transparency of algorithmic decision-making, but our analysis advocates for transparency about this self-proclaimed transparency.",
+  "year": 2024,
+  "venue": "Top",
+  "authors": [
+   "Dieter Brughmans",
+   "Lissa Melis",
+   "David Martens"
+  ],
+  "citations": 26,
+  "source": "openalex",
+  "source_id": "W4396736898",
+  "doi": "10.1007/s11750-024-00670-2",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s11750-024-00670-2.pdf",
+  "published_iso": "2024-05-08",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "The Credit Suisse bailout in hindsight: not a bitter pill to swallow, but a case to follow",
+  "title_norm": "the credit suisse bailout in hindsight not a bitter pill to swallow but a case t",
+  "abstract": "Abstract In March 2023, Credit Suisse (CS) was bailed out based on the implementation of emergency law to the exclusion of all shareholder rights of the involved banks, likely violating basic principles of monetary order. However, this paved the way for a support plan amounting to 209 billion Swiss francs and the implementation of a state-orchestrated emergency merger with UBS. By the end of August 2023, UBS had fully paid back the support plan and reported the biggest-ever quarterly profit for a bank, amounting to 29 billion US dollars. UBS also started to absorb CS’s domestic business, thereby abandoning the branding of an institution with a history of 167 years. Popular accounts claim the plan could be considered a success and that there was no cost because the money was repaid. We critically evaluate the CS bailout, shedding light on key issues such as bailout-induced wealth transfers, the “too-big-to-fail” challenge, the likelihood of bank bailouts, the optimal level of bank equity, the doctrinal separation of solvency and liquidity, and the benefits of ex-ante market-based bank fragility indicators rather than ex-post accounting indicators. We infer a financial economist’s perspective, in which supervision is expanded by ex-ante market-based risk indicators, unweighted capital ratios are increased to adequately reflect large bank risks, and ex-ante paid liquidity options are introduced. Finally, we call for a public debate on the willingness of taxpayers to implicitly finance the too-big-to-fail risk of large banks.",
+  "year": 2024,
+  "venue": "Financial markets and portfolio management",
+  "authors": [
+   "Pascal Böni",
+   "Heinz Zimmermann"
+  ],
+  "citations": 5,
+  "source": "openalex",
+  "source_id": "W4391843759",
+  "doi": "10.1007/s11408-023-00443-0",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s11408-023-00443-0.pdf",
+  "published_iso": "2024-02-15",
+  "oa_field": "Economics, Econometrics and Finance",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Coalition-based task assignment with priority-aware fairness in spatial crowdsourcing",
+  "title_norm": "coalition based task assignment with priority aware fairness in spatial crowdsou",
+  "abstract": "Abstract With the widespread use of networked and geo-positioned mobile devices, e.g., smartphones, Spatial Crowdsourcing (SC), which refers to the assignment of location-based tasks to moving workers, is drawing increasing attention. One of the critical issues in SC is task assignment that allocates tasks to appropriate workers. We propose and study a novel SC problem, namely Coalition-based Task Assignment (CTA), where the spatial tasks (e.g., home improvement and furniture installation) may require more than one worker (forming a coalition) to cooperate to maximize the overall rewards of workers. We design a greedy and an equilibrium-based CTA approach. The greedy approach forms a set of worker coalitions greedily for performing tasks and uses an acceptance probability to identify high-value task assignments. In the equilibrium-based approach, workers form coalitions in sequence and update their strategies (i.e., selecting a best-response task), to maximize their own utility (i.e., the reward of the coalition they belong to) until a Nash equilibrium is reached. Since the equilibrium obtained is not unique and optimal in terms of total rewards, we further propose a simulated annealing scheme to find a better Nash equilibrium. To achieve fair task assignments, we optimize the framework to distribute rewards fairly among workers in a coalition based on their marginal contributions and give workers who arrive first at the SC platform highest priority. Extensive experiments demonstrate the efficiency and effectiveness of the proposed methods on real and synthetic data.",
+  "year": 2023,
+  "venue": "The VLDB Journal",
+  "authors": [
+   "Yan Zhao",
+   "Kai Zheng",
+   "Ziwei Wang",
+   "Liwei Deng",
+   "Bin Yang",
+   "Torben Bach Pedersen"
+  ],
+  "citations": 30,
+  "source": "openalex",
+  "source_id": "W4383554656",
+  "doi": "10.1007/s00778-023-00802-3",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s00778-023-00802-3.pdf",
+  "published_iso": "2023-07-07",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Partisan conflict over content moderation is more than disagreement about facts",
+  "title_norm": "partisan conflict over content moderation is more than disagreement about facts",
+  "abstract": "Social media companies have come under increasing pressure to remove misinformation from their platforms, but partisan disagreements over what should be removed have stymied efforts to deal with misinformation in the United States. Current explanations for these disagreements center on the \"fact gap\"-differences in perceptions about what is misinformation. We argue that partisan differences could also be due to \"party promotion\"-a desire to leave misinformation online that promotes one's own party-or a \"preference gap\"-differences in internalized preferences about whether misinformation should be removed. Through an experiment where respondents are shown false headlines aligned with their own or the opposing party, we find some evidence of party promotion among Democrats and strong evidence of a preference gap between Democrats and Republicans. Even when Republicans agree that content is false, they are half as likely as Democrats to say that the content should be removed and more than twice as likely to consider removal as censorship.",
+  "year": 2023,
+  "venue": "Science Advances",
+  "authors": [
+   "Ruth E. Appel",
+   "Jennifer Pan",
+   "Margaret E. Roberts"
+  ],
+  "citations": 20,
+  "source": "openalex",
+  "source_id": "W4388284357",
+  "doi": "10.1126/sciadv.adg6799",
+  "arxiv_id": null,
+  "paper_url": "https://www.science.org/doi/pdf/10.1126/sciadv.adg6799?download=true",
+  "published_iso": "2023-11-03",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "GPT-4 Technical Report",
+  "title_norm": "gpt 4 technical report",
+  "abstract": "Abstract—Large Language Models (LLMs) suffer from inherent stochasticity, limiting their utility in high-stakes enterprise environments where determinism and auditability are required. This paper introduces the MFOUR Vibe Framework (MVF), a platform-agnostic architectural standard that transforms probabilistic natural language intent into deterministic software artifacts. We define a five-layer topology, comprising the Kernel Identity, Synaptic Routing, Interface Contracts, Context Anchoring, and the Mirror Test. Furthermore, we introduce The Vibe Integrity Score (VIS), a quantitative metric for evaluating the structural adherence of generative outputs. This specification provides the foundational schema and logic protocols for building \"Glass Box\" AI systems that are observable, secure, and commercially viable.",
+  "year": 2023,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "OpenAI",
+   "Achiam, Josh",
+   "Adler, Steven",
+   "Agarwal, Sandhini",
+   "Ahmad, Lama",
+   "Akkaya, Ilge"
+  ],
+  "citations": 2484,
+  "source": "openalex",
+  "source_id": "W4327810158",
+  "doi": "10.4230/lipics.cosit.2024.11",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2303.08774",
+  "published_iso": "2023-03-15",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Energy management system in smart buildings based coalition game theory with fog platform and smart meter infrastructure",
+  "title_norm": "energy management system in smart buildings based coalition game theory with fog",
+  "abstract": "This paper proposes a central energy management system (EMS) in smart buildings. It is based on the coalition method for optimal energy sharing between smart buildings. Game theory is applied to obtain an optimal allocation of the building's surplus energy on the deficient energy buildings using the Shapley value, which enables the unequal energy distribution based on the energy demand. The main objective is reducing energy waste while preserving the generation/demand balance. The fog platform with memory storage is applied, which handles all the measured data from the smart buildings through Wi-Fi-based communication protocol and performs the EMS program. The smart meter links the smart buildings with the fog-based EMS central unit. Two scenarios are implemented based on the difference between total deficient and surplus energy. Coalition game theory is applied for optimal surplus energy allocation on deficient buildings when the total energy surplus is lower than the total energy deficient. Also, there is a one-to-one relationship between the surplus and deficient building; if the surplus energy is larger than the deficit, the extra surplus energy is stored for further usage. The proposed EMS is applied and tested using a smart city with 10 buildings in the MATLAB program. A comparison between the result obtained with and without applying the proposed method is performed. The performance of the fog platform is introduced based on the run and delay time and the memory size usage. The results show the effectiveness of the proposed EMS in a smart building.",
+  "year": 2023,
+  "venue": "Scientific Reports",
+  "authors": [
+   "Mohammed A. Saeed",
+   "Abdelfattah A. Eladl",
+   "Bilal Naji Alhasnawi",
+   "Saad Motahhir",
+   "Anand Nayyar",
+   "Mohd Asif Shah"
+  ],
+  "citations": 43,
+  "source": "openalex",
+  "source_id": "W4319228309",
+  "doi": "10.1038/s41598-023-29209-4",
+  "arxiv_id": null,
+  "paper_url": "https://www.nature.com/articles/s41598-023-29209-4.pdf",
+  "published_iso": "2023-02-04",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "House Republicans were rewarded for supporting Donald Trump’s ‘stop the steal’ efforts",
+  "title_norm": "house republicans were rewarded for supporting donald trump s stop the steal eff",
+  "abstract": "In early 2021, members of Congress cast a series of high-profile roll call votes forcing them to choose between condoning or opposing Donald Trump's efforts to overturn the 2020 presidential election. Substantial majorities of House Republicans supported Trump, first by opposing the certification of electoral votes from Arizona and Pennsylvania on January 6th, then by opposing the president's impeachment for inciting the attack on the US Capitol, and then by opposing a bill that would have created a national commission to investigate the events of January 6th. We examine whether the House Republicans who voted to support Trump in 2021 were rewarded or punished in the 2022 congressional midterm elections. We find no evidence that members who supported Trump did better or worse in contested general election races. However, Trump supporters were less likely to lose primary elections, more likely to run unopposed in the general election, more likely to run for higher office, and less likely to retire from politics. Overall, there seem to have been no significant political costs and some significant rewards in 2022 for House Republicans who supported Trump's undemocratic behavior.",
+  "year": 2023,
+  "venue": "Proceedings of the National Academy of Sciences",
+  "authors": [
+   "Larry M. Bartels",
+   "Nicholas Carnes"
+  ],
+  "citations": 24,
+  "source": "openalex",
+  "source_id": "W4385802892",
+  "doi": "10.1073/pnas.2309072120",
+  "arxiv_id": null,
+  "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10450433/pdf/pnas.202309072.pdf",
+  "published_iso": "2023-08-14",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Dual credit assignment processes underlie dopamine signals in a complex spatial environment",
+  "title_norm": "dual credit assignment processes underlie dopamine signals in a complex spatial ",
+  "abstract": "Dopamine in the nucleus accumbens helps motivate behavior based on expectations of future reward (\"values\"). These values need to be updated by experience: after receiving reward, the choices that led to reward should be assigned greater value. There are multiple theoretical proposals for how this credit assignment could be achieved, but the specific algorithms that generate updated dopamine signals remain uncertain. We monitored accumbens dopamine as freely behaving rats foraged for rewards in a complex, changing environment. We observed brief pulses of dopamine both when rats received reward (scaling with prediction error), and when they encountered novel path opportunities. Furthermore, dopamine ramped up as rats ran towards reward ports, in proportion to the value at each location. By examining the evolution of these dopamine place-value signals, we found evidence for two distinct update processes: progressive propagation along taken paths, as in temporal-difference learning, and inference of value throughout the maze, using internal models. Our results demonstrate that within rich, naturalistic environments dopamine conveys place values that are updated via multiple, complementary learning algorithms.",
+  "year": 2023,
+  "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+  "authors": [
+   "Timothy A. Krausz",
+   "Alison E. Comrie",
+   "Loren M. Frank",
+   "Nathaniel D. Daw",
+   "Joshua D. Berke"
+  ],
+  "citations": 16,
+  "source": "openalex",
+  "source_id": "W4321033166",
+  "doi": "10.1101/2023.02.15.528738",
+  "arxiv_id": null,
+  "paper_url": "https://www.biorxiv.org/content/biorxiv/early/2023/03/19/2023.02.15.528738.full.pdf",
+  "published_iso": "2023-02-16",
+  "oa_field": "Neuroscience",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Cooperative V2G-enabled vehicle-to-vehicle sharing in energy and reserve markets: A coalitional approach",
+  "title_norm": "cooperative v2g enabled vehicle to vehicle sharing in energy and reserve markets",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Applied Energy",
+  "authors": [
+   "Jianfeng Wen",
+   "Wei Gan",
+   "Chia‐Chi Chu",
+   "Jingbo Wang",
+   "Lin Jiang"
+  ],
+  "citations": 21,
+  "source": "openalex",
+  "source_id": "W4402092279",
+  "doi": "10.1016/j.apenergy.2024.124311",
+  "arxiv_id": null,
+  "paper_url": "https://orca.cardiff.ac.uk/id/eprint/172126/1/Cooperative%20V2G-Enabled.pdf",
+  "published_iso": "2024-08-31",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Computational reinforcement learning, reward (and punishment), and dopamine in psychiatric disorders",
+  "title_norm": "computational reinforcement learning reward and punishment and dopamine in psych",
+  "abstract": "In the DSM-5, psychiatric diagnoses are made based on self-reported symptoms and clinician-identified signs. Though helpful in choosing potential interventions based on the available regimens, this conceptualization of psychiatric diseases can limit basic science investigation into their underlying causes. The reward prediction error (RPE) hypothesis of dopamine neuron function posits that phasic dopamine signals encode the difference between the rewards a person expects and experiences. The computational framework from which this hypothesis was derived, temporal difference reinforcement learning (TDRL), is largely focused on reward processing rather than punishment learning. Many psychiatric disorders are characterized by aberrant behaviors, expectations, reward processing, and hypothesized dopaminergic signaling, but also characterized by suffering and the inability to change one's behavior despite negative consequences. In this review, we provide an overview of the RPE theory of phasic dopamine neuron activity and review the gains that have been made through the use of computational reinforcement learning theory as a framework for understanding changes in reward processing. The relative dearth of explicit accounts of punishment learning in computational reinforcement learning theory and its application in neuroscience is highlighted as a significant gap in current computational psychiatric research. Four disorders comprise the main focus of this review: two disorders of traditionally hypothesized hyperdopaminergic function, addiction and schizophrenia, followed by two disorders of traditionally hypothesized hypodopaminergic function, depression and post-traumatic stress disorder (PTSD). Insights gained from a reward processing based reinforcement learning framework about underlying dopaminergic mechanisms and the role of punishment learning (when available) are explored in each disorder. Concluding remarks focus on the future directions required to characterize neuropsychiatric disorders with a hypothesized cause of underlying dopaminergic transmission.",
+  "year": 2022,
+  "venue": "Frontiers in Psychiatry",
+  "authors": [
+   "Brittany Liebenow",
+   "Rachel Jones",
+   "Emily K. DiMarco",
+   "Jonathan D. Trattner",
+   "Joseph B. Humphries",
+   "L. Paul Sands"
+  ],
+  "citations": 15,
+  "source": "openalex",
+  "source_id": "W4306928725",
+  "doi": "10.3389/fpsyt.2022.886297",
+  "arxiv_id": null,
+  "paper_url": "https://www.frontiersin.org/articles/10.3389/fpsyt.2022.886297/pdf",
+  "published_iso": "2022-10-20",
+  "oa_field": "Neuroscience",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Clustering-based Failed goal Aware Hindsight Experience Replay",
+  "title_norm": "clustering based failed goal aware hindsight experience replay",
+  "abstract": "In a multi-goal reinforcement learning environment, an agent learns a policy to perform tasks with multiple goals from experiences gained through exploration. In environments with sparse binary rewards, the replay buffer contains few successful experiences, posing a challenge for sampling efficiency. To address this, Hindsight Experience Replay (HER) generates successful experiences, named hindsight experiences, from unsuccessful ones. However, uniform sampling of experiences for the process of HER can lead to inefficient scenarios of generating hindsight experience. In this paper, a novel method called Failed goal Aware HER (FAHER) is proposed to enhance sampling efficiency. This method considers the properties of achieved goals with respect to failed goals during sampling. To account for these properties, a cluster model is used to cluster episodes in the replay buffer, and experiences are subsequently sampled in the manner of HER. The proposed method is validated through experiments on three robotic control tasks from the OpenAI Gym. The experimental results demonstrate that the proposed method is more sample-efficient and achieves improved performance over baseline approaches.",
+  "year": 2024,
+  "venue": "PeerJ Computer Science",
+  "authors": [
+   "Tae Young Kim",
+   "Taemin Kang",
+   "Haechan Jeong",
+   "Dongsoo Har"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4405335163",
+  "doi": "10.7717/peerj-cs.2588",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4405335163",
+  "published_iso": "2024-12-12",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "A k-additive Choquet integral-based approach to approximate the SHAP values for local interpretability in machine learning",
+  "title_norm": "a k additive choquet integral based approach to approximate the shap values for ",
+  "abstract": "",
+  "year": 2023,
+  "venue": "Artificial Intelligence",
+  "authors": [
+   "Guilherme Dean Pelegrina",
+   "Leonardo Tomazeli Duarte",
+   "Michel Grabisch"
+  ],
+  "citations": 63,
+  "source": "openalex",
+  "source_id": "W4386865177",
+  "doi": "10.1016/j.artint.2023.104014",
+  "arxiv_id": null,
+  "paper_url": "https://hal.science/hal-04356808/document",
+  "published_iso": "2023-09-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Presidential Address: Sustainable Finance and ESG Issues— Value versus Values",
+  "title_norm": "presidential address sustainable finance and esg issues value versus values",
+  "abstract": "ABSTRACT In this address, I discuss differences across investor and manager motivations for considering sustainable finance— value versus values motivations—and how these differences contribute to misunderstandings about environmental, social, and governance investment approaches. The finance research community has the ability and responsibility to help clear up these misunderstandings through additional research, which I suggest.",
+  "year": 2023,
+  "venue": "The Journal of Finance",
+  "authors": [
+   "Laura T. Starks"
+  ],
+  "citations": 458,
+  "source": "openalex",
+  "source_id": "W4381429409",
+  "doi": "10.1111/jofi.13255",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jofi.13255",
+  "published_iso": "2023-06-19",
+  "oa_field": "Economics, Econometrics and Finance",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Diagnosis of the implementation of smart grid innovation in The Netherlands and corrective actions",
+  "title_norm": "diagnosis of the implementation of smart grid innovation in the netherlands and ",
+  "abstract": "With its potentially disruptive nature, the smart grid can be viewed from both a transformational and an innovation systems perspective. Synthesising these, a research approach is adopted in which a Technological Innovation System (TIS) analysis is combined with a transformational perspective to identify a broader range of success and failure factors. This study analyses smart grid innovation system development. The main research question is: What systemic and transformational failures are identified in the development of smart grid innovation in the Netherlands from 2001 to 2021 by combining TIS and a transformational perspective? The question is answered by mapping the events to TIS functions and identifying both ‘systemic failures’ and ‘transformational failures’. Transformational failures are linked to events outside the smart grid TIS that work against the alignment and harmonising of activities within the TIS. Results show that the smart grid innovation system experienced three periods and that it suffers from various structural and transformational failures. TIS functions like knowledge diffusion, and the creation of legitimacy were only fulfilled to a limited extent. Consequently, smart grid innovation is currently still not considered a mainstream technology in the energy transition, and there is little attention to the role of end-users. The study ends with suggestions for future research, including the suitability of the research approach for other contexts and when applied to other energy system innovations.",
+  "year": 2023,
+  "venue": "Renewable and Sustainable Energy Reviews",
+  "authors": [
+   "Farshid Norouzi",
+   "Thomas Hoppe",
+   "Linda M. Kamp",
+   "Christopher Manktelow",
+   "Pavol Bauer"
+  ],
+  "citations": 30,
+  "source": "openalex",
+  "source_id": "W4317376826",
+  "doi": "10.1016/j.rser.2023.113185",
+  "arxiv_id": null,
+  "paper_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1364032123000412-ga1_lrg.jpg",
+  "published_iso": "2023-01-18",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Application and Challenges of Coalitional Game Theory in Power Systems for Sustainable Energy Trading Communities",
+  "title_norm": "application and challenges of coalitional game theory in power systems for susta",
+  "abstract": "The role of prosumers is changing as they become active and empowered members of the grid by exchanging energy. This introduces bidirectional power flow and other challenges into the existing power systems, which require new approaches capable of dealing with the increased decentralization and complexity. Such approaches rely on game-theoretic models and mechanisms to analyze strategic decisions in competitive settings. More specifically, a coalitional game can encourage participants to trade energy with one another and obtain fair and sustainable outcomes. Therefore, the contents of this work address the coalitional game for sustainable energy trading, as well as the challenges associated with its application in power systems. This is achieved by identifying literature works that successfully implemented coalitional games in energy trading and management applications while providing an overview of solution concepts and discussing their properties and contributions to sustainability. Moreover, this work also proposes conditions that peer-to-peer energy trading should satisfy to be considered sustainable. Finally, a case study is presented to demonstrate how a coalitional game and various solution concepts can be successfully implemented to ensure the benefits and stability of cooperation in power systems. The weighted Shapley value is proposed to allocate profits among communities according to their level of sustainability.",
+  "year": 2023,
+  "venue": "Energies",
+  "authors": [
+   "Filipe Bandeiras",
+   "Álvaro Gomes",
+   "Mário Gomes",
+   "Paulo Coelho"
+  ],
+  "citations": 20,
+  "source": "openalex",
+  "source_id": "W4389922538",
+  "doi": "10.3390/en16248115",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/1996-1073/16/24/8115/pdf?version=1702888728",
+  "published_iso": "2023-12-17",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Attachment-Related Differences in Emotion Regulation in Adults: A Systematic Review on Attachment Representations",
+  "title_norm": "attachment related differences in emotion regulation in adults a systematic revi",
+  "abstract": "In recent years, there has been an increase in the prevalence of mental disorders connected with affective dysregulation and insecure attachment. Therefore, it is even more important to understand the interplay between an individual's attachment representation and patterns of emotion regulation. To our knowledge, this is the first systematic review to examine this association. PsycInfo, PsyArticles, and PubMed were searched for studies that examined attachment-related differences in emotion regulation in adults. To examine the unconscious attachment representation, only studies using the Adult Attachment Interview or the Adult Attachment Projective Picture System were included. Thirty-seven peer-reviewed studies (with a total of 2006 subjects) matched the PICO criteria. Emotion regulation was measured via four objective approaches: autonomic nervous system, brain activity, biochemistry, or nonverbal behavior. Across all measurements, results reveal a significant correlation between attachment representation and emotion regulation. Secure attachment correlates consistently with balanced emotion regulation, whereas it is impaired in insecure and dysfunctional in unresolved attachment. Specifically, unresolved individuals display counterintuitive responses and fail to use attachment as a resource. Insecure-dismissing attachment is associated with an emotionally deactivating strategy, while on a physiological, biochemical, and nonverbal level, emotional stress is still present. There is still a lack of studies examining preoccupied individuals. In addition to interpreting the results, we also discuss the risk of bias, implications for psychotherapy and coaching, and an outlook for future research.",
+  "year": 2023,
+  "venue": "Brain Sciences",
+  "authors": [
+   "Dirk W. Eilert",
+   "Anna Buchheim"
+  ],
+  "citations": 87,
+  "source": "openalex",
+  "source_id": "W4382343932",
+  "doi": "10.3390/brainsci13060884",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2076-3425/13/6/884/pdf?version=1685523565",
+  "published_iso": "2023-05-31",
+  "oa_field": "Psychology",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Attention in hindsight: Using stimulated recall to capture dynamic fluctuations in attentional engagement",
+  "title_norm": "attention in hindsight using stimulated recall to capture dynamic fluctuations i",
+  "abstract": "",
+  "year": 2023,
+  "venue": "Behavior Research Methods",
+  "authors": [
+   "Effie J. Pereira",
+   "Samantha Ayers-Glassey",
+   "Jeffrey D. Wammes",
+   "Daniel Smilek"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4389075303",
+  "doi": "10.3758/s13428-023-02273-4",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.3758/s13428-023-02273-4.pdf",
+  "published_iso": "2023-11-28",
+  "oa_field": "Neuroscience",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Connectivity Guarantee Within UAV Cluster: A Graph Coalition Formation Game Approach",
+  "title_norm": "connectivity guarantee within uav cluster a graph coalition formation game appro",
+  "abstract": "Unmanned Aerial Vehicle (UAV) clustering is promising for performing large-scale missions because of high mobility and easy deployment. However, the connectivity problems caused by the high mobility of UAVs and the interferences are mostly ignored in existing UAV mission executions. Rapid restoration of UAV network connectivity is essential for preventing communication disruption and improving the overall network performance. Thus, a graph coalition formation game that integrates the UAV time-varying topology graph with the coalition formation game is proposed to rapidly restore the connectivity of the UAV network in need. The method improves the utility of UAV clustering and ensures the network connectivity. Then, a graph coalition formation game algorithm based on the shortest path tree (SPT-GCF) rapidly forms an approximately optimal coalition structure. The simulation results show that the proposed approach increases the average utility of UAV clustering by 6.5% and 14.5% respectively when compared with the existing non-overlapping coalition formation game (NOCFG) and the coalition formation game without considering the cluster connectivity.",
+  "year": 2022,
+  "venue": "IEEE Open Journal of the Communications Society",
+  "authors": [
+   "Yeting Huang",
+   "Nan Qi",
+   "Zanqi Huang",
+   "Luliang Jia",
+   "Qihui Wu",
+   "Rugui Yao"
+  ],
+  "citations": 21,
+  "source": "openalex",
+  "source_id": "W4313229596",
+  "doi": "10.1109/ojcoms.2022.3232600",
+  "arxiv_id": null,
+  "paper_url": "https://ieeexplore.ieee.org/ielx7/8782661/10008219/10000401.pdf",
+  "published_iso": "2022-12-28",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Incidence of effort-reward imbalance among nurses: a systematic review and meta-analysis",
+  "title_norm": "incidence of effort reward imbalance among nurses a systematic review and meta a",
+  "abstract": "Introduction To systematically evaluate the incidence of effort-reward imbalance among nurses. Method PubMed, Web of Science, Embase, CNKI, WanFang Data, and VIP databases were searched to collect studies on the incidence of effort-reward imbalance among nurses. The search timeframe was from database construction to December 2023. Two researchers independently screened the literature, extracted the data, and evaluated the risk of bias in the included studies. The meta-analysis was performed using Stata 17.1 software. Results A total of 60 studies, including 79,644 participants, were included. The prevalence of effort-reward imbalance among nurses was 52.3% (95% CI : 44.9–59.7%). In terms of time, the incidence of effort-reward imbalance among nurses before 2010 (26.6, 95% CI : 6.8–46.4%) and in 2010–2015 (42.4, 95% CI : 32.1–52.8%), 2016–2020 (60.2, 95% CI : 49.6–70.7%), and 2021–2023 (65.0, 95% CI : 51.5–78.4%) continued to increase. Geographically, Asia (57.4, 95% CI : 51.8–63.1%) nurses had a relatively higher prevalence of effort-reward imbalance. In terms of department, the incidence of effort-reward imbalance among nurses was relatively higher in operating rooms (71.8, 95% CI : 64.5–79.0%), ICU (64.6, 95% CI : 27.7–100.0%), emergency (68.7, 95% CI : 62.9–74.5%), and pediatrics (65.8, 95% CI : 32.2–99.3%). Discussion The prevalence of nurse effort-reward imbalance is high, and there are differences in its prevalence across time, geography, department. Hospital administrators should actively take measures to effectively prevent and reduce the effort-reward imbalance for nurses, especially for nurses in Asia, operating rooms, emergency pediatrics and ICU departments. Systematic review registration PROSPERO (CRD42023452428).",
+  "year": 2024,
+  "venue": "Frontiers in Psychology",
+  "authors": [
+   "Yujie Zhang",
+   "Shanyan Lei",
+   "Fang Yang"
+  ],
+  "citations": 12,
+  "source": "openalex",
+  "source_id": "W4400324100",
+  "doi": "10.3389/fpsyg.2024.1425445",
+  "arxiv_id": null,
+  "paper_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1425445/pdf",
+  "published_iso": "2024-07-04",
+  "oa_field": "Health Professions",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Wicked Problems in Public Policy",
+  "title_norm": "wicked problems in public policy",
+  "abstract": "",
+  "year": 2023,
+  "venue": "",
+  "authors": [
+   "Brian Head"
+  ],
+  "citations": 738,
+  "source": "openalex",
+  "source_id": "W1739686760",
+  "doi": "10.1007/978-3-030-90434-0_43-1",
+  "arxiv_id": null,
+  "paper_url": "https://library.oapen.org/bitstream/20.500.12657/53360/1/978-3-030-94580-0.pdf",
+  "published_iso": "2023-01-01",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "ShapleyFL: Robust Federated Learning Based on Shapley Value",
+  "title_norm": "shapleyfl robust federated learning based on shapley value",
+  "abstract": "Federated Learning (FL) allows clients to form a consortium to train a global model under the orchestration of a central server while keeping data on the local client without sharing it, thus mitigating data privacy issues. However, training a robust global model is challenging since the local data is invisible to the server. The local data of clients are naturally heterogeneous, while some clients can use corrupted data or send malicious updates to interfere with the training process artificially. Meanwhile, communication and computation costs are inevitable challenges in designing a practical FL algorithm. In this paper, to improve the robustness of FL, we propose a Shapley value-inspired adaptive weighting mechanism, which regards the FL training as sequential cooperative games and adjusts clients' weights according to their contributions. We also develop a client sampling strategy based on importance sampling, which can reduce the communication cost by optimizing the variance of the global updates according to the weights of clients. Furthermore, to diminish the computation cost of the server, we propose a weight calculation method by estimating differences between the Shapley value of clients. Our experimental results on several real data sets demonstrate the effectiveness of our approaches.",
+  "year": 2023,
+  "venue": "",
+  "authors": [
+   "Qiheng Sun",
+   "Xiang Li",
+   "Jiayao Zhang",
+   "Li Xiong",
+   "Weiran Liu",
+   "Jinfei Liu"
+  ],
+  "citations": 67,
+  "source": "openalex",
+  "source_id": "W4385565493",
+  "doi": "10.1145/3580305.3599500",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3580305.3599500",
+  "published_iso": "2023-08-04",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Aesthetic Chills Modulate Reward Learning in Anhedonic Depression",
+  "title_norm": "aesthetic chills modulate reward learning in anhedonic depression",
+  "abstract": "Objective: This study aimed to examine the potential of experiencing aesthetic chills to enhance reward learning in individuals with elevated depressive symptoms, specifically anhedonia, by investigating the effect of chills on participants’ ability to modulate behavior as a function of rewards. Methods: A total of 103 participants with elevated depressive symptoms took part in the experiment. Among them, 59 participants met the criteria for Major Depression Disorder (BDI >= 20), with 26 classified as \"High Anhedonic\" (HA) and 33 as \"Low Anhedonic\" (LA). Additionally, 39 participants without elevated depressive symptoms (BDI < 20 and SHAPs < 32) were included as the control group. We utilized ChillsDB, an open-source database of validated audiovisual stimuli known to elicit chills in the US population. Results: Anhedonic participants who experienced chills demonstrated a significant increase in response bias (p = 0.004) towards rewards compared to those who did not experience chills. However, no significant difference in reward bias was observed among LA participants. Conclusions: These findings suggest that the experience of chills has the potential to impact reward learning in anhedonic individuals, aligning with the known neurobiology of this phenomenon. These results highlight the potential of aesthetic chills as a novel approach to elicit and enhance positive affect in depressed populations.",
+  "year": 2023,
+  "venue": "",
+  "authors": [
+   "Abhinandan Jain",
+   "Félix Schoeller",
+   "Shiba Esfand",
+   "Jessica M. Duda",
+   "Kaylee E. Null",
+   "Nicco Reggente"
+  ],
+  "citations": 8,
+  "source": "openalex",
+  "source_id": "W4386195568",
+  "doi": "10.31234/osf.io/3pzsj",
+  "arxiv_id": null,
+  "paper_url": "https://osf.io/3pzsj/download",
+  "published_iso": "2023-08-25",
+  "oa_field": "Neuroscience",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "ACT: Empowering Decision Transformer with Dynamic Programming via Advantage Conditioning",
+  "title_norm": "act empowering decision transformer with dynamic programming via advantage condi",
+  "abstract": "Decision Transformer (DT), which employs expressive sequence modeling techniques to perform action generation, has emerged as a promising approach to offline policy optimization. However, DT generates actions conditioned on a desired future return, which is known to bear some weaknesses such as the susceptibility to environmental stochasticity. To overcome DT's weaknesses, we propose to empower DT with dynamic programming. Our method comprises three steps. First, we employ in-sample value iteration to obtain approximated value functions, which involves dynamic programming over the MDP structure. Second, we evaluate action quality in context with estimated advantages. We introduce two types of advantage estimators, IAE and GAE, which are suitable for different tasks. Third, we train an Advantage-Conditioned Transformer (ACT) to generate actions conditioned on the estimated advantages. Finally, during testing, ACT generates actions conditioned on a desired advantage. Our evaluation results validate that, by leveraging the power of dynamic programming, ACT demonstrates effective trajectory stitching and robust action generation in spite of the environmental stochasticity, outperforming baseline methods across various benchmarks. Additionally, we conduct an in-depth analysis of ACT's various design choices through ablation studies. Our code is available at https://github.com/LAMDA-RL/ACT.",
+  "year": 2024,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "authors": [
+   "Chen-Xiao Gao",
+   "Chenyang Wu",
+   "Mingjun Cao",
+   "Rui Kong",
+   "Zongzhang Zhang",
+   "Yang Yu"
+  ],
+  "citations": 12,
+  "source": "openalex",
+  "source_id": "W4393159750",
+  "doi": "10.1609/aaai.v38i11.29101",
+  "arxiv_id": null,
+  "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/download/29101/30081",
+  "published_iso": "2024-03-24",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Coalition analysis for low-carbon hydrogen supply chains using cooperative game theory",
+  "title_norm": "coalition analysis for low carbon hydrogen supply chains using cooperative game ",
+  "abstract": "Low-carbon hydrogen is a promising option for energy security and decarbonization. Cooperation is needed to ensure the widespread use of low-carbon energy. Cooperation among hydrogen supply chain (HSC) agents is essential to overcome the high costs, the lack of infrastructure that needs heavy financial support, and the environmental failure risk. But how can cooperation be operationalized, and its potential benefits be measured to evaluate the impact of different allocation schemes in low-carbon HSCs? This research works around this question and aims to analyze the potential of cooperation in a generalized low-carbon HSC with limited and critical resources using systems and cooperative game theory. This work is original in several aspects. It evaluates cooperation effects under different benefit allocation schemes while considering infrastructure agents’ dependencies (production, transportation, and storage) and specific traits. Additionally, it provides a transparent, replicable methodology adaptable to various case studies. It is highlighted that HSC coalitions form hierarchies with veto power, pursuing common goals like maximizing decarbonization and demand fulfillment. A cooperative game theory toolbox is developed to evaluate, display, and compare the results of six allocation solutions. The toolbox does not aim to determine the best allocation scheme but rather to support smart decision-making in the bargaining process, facilitating debate and agreement on a trade-off solution that ensures the viability and achievement of long-term coalition goals. It is built on three naïve and three game-theoretical allocation rules (Gately, Nucleolus, and Shapley value) applicable to peer group games with transferable utility. Results are presented for an 8-agent low-carbon HSC along with the total environmental benefit, the allocated individual shares, and numerical indicators (stability, satisfaction, propensity to disrupt), reflecting the acceptability of allocations. Numerical results show that the Nucleolus achieves the highest satisfaction among stable allocations, while the Gately allocation minimizes disruption propensity. Naïve rules yield different outcomes: “equal distribution for producers” carries the highest risk, whereas “equal shares for all agents” and “proportional to individual benefits” rules are stable but perform poorly on other criteria. • Cooperation of low-carbon HSC agents can accelerate decarbonization but needs risk mitigation. • A system approach is used to quantify the decarbonization and cooperation potential of coalitions. • Low-carbon HSCs with a hierarchical structure are modeled as peer group games with transferable-utility. • A toolbox with naïve and game-theoretic allocation rules aids smart decision-making and prevents environmental failure. • Game theoretic rules overperform naïve rules in acceptability aspects.",
+  "year": 2025,
+  "venue": "International Journal of Hydrogen Energy",
+  "authors": [
+   "Sofía De-León Almaraz",
+   "Andrea Gelei",
+   "Tamás Solymosi"
+  ],
+  "citations": 15,
+  "source": "openalex",
+  "source_id": "W4407349917",
+  "doi": "10.1016/j.ijhydene.2025.02.010",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4407349917",
+  "published_iso": "2025-02-11",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Diversity and Disagreement",
+  "title_norm": "diversity and disagreement",
+  "abstract": "This book details the discovery and exploration of one of the major scientific revelations that has emerged from the field of experimental philosophy",
+  "year": 2024,
+  "venue": "",
+  "authors": [
+   "Adam Feltz",
+   "Edward T. Cokely"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4400118414",
+  "doi": "10.1007/978-3-031-61935-9",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/978-3-031-61935-9.pdf",
+  "published_iso": "2024-01-01",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Bridging Language and Action: A Survey of Language-Conditioned Robot Manipulation",
+  "title_norm": "bridging language and action a survey of language conditioned robot manipulation",
+  "abstract": "Language-conditioned robot manipulation is an emerging field aimed at enabling seamless communication and cooperation between humans and robotic agents by teaching robots to comprehend and execute instructions conveyed in natural language. This interdisciplinary area integrates scene understanding, language processing, and policy learning to bridge the gap between human instructions and robot actions. In this comprehensive survey, we systematically explore recent advancements in language-conditioned robot manipulation. We categorize existing methods based on the primary ways language is integrated into the robot system, namely language for state evaluation, language as a policy condition, language for cognitive planning and reasoning, and language in unified vision-language-action models. Specifically, we further analyze state-of-the-art techniques from five axes of action granularity, data and supervision regimes, system cost and latency, environments and evaluations, and task specification. Additionally, we highlight the key debates in the field. Finally, we discuss open challenges and future research directions, focusing on potentially enhancing generalization capabilities and addressing safety issues in language-conditioned robot manipulators.",
+  "year": 2023,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Xiangtong Yao",
+   "Hongkuan Zhou",
+   "Mees, Oier",
+   "Yuan Meng",
+   "Xiao, Ted",
+   "Bisk, Yonatan"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4389983797",
+  "doi": "10.48550/arxiv.2312.10807",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2312.10807",
+  "published_iso": "2023-12-17",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Corporate social responsibility in the global value chain: A bargaining perspective",
+  "title_norm": "corporate social responsibility in the global value chain a bargaining perspecti",
+  "abstract": "Abstract Breaches of corporate social responsibility (CSR) in global value chains (GVCs) pose a managerial challenge for multinational enterprises (MNEs) and threaten both their reputations and global sustainability. While an MNE-centric perspective on these issues has dominated existing international business research, we show that a dynamic view of bargaining among actors in the GVC can yield novel insights. We draw on coalitional game theory and develop a model where an MNE collaborates, monitors, and negotiates prices with a supplier whose CSR breaches may be revealed by the MNE, external agents, or remain hidden. Our model illustrates how MNEs may face a hold-up problem when irresponsible actions by suppliers are made public, and the suppliers have the power to engage in opportunistic renegotiation. Interestingly, we show that greater monitoring by MNEs, if not combined with specific strategies, can have negative consequences by weakening the MNE’s bargaining position and, in some cases, even prompting more irresponsible actions by the suppliers. Our model advances international business research on GVC sustainability and has important implications for managers and researchers alike.",
+  "year": 2023,
+  "venue": "Journal of International Business Studies",
+  "authors": [
+   "Christian Geisler Asmussen",
+   "Andréa Fosfuri",
+   "Marcus M. Larsen",
+   "Grazia D. Santangelo"
+  ],
+  "citations": 34,
+  "source": "openalex",
+  "source_id": "W4385812627",
+  "doi": "10.1057/s41267-023-00635-w",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1057/s41267-023-00635-w.pdf",
+  "published_iso": "2023-08-14",
+  "oa_field": "Business, Management and Accounting",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Implementations of sign- and goal-tracking behavior in humans: A scoping review",
+  "title_norm": "implementations of sign and goal tracking behavior in humans a scoping review",
+  "abstract": "Animal research has identified two major phenotypes in the tendency to attribute incentive salience to a reward-associated cue. Individuals called \"sign-trackers\" (STs) preferentially approach the cue, assigning both predictive and incentive values to it. In contrast, individuals called \"goal-trackers\" (GTs) preferentially approach the location of the upcoming reward, assigning only a predictive value to the cue. The ST/GT model has been shown to be relevant to understanding addiction vulnerability and other pathological behaviors in animals. Therefore, recent studies tried to implement this animal model in the human population. This scoping review aimed to identify and map evidence of human sign- and goal-tracking. Studies that explicitly measured human sign- and goal-tracking or related phenomena (e.g., attentional bias induced by reward-related cues), using paradigms in line with the animal model, were eligible for this review. We searched for published, unpublished, and gray literature (PhD theses, posters, conference papers) through the following databases: MEDLINE, Scopus, PsycINFO, Embase, OSF, and Google Scholar. The JBI scoping review methodology was adopted. Screening and extraction were carried out by three reviewers, in pairs. A total of 48 studies were identified. These studies used various experimental paradigms and used the term \"sign-tracking\" inconsistently, sometimes implicitly or not at all. We conclude that the literature on human sign-tracking is very heterogeneous on many levels. Overall, evidence supports the existence of sign- and goal-tracking behaviors in humans, although further validated research is crucially needed.",
+  "year": 2024,
+  "venue": "Cognitive Affective & Behavioral Neuroscience",
+  "authors": [
+   "Michelle Heck",
+   "Nancy Durieux",
+   "Patrick Anselme",
+   "Étienne Quertemont"
+  ],
+  "citations": 10,
+  "source": "openalex",
+  "source_id": "W4404029864",
+  "doi": "10.3758/s13415-024-01230-8",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.3758/s13415-024-01230-8.pdf",
+  "published_iso": "2024-11-04",
+  "oa_field": "Neuroscience",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "State-Conditioned Adversarial Subgoal Generation",
+  "title_norm": "state conditioned adversarial subgoal generation",
+  "abstract": "Hierarchical reinforcement learning (HRL) proposes to solve difficult tasks by performing decision-making and control at successively higher levels of temporal abstraction. However, off-policy HRL often suffers from the problem of a non-stationary high-level policy since the low-level policy is constantly changing. In this paper, we propose a novel HRL approach for mitigating the non-stationarity by adversarially enforcing the high-level policy to generate subgoals compatible with the current instantiation of the low-level policy. In practice, the adversarial learning is implemented by training a simple state conditioned discriminator network concurrently with the high-level policy which determines the compatibility level of subgoals. Comparison to state-of-the-art algorithms shows that our approach improves both learning efficiency and performance in challenging continuous control tasks.",
+  "year": 2023,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "authors": [
+   "Vivienne Wang",
+   "Joni Pajarinen",
+   "Tinghuai Wang",
+   "Joni‐Kristian Kämäräinen"
+  ],
+  "citations": 7,
+  "source": "openalex",
+  "source_id": "W4382318696",
+  "doi": "10.1609/aaai.v37i8.26213",
+  "arxiv_id": null,
+  "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/download/26213/25985",
+  "published_iso": "2023-06-26",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Strategic postponement of coalition policymaking in European Parliamentary democracies",
+  "title_norm": "strategic postponement of coalition policymaking in european parliamentary democ",
+  "abstract": "Abstract Coalition policymaking concerns not only who decides what in which jurisdiction but also when, how speedy and in what rhythm. Due to the limited time budget and shadow of future elections, parties in charge of respective ministerial portfolios have to strategically organize their policy agendas to trade off between policy and electoral incentives in the face of coalition partners who monitor and control ministerial autonomy. However, despite the burgeoning literature on coalition governance, the temporal dimension of ministerial agenda control is less well understood. I advance this research by proposing a model to directly account for the influence of time budgets on timing decisions of ministers in policy initiation. In this model, I distinguish between different timing strategies of policy initiation a ministerial party may possibly adopt and identify in equilibrium a conditional postponing strategy by which ministers facing high scrutiny of coalition partners will postpone bill initiation till the end of the term. The empirical examination lends support to my argument and further demonstrates that the timing strategy of ministers can also be influenced by coalition conflict and policy saliency of bills.",
+  "year": 2024,
+  "venue": "European Journal of Political Research",
+  "authors": [
+   "Xiao Lu"
+  ],
+  "citations": 11,
+  "source": "openalex",
+  "source_id": "W4394758089",
+  "doi": "10.1111/1475-6765.12677",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/1475-6765.12677",
+  "published_iso": "2024-04-11",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Generational differences at work? A meta‐analysis and qualitative investigation",
+  "title_norm": "generational differences at work a meta analysis and qualitative investigation",
+  "abstract": "Summary Despite substantive criticisms of generations and mounting evidence suggesting that “generational differences” do not exist, generational characterizations remain widely popular among academics and practitioners who use them to explain employee thoughts and behaviors. The current research examined academic literature as a source that may have contributed to perpetuating generational stereotypes. In Study 1, we meta‐analyzed the generations literature to examine the extent that findings in this research conveyed a sense that generational differences exist. Results of the meta‐analysis revealed few systematic, meaningful differences among generations on a variety of outcomes. To follow up on why the generations literature generally promotes the idea of systematic differences despite the mixed and limited evidence for them, in Study 2, we conducted a qualitative investigation of the meta‐analyzed articles, looking for explanations about why research and practice using generations persist despite the lack of evidence. Results of the qualitative analysis showed that researchers often discounted null or equivocal findings and seldom raised questions about the underlying concept of generations. Our findings reinforce that researchers and practitioners should continue to seek better explanations for differences among workers, investigate the origins of generational stereotypes, and work to understand why academics and practitioners continue supporting and propagating this questionable concept.",
+  "year": 2024,
+  "venue": "Journal of Organizational Behavior",
+  "authors": [
+   "Daniel M. Ravid",
+   "David P. Costanza",
+   "Madison R. Romero"
+  ],
+  "citations": 36,
+  "source": "openalex",
+  "source_id": "W4401190846",
+  "doi": "10.1002/job.2827",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/job.2827",
+  "published_iso": "2024-07-31",
+  "oa_field": "Psychology",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "The Handling of the Credit Suisse Failure in Light of the FSB’s Key Attributes for Global Systemically Important Banks",
+  "title_norm": "the handling of the credit suisse failure in light of the fsb s key attributes f",
+  "abstract": "Abstract On 19 March 2023, the Swiss authorities announced that UBS would acquire its failing competitor Credit Suisse in a state-facilitated merger to avoid its resolution. What is seen by some observers as a blunt violation of international standards warrants an objective and balanced assessment. This article provides such an assessment, contrasting the measures taken on 19 March 2023 with alternative courses of action contemplated by the Swiss authorities and evaluating their outcome in light of the international framework devised for resolving global systemically important banks—the Key Attributes of the Financial Stability Board. The assessment shows that the handling of Credit Suisse’s failure was far from a bailout like those seen during the global financial crisis of 2007-2008. While the Swiss authorities chose not to apply their legal powers to put Credit Suisse into resolution, many aspects of the resolution framework fulfilled their intended purpose. Nevertheless, the article points to three key lessons for the further development of global resolution frameworks: (1) avoiding the risks associated with creating yet bigger banks should become an explicit objective of resolution planning; (2) preserving strategic optionality in resolution planning will significantly enhance the chances of successfully deploying resolution actions; and (3) resolution planning as well as a credible public sector backstop must cater for the ample funding needs during and after the resolution of global systemically important banks.",
+  "year": 2025,
+  "venue": "European Business Organization Law Review",
+  "authors": [
+   "Seraina Grünewald"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4407324149",
+  "doi": "10.1007/s40804-025-00343-y",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s40804-025-00343-y.pdf",
+  "published_iso": "2025-02-10",
+  "oa_field": "Economics, Econometrics and Finance",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "A differential game analysis of multi-regional coalition for transboundary pollution problems",
+  "title_norm": "a differential game analysis of multi regional coalition for transboundary pollu",
+  "abstract": "Basin water pollution control problem has become a real and serious challenge to build an environment-friendly and resource-conserving society. Since the water environment is quasi-public property, regional cooperation across upstream and downstream regions is critical for pollution control. Employing the differential game theory, we establish four differential game models of transboundary pollution with multi-regional coalitions. Optimal control theory was used to explore the optimal feedback Nash equilibriums solutions of the four models. Our analysis suggests that cooperation among the three regions is more effective in pollution control. The upstream and midstream cooperation can help the upstream region to increase the pollution abatement level, decrease the pollution emission level and pollution stock. The cooperation between the midstream region and both the upstream and downstream regions can help the midstream region to increase the pollution abatement level and decrease the pollution emission level.",
+  "year": 2022,
+  "venue": "Ecological Indicators",
+  "authors": [
+   "Zuliang Lu",
+   "Fei Cai",
+   "Ruixiang Xu",
+   "Xiankui Wu",
+   "Chunjuan Hou",
+   "Yin Yang"
+  ],
+  "citations": 12,
+  "source": "openalex",
+  "source_id": "W4309484578",
+  "doi": "10.1016/j.ecolind.2022.109596",
+  "arxiv_id": null,
+  "paper_url": "https://www.sciencedirect.com/science/article/pii/S1470160X2201069X/pdf",
+  "published_iso": "2022-11-11",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Effects of acute stress on reward processing: A comprehensive meta-analysis of rodent and human studies",
+  "title_norm": "effects of acute stress on reward processing a comprehensive meta analysis of ro",
+  "abstract": "Stressors can initiate a cascade of central and peripheral changes that modulate mesocorticolimbic dopaminergic circuits and, ultimately, behavioral response to rewards. Driven by the absence of conclusive evidence on this topic and the Research Domain Criteria framework, random-effects meta-analyses were adopted to quantify the effects of acute stressors on reward responsiveness, valuation, and learning in rodent and human subjects. In rodents, acute stress reduced reward responsiveness (g = -1.43) and valuation (g = -.32), while amplifying reward learning (g = 1.17). In humans, acute stress had marginal effects on valuation (g = .25), without affecting responsiveness and learning. Moderation analyses suggest that acute stress neither has unitary effects on reward processing in rodents nor in humans and that the duration of the stressor and specificity of reward experience (i.e., food vs drugs) may produce qualitatively and quantitatively different behavioral endpoints. Subgroup analyses failed to reduce heterogeneity, which, together with the presence of publication bias, pose caution on the conclusions that can be drawn and point to the need of guidelines for the conduction of future studies in the field.",
+  "year": 2024,
+  "venue": "Neurobiology of Stress",
+  "authors": [
+   "Martino Schettino",
+   "Valeria Tarmati",
+   "Paola Castellano",
+   "Valeria Gigli",
+   "Luca Carnevali",
+   "Simona Cabib"
+  ],
+  "citations": 9,
+  "source": "openalex",
+  "source_id": "W4398765608",
+  "doi": "10.1016/j.ynstr.2024.100647",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4398765608",
+  "published_iso": "2024-05-24",
+  "oa_field": "Neuroscience",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Impact of COVID-19 on Oil and Gas Sector in Nigeria: A Condition for Diversification of Economic Resources",
+  "title_norm": "impact of covid 19 on oil and gas sector in nigeria a condition for diversificat",
+  "abstract": "A plethora number of literature advocates for economic diversification in Nigeria in order to address its socio-economic challenges. The advent of the COVID-19 pandemic has exemplified this viewpoint even further, as it has had a severe impact on many parts of the Nigerian economy while the federal government scrambles for revenue to fulfill national expenses. However, observation reveals that little attention is paid to the influence of COVID-19 on the oil and gas sector, despite the necessity to diversify economic resources for human capital development. The purpose of this research is to investigate the influence of COVID-19 on the Nigerian oil and gas sector. Problems are recognized and solutions are proposed through the textual analysis of literature. According to the research, COVID-19 has a negative influence on the oil and gas business in Nigeria due to Nigeria's overreliance on oil resources as a key source of national revenue, among other issues. As a result, the study emphasized the need for and importance of diversifying the nation's economic resources by focusing more attention on sectors such as SMEs that are aided with protection and promotion, as well as the agricultural sector, which incorporates technology and scientific input as a driving force for improvement. If adopted, diversification will address numerous difficulties such as poverty, which affects the majority of inhabitants, unemployment, mounting foreign debt, and the massive importation of products and services into the country due to a lack of economic diversification. According to the report, the Nigerian government should invest extensively in small and medium-sized firms (SMEs) and agricultural investment in order to overcome the economic challenges caused by COVID-19's detrimental influence on the economy. Doi: 10.28991/ESJ-2023-SPER-019 Full Text: PDF",
+  "year": 2023,
+  "venue": "Emerging Science Journal",
+  "authors": [
+   "Yusuff Jelili Amuda"
+  ],
+  "citations": 12,
+  "source": "openalex",
+  "source_id": "W4381549113",
+  "doi": "10.28991/esj-2023-sper-019",
+  "arxiv_id": null,
+  "paper_url": "https://www.ijournalse.org/index.php/ESJ/article/download/1673/pdf",
+  "published_iso": "2023-06-21",
+  "oa_field": "Economics, Econometrics and Finance",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Rebuilding the coalition ship at sea: how uncertainty and complexity drive the reform of portfolio design in coalition cabinets",
+  "title_norm": "rebuilding the coalition ship at sea how uncertainty and complexity drive the re",
+  "abstract": "In the government formation process, coalition partners make decisions about the inner workings of their future government. However, whether the initial allocation of competencies has the desired effects is uncertain, and deals may therefore be subject to change when the government is in office. This study analyses the frequency of changes in portfolio design (i.e. the distribution of competencies among government ministries and office holders) for 112 coalition governments in eight West European democracies (1970–2015). Its central argument is that in uncertain and complex bargaining situations, coalition partners have greater difficulty finding mutually beneficial deals, and changes to the initial allocation of payoffs are therefore more likely. The results indicate that preference divergence and strenuous coalition negotiations make portfolio design reforms more likely, but show no consistent effect of the familiarity among government parties. These findings show how the bargaining context during government formation foreshadows coalition governance over the cabinet’s life-cycle.",
+  "year": 2023,
+  "venue": "West European Politics",
+  "authors": [
+   "Thomas M. Meyer",
+   "Ulrich Sieberer",
+   "David Schmuck"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4319311648",
+  "doi": "10.1080/01402382.2023.2169512",
+  "arxiv_id": null,
+  "paper_url": "https://www.tandfonline.com/doi/pdf/10.1080/01402382.2023.2169512?download=true",
+  "published_iso": "2023-02-06",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "The end of ESG",
+  "title_norm": "the end of esg",
+  "abstract": "Abstract ESG is both extremely important and nothing special. It's extremely important because it's critical to long‐term value, and so any academic or practitioner should take it seriously, not just those with “ESG” in their research interests or job title. Thus, ESG doesn't need a specialized term, as that implies it's niche—considering long‐term factors isn't ESG investing; it's investing. It's nothing special since it's no better or worse than other intangible assets that create long‐term financial and social returns, such as management quality, corporate culture, and innovative capability. Companies shouldn't be praised more for improving their ESG performance than these other intangibles; investor engagement on ESG factors shouldn't be put on a pedestal compared to engagement on other value drivers. We want great companies, not just companies that are great at ESG.",
+  "year": 2022,
+  "venue": "Financial Management",
+  "authors": [
+   "Alex Edmans"
+  ],
+  "citations": 525,
+  "source": "openalex",
+  "source_id": "W4313596561",
+  "doi": "10.1111/fima.12413",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/fima.12413",
+  "published_iso": "2022-12-21",
+  "oa_field": "Business, Management and Accounting",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Toward a General Framework of Biased Reasoning: Coherence-Based Reasoning",
+  "title_norm": "toward a general framework of biased reasoning coherence based reasoning",
+  "abstract": "A considerable amount of experimental research has been devoted to uncovering biased forms of reasoning. Notwithstanding the richness and overall empirical soundness of the bias research, the field can be described as disjointed, incomplete, and undertheorized. In this article, we seek to address this disconnect by offering \"coherence-based reasoning\" as a parsimonious theoretical framework that explains a sizable number of important deviations from normative forms of reasoning. Represented in connectionist networks and processed through constraint-satisfaction processing, coherence-based reasoning serves as a ubiquitous, essential, and overwhelmingly adaptive apparatus in people's mental toolbox. This adaptive process, however, can readily be overrun by bias when the network is dominated by nodes or links that are incorrect, overweighted, or otherwise nonnormative. We apply this framework to explain a variety of well-established biased forms of reasoning, including confirmation bias, the halo effect, stereotype spillovers, hindsight bias, motivated reasoning, emotion-driven reasoning, ideological reasoning, and more.",
+  "year": 2023,
+  "venue": "Perspectives on Psychological Science",
+  "authors": [
+   "Dan Simon",
+   "Stephen J. Read"
+  ],
+  "citations": 40,
+  "source": "openalex",
+  "source_id": "W4388820894",
+  "doi": "10.1177/17456916231204579",
+  "arxiv_id": null,
+  "paper_url": "https://journals.sagepub.com/doi/pdf/10.1177/17456916231204579?download=true",
+  "published_iso": "2023-11-20",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "The impact of external support on coalition efficiency: the case of the G5 Sahel Joint Force",
+  "title_norm": "the impact of external support on coalition efficiency the case of the g5 sahel ",
+  "abstract": "This article examines the extent to which external actors influence the efficiency of the G5 Sahel Joint Force’s (G5S-JF) chain of command and what this means for the relationship between the G5S-JF and external actors. I argue that external actors have taken leading roles within the G5S-JF’s chain of command and that this external influence has increased the efficiency of the joint force’s command. This suggests that the relationship between the G5S-JF and external actors follows the logic of hegemonic theory, with external actors providing efficiency and stability through a strong leading voice, as other scholars have previously assumed. However, I demonstrate that there are limitations to a hegemonic understanding of this relationship, as it does not take into account the agency of the joint force. In fact, as things have developed, the hegemonic stability logic rather appears to have been proven wrong as the strong leading role of external actors was a contributing factor to Mali’s withdrawal in May 2022 and the subsequent instability of the joint force.",
+  "year": 2023,
+  "venue": "Defence Studies",
+  "authors": [
+   "Marie Sandnes"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4377043341",
+  "doi": "10.1080/14702436.2023.2213637",
+  "arxiv_id": null,
+  "paper_url": "https://www.tandfonline.com/doi/pdf/10.1080/14702436.2023.2213637?needAccess=true",
+  "published_iso": "2023-05-17",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Distinct spatiotemporal brainstem pathways of outcome valence during reward- and punishment-based learning",
+  "title_norm": "distinct spatiotemporal brainstem pathways of outcome valence during reward and ",
+  "abstract": "Learning to seek rewards and avoid punishments, based on positive and negative choice outcomes, is essential for human survival. Yet, the neural underpinnings of outcome valence in the human brainstem and the extent to which they differ in reward and punishment learning contexts remain largely elusive. Here, using simultaneously acquired electroencephalography and functional magnetic resonance imaging data, we show that during reward learning the substantia nigra (SN)/ventral tegmental area (VTA) and locus coeruleus are initially activated following negative outcomes, while the VTA subsequently re-engages exhibiting greater responses for positive than negative outcomes, consistent with an early arousal/avoidance response and a later value-updating process, respectively. During punishment learning, we show that distinct raphe nucleus and SN subregions are activated only by negative outcomes with a sustained post-outcome activity across time, supporting the involvement of these brainstem subregions in avoidance behavior. Finally, we demonstrate that the coupling of these brainstem structures with other subcortical and cortical areas helps to shape participants' serial choice behavior in each context.",
+  "year": 2023,
+  "venue": "Cell Reports",
+  "authors": [
+   "Joana Carvalheiro",
+   "Marios G. Philiastides"
+  ],
+  "citations": 6,
+  "source": "openalex",
+  "source_id": "W4389752429",
+  "doi": "10.1016/j.celrep.2023.113589",
+  "arxiv_id": null,
+  "paper_url": "http://www.cell.com/article/S2211124723016017/pdf",
+  "published_iso": "2023-12-01",
+  "oa_field": "Neuroscience",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Taming the real estate boom in the EU : Pathways to macroprudential (in)action",
+  "title_norm": "taming the real estate boom in the eu pathways to macroprudential in action",
+  "abstract": "Abstract In the fallout of the 2008 crisis, macroprudential policy has been installed as the policy remedy against future financial instability, a primary focus being developments in the real estate sector. With house prices consistently rising in the EU since 2014, causing alarm among macroprudential supervisory bodies, a core question of EU regulatory governance is how far macroprudential bodies have been capable of bringing about countercyclical actions against the build‐up of such vulnerabilities. This paper investigates this question using a novel dataset of macroprudential intensity coded for the 17 EU countries that experienced real estate vulnerabilities post‐euro crisis. Specifically, it asks which configuration of conditions account for the (in)capacity of countries to impose stringent countercyclical regulations against housing booms? Using fuzzy set qualitative comparative analysis technics coupled with qualitative analysis of country cases using expert interviews, we find that the absence of political salience of homeownership and the political independence of macroprudential authorities to be crucial conditions that jointly explain countercyclical macroprudential activity. These findings, which show two pathways to action have implications for the capacity of the EU to prevent future crises and future reform of the EU prudential framework.",
+  "year": 2023,
+  "venue": "Regulation & Governance",
+  "authors": [
+   "Étienne Lepers",
+   "Matthias Thiemann"
+  ],
+  "citations": 7,
+  "source": "openalex",
+  "source_id": "W4381249330",
+  "doi": "10.1111/rego.12529",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/rego.12529",
+  "published_iso": "2023-06-19",
+  "oa_field": "Economics, Econometrics and Finance",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Perspective‐taking predicts success in coalition formation",
+  "title_norm": "perspective taking predicts success in coalition formation",
+  "abstract": "Abstract Predominant economic theories of coalition formation assume that the best strategy during coalition negotiations is to approach as few partners as possible with self‐serving offers that barely beat all other competitors while maximizing one's profit. Accordingly, to be included in a winning coalition, one needs to be able to predict others’ intentions, which is called perspective‐taking. However, economists derived the idea that these strategies lead to success from observed coalition outcomes, rather than testing the role of perspective‐taking empirically or modeling coalition negotiation dynamics. The present research revisits these theories from a psychological perspective within a novel coalition formation game that mimics common problems in horizontal supply chain collaboration. In line with theories of coalition formation, perspective‐taking during the negotiation predicted higher inclusion in winning coalitions and higher monetary payoffs, but unexpectedly also longer negotiations. Contrary to predominant theories, perspective‐taking led individuals to approach more partners and make other‐serving offers, suggesting that successful coalition negotiations rely on different mechanisms than previously thought. These results are also practically relevant because companies often fail to orchestrate their transport flows, which leads to economic losses and environmental damage. These insights are valuable as they call for a psychological revision of predominant theories on coalition formation and shed light on how social behaviour influences horizontal collaboration in the transport sector. Furthermore, these findings underscore the potential of coalition‐driven approaches in mitigating environmental consequences, offering a pathway toward sustainable practices in the face of climate challenges.",
+  "year": 2024,
+  "venue": "European Journal of Social Psychology",
+  "authors": [
+   "Anabela Cantiani",
+   "Ilja van Beest",
+   "Frans Cruijssen",
+   "Goos Kant",
+   "Thorsten M. Erle"
+  ],
+  "citations": 5,
+  "source": "openalex",
+  "source_id": "W4400857296",
+  "doi": "10.1002/ejsp.3091",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ejsp.3091",
+  "published_iso": "2024-07-19",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Epistemic disagreement in psychopathology research and practice: A procedural model",
+  "title_norm": "epistemic disagreement in psychopathology research and practice a procedural mod",
+  "abstract": "Clinical psychology is characterized by persistent disagreement about fundamental aspects of the discipline ranging from what mental disorders are to what constitutes effective treatment. Attempts to address the problem of epistemic disagreement have been frequently based on establishing the correct answer by fiat without identifying and addressing the sources of the disagreement. We argue that this strategy has not worked very well and the result is frequently ongoing and intractable disagreement, with each side in an argument convinced they are correct. In this paper, we outline an epistemic disagreement procedural model intended to assist researchers and clinicians in the field of clinical psychology to identify, explore, and develop inquiry strategies that capitalize on situations where competing knowledge claims are made. The result is a flexible conceptual framework committed to a defensible epistemic pluralism, fallibilism, and contextualism, across the various research tasks constituting the field of clinical psychology.",
+  "year": 2024,
+  "venue": "Theory & Psychology",
+  "authors": [
+   "Tony Ward",
+   "Jacqueline Sullivan",
+   "Russil Durrant"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4400981080",
+  "doi": "10.1177/09593543241263806",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4400981080",
+  "published_iso": "2024-07-25",
+  "oa_field": "Psychology",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Cognitive Architectures for Language Agents",
+  "title_norm": "cognitive architectures for language agents",
+  "abstract": "Recent efforts have augmented large language models (LLMs) with external resources (e.g., the Internet) or internal control flows (e.g., prompt chaining) for tasks requiring grounding or reasoning, leading to a new class of language agents. While these agents have achieved substantial empirical success, we lack a systematic framework to organize existing agents and plan future developments. In this paper, we draw on the rich history of cognitive science and symbolic artificial intelligence to propose Cognitive Architectures for Language Agents (CoALA). CoALA describes a language agent with modular memory components, a structured action space to interact with internal memory and external environments, and a generalized decision-making process to choose actions. We use CoALA to retrospectively survey and organize a large body of recent work, and prospectively identify actionable directions towards more capable agents. Taken together, CoALA contextualizes today's language agents within the broader history of AI and outlines a path towards language-based general intelligence.",
+  "year": 2023,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Theodore R. Sumers",
+   "Shunyu Yao",
+   "Karthik Narasimhan",
+   "Thomas L. Griffiths"
+  ],
+  "citations": 66,
+  "source": "openalex",
+  "source_id": "W4386528753",
+  "doi": "10.48550/arxiv.2309.02427",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2309.02427",
+  "published_iso": "2023-09-05",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "The process of organizational identification in social enterprises: The role of coalitions",
+  "title_norm": "the process of organizational identification in social enterprises the role of c",
+  "abstract": "Abstract This paper offers a detailed and systemic representation of the process of organizational identification in social enterprises, and a better understanding of how individuals position themselves in these organizations. We highlight that identification in social enterprises is the result of the interplay between the multiple identities of the individuals who take part in coalitions defending different institutional logics. Identification will depend on whether or not it is easy for the individual to find a coalition that corresponds to him or her, and on whether or not the ideas of this coalition are dominant. The relative size of the various coalitions among the staff and the way they evolve will have a clear impact on what the dominant logic of the social enterprise will be.",
+  "year": 2023,
+  "venue": "European Management Review",
+  "authors": [
+   "Cécile Godfroid",
+   "Marc Labie"
+  ],
+  "citations": 8,
+  "source": "openalex",
+  "source_id": "W4313524278",
+  "doi": "10.1111/emre.12551",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/emre.12551",
+  "published_iso": "2023-01-02",
+  "oa_field": "Business, Management and Accounting",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "A Systematic Review of the Inter-individual Differences in Avoidance Learning",
+  "title_norm": "a systematic review of the inter individual differences in avoidance learning",
+  "abstract": "Avoidance is typically adaptive given it prevents threat. However, avoidance becomes maladaptive when it is executed out of proportion of threat (i.e., excessive or insufficient avoidance), persists in the absence of threat, or excessively generalizes to other innocuous situations. Although there has been an increase in research in these different processes of maladaptive avoidance, the role of inter-individual differences in these avoidance processes receives less research attention, despite its theoretical and clinical importance. In this systematic review, we summarized the role of inter-individual traits that relate to risk or resilient factors for anxiety-related disorders, trauma-and stressor-related disorders, obsessive-compulsive related disorders, pain related disorders, eating-related disorders, and affective disorders. A majority of the inter-individual differences had an apparent mixed or null effect on the different processes of avoidance. We discussed this lack of evidence of inter-individual differences on avoidance due to a lack of methodological and/or analytical consensus in the field, in addition to a lack of integration of recent findings into existing theories. Recommendations for future research are discussed, with a focus on examining the conditions or experimental parameters for certain inter-individual traits to manifest their effects on avoidance, identifying the nuances of methodological and/or inter-individual differences in avoidance, and a call for integrating recent preliminary findings into existing theories.",
+  "year": 2023,
+  "venue": "Collabra Psychology",
+  "authors": [
+   "Alex H K Wong",
+   "Asimina Aslanidou",
+   "Marcelo Malbec",
+   "Andre Pittig",
+   "Matthias J. Wieser",
+   "Marta Andreatta"
+  ],
+  "citations": 18,
+  "source": "openalex",
+  "source_id": "W4382997757",
+  "doi": "10.1525/collabra.77856",
+  "arxiv_id": null,
+  "paper_url": "https://online.ucpress.edu/collabra/article-pdf/9/1/77856/783252/collabra_2023_9_1_77856.pdf",
+  "published_iso": "2023-01-01",
+  "oa_field": "Psychology",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "A Survey of Temporal Credit Assignment in Deep Reinforcement Learning",
+  "title_norm": "a survey of temporal credit assignment in deep reinforcement learning",
+  "abstract": "The Credit Assignment Problem (CAP) refers to the longstanding challenge of Reinforcement Learning (RL) agents to associate actions with their long-term consequences. Solving the CAP is a crucial step towards the successful deployment of RL in the real world since most decision problems provide feedback that is noisy, delayed, and with little or no information about the causes. These conditions make it hard to distinguish serendipitous outcomes from those caused by informed decision-making. However, the mathematical nature of credit and the CAP remains poorly understood and defined. In this survey, we review the state of the art of Temporal Credit Assignment (CA) in deep RL. We propose a unifying formalism for credit that enables equitable comparisons of state-of-the-art algorithms and improves our understanding of the trade-offs between the various methods. We cast the CAP as the problem of learning the influence of an action over an outcome from a finite amount of experience. We discuss the challenges posed by delayed effects, transpositions, and a lack of action influence, and analyse how existing methods aim to address them. Finally, we survey the protocols to evaluate a credit assignment method and suggest ways to diagnose the sources of struggle for different methods. Overall, this survey provides an overview of the field for new-entry practitioners and researchers, it offers a coherent perspective for scholars looking to expedite the starting stages of a new study on the CAP, and it suggests potential directions for future research.",
+  "year": 2023,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Eduardo Pignatelli",
+   "Johan Ferret",
+   "Matthieu Geist",
+   "Thomas Mésnard",
+   "Hado van Hasselt",
+   "Pietquin, Olivier"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4389363365",
+  "doi": "10.48550/arxiv.2312.01072",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2312.01072",
+  "published_iso": "2023-12-02",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Optimal coalition splitting with heterogenous strategies",
+  "title_norm": "optimal coalition splitting with heterogenous strategies",
+  "abstract": "Purpose The authors characterize the conditions under which a country may eventually split and when it splits within an infinite horizon multi-stage differential game. Design/methodology/approach In contrast to the existing literature, the authors do not assume that after splitting, players will adopt Markovian strategies. Instead, the authors assume that while the splitting country plays Markovian, the remaining coalition remains committed to the collective control of pollution and plays open-loop. Findings Within a full linear-quadratic model, the authors characterize the optimal strategies. The authors later compare with the outcomes of the case where the splitting country and the remaining coalition play both Markovian. The authors highlight several interesting results in terms of the implications for long-term pollution levels and the duration of coalitions under heterogenous strategies as compared to Markovian behavior. Originality/value In this paper, the authors have illustrated the richness of the simplications of enlarging the set of strategies in terms of the emergence of coalitions, their duration and the implied welfare levels per player. Varying only three parameters (the technological gap, pollution damage and coalition payoff share distribution across players), the authors have been able to generate, among other findings, quite different rankings of welfare per player depending on whether the remaining coalitions after split play Markovian or stay precommited to the pre-splitting period decisions.",
+  "year": 2023,
+  "venue": "Fulbright Review of Economics and Policy",
+  "authors": [
+   "Raouf Boucekkine",
+   "Carmen Camacho",
+   "Weihua Ruan",
+   "Benteng Zou"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4386626949",
+  "doi": "10.1108/frep-05-2023-0021",
+  "arxiv_id": null,
+  "paper_url": "https://www.emerald.com/insight/content/doi/10.1108/FREP-05-2023-0021/full/pdf?title=optimal-coalition-splitting-with-heterogenous-strategies",
+  "published_iso": "2023-09-12",
+  "oa_field": "Economics, Econometrics and Finance",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Age-related differences in temporal discounting of different types of reward",
+  "title_norm": "age related differences in temporal discounting of different types of reward",
+  "abstract": "",
+  "year": 2024,
+  "venue": "Journal of Applied Developmental Psychology",
+  "authors": [
+   "Ellen Demurie",
+   "Hanna Van de Vyver",
+   "Edmund Sonuga‐Barke",
+   "Herbert Roeyers"
+  ],
+  "citations": 1,
+  "source": "openalex",
+  "source_id": "W4405902230",
+  "doi": "10.1016/j.appdev.2024.101751",
+  "arxiv_id": null,
+  "paper_url": "https://biblio.ugent.be/publication/01JHN22Y6058T0RWP9WWRK0D4F/file/01JHN2H2AHRT4916DM2ZK0MF4P.pdf",
+  "published_iso": "2024-12-30",
+  "oa_field": "Decision Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Distributed Sequential Optimal Power Flow under Uncertainty in Power Distribution Systems: A Data-driven Approach",
+  "title_norm": "distributed sequential optimal power flow under uncertainty in power distributio",
+  "abstract": "Modern distribution systems with high penetration of distributed energy resources face multiple sources of uncertainty. This transforms the traditional Optimal Power Flow problem into a problem of sequential decision-making under uncertainty. In this framework, the solution concept takes the form of a \\textit{policy}, i.e., a method of making dispatch decisions when presented with a real-time system state. Reasoning over the future uncertainty realization and the optimal online dispatch decisions is especially challenging when the number of resources increases and only a small dataset is available for the system’s random variables. In this paper, we present a data-driven distributed policy for making dispatch decisions online and under uncertainty. The proposed policy is guaranteed to satisfy the system’s constraints while experimentally shown to achieve a performance close to the optimal-in-hindsight solution, significantly outperforming state-of-the-art policies based on stochastic programming and plain machine-learning approaches.",
+  "year": 2022,
+  "venue": "",
+  "authors": [
+   "Γεώργιος Τσαούσογλου",
+   "Petros Ellinas",
+   "Juan S. Giraldo",
+   "Emmanouel Varvarigos"
+  ],
+  "citations": 4,
+  "source": "openalex",
+  "source_id": "W4304957706",
+  "doi": "10.36227/techrxiv.21293871.v1",
+  "arxiv_id": null,
+  "paper_url": "https://openalex.org/W4304957706",
+  "published_iso": "2022-10-13",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Measuring the Difficulties in Forming a Coalition Government",
+  "title_norm": "measuring the difficulties in forming a coalition government",
+  "abstract": "Electoral thresholds in the context of parliamentary elections are an instrument for preventing the fragmentation of parliaments and facilitate the formation of a coalition government. However, the clauses also introduce distortions and modify the equality of electoral votes in an election. In order to decide to what extent these negative effects can be accepted, it is necessary to measure the difficulties in forming a coalition government and to quantify the effects of electoral thresholds on these difficulties. For this issue, we introduce a concept based on cooperative game theory which takes into account the distribution of seats in parliament and coalition statements of parties.",
+  "year": 2023,
+  "venue": "Games",
+  "authors": [
+   "Tobias Hiller"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4362584802",
+  "doi": "10.3390/g14020032",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2073-4336/14/2/32/pdf?version=1680491622",
+  "published_iso": "2023-03-31",
+  "oa_field": "Economics, Econometrics and Finance",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "WITHDRAWN",
+  "title_norm": "withdrawn",
+  "abstract": "How do people judge the order of two nearly simultaneous stimuli, such as a light and a tone?We consider this question in the context of a general independent-channels model that incorporates most existing models of order perception as special cases, and which has been implicitly assumed when temporal-order judgments are used to study perceptual latency.In the model, a \"decision function\" converts a difference in central \"arrival times\" of two sensory signals into an order judgment.The psychometric function for order is regarded as a distribution function, and can be represented additively in terms of the central arrival latencies and the decision function.Various distinct decision functions correspond to various previously proposed mechanisms involving a \"perceptual moment,\" attention switching, a threshold for arrival-time dif ferences, and so forth (Section II).One test of the model is to compare reaction-time measurements with order judgments (Section III).Discrepancies can be understood by an analysis of the concept of perceptual latency that recognizes the internal response to a pulse as being spread out in time (Section IV).IA glossary of symbols and abbreviations may be found at the end of the text.",
+  "year": 2025,
+  "venue": "",
+  "authors": [
+   "Saul Sternberg",
+   "Ronald L. Knoll"
+  ],
+  "citations": 279,
+  "source": "openalex",
+  "source_id": "W2106549103",
+  "doi": "10.31234/osf.io/y8xp4_v1",
+  "arxiv_id": null,
+  "paper_url": "https://osf.io/y8xp4_v1/download",
+  "published_iso": "2025-06-25",
+  "oa_field": "Psychology",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Language-Driven Representation Learning for Robotics",
+  "title_norm": "language driven representation learning for robotics",
+  "abstract": "Recent work in visual representation learning for robotics demonstrates the viability of learning from large video datasets of humans performing everyday tasks. Leveraging methods such as masked autoencoding and contrastive learning, these representations exhibit strong transfer to policy learning for visuomotor control. But, robot learning encompasses a diverse set of problems beyond control including grasp affordance prediction, language-conditioned imitation learning, and intent scoring for human-robot collaboration, amongst others. First, we demonstrate that existing representations yield inconsistent results across these tasks: masked autoencoding approaches pick up on low-level spatial features at the cost of high-level semantics, while contrastive learning approaches capture the opposite. We then introduce Voltron, a framework for language-driven representation learning from videos and associated captions. Voltron trades off language-conditioned visual reconstruction to learn low-level visual patterns, and visually-grounded language generation to encode high-level semantics. We also construct an evaluation suite spanning five distinct robot learning problems -a unified platform for holistically evaluating visual representations for robotics. Through comprehensive, controlled experiments across all five problems, we find that Voltron's language-driven representations outperform the prior state-of-the-art, especially on targeted problems requiring higher-level features. 1",
+  "year": 2023,
+  "venue": "",
+  "authors": [
+   "Siddharth Karamcheti",
+   "Suraj Nair",
+   "Annie Chen",
+   "Thomas Kollar",
+   "Chelsea Finn",
+   "Dorsa Sadigh"
+  ],
+  "citations": 60,
+  "source": "openalex",
+  "source_id": "W4385431288",
+  "doi": "10.15607/rss.2023.xix.032",
+  "arxiv_id": null,
+  "paper_url": "https://doi.org/10.15607/rss.2023.xix.032",
+  "published_iso": "2023-07-10",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Cooperative Games Over Blockchain and Smart Contracts for Self-Sufficient Energy Communities",
+  "title_norm": "cooperative games over blockchain and smart contracts for self sufficient energy",
+  "abstract": "The household prosumers’ decentralized cooperation and aggregation in energy communities are essential to increase renewable energy penetration and to ensure a successful energy transition. Despite their potential, the prosumers are not motivated to participate in local energy value chains due to the lack of trust and decentralized cooperation models for meeting community welfare and sustainability preferences, most innovation efforts being focused on financial incentives that are anyway very low. In this paper, we propose a solution for prosumers’ decentralized coordination in self-sufficient energy communities using cooperative games on top of a blockchain overlay that considers their complementary energy features and flexibility mobilization. The proposed model for community-level local energy balance fits well in circumstances in which there is a strong motivation in the community to prioritize sustainability and environmental concerns and reduce dependence on external energy. We define a governance model to support the decentralized self-organization of prosumers in coalitions for balancing the renewable generation and demand while considering via tokenization factors that go beyond purely economic motivations and foster cooperation and collaboration among the prosumers in the community. Self-enforcing contracts are used to implement the cooperative game model enabling the decentralized management of prosumers’ coalitions for optimized tokens-based payoff distribution towards self-sufficiency. The evaluation results show our solution’s effectiveness in facilitating the prosumers cooperation in self-sufficient coalitions achieving a minimal difference between the energy consumption and production in the community of approximately 0.01%, with a low transactional time overhead.",
+  "year": 2023,
+  "venue": "IEEE Access",
+  "authors": [
+   "Liana Toderean",
+   "Viorica Rozina Chifu",
+   "Tudor Cioara",
+   "Ionuț Anghel",
+   "Cristina Bianca Pop"
+  ],
+  "citations": 27,
+  "source": "openalex",
+  "source_id": "W4384787869",
+  "doi": "10.1109/access.2023.3296258",
+  "arxiv_id": null,
+  "paper_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10185533.pdf",
+  "published_iso": "2023-01-01",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Sex difference in alcohol withdrawal syndrome: a scoping review of clinical studies",
+  "title_norm": "sex difference in alcohol withdrawal syndrome a scoping review of clinical studi",
+  "abstract": "Background: We conducted a review of all studies comparing clinical aspects of alcohol withdrawal syndrome (AWS) between men and women. Methods: Five databases (PubMed, Cochrane, EMBASE, Scopus and Clinical Trials) were searched for clinical studies using the keywords \"alcohol withdrawal syndrome\" or \"delirium tremens\" limited to \"sex\" or \"gender\" or \"sex difference\" or \"gender difference.\" The search was conducted on May 19, 2023. Two reviewers selected studies including both male and female patients with AWS, and they compared males and females in type of AWS symptoms, clinical course, complications, and treatment outcome. Results: Thirty-five observational studies were included with a total of 318,730 participants of which 75,346 had AWS. In twenty of the studies, the number of patients presenting with or developing AWS was separated by sex, resulting in a total of 8,159 (12.5%) female patients and a total of 56,928 (87.5%) male patients. Despite inconsistent results, males were more likely than females to develop complicated AWS [delirium tremens (DT) and AW seizures, collective DT in Males vs. females: 1,792 (85.4%) vs. 307 (14.6%), and collective seizures in males vs. females: 294 (78%) vs. 82 (22%)]. The rates of ICU admissions and hospital length of stay did not show sex differences. Although variable across studies, compared to females, males received benzodiazepine treatment at higher frequency and dose. One study reported that the time from first hospitalization for AWS to death was approximately 1.5 years shorter for males and males had higher mortality rate [19.5% (197/1,016)] compared to females [16% (26/163)]. Conclusion: Despite the significant heterogeneity of the studies selected and the lack of a focus on investigating potential sex differences, this review of clinical studies on AWS suggests that men and women exhibit different AWS manifestations. Large-scale studies focusing specifically on investigating sex difference in AWS are needed.",
+  "year": 2023,
+  "venue": "Frontiers in Psychiatry",
+  "authors": [
+   "Hayrunnisa Unlu",
+   "Marie Michele Macaron",
+   "Hande Ayraler Taner",
+   "Duygu Kaba",
+   "Burcu Akın Sarı",
+   "Terry D. Schneekloth"
+  ],
+  "citations": 21,
+  "source": "openalex",
+  "source_id": "W4386967613",
+  "doi": "10.3389/fpsyt.2023.1266424",
+  "arxiv_id": null,
+  "paper_url": "https://www.frontiersin.org/articles/10.3389/fpsyt.2023.1266424/pdf?isPublishedV2=False",
+  "published_iso": "2023-09-22",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Towards a Science of Human-AI Decision Making: An Overview of Design Space in Empirical Human-Subject Studies",
+  "title_norm": "towards a science of human ai decision making an overview of design space in emp",
+  "abstract": "AI systems are adopted in numerous domains due to their increasingly strong predictive performance. However, in high-stakes domains such as criminal justice and healthcare, full automation is often not desirable due to safety, ethical, and legal concerns, yet fully manual approaches can be inaccurate and time-consuming. As a result, there is growing interest in the research community to augment human decision making with AI assistance. Besides developing AI technologies for this purpose, the emerging field of human-AI decision making must embrace empirical approaches to form a foundational understanding of how humans interact and work with AI to make decisions. To invite and help structure research efforts towards a science of understanding and improving human-AI decision making, we survey recent literature of empirical human-subject studies on this topic. We summarize the study design choices made in over 100 papers in three important aspects: (1) decision tasks, (2) AI assistance elements, and (3) evaluation metrics. For each aspect, we summarize current trends, discuss gaps in current practices of the field, and make a list of recommendations for future research. Our work highlights the need to develop common frameworks to account for the design and research spaces of human-AI decision making, so that researchers can make rigorous choices in study design, and the research community can build on each other’s work and produce generalizable scientific knowledge. We also hope this work will serve as a bridge for HCI and AI communities to work together to mutually shape the empirical science and computational technologies for human-AI decision making.",
+  "year": 2023,
+  "venue": "",
+  "authors": [
+   "Vivian Lai",
+   "Chacha Chen",
+   "Alison Smith",
+   "Q. Vera Liao",
+   "Chenhao Tan"
+  ],
+  "citations": 183,
+  "source": "openalex",
+  "source_id": "W4380365974",
+  "doi": "10.1145/3593013.3594087",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3593013.3594087",
+  "published_iso": "2023-06-12",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Family firms and the governance of global value chains",
+  "title_norm": "family firms and the governance of global value chains",
+  "abstract": "Abstract The current evolution of global value chains (GVCs) calls for moving beyond the “unipolar” view of lead multinational enterprises (MNEs) as sole rulers to examine how their characteristics and those of partner firms affect GVC governance. In response to this call, we focus on family firms, which are the most ubiquitous organizational form worldwide and represent the majority of firms participating in GVCs. Unlike non-family firms, these organizations face distinct mixed gambles, driven by both economic and non-economic goals. However, internalization theory and the associated global factory model, which explain GVC governance, rely solely on economic assessments, limiting our understanding and predictability of MNE behavior. Therefore, in this study, we show how location decisions, degree of internalization, and relationship management in GVCs differ from the conventional global factory model when family firms are involved as lead MNEs and/or partners. By analyzing how comparative efficiency considerations change when family firms are involved, we offer implications for internalization theory and provide a more comprehensive framework for understanding control and trust dynamics in GVCs. Thus, we pave the way for future research to revise and enrich international business theories, taking into account the distinctiveness and heterogeneity of family firms.",
+  "year": 2024,
+  "venue": "Journal of International Business Studies",
+  "authors": [
+   "Francesco Debellis",
+   "Emanuela Rondi",
+   "Peter J. Buckley",
+   "Alfredo De Massis"
+  ],
+  "citations": 21,
+  "source": "openalex",
+  "source_id": "W4400832435",
+  "doi": "10.1057/s41267-024-00716-4",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1057/s41267-024-00716-4.pdf",
+  "published_iso": "2024-07-19",
+  "oa_field": "Business, Management and Accounting",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Methylphenidate Attenuates Signs of Evoked Neuropathic Pain in Animal Model",
+  "title_norm": "methylphenidate attenuates signs of evoked neuropathic pain in animal model",
+  "abstract": "Methylphenidate is a psychostimulant that increases dopamine and noradrenaline levels. Recent studies have shown that methylphenidate potentiates the effect of morphine and together suppress acute and chronic pain. In clinical practice, methylphenidate has been used as a treatment for ADHD and changes of pain threshold have been noted in these patients. The aim of this study was to determine the effect of methylphenidate in an animal model of peripheral neuropathic pain. Neuropathic pain was modeled by the chronic constriction of the sciatic nerve (CCI) in Wistar rats. We evaluated the effect of methylphenidate (1 mg/kg, s.c.) on evoked pain (reflex tests - plantar test, vonFrey test and operant test - thermal place preference) and on spontaneous pain (conditioned place preference). CCI induced thermal, mechanical and cold hyperalgesia/allodynia. Methyphenidate suppressed mechanical and cold hyperalgesia/allodynia, while had no effect on thermal one. Therefore, methylphenidate seems to be a new potential pharmacotherapy for the treatment of neuropathic pain.",
+  "year": 2023,
+  "venue": "Physiological Research",
+  "authors": [
+   "Kristýna Panušková",
+   "Lucia Voděrová",
+   "Šimon Vaculín"
+  ],
+  "citations": 8,
+  "source": "openalex",
+  "source_id": "W4390546505",
+  "doi": "10.33549/physiolres.935215",
+  "arxiv_id": null,
+  "paper_url": "https://doi.org/10.33549/physiolres.935215",
+  "published_iso": "2023-12-31",
+  "oa_field": "Medicine",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Future-conditioned Unsupervised Pretraining for Decision Transformer",
+  "title_norm": "future conditioned unsupervised pretraining for decision transformer",
+  "abstract": "Recent research in offline reinforcement learning (RL) has demonstrated that return-conditioned supervised learning is a powerful paradigm for decision-making problems. While promising, return conditioning is limited to training data labeled with rewards and therefore faces challenges in learning from unsupervised data. In this work, we aim to utilize generalized future conditioning to enable efficient unsupervised pretraining from reward-free and sub-optimal offline data. We propose Pretrained Decision Transformer (PDT), a conceptually simple approach for unsupervised RL pretraining. PDT leverages future trajectory information as a privileged context to predict actions during training. The ability to make decisions based on both present and future factors enhances PDT's capability for generalization. Besides, this feature can be easily incorporated into a return-conditioned framework for online finetuning, by assigning return values to possible futures and sampling future embeddings based on their respective values. Empirically, PDT outperforms or performs on par with its supervised pretraining counterpart, especially when dealing with sub-optimal data. Further analysis reveals that PDT can extract diverse behaviors from offline data and controllably sample high-return behaviors by online finetuning. Code is available at here.",
+  "year": 2023,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Zhihui Xie",
+   "Zichuan Lin",
+   "Deheng Ye",
+   "Qiang Fu",
+   "Wei Yang",
+   "Shuai Li"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4378715832",
+  "doi": "10.48550/arxiv.2305.16683",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2305.16683",
+  "published_iso": "2023-05-26",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "From Points to Coalitions: Hierarchical Contrastive Shapley Values for Prioritizing Data Samples",
+  "title_norm": "from points to coalitions hierarchical contrastive shapley values for prioritizi",
+  "abstract": "How should we quantify the value of each training example when datasets are large, heterogeneous, and geometrically structured? Classical Data-Shapley answers in principle, but its O(n!) complexity and point-wise perspective are ill-suited to modern scales. We propose Hierarchical Contrastive Data Valuation (HCDV), a three-stage framework that (i) learns a contrastive, geometry-preserving representation, (ii) organizes the data into a balanced coarse-to-fine hierarchy of clusters, and (iii) assigns Shapley-style pay-offs to coalitions via local Monte-Carlo games whose budgets are propagated downward. HCDV collapses the factorial burden to O(T∑ℓKℓ) = O(TKmax log n), rewards examples that sharpen decision boundaries, and regularizes outliers through curvature-based smoothness. We prove that HCDV approximately satisfies the four Shapley axioms with surplus loss O(η log n), enjoys sub-Gaussian coalition deviation Õ(1/√T), and incurs at most kε∞ regret for top-k selection. Experiments on four benchmarks — tabular, vision, streaming, and a 45 M-sample CTR task — plus the OpenDataVal suite show that HCDV lifts accuracy by up to +5 pp, slashes valuation time by up to 100×, and directly supports tasks such as augmentation filtering, low-latency streaming updates, and fair marketplace payouts.",
+  "year": 2026,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "authors": [
+   "Canran Xiao",
+   "Jiabao Dou",
+   "Zhiming Lin",
+   "Zong Ke",
+   "Liwei Hou"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W7138074362",
+  "doi": "10.1609/aaai.v40i19.38633",
+  "arxiv_id": null,
+  "paper_url": "https://ojs.aaai.org/index.php/AAAI/article/download/38633/42595",
+  "published_iso": "2026-03-14",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Crowd-PrefRL: Preference-Based Reward Learning from Crowds",
+  "title_norm": "crowd prefrl preference based reward learning from crowds",
+  "abstract": "Preference-based reinforcement learning (RL) provides a framework to train AI agents using human feedback through preferences over pairs of behaviors, enabling agents to learn desired behaviors when it is difficult to specify a numerical reward function. While this paradigm leverages human feedback, it typically treats the feedback as given by a single human user. However, different users may desire multiple AI behaviors and modes of interaction. Meanwhile, incorporating preference feedback from crowds (i.e. ensembles of users) in a robust manner remains a challenge, and the problem of training RL agents using feedback from multiple human users remains understudied. In this work, we introduce a conceptual framework, Crowd-PrefRL, that integrates preference-based RL approaches with techniques from unsupervised crowdsourcing to enable training of autonomous system behaviors from crowdsourced feedback. We show preliminary results suggesting that Crowd-PrefRL can learn reward functions and agent policies from preference feedback provided by crowds of unknown expertise and reliability. We also show that in most cases, agents trained with Crowd-PrefRL outperform agents trained with majority-vote preferences or preferences from any individual user, especially when the spread of user error rates among the crowd is large. Results further suggest that our method can identify the presence of minority viewpoints within the crowd in an unsupervised manner.",
+  "year": 2024,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "David Chhan",
+   "Ellen Novoseller",
+   "Vernon J. Lawhern"
+  ],
+  "citations": 3,
+  "source": "openalex",
+  "source_id": "W4391157361",
+  "doi": "10.48550/arxiv.2401.10941",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2401.10941",
+  "published_iso": "2024-01-17",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "An Information-Theoretic Perspective on Intrinsic Motivation in Reinforcement Learning: A Survey",
+  "title_norm": "an information theoretic perspective on intrinsic motivation in reinforcement le",
+  "abstract": "The reinforcement learning (RL) research area is very active, with an important number of new contributions, especially considering the emergent field of deep RL (DRL). However, a number of scientific and technical challenges still need to be resolved, among which we acknowledge the ability to abstract actions or the difficulty to explore the environment in sparse-reward settings which can be addressed by intrinsic motivation (IM). We propose to survey these research works through a new taxonomy based on information theory: we computationally revisit the notions of surprise, novelty, and skill-learning. This allows us to identify advantages and disadvantages of methods and exhibit current outlooks of research. Our analysis suggests that novelty and surprise can assist the building of a hierarchy of transferable skills which abstracts dynamics and makes the exploration process more robust.",
+  "year": 2023,
+  "venue": "Entropy",
+  "authors": [
+   "Arthur Aubret",
+   "Laëtitia Matignon",
+   "Salima Hassas"
+  ],
+  "citations": 51,
+  "source": "openalex",
+  "source_id": "W4319966548",
+  "doi": "10.3390/e25020327",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/1099-4300/25/2/327/pdf?version=1676025076",
+  "published_iso": "2023-02-10",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Has the Covid‐19 pandemic jeopardized firms' environmental behavior? Bridging green initiatives and firm value through the triple bottom line approach",
+  "title_norm": "has the covid 19 pandemic jeopardized firms environmental behavior bridging gree",
+  "abstract": "Abstract The Covid‐19 pandemic has caused a significant decline in stock markets worldwide, and organizations are experiencing serious financial problems. Protecting and preserving firm value are critical ways to help organizations survive the crisis. This study analyzes a sample of 45 firms listed on the Polish Stock Market in two periods to determine the relationship among green initiatives, the triple bottom line (TBL) perspective, and firm value in the periods before and during the crisis caused by the Covid‐19 pandemic. The results show that firms with higher green initiatives are more likely to obtain better TBL performance during the normal period. Economic and social dimensions of TBL positively influence firm value regardless of the period, but the same is not true of the ecological dimension. The Covid‐19 pandemic's negative impact on investors' perception does not translate to firm value. This study provides the first empirical evidence on the value of organizations affected by the Covid‐19 pandemic in the context of environmental management. By considering the TBL approach, this study provides a new boundary condition that explains the impact mechanism of green initiatives during a crisis.",
+  "year": 2023,
+  "venue": "Corporate Social Responsibility and Environmental Management",
+  "authors": [
+   "Agnieszka Karman",
+   "Viktor Prokop",
+   "Carlo Giglio",
+   "Fazal Ur Rehman"
+  ],
+  "citations": 46,
+  "source": "openalex",
+  "source_id": "W4384827128",
+  "doi": "10.1002/csr.2575",
+  "arxiv_id": null,
+  "paper_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/csr.2575",
+  "published_iso": "2023-07-18",
+  "oa_field": "Business, Management and Accounting",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Reward Model Ensembles Help Mitigate Overoptimization",
+  "title_norm": "reward model ensembles help mitigate overoptimization",
+  "abstract": "Reinforcement learning from human feedback (RLHF) is a standard approach for fine-tuning large language models to follow instructions. As part of this process, learned reward models are used to approximately model human preferences. However, as imperfect representations of the \"true\" reward, these learned reward models are susceptible to overoptimization. Gao et al. (2023) studied this phenomenon in a synthetic human feedback setup with a significantly larger \"gold\" reward model acting as the true reward (instead of humans) and showed that overoptimization remains a persistent problem regardless of the size of the proxy reward model and training data used. Using a similar setup, we conduct a systematic study to evaluate the efficacy of using ensemble-based conservative optimization objectives, specifically worst-case optimization (WCO) and uncertainty-weighted optimization (UWO), for mitigating reward model overoptimization when using two optimization methods: (a) best-of-n sampling (BoN) (b) proximal policy optimization (PPO). We additionally extend the setup of Gao et al. (2023) to include 25% label noise to better mirror real-world conditions. Both with and without label noise, we find that conservative optimization practically eliminates overoptimization and improves performance by up to 70% for BoN sampling. For PPO, ensemble-based conservative optimization always reduces overoptimization and outperforms single reward model optimization. Moreover, combining it with a small KL penalty successfully prevents overoptimization at no performance cost. Overall, our results demonstrate that ensemble-based conservative optimization can effectively counter overoptimization.",
+  "year": 2023,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Thomas Coste",
+   "Anwar, Usman",
+   "Robert Kirk",
+   "David Krueger"
+  ],
+  "citations": 2,
+  "source": "openalex",
+  "source_id": "W4387390070",
+  "doi": "10.48550/arxiv.2310.02743",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2310.02743",
+  "published_iso": "2023-10-04",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "Curriculum Learning for Robot Manipulation Tasks With Sparse Reward Through Environment Shifts",
+  "title_norm": "curriculum learning for robot manipulation tasks with sparse reward through envi",
+  "abstract": "Multi-goal reinforcement learning (RL) with sparse rewards poses a significant challenge for RL methods. Hindsight experience replay (HER) addresses this challenge by learning from failures and replacing the desired goals with achieved states. However, HER often becomes inefficient when the desired goals are far away from the initial states. This paper introduces co-adapting hindsight experience replay with environment shifts (in short, COHER). COHER generates progressively more complex tasks as soon as the agent’s success surpasses a predefined threshold. The generated tasks and agent are coupled to optimize the behavior of the agent within each task-agent pair. We evaluate COHER on various sparse reward robotic tasks that require obstacle avoidance capabilities and compare COHER with hindsight goal generation (HGG), curriculum-guided hindsight experience replay (CHER), and vanilla HER. The results show that COHER consistently outperforms the other methods and that the obtained policies can avoid obstacles without having explicit information about their position. Lastly, we deploy such policies to a real Franka robot for Sim2Real analysis. We observe that the robot can achieve the task by avoiding obstacles, whereas policies obtained with other methods cannot. The videos and code are publicly available at: https://erdiphd.github.io/COHER/.",
+  "year": 2024,
+  "venue": "IEEE Access",
+  "authors": [
+   "Erdi Sayar",
+   "Giovanni Iacca",
+   "Alois Knoll"
+  ],
+  "citations": 8,
+  "source": "openalex",
+  "source_id": "W4393241311",
+  "doi": "10.1109/access.2024.3382264",
+  "arxiv_id": null,
+  "paper_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10480429.pdf",
+  "published_iso": "2024-01-01",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Federated Learning Incentive Mechanism with Supervised Fuzzy Shapley Value",
+  "title_norm": "federated learning incentive mechanism with supervised fuzzy shapley value",
+  "abstract": "The distributed training of federated machine learning, referred to as federated learning (FL), is discussed in models by multiple participants using local data without compromising data privacy and violating laws. In this paper, we consider the training of federated machine models with uncertain participation attitudes and uncertain benefits of each federated participant, and to encourage all participants to train the desired FL models, we design a fuzzy Shapley value incentive mechanism with supervision. In this incentive mechanism, if the supervision of the supervised mechanism detects that the payoffs of a federated participant reach a value that satisfies the Pareto optimality condition, the federated participant receives a distribution of federated payoffs. The results of numerical experiments demonstrate that the mechanism successfully achieves a fair and Pareto optimal distribution of payoffs. The contradiction between fairness and Pareto-efficient optimization is solved by introducing a supervised mechanism.",
+  "year": 2024,
+  "venue": "Axioms",
+  "authors": [
+   "Xun Yang",
+   "Shuwen Xiang",
+   "Changgen Peng",
+   "Weijie Tan",
+   "Yue Wang",
+   "Hai Liu"
+  ],
+  "citations": 8,
+  "source": "openalex",
+  "source_id": "W4394762275",
+  "doi": "10.3390/axioms13040254",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2075-1680/13/4/254/pdf?version=1712907336",
+  "published_iso": "2024-04-11",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Nature in the Heart and Mind of the Beholder: Psycho-Emotional and EEG Differences in Perception of Virtual Nature Due to Gender",
+  "title_norm": "nature in the heart and mind of the beholder psycho emotional and eeg difference",
+  "abstract": "Natural environment experiences in virtual reality (VR) can be a feasible option for people unable to connect with real nature. Existing research mostly focuses on health and emotional advantages of the \"virtual nature\" therapy, but studies of its neuropsychological effects related to visual perception are rare. In our experiment, 20 subjects watched nature-related video content in VR headsets (3D condition) and on a computer screen (2D condition). In addition to the gender factor, we considered the individual Environmental Identity Index (EID) and collected the self-assessment of the emotional state per the components of Valence, Arousal, and Dominance in each experimental condition. Besides the psychometric data, we also registered brainwave activity (EEG) and analyzed it with the 7 frequency bands. For EID, which was considerably higher in women, we found significant positive correlation with Valence (i.e., beneficial effect of the natural stimuli on the psycho-emotional status). At the same time, the analysis of the EEG data suggests a considerable impact of the VR immersion itself, with higher relaxation alpha effect in 3D vs. 2D condition in men. The novel and most pronounced effect of the gender factor was found in the relation between the EID and the EEG powers in the high-frequency bands-that is, positive correlation of these variables in women (0.64 < Rs < 0.74) but negative correlation in men (-0.66 < Rs < -0.72). Our results imply individually different and gender-dependent effects of the natural stimulus in VR. Correspondingly, the video and VR content development should consider this and aim to provide a user characteristics-tailored experience.",
+  "year": 2023,
+  "venue": "Vision",
+  "authors": [
+   "Artem Davidov",
+   "О. М. Разумникова",
+   "Maxim Bakaev"
+  ],
+  "citations": 20,
+  "source": "openalex",
+  "source_id": "W4362577405",
+  "doi": "10.3390/vision7020030",
+  "arxiv_id": null,
+  "paper_url": "https://www.mdpi.com/2411-5150/7/2/30/pdf?version=1681114296",
+  "published_iso": "2023-04-03",
+  "oa_field": "Environmental Science",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "A Tutorial on Meta-Reinforcement Learning",
+  "title_norm": "a tutorial on meta reinforcement learning",
+  "abstract": "While deep reinforcement learning (RL) has fueled multiple high-profile successes in machine learning, it is held back from more widespread adoption by its often poor data efficiency and the limited generality of the policies it produces. A promising approach for alleviating these limitations is to cast the development of better RL algorithms as a machine learning problem itself in a process called meta-RL. Meta-RL is most commonly studied in a problem setting where, given a distribution of tasks, the goal is to learn a policy that is capable of adapting to any new task from the task distribution with as little data as possible. In this survey, we describe the meta-RL problem setting in detail as well as its major variations. We discuss how, at a high level, meta-RL research can be clustered based on the presence of a task distribution and the learning budget available for each individual task. Using these clusters, we then survey meta-RL algorithms and applications. We conclude by presenting the open problems on the path to making meta-RL part of the standard toolbox for a deep RL practitioner.",
+  "year": 2023,
+  "venue": "arXiv (Cornell University)",
+  "authors": [
+   "Jacob Beck",
+   "Risto Vuorio",
+   "Evan Zheran Liu",
+   "Zheng Xiong",
+   "Luisa Zintgraf",
+   "Chelsea Finn"
+  ],
+  "citations": 49,
+  "source": "openalex",
+  "source_id": "W4317670814",
+  "doi": "10.48550/arxiv.2301.08028",
+  "arxiv_id": null,
+  "paper_url": "https://arxiv.org/pdf/2301.08028",
+  "published_iso": "2023-01-19",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Gender differences in problematic gaming among Chinese adolescents and young adults",
+  "title_norm": "gender differences in problematic gaming among chinese adolescents and young adu",
+  "abstract": "BACKGROUND: This study aimed to evaluate the prevalence of problematic gaming among Chinese adolescents and young adults (CAYAs) and identify potential gender-specific risk variables. METHODS: 6,014 CAYAs were selected for this cross-sectional study using online convenience sampling. To evaluate their sociodemographic qualities, gaming practices, problematic gaming (as measured by the Video Game Dependency Scale), gaming motivations, and personality traits (as measured by the Chinese Big Five Personality Inventory abbreviated version), participants filled out a self-report questionnaire. To identify the common and distinct variables associated with problematic gaming, stepwise logistic regression analyses were conducted independently for males and females. RESULTS: The study comprised 5,593 CAYAs in all (3326 males and 2267 females). Males were more likely than females to have problematic gaming (21.5% vs. 14.1%, p < 0.001). Problematic gaming among male and female CAYAs was substantially correlated with gaming patterns (monthly spending, daily time), gaming motivations (escaping reality, sensation seeking), and personality traits (conscientiousness, neuroticism). Additionally, among male CAYAs, problematic gaming was linked to the family structure of being an only child (OR: 0.715, 95%CI: 0.588-0.869, p = 0.001), lower than undergraduate (OR: 0.735, 95%CI: 0.603-0.896, P = 0.002), and the gaming motivation for coping with negative emotion ((N vs. Y, OR: 0.794, 95%CI: 0.653-0.965, p = 0.021). Problematic gaming was independently linked to the BRS gaming genre among female CAYAs (OR: 4.989, 95%CI: 2.728-9.125, p < 0.001). Female CAYAs with problematic gaming exhibit distinct characteristics. CONCLUSIONS: Compared to female CAYAs, problematic gaming is much more common among male CAYAs. Cross-gender risks in gaming include extended playtime, excessive spending, high neuroticism, and low conscientiousness. Highly educated singles are at higher risk of problematic gaming. Playing BRS games was a specific risk factor for females. This study revealed significant gender disparities in the prevalence and risk factors of problematic gaming among CAYAs, underscoring the significance of gender-specific screening and interventions for CAYAs to prevent problematic gaming and its negative effects. CLINICAL TRIAL NUMBER: Not applicable.",
+  "year": 2025,
+  "venue": "BMC Psychiatry",
+  "authors": [
+   "Zhenjiang Liao",
+   "Juan Le",
+   "Xinxin Chen",
+   "Ying Tang",
+   "Hongxian Shen",
+   "Qiuping Huang"
+  ],
+  "citations": 16,
+  "source": "openalex",
+  "source_id": "W4410601604",
+  "doi": "10.1186/s12888-025-06994-y",
+  "arxiv_id": null,
+  "paper_url": "https://bmcpsychiatry.biomedcentral.com/counter/pdf/10.1186/s12888-025-06994-y",
+  "published_iso": "2025-05-22",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "A review on reinforcement learning for contact-rich robotic manipulation tasks",
+  "title_norm": "a review on reinforcement learning for contact rich robotic manipulation tasks",
+  "abstract": "Research and application of reinforcement learning in robotics for contact-rich manipulation tasks have exploded in recent years. Its ability to cope with unstructured environments and accomplish hard-to-engineer behaviors has led reinforcement learning agents to be increasingly applied in real-life scenarios. However, there is still a long way ahead for reinforcement learning to become a core element in industrial applications. This paper examines the landscape of reinforcement learning and reviews advances in its application in contact-rich tasks from 2017 to the present. The analysis investigates the main research for the most commonly selected tasks for testing reinforcement learning algorithms in both rigid and deformable object manipulation. Additionally, the trends around reinforcement learning associated with serial manipulators are explored as well as the various technological challenges that this machine learning control technique currently presents. Lastly, based on the state-of-the-art and the commonalities among the studies, a framework relating the main concepts of reinforcement learning in contact-rich manipulation tasks is proposed. The final goal of this review is to support the robotics community in future development of systems commanded by reinforcement learning, discuss the main challenges of this technology and suggest future research directions in the domain.",
+  "year": 2022,
+  "venue": "Robotics and Computer-Integrated Manufacturing",
+  "authors": [
+   "Íñigo Elguea-Aguinaco",
+   "A. Serrano-Muñoz",
+   "Dimitrios Chrysostomou",
+   "Ibai Inziarte-Hidalgo",
+   "Simon Bøgh",
+   "Nestor Arana-Arexolaleiba"
+  ],
+  "citations": 161,
+  "source": "openalex",
+  "source_id": "W4313442619",
+  "doi": "10.1016/j.rcim.2022.102517",
+  "arxiv_id": null,
+  "paper_url": "https://www.sciencedirect.com/science/article/pii/S0736584522001995/pdf",
+  "published_iso": "2022-12-27",
+  "oa_field": "Engineering",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ },
+ {
+  "title": "Shapley values for cluster importance",
+  "title_norm": "shapley values for cluster importance",
+  "abstract": "Abstract This paper proposes a novel approach to explain the predictions made by data-driven methods. Since such predictions rely heavily on the data used for training, explanations that convey information about how the training data affects the predictions are useful. The paper proposes a novel approach to quantify how different data-clusters of the training data affect a prediction. The quantification is based on Shapley values, a concept which originates from coalitional game theory, developed to fairly distribute the payout among a set of cooperating players. A player’s Shapley value is a measure of that player’s contribution. Shapley values are often used to quantify feature importance, ie. how features affect a prediction. This paper extends this to cluster importance, letting clusters of the training data act as players in a game where the predictions are the payouts. The novel methodology proposed in this paper lets us explore and investigate how different clusters of the training data affect the predictions made by any black-box model, allowing new aspects of the reasoning and inner workings of a prediction model to be conveyed to the users. The methodology is fundamentally different from existing explanation methods, providing insight which would not be available otherwise, and should complement existing explanation methods, including explanations based on feature importance.",
+  "year": 2022,
+  "venue": "Data Mining and Knowledge Discovery",
+  "authors": [
+   "Andreas Brandsæter",
+   "Ingrid K. Glad"
+  ],
+  "citations": 11,
+  "source": "openalex",
+  "source_id": "W4310862378",
+  "doi": "10.1007/s10618-022-00896-3",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/s10618-022-00896-3.pdf",
+  "published_iso": "2022-12-06",
+  "oa_field": "Computer Science",
+  "semantic_recall": false,
+  "from_query": [
+   "coalitional value negative payoff efficiency"
+  ]
+ },
+ {
+  "title": "Synthetic Lies: Understanding AI-Generated Misinformation and Evaluating Algorithmic and Human Solutions",
+  "title_norm": "synthetic lies understanding ai generated misinformation and evaluating algorith",
+  "abstract": "Large language models have abilities in creating high-volume human-like texts and can be used to generate persuasive misinformation. However, the risks remain under-explored. To address the gap, this work first examined characteristics of AI-generated misinformation (AI-misinfo) compared with human creations, and then evaluated the applicability of existing solutions. We compiled human-created COVID-19 misinformation and abstracted it into narrative prompts for a language model to output AI-misinfo. We found significant linguistic differences within human-AI pairs, and patterns of AI-misinfo in enhancing details, communicating uncertainties, drawing conclusions, and simulating personal tones. While existing models remained capable of classifying AI-misinfo, a significant performance drop compared to human-misinfo was observed. Results suggested that existing information assessment guidelines had questionable applicability, as AI-misinfo tended to meet criteria in evidence credibility, source transparency, and limitation acknowledgment. We discuss implications for practitioners, researchers, and journalists, as AI can create new challenges to the societal problem of misinformation.",
+  "year": 2023,
+  "venue": "",
+  "authors": [
+   "Jiawei Zhou",
+   "Yixuan Zhang",
+   "Qianni Luo",
+   "Andrea G. Parker",
+   "Munmun De Choudhury"
+  ],
+  "citations": 277,
+  "source": "openalex",
+  "source_id": "W4366588626",
+  "doi": "10.1145/3544548.3581318",
+  "arxiv_id": null,
+  "paper_url": "https://dl.acm.org/doi/pdf/10.1145/3544548.3581318",
+  "published_iso": "2023-04-19",
+  "oa_field": "Social Sciences",
+  "semantic_recall": false,
+  "from_query": [
+   "difference reward sign disagreement"
+  ]
+ },
+ {
+  "title": "The Entrepreneurial State Cannot Deliver Without an Entrepreneurial Society",
+  "title_norm": "the entrepreneurial state cannot deliver without an entrepreneurial society",
+  "abstract": "Abstract In The Entrepreneurial State and Mission Economy, Mazzucato argues that the state should adopt a proactive and entrepreneurial approach, setting ambitious missions that inspire collective action nurtured by emotions of urgency. By defining clear goals, the state can mobilize resources and talent from both the public and private sectors. We do not challenge Mazzucato’s facts or discredit her analysis. We agree that states successfully have and perhaps should continue to play a role in mobilizing talent and other resources around urgent societal challenges. Healthcare, climate change, and inequality are not problems that “markets” will solve on their own, and relevant and competent government organizations are an essential tool in our toolbox to address them. We would even agree that the state would do well to formulate clear missions and approach them in an entrepreneurial fashion. That is, experiment with an open mind and be willing to fail and learn, rather than develop interventions on the drawing board and then stick to them because of bureaucratic or political lock-in. But all that effort will only pay off, often in many unexpected ways, if we do not succumb to the fallacy of hindsight. That is, a well-defined and entrepreneurially executed state-led mission can only succeed in also generating a stream of valuable but largely unanticipated spin-off innovations, if the conditions for acting on such opportunities are right.",
+  "year": 2024,
+  "venue": "International studies in entrepreneurship",
+  "authors": [
+   "Mark Sanders",
+   "Erik Stam",
+   "Roy Thurik"
+  ],
+  "citations": 15,
+  "source": "openalex",
+  "source_id": "W4391724801",
+  "doi": "10.1007/978-3-031-49196-2_14",
+  "arxiv_id": null,
+  "paper_url": "https://link.springer.com/content/pdf/10.1007/978-3-031-49196-2_14.pdf",
+  "published_iso": "2024-01-01",
+  "oa_field": "Economics, Econometrics and Finance",
+  "semantic_recall": false,
+  "from_query": [
+   "hindsight conditioned action credit distribution"
+  ]
+ }
+]

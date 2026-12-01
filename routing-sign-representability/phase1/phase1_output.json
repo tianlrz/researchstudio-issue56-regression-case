@@ -1,0 +1,414 @@
+{
+ "intake": {
+  "domain": "agentic RL post-training for LLM tool agents: converting a single terminal verifiable reward into per-step credit (credit assignment / advantage redistribution in the GRPO family)",
+  "venue": "not stated by user; inferred ML conference track (ICML/NeurIPS/ICLR-class) given the theory+audit shape and the 2026 arXiv-dominated corpus",
+  "time": "not stated by user; inferred single-cycle (~3-4 months to submission) from the 200 GPU-hour hard cap and the analysis-first framing",
+  "data": [
+   "self-collected rollout trajectories, 10-50 tool-call steps",
+   "ElenaFu/SWE-agent-trajectories (80,036 public trajectories)",
+   "SWE-bench Verified (evaluation)",
+   "tau-bench (evaluation)"
+  ],
+  "compute": "pilot/preprocessing on 1x3090 24GB; training on 2xA100 40GB; HARD TOTAL BUDGET ~200 GPU-hours (~8 GPU-days); no cluster, no multi-node. User states explicitly that any design requiring a full multi-arm GRPO training comparison is over budget.",
+  "expertise": "inferred: PhD student targeting a post-training internship; comfortable with GRPO-family algebra, policy-gradient theory, and trajectory-level instrumentation; has already run two full audit cycles on a prior counterfactual-deletion route (TACC) and can execute a pre-registered measurement protocol",
+  "preference": "both",
+  "baseline": "outcome-reward RLVR (GRPO-family, binary terminal reward, no redistribution) as the lower bound; redistribution-family instances IAPO (arxiv:2608.24588), VICT (arxiv:2608.28128), CVT-RL (dblp:journals/corr/abs-2606-05263), HCAPO, GiGPO (arxiv:2505.10978v3), SPA-RL (arxiv:2505.20732v1), OAR, DGPO, Future-KL GRPO, Segment Policy Optimization",
+  "user_direction": "因此本工作的形状必须是**给这条约束定价**，而不是证明它存在。",
+  "excluded_direction": "这个不可能性本身**不能是贡献**。... 在这个形式下\"无法表示反号\"是 Proposition 3 的一行重述，审稿人会说这是定义不是定理。 / 任何需要完整多臂 GRPO 训练对比的形态都超预算",
+  "limitation": "逐步 ground truth 的不可得 — the unobtainability of per-step ground-truth credit, which killed two prior rounds of the TACC (terminal-artifact counterfactual deletion) route at Phase 3.2 audit; the current direction was selected precisely because its core claim is analytical and its empirical cost is an order of magnitude lower (CPU + verifier calls, not GPU)",
+  "contribution_type": "empirical_reveal",
+  "_inferred_fields": [
+   "venue",
+   "time",
+   "expertise",
+   "contribution_type"
+  ]
+ },
+ "bottleneck_statement": "Any rule that turns one terminal verdict into per-step credit fixes, by its algebra alone and before any tuning, the set of step-advantage sign patterns it can produce — and in this corpus that reachable set differs sharply across methods that are presented, cited, and ablated as one 'redistribution' family. IAPO (arxiv:2608.24588) routes multiplicatively, A_{i,l} = Â_tau * w_i with w_i > 0 under Sum_i L_i w_i = L, so its reachable set is a positive cone around Â_tau and no step can carry credit opposing the terminal verdict; GiGPO (arxiv:2505.10978v3) offsets additively with a mean-centered anchor-state group term, A = A^E + omega * A^S, and VICT (arxiv:2608.28128) offsets additively under a clip, A_final = A_base + lambda * clip(A^VICT, -c, c) whose leave-one-out atom marginal is only sign-oriented by q_i = sign_eps(A_out) and is otherwise free to be negative — both of these CAN emit the opposing sign, at coefficients (omega; lambda, c) that each paper sets by end-task score or numerical-scale calibration and never audits for sign. The failure is that nothing in the record separates these two classes: every method is validated only by downstream benchmark score, none reports the realized sign composition of the advantage tensor it actually trains on, and none reports the rate at which a step's causal contribution opposes the terminal verdict in the trajectories being trained on — the nearest instrument, executed replay in arxiv:2608.19760, measures within-trajectory RANK fidelity and zero/non-zero pivotality, explicitly excludes return-based estimators under exact state matching (i.e. exactly the anchor-state grouping GiGPO uses) from its audited set, and never reports sign agreement. Consequently a designer choosing a credit rule under a fixed budget, and a reviewer reading an ablation between two of them, cannot tell whether a gain comes from one rule expressing something another structurally cannot express or from the same expressible signal being weighted differently; and the 'mass conservation + sign preservation = we do not break the original objective' safeguard argument that IAPO places in its contribution list is being read as a family property when it is in fact a property of one algebraic sub-family that the corpus never names as such. The property is a class property of terminal-reward-to-step-credit operators; long-horizon agentic RLVR on tool trajectories is the primary instance where it bites, because there the sign question is where the whole family's motivating example (a correct prefix step inside a failed trajectory) lives.",
+ "closest_adjacent": [
+  {
+   "paper_id": "arxiv:2608.19760",
+   "is_anchor": true,
+   "summary_and_residue": "Builds the only per-step causal reference in the corpus that needs no step labels — executed replay at each decision point, A_replay(t) = mean(outcome | factual replays) - mean(outcome | sampled alternative rollouts) — and audits step-credit signals against it with marginal-matched shuffled controls, finding the implicit outcome-conditioned logprob family placebo-level and largely a fluency echo. Its residue is threefold and specific: (i) it audits SCORING signals (judge scores, HCAPO's ratio rho_t, policy confidence), never the realized advantage tensor that a redistribution method actually feeds the optimizer; (ii) its statistic is within-trajectory Spearman RANK correlation plus a binary pivotal / not-pivotal split at A_replay(t) != 0, so the sign of A_replay relative to the trajectory's terminal verdict is computed nowhere in the paper; and (iii) it states in its own intro that return-based estimators under exact state matching are outside its audited set and 'our null does not speak to them' — which excludes precisely the anchor-state group-relative construction (GiGPO-style) that is the additive sub-family's representative."
+  },
+  {
+   "paper_id": "arxiv:2608.24588",
+   "is_anchor": false,
+   "summary_and_residue": "IAPO routes the trajectory advantage to turns through an influence-dependency graph as A_{i,l} = Â_tau * w_i with strictly positive multipliers and the mass-conservation constraint Sum_i L_i w_i = L, and markets mass conservation, sign preservation (Proposition 3), and uniform fallback as proven safeguards, with proofs in Appendix B. The residue is that positivity is treated purely as evidence of harmlessness and never as a commitment with a price: the paper reports no measurement of what the positive cone excludes, no ablation against a sign-free variant of its own routing weights, and its validation is service-agent end-task score on Qwen3-4B/8B — so its own claim that the routing is 'influence-aware' is never checked against any per-step influence reference, only against the benchmark it optimizes."
+  },
+  {
+   "paper_id": "arxiv:2505.10978v3",
+   "is_anchor": false,
+   "summary_and_residue": "GiGPO reuses the same rollouts to build step-level groups over repeated anchor states and adds a mean-centered step-relative advantage to the episode-relative one, A(a_t^i) = A^E(tau_i) + omega * A^S(a_t^i) with omega in R_{>=0} — an additive, critic-free construction that is NOT sign-preserving, since A^S is normalized within its step group and omega * A^S can exceed and invert A^E. The residue is that this expressive difference is never named or measured: omega is presented as a balance coefficient and swept against task score only, so the paper never reports how often its final advantage disagrees in sign with the episode verdict, and therefore cannot say whether its gains come from the sign-opposing capacity it uniquely has among the corpus's popular members or from finer magnitude weighting alone."
+  },
+  {
+   "paper_id": "arxiv:2608.28128",
+   "is_anchor": false,
+   "summary_and_residue": "VICT traces credit through a verifier's own proof graph, computes leave-one-out atom marginals on a dependency-closed core oriented by q_i = sign_eps(A_i^out), and adds a bounded correction A_final = A_base + lambda * clip(A^VICT, -c, c), with abstention to A_base whenever conformance, core search, or proof support fails. The residue is that lambda and c are explicitly described as calibrating 'numerical scale' before adding VICT, which makes the single question that determines VICT's expressive class — whether lambda * c can ever exceed |A_base|, i.e. whether VICT is sign-locked in practice despite not being sign-locked in form — a free parameter the paper sets by calibration and never measures, even though it logs every non-zero correction with its assigned magnitude."
+  },
+  {
+   "paper_id": "dblp:journals/corr/abs-2606-29238",
+   "is_anchor": false,
+   "summary_and_residue": "Derives GRPO as REINFORCE with a group-mean baseline, proves that output-only reward forces a uniform per-token advantage, and shows the resulting gradient matrix collapses to effective rank ~2 under the zero-sum constraint — the nearest prior act of deriving a structural limit on the reachable advantage set from an advantage-side constraint. The residue is scope: the theorem covers the NO-redistribution case on single-turn rollouts and its object is token-level rank, so it says nothing about what any redistribution operator does to the reachable set, constructs no operator to break the ceiling, and by its own statement leaves multi-step/agentic credit assignment under group-relative baselines open."
+  },
+  {
+   "paper_id": "dblp:journals/corr/abs-2606-05263",
+   "is_anchor": false,
+   "summary_and_residue": "CVT-RL/PCCC estimates a policy-conditioned controlled effect of replacing a step with an intervention-specific counterfactual under a frozen continuation policy, and injects it additively and unboundedly as Â^CVT_t = Â^GAE_t + 0.7 * Sum_k w_k * delta-hat^{k,mu}_t - 0.9 * c-hat^hack_t. The residue is that it buys sign-freedom by importing a critic, frozen-policy rollouts, and a doubly-robust selection-corrected estimator — leaving the corpus with no member that is both sign-free and supervision-free — and it never reports how often the counterfactual term actually inverts the GAE term's sign, so the added expressive capacity it pays for is unaccounted even in its own ablations."
+  },
+  {
+   "paper_id": "arxiv:2607.16999v2",
+   "is_anchor": false,
+   "summary_and_residue": "Counterfactual Shapley Credit Assignment separates an agent's causal contribution from environmental luck via a phi-value construction and claims optimal-policy preservation under redistribution. It is the corpus's boundary case rather than a counterexample: it inherits the Shapley efficiency (mass-conservation-like) axiom, which is classically known NOT to imply sign preservation, so it demonstrates that conservation and sign-locking are separable axioms; its residue is that it never states which axiom a conserving redistribution must give up to represent a sign-opposing step, and its own sign behaviour on real trajectories is unreported."
+  },
+  {
+   "paper_id": "arxiv:2505.20732v1",
+   "is_anchor": false,
+   "summary_and_residue": "SPA-RL learns a stepwise progress attributor that decomposes the delayed terminal reward into per-step contributions, fuses them into a dense r_t^fused, and runs GAE with a critic on top. The residue is a monotonicity commitment nobody states: progress attribution is constructed so that steps accumulate toward completion, so a step that actively undoes progress inside an eventually-successful episode has no representation in the attribution layer at all — the sign-freedom SPA-RL appears to gain from the critic is introduced downstream of a layer that already cannot express it."
+  }
+ ],
+ "what_phase_0_did_not_address": [
+  "No retrieved leaf reports, for the advantage tensor it actually trains on, how the credit it assigns to a step composes in sign with that trajectory's terminal verdict — so the corpus cannot distinguish a method whose algebra makes an opposing-sign step unrepresentable (IAPO's positive cone) from one whose algebra permits it but whose published coefficients never realize it (GiGPO's omega, VICT's lambda and c), and 'we redistribute credit more finely' is a claim about weighting and expressive class at once, with no quantity in the record separating the two. — stakes: a practitioner with a 200 GPU-hour budget picking one credit rule over another is choosing between algorithms whose difference in reachable behaviour is unknown, so the ablation they run cannot attribute a gain to the mechanism the paper credits it to; intellectually, IAPO's sign-preservation safeguard is being cited as a justification the redistribution family shares while half the family (GiGPO, VICT, CVT-RL, SPA-RL) does not have it, which means published comparisons within 'the family' are comparing objects from two different expressive classes without saying so, and any conclusion of the form 'finer credit helps' inherits that confound.",
+  "No retrieved leaf establishes whether steps whose causal contribution to the terminal verdict runs opposite to that verdict exist at a non-negligible rate in real long-horizon tool trajectories — the motivating example the whole family invokes (a correct prefix step inside a failed trajectory, a harmful step inside a successful one) is asserted in intros and never counted. The corpus's one per-step causal instrument (arxiv:2608.19760) computes A_replay(t) but reports only rank fidelity and a zero/non-zero pivotality split, and excludes anchor-state return-based estimators from its audited set. — stakes: if the rate is near zero at achievable measurement resolution, the entire redistribution family is optimizing an expressive capacity that real trajectories never demand, and the field's investment in step-level credit rests on a phenomenon nobody has shown occurs — a foundational cost, since every paper in this line motivates itself on that example; if the rate is substantial, then the sign-locked sub-family is provably leaving that fraction of the available signal on the table, which is a concrete per-method loss a practitioner can trade against the compute a sign-free alternative costs.",
+  "No retrieved paper tests whether the trajectory-level terminal verdict must be the anchor that each step's credit is expressed relative to at all — every frontier leaf, sign-locked or not, descends from the group-relative/output-only ancestor and takes the rollout-level scalar (Â_tau, A^E, A_base, or a critic's estimate of it) as the given quantity that its per-step machinery multiplies, offsets, or clips, so the question of whether per-step credit could be constituted without that scalar as its origin is never posed. — stakes: this is the assumption that makes both the sign question and the mass-conservation 'safeguard' meaningful in the first place, so if it is not necessary, every conservation and sign-preservation proposition in the family (IAPO Prop. 1 and Prop. 3; the Shapley-style efficiency axiom in arxiv:2607.16999v2) is a theorem about a design choice rather than about credit assignment, and the field's shared standard for 'not breaking the original objective' would be resting on an unexamined premise; practically, it is also the assumption that forces every method into the same failure mode on the exact trajectories (mixed-quality long rollouts) that agentic RLVR is deployed on."
+ ],
+ "method_lineage": {
+  "line": "converting a single terminal (verifiable, often binary) episode reward into per-step / per-token credit for policy-gradient RL, without introducing new step-level supervision",
+  "nodes": [
+   {
+    "node_id": "n0",
+    "method": "REINFORCE with terminal return (Williams)",
+    "move": "root: log-likelihood gradient weighted by the episode return, identical for every step in the episode",
+    "parent": null,
+    "provenance": "parametric",
+    "age_band": ">16y",
+    "confidence": "high",
+    "residual_problem": "no within-episode discrimination at all: every step of a trajectory receives the same scalar, so a good step inside a bad episode is indistinguishable from a bad one",
+    "is_frontier_leaf": false
+   },
+   {
+    "node_id": "n1",
+    "method": "Actor-critic / learned state-value baseline (Sutton; Konda-Tsitsiklis)",
+    "move": "subtract a learned state-dependent baseline so per-step advantages differ from each other AND may oppose the episode return in sign",
+    "parent": "n0",
+    "provenance": "parametric",
+    "age_band": ">16y",
+    "confidence": "high",
+    "residual_problem": "requires and pays for a critic; under long horizons with a single sparse terminal reward the value estimate is exactly where it is least reliable, so the sign it produces is a modelling artefact as often as a signal",
+    "is_frontier_leaf": false
+   },
+   {
+    "node_id": "n2",
+    "method": "Potential-based reward shaping (Ng, Harada, Russell)",
+    "move": "add F(s,s') = gamma*Phi(s') - Phi(s), signed and telescoping, proven to leave the optimal policy unchanged",
+    "parent": "n0",
+    "provenance": "parametric",
+    "age_band": ">16y",
+    "confidence": "high",
+    "residual_problem": "policy invariance is a guarantee about the optimum, not about which step gets credit; Phi must be supplied from outside, and the family took invariance-style guarantees as the template for 'safeguard' arguments without inheriting the signedness",
+    "is_frontier_leaf": false
+   },
+   {
+    "node_id": "n3",
+    "method": "GAE (Schulman et al.)",
+    "move": "exponentially-weighted TD-error advantage over the critic baseline, trading bias for variance with lambda",
+    "parent": "n1",
+    "provenance": "parametric",
+    "age_band": "8-16y",
+    "confidence": "high",
+    "residual_problem": "still critic-bound; the resulting per-step sign inherits all of the value function's error under sparse terminal reward",
+    "is_frontier_leaf": false
+   },
+   {
+    "node_id": "n4",
+    "method": "Return decomposition / reward redistribution (RUDDER, Arjona-Medina et al.)",
+    "move": "redistribute the delayed episode return over steps via a learned contribution model, keeping the sum of redistributed reward equal to the return",
+    "parent": "n0",
+    "provenance": "parametric",
+    "age_band": "4-8y",
+    "confidence": "high",
+    "residual_problem": "the decomposer is a regression whose per-step output has no causal warrant; conservation of the sum is enforced but nothing constrains or checks the per-step sign, and the decomposer itself is new machinery to train",
+    "is_frontier_leaf": false
+   },
+   {
+    "node_id": "n5",
+    "method": "GRPO (group-relative, critic-free, output-only reward)",
+    "move": "drop the critic entirely; use the group mean over sampled completions as the baseline, giving a zero-sum advantage within each prompt group",
+    "parent": "n0",
+    "provenance": "parametric",
+    "age_band": "2-4y",
+    "confidence": "medium",
+    "residual_problem": "the trajectory-level scalar is broadcast identically to every token/step, which is precisely the uniform credit the whole recent frontier tries to break — and it also installs the rollout-level scalar as the fixed origin that every later method reweights rather than replaces",
+    "is_frontier_leaf": false
+   },
+   {
+    "node_id": "L1",
+    "method": "On the Policy Gradient Foundations of GRPO: rank collapse",
+    "move": "proves output-only reward + group-mean baseline forces a uniform per-token advantage and an effective-rank-2 gradient matrix",
+    "parent": "n5",
+    "provenance": "retrieved:dblp:journals/corr/abs-2606-29238",
+    "age_band": "0-2y",
+    "confidence": "high",
+    "residual_problem": "characterizes only the no-redistribution case on single-turn rollouts at token granularity; says nothing about how any redistribution operator changes the reachable advantage set, and constructs no operator to break the ceiling",
+    "is_frontier_leaf": true
+   },
+   {
+    "node_id": "L2",
+    "method": "IAPO (influence-aware multiplicative routing)",
+    "move": "routes the trajectory advantage to turns with strictly positive multipliers under mass conservation, A_{i,l} = Â_tau * w_i, w_i > 0, Sum_i L_i w_i = L",
+    "parent": "n5",
+    "provenance": "retrieved:arxiv:2608.24588",
+    "age_band": "0-2y",
+    "confidence": "high",
+    "residual_problem": "the positive cone it commits to is presented only as a safeguard, never as a cost: no measurement of what the cone excludes, no sign-free ablation of its own weights, and 'influence-aware' is validated by end-task score rather than against any per-step influence reference",
+    "is_frontier_leaf": true
+   },
+   {
+    "node_id": "L3",
+    "method": "GiGPO (group-in-group, anchor-state step groups)",
+    "move": "reuses the same rollouts to form step-level groups over repeated anchor states and adds a mean-centered step-relative advantage: A = A^E + omega * A^S",
+    "parent": "n5",
+    "provenance": "retrieved:arxiv:2505.10978v3",
+    "age_band": "0-2y",
+    "confidence": "high",
+    "residual_problem": "additive and mean-centered, so it can invert the episode sign without new supervision — but omega is tuned only against task score, the sign-disagreement rate it realizes is never reported, and the paper never claims (or tests) that this capacity is where its gains come from",
+    "is_frontier_leaf": true
+   },
+   {
+    "node_id": "L4",
+    "method": "VICT (verifier-instrumented credit tracing)",
+    "move": "derives an eligibility-gated correction from leave-one-out marginals on a dependency-closed core of the terminal verifier's own proof graph, added under a clip: A_base + lambda * clip(A^VICT, -c, c), with fallback to A_base on abstention",
+    "parent": "n5",
+    "provenance": "retrieved:arxiv:2608.28128",
+    "age_band": "0-2y",
+    "confidence": "high",
+    "residual_problem": "whether lambda*c can exceed |A_base| — the single quantity deciding whether VICT is sign-locked in practice despite being sign-free in form — is a calibration choice the paper makes for numerical scale and never measures, even though it logs every correction it applies",
+    "is_frontier_leaf": true
+   },
+   {
+    "node_id": "L5",
+    "method": "CVT-RL / PCCC (policy-conditioned counterfactual credit)",
+    "move": "estimates a controlled change in final verified success under intervention plus a frozen continuation policy, injected additively and unbounded: Â^CVT = Â^GAE + 0.7*Sum_k w_k*delta-hat - 0.9*c-hat^hack",
+    "parent": "n3",
+    "provenance": "retrieved:dblp:journals/corr/abs-2606-05263",
+    "age_band": "0-2y",
+    "confidence": "high",
+    "residual_problem": "buys sign-freedom by reintroducing a critic, extra frozen-policy rollouts and a doubly-robust estimator, so the corpus still has no member that is simultaneously sign-free and supervision-free; and it never reports how often the counterfactual term inverts the GAE term",
+    "is_frontier_leaf": true
+   },
+   {
+    "node_id": "L6",
+    "method": "SPA-RL (stepwise progress attribution)",
+    "move": "learns a progress attributor that decomposes the terminal reward into per-step contributions, injects a dense r_t^fused, and runs GAE on top",
+    "parent": "n4",
+    "provenance": "retrieved:arxiv:2505.20732v1",
+    "age_band": "0-2y",
+    "confidence": "high",
+    "residual_problem": "progress is monotone toward completion by construction, so a step that undoes progress inside a successful episode has no representation in the attribution layer regardless of what the downstream critic could express; the attributor's calibration outside its three environments is untested",
+    "is_frontier_leaf": true
+   },
+   {
+    "node_id": "L7",
+    "method": "Credit Without Ground Truth (executed-replay audit)",
+    "move": "constructs a per-step causal reference with no step labels by re-executing sampled admissible alternatives at each decision point, and audits step-credit signals against it under marginal-matched shuffled controls",
+    "parent": "n5",
+    "provenance": "retrieved:arxiv:2608.19760",
+    "age_band": "0-2y",
+    "confidence": "high",
+    "residual_problem": "audits scoring signals rather than the realized advantage tensor a redistribution rule feeds the optimizer, scores only within-trajectory rank correlation and a zero/non-zero pivotality split so sign agreement is never computed, and explicitly places return-based estimators under exact state matching outside its audited set",
+    "is_frontier_leaf": true
+   },
+   {
+    "node_id": "L8",
+    "method": "Counterfactual Shapley Credit Assignment",
+    "move": "separates causal contribution from environmental luck with a phi-value construction and claims optimal-policy preservation under redistribution",
+    "parent": "n4",
+    "provenance": "retrieved:arxiv:2607.16999v2",
+    "age_band": "0-2y",
+    "confidence": "high",
+    "residual_problem": "inherits the efficiency axiom (the conservation half) while leaving sign unconstrained, but never states which axiom a conserving redistribution must abandon to represent an opposing-sign step, and reports no sign behaviour on real trajectories",
+    "is_frontier_leaf": true
+   },
+   {
+    "node_id": "c1",
+    "method": "Shapley value and axiomatic coalitional credit (Shapley; core/nucleolus literature, cf. dblp:conf/aaai/YanP21)",
+    "move": "assigns each member its average marginal contribution over orderings; efficiency makes the shares sum to the coalition value",
+    "parent": null,
+    "provenance": "parametric",
+    "age_band": ">16y",
+    "confidence": "high",
+    "residual_problem": "KNOWN BACKGROUND, not a discovery: efficiency does not imply sign preservation — a member of a winning coalition can receive negative value. This is the classical statement that conservation and sign-locking are independent axioms, and it is why the conjunction (not either half) is what is non-classical in the recent family.",
+    "is_frontier_leaf": false,
+    "is_collateral": true
+   },
+   {
+    "node_id": "c2",
+    "method": "Difference rewards / counterfactual baselines (Wolpert-Tumer difference rewards; COMA)",
+    "move": "credit a step by the difference between the realized outcome and the outcome under a default/marginalized action, giving inherently signed per-agent credit",
+    "parent": null,
+    "provenance": "parametric",
+    "age_band": "4-8y",
+    "confidence": "high",
+    "residual_problem": "attacks the same residual (signed per-step credit from a terminal-only signal) by a different mechanism than reweighting; needs a default action or a counterfactual rollout, which is the cost the recent sign-free members (CVT-RL) re-pay",
+    "is_frontier_leaf": false,
+    "is_collateral": true
+   },
+   {
+    "node_id": "c3",
+    "method": "Hindsight credit assignment (Harutyunyan et al.)",
+    "move": "credit an action by the hindsight probability of having taken it given the future outcome, yielding a signed per-step quantity without a learned critic of returns",
+    "parent": null,
+    "provenance": "parametric",
+    "age_band": "4-8y",
+    "confidence": "medium",
+    "residual_problem": "same residual by a different mechanism (conditioning rather than reweighting); the recent implicit outcome-conditioned logprob-ratio family is its descendant, and arxiv:2608.19760's audit found exactly that descendant carries no incremental causal information",
+    "is_frontier_leaf": false,
+    "is_collateral": true
+   },
+   {
+    "node_id": "c4",
+    "method": "Per-decision / inverse-propensity importance weighting for off-policy credit",
+    "move": "reweight each step's contribution by a likelihood ratio",
+    "parent": null,
+    "provenance": "parametric",
+    "age_band": ">16y",
+    "confidence": "high",
+    "residual_problem": "NEGATIVE representative for the sign residual: likelihood ratios are strictly positive, so this entire classical family is itself sign-locked by exactly the mechanism IAPO and the implicit-credit family use — evidence that multiplicative-positive routing is an inherited reflex, not a designed safeguard",
+    "is_frontier_leaf": false,
+    "is_collateral": true
+   }
+  ],
+  "notes": "(1) PROVENANCE: L1-L8 are retrieved and citable as prior art. n0-n5 and c1-c4 are parametric, awareness-only reconstructions — they exist to prevent regression, carry no novelty claim, and their dates/attributions are approximate. (2) SHARED-ANCESTOR READ (job a, from true ancestry-chain interior nodes only): every frontier leaf descends from n0 via n5 (or via n1/n3/n4), and what all of them inherit is that the rollout-level scalar is the fixed ORIGIN of per-step credit — L2 multiplies it, L3 and L4 and L5 offset it, L6 decomposes it, L1 proves a consequence of leaving it uniform, L7 audits signals defined relative to it. That is the assumption the subtractive gap names; c1-c4 were NOT used for this read. (3) REGRESSION WATCH with named prior methods: a cure that adds a learned value baseline lands on n1/n3 (actor-critic, GAE); a cure that adds a potential/telescoping shaping term lands on n2 (Ng-Harada-Russell); a cure that trains a contribution regressor over the episode lands on n4 (RUDDER) and on retrieved L6 (SPA-RL); a cure that scores steps by hindsight/outcome-conditioned likelihood lands on c3 and is additionally already falsified by retrieved L7; a cure that reweights by likelihood ratios lands on c4 and is sign-locked by construction, so it cannot address the sign residual at all; a cure that computes counterfactual rollouts from a default action lands on c2 and on retrieved L5 (CVT-RL). (4) The 2-4y band (n5, GRPO) is marked medium confidence per the band rule. (5) SIX mechanism families historically attacked this bottleneck's residual — learned value baselines (n1/n3), potential-based shaping (n2), return decomposition (n4), difference/counterfactual rewards (c2), axiomatic coalitional credit (c1), hindsight/importance reweighting (c3/c4) — and all six have representatives outside the retrieval window; none was invented to fill a slot."
+ },
+ "anchor_rule_pinning": {
+  "paper_id": "arxiv:2608.19760",
+  "method_chars": 6115,
+  "pinned": [
+   "Replay ground-truth definition, verbatim: A_replay(t) = mean(outcome | factual replays at t) - mean(outcome | alternative rollouts at t); 'The realized continuation is never used as the factual estimate.'",
+   "Pivotality predicate, verbatim: 'a turn is pivotal exactly when A_replay(t) != 0 under the literal stored value - no significance filter, no floor threshold.'",
+   "Sampling design: factual action re-executed 'at least three times'; K=4 distinct admissible alternatives sampled 'from the same policy snapshot at the collection temperature (within 300 seeded draws)'; each alternative 'rolling each alternative to terminal at least three times'.",
+   "Exclusion rule: 'When four distinct admissible alternatives cannot be sampled, the policy-supported counterfactual is undefined there; such turns are excluded and counted, not imputed.'",
+   "Population: 50 trajectories in ALFWorld, Qwen2.5-7B-Instruct policy, temperature 0.7, under HCAPO's published ALFWorld agent template extracted verbatim from its appendix; 1,768 complete turns of 2,034 intervened; second arm Llama-3.1-8B-Instruct, 28 trajectories, 27 in the analysis set, coverage 88.3% (1,082/1,225 parseable turns).",
+   "Fidelity statistic: within-trajectory Spearman correlation between credit values and A_replay, 'aggregated as the median across trajectories with a 10,000-resample bootstrap interval'.",
+   "Degeneracy exclusion for the fidelity computation: 'fewer than four complete turns, or constant A_replay', applied symmetrically across families and counted.",
+   "Controls gate and verdict order: 'a family whose interval overlaps its own shuffled control's is placebo-level regardless of its point estimate'; shuffle 'preserves each trajectory's marginal exactly'; three structural bias tests under a Holm correction over all six family-level hypotheses; T3 carries a registered directional prediction, positive for the implicit family.",
+   "Resolution bound: 69.5% of complete turns carry A_replay = 0; for the 1,184 turns where both arms are all-zero the data exclude only |delta p| > 0.632 at one-sided 95% confidence; 'Every zero in this paper is therefore a resolution-bounded statement'.",
+   "Noise floor construct: sigma_floor(t) is the standard deviation of the outcome across factual replays."
+  ],
+  "unpinned": [
+   "The admissibility predicate: what makes an alternative action 'admissible', and what makes two alternatives 'distinct', is never defined in the fetched text — yet the K=4 requirement and the entire exclusion/measurability finding hinge on it.",
+   "The outcome variable's scale: 'outcome' is used throughout without definition (binary success vs. partial/graded ALFWorld reward), which changes what A_replay's magnitude and its sign even mean.",
+   "How sigma_floor(t) is USED: it is defined but no decision rule, threshold, or filter consuming it appears in the fetched text (the pivotality rule explicitly does not use it).",
+   "Tie-breaking when the factual and alternative arms produce identical means, and how ties among sampled alternatives are resolved before the K=4 cut.",
+   "The seven-arm pre-registered training experiment: arm definitions, optimizer step counts, learning rate, batch size, and the MDE-ladder constants — only the mediation conclusion ('effective training dose') is stated.",
+   "The confidence-routing decision rule's threshold constants (13.1% per-turn / 14.0% per-trajectory savings are reported; the rule that produces them is deferred to an appendix not in the fetched text).",
+   "The 'measured perturbation strength for controls' instrument and the structural bias tests T1 and T2 (only T3's direction is given).",
+   "The judge family's scoring prompt/rubric and the 'achieved target reliability' at which its verdict is declared inconclusive."
+  ],
+  "sufficient_for_faithful_generator": false,
+  "why": "A downstream generator re-running or extending this replay instrument on SWE-agent / tau-bench trajectories would have to GUESS the admissibility-and-distinctness predicate (which alone determines the headline measurability fraction and therefore the denominator of any sign-rate this project reports), the outcome scale (which determines whether A_replay's sign is even well-defined at partial credit), the sigma_floor consumption rule, and every constant of the training-arm and routing-rule layers. Fetch succeeded (html_arxiv, no warning) but the method section is 6,115 chars and defers the instrument constants to Appendices L and Q, which were not fetched.",
+  "phase2_hard_constraint": "MANDATORY FOR PHASE 2: because the unpinned list is non-empty and includes the admissibility predicate, the outcome scale, and K/replica counts, every quantitative claim this project makes about sign-disagreement rate, pivotality, or forgone-signal magnitude MUST be reported as a GRID over those free parameters (at minimum: K in {2,4,8}; factual replicas in {3,5}; outcome scale binary vs. graded; at least two admissibility predicates, e.g. parse-valid vs. environment-accepted), never at a single assumed setting. A single-point rate on any of these is indistinguishable from a rate manufactured by choosing the parameter, and the Phase 2.3 gate will sweep it. The same rule applies to the redistribution methods' own free coefficients (GiGPO's omega, VICT's lambda and c, CVT-RL's 0.7/0.9): any claim that a method is or is not sign-locked in practice must be stated over a coefficient grid that includes each paper's published setting as one point."
+ },
+ "domain_pattern_distribution": {
+  "n_total": 127,
+  "n_on_topic": 111,
+  "patterns": [
+   {
+    "pattern_id": "self_supervised_signal_engineering",
+    "count": 39,
+    "share": 0.35,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "reframe_as_solvable_object",
+    "count": 28,
+    "share": 0.25,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "controlled_diagnostic_design",
+    "count": 26,
+    "share": 0.23,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "architectural_operator_substitution",
+    "count": 22,
+    "share": 0.2,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "heterogeneous_decomposition",
+    "count": 22,
+    "share": 0.2,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "assumption_audit_and_pivot",
+    "count": 14,
+    "share": 0.13,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "decompose_and_delegate",
+    "count": 14,
+    "share": 0.13,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "generative_process_redesign",
+    "count": 14,
+    "share": 0.13,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "structural_prior_encoding",
+    "count": 8,
+    "share": 0.07,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "unify_into_shared_representation",
+    "count": 6,
+    "share": 0.05,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "algebraic_equivalence_unification",
+    "count": 3,
+    "share": 0.03,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "adapt_via_conditioning",
+    "count": 3,
+    "share": 0.03,
+    "saturation_band": "mid_frequency"
+   },
+   {
+    "pattern_id": "characterize_limit_then_surpass",
+    "count": 3,
+    "share": 0.03,
+    "saturation_band": "mid_frequency"
+   }
+  ],
+  "saturation_threshold_saturated": 0.5,
+  "saturation_threshold_untested_count": 1,
+  "notes": "No pattern is saturated; the modal pattern is self_supervised_signal_engineering (0.35), and the closest_adjacent papers using it (SPA-RL, GiGPO, IAPO, VICT) share the same stopping point — each manufactures a denser step-level signal from existing rollouts and then validates it exclusively by downstream benchmark score, so none of them ever inspects the credit tensor it produced as an object in its own right. Notably characterize_limit_then_surpass is near-untested (count 3) in a corpus that is otherwise dense with new credit rules."
+ },
+ "state": "proceed",
+ "fulltext_degraded": false,
+ "ood_reasons": [],
+ "remedial_steps": [],
+ "phase1_notes_for_downstream": {
+  "pricing_framing_verdict": "SURVIVES ONLY AFTER A SCOPE REPAIR, and the repair is itself the finding. The user's axis (a) asked whether positivity is load-bearing across the redistribution family or an IAPO-only implementation choice. Reading the actual method sections answers it, and the answer is NEITHER of the two options offered: the 'family' is not one family. It splits by algebraic form into (i) multiplicative gates on the trajectory scalar, which are sign-locked BY CONSTRUCTION (IAPO: A_{i,l} = Â_tau * w_i, w_i > 0; and the implicit outcome-conditioned logprob-ratio family, whose rho_t is a probability ratio and hence positive), and (ii) additive offsets, which are NOT sign-locked in form (GiGPO: A^E + omega*A^S with A^S mean-centered; VICT: A_base + lambda*clip(A^VICT, -c, c); CVT-RL: Â^GAE + 0.7*Sum w_k delta-hat - 0.9*c-hat; SPA-RL: dense fused reward into GAE). Therefore a theorem of the form 'the conserving, sign-preserving redistribution family cannot represent an opposing-sign step' is true but covers only sub-family (i), where — exactly as the user already established — it is a one-line restatement of IAPO's Proposition 3. What CANNOT be restated from any existing proposition, and what no retrieved paper reports, is which side of the split each method's PUBLISHED CONFIGURATION actually lands on: sub-family (ii) has the capacity to emit an opposing sign but sets the coefficient controlling it (omega; lambda,c; 0.7) against end-task score or numerical calibration alone. So the priceable object is not the constraint's existence but the split and its unmeasured realization. This preserves all three of the user's contribution axes in usable form: (a) becomes a form-level taxonomy with a sharp dividing line rather than a uniformity claim, (b) is untouched and remains the falsifiable core, and (c) becomes a cost measured against a realized-sign baseline rather than against a hypothetical.",
+  "explicitly_not_claimed": [
+   "That impossibility is a contribution. It is not, and no gap above asks for it. Per the user's own constraint, a proof that a positive-multiplier conserving router cannot invert the sign is a restatement of IAPO Proposition 3.",
+   "That 'efficiency does not imply sign preservation' is a discovery. It is classical background (Shapley), recorded as node c1's residual_problem and flagged as KNOWN BACKGROUND there. Only the CONJUNCTION (conservation AND positivity together, adopted as a safeguard argument) is non-classical.",
+   "That arxiv:2607.16999v2 is a counterexample. It is a boundary case: it shows the two axioms are separable, which is why the theorem must be scoped to the conjunction.",
+   "That this is the first structural limit result in the area. dblp:journals/corr/abs-2606-29238 already derived a structural collapse from an advantage-side constraint; any downstream claim must be positioned as moving from token-level rank collapse under NO redistribution to step-level sign composition under specific redistribution operators, and must say so explicitly.",
+   "That the phrase 'sign preservation' is available for naming. dblp:journals/corr/abs-2604-02986 (SignCert-PO) owns 'certified sign-preservation radius' in this area; downstream naming must avoid it."
+  ],
+  "budget_note": "The diagnosis is deliberately positioned so that its load-bearing evidence is CPU- and verifier-bound (reading published advantage formulas; computing realized sign composition on collected trajectories under a replay-style instrument), not GPU-bound. Under the hard 200 GPU-hour cap, any downstream candidate that requires a full multi-arm GRPO training comparison across the family is out of budget by the user's own explicit statement; the 2xA100 40GB / ~200 GPU-hour envelope supports at most a small number of short training arms as illustration, not as the primary claim."
+ }
+}

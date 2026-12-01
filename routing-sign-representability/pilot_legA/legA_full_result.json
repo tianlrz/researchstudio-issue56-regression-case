@@ -1,0 +1,1677 @@
+{
+ "enumeration": {
+  "GRPO|G=4|gamma=1.0": {
+   "cells": 256,
+   "mixed_cells": 224,
+   "homogeneous_cells": 32,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "GRPO|G=4|gamma=0.95": {
+   "cells": 256,
+   "mixed_cells": 224,
+   "homogeneous_cells": 32,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "GRPO|G=8|gamma=1.0": {
+   "cells": 3072,
+   "mixed_cells": 3048,
+   "homogeneous_cells": 24,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "GRPO|G=8|gamma=0.95": {
+   "cells": 3072,
+   "mixed_cells": 3048,
+   "homogeneous_cells": 24,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "IAPO|G=4|gamma=1.0": {
+   "cells": 1792,
+   "mixed_cells": 1568,
+   "homogeneous_cells": 224,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "IAPO|G=4|gamma=0.95": {
+   "cells": 1792,
+   "mixed_cells": 1568,
+   "homogeneous_cells": 224,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "IAPO|G=8|gamma=1.0": {
+   "cells": 21504,
+   "mixed_cells": 21336,
+   "homogeneous_cells": 168,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "IAPO|G=8|gamma=0.95": {
+   "cells": 21504,
+   "mixed_cells": 21336,
+   "homogeneous_cells": 168,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "GiGPO|G=4|gamma=1.0": {
+   "cells": 2304,
+   "mixed_cells": 2016,
+   "homogeneous_cells": 288,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "GiGPO|G=4|gamma=0.95": {
+   "cells": 2304,
+   "mixed_cells": 2016,
+   "homogeneous_cells": 288,
+   "counter_verdict_events": 58,
+   "witnesses": [
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "partition": "by_depth",
+     "R": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "k": 2,
+     "theta": {
+      "omega": 2.0
+     },
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 1.0,
+     "total": -1.0
+    },
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "partition": "by_depth",
+     "R": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "k": 2,
+     "theta": {
+      "omega": 4.0
+     },
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 1.0,
+     "total": -3.0
+    },
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "partition": "by_depth",
+     "R": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "k": 2,
+     "theta": {
+      "omega": 10.0
+     },
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 1.0,
+     "total": -9.0
+    }
+   ]
+  },
+  "GiGPO|G=8|gamma=1.0": {
+   "cells": 27648,
+   "mixed_cells": 27432,
+   "homogeneous_cells": 216,
+   "counter_verdict_events": 0,
+   "witnesses": []
+  },
+  "GiGPO|G=8|gamma=0.95": {
+   "cells": 27648,
+   "mixed_cells": 27432,
+   "homogeneous_cells": 216,
+   "counter_verdict_events": 1515,
+   "witnesses": [
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      2,
+      3,
+      4,
+      5,
+      2,
+      3,
+      4,
+      5
+     ],
+     "partition": "by_depth",
+     "R": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "k": 4,
+     "theta": {
+      "omega": 2.0
+     },
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 1.0,
+     "total": -1.0
+    },
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      2,
+      3,
+      4,
+      5,
+      2,
+      3,
+      4,
+      5
+     ],
+     "partition": "by_depth",
+     "R": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "k": 4,
+     "theta": {
+      "omega": 2.0
+     },
+     "step": [
+      7,
+      3
+     ],
+     "A_E": 1.0,
+     "total": -1.0
+    },
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      2,
+      3,
+      4,
+      5,
+      2,
+      3,
+      4,
+      5
+     ],
+     "partition": "by_depth",
+     "R": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     "k": 4,
+     "theta": {
+      "omega": 4.0
+     },
+     "step": [
+      3,
+      3
+     ],
+     "A_E": 1.0,
+     "total": -3.0
+    }
+   ]
+  },
+  "SPA-RL|G=4|gamma=1.0": {
+   "cells": 768,
+   "mixed_cells": 672,
+   "homogeneous_cells": 96,
+   "counter_verdict_events": 1052,
+   "witnesses": [
+    {
+     "G": 4,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "k": 3,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      1,
+      2
+     ],
+     "A_E": 0.57735,
+     "total": -0.447214
+    },
+    {
+     "G": 4,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "k": 3,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      2,
+      2
+     ],
+     "A_E": 0.57735,
+     "total": -0.447214
+    },
+    {
+     "G": 4,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "k": 3,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      3,
+      2
+     ],
+     "A_E": 0.57735,
+     "total": -0.447214
+    }
+   ]
+  },
+  "SPA-RL|G=4|gamma=0.95": {
+   "cells": 768,
+   "mixed_cells": 672,
+   "homogeneous_cells": 96,
+   "counter_verdict_events": 1052,
+   "witnesses": [
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "k": 3,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      1,
+      2
+     ],
+     "A_E": 0.57735,
+     "total": -0.447214
+    },
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "k": 3,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      2,
+      2
+     ],
+     "A_E": 0.57735,
+     "total": -0.447214
+    },
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "k": 3,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      3,
+      2
+     ],
+     "A_E": 0.57735,
+     "total": -0.447214
+    }
+   ]
+  },
+  "SPA-RL|G=8|gamma=1.0": {
+   "cells": 9216,
+   "mixed_cells": 9144,
+   "homogeneous_cells": 72,
+   "counter_verdict_events": 26432,
+   "witnesses": [
+    {
+     "G": 8,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "k": 5,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      3,
+      2
+     ],
+     "A_E": 0.774597,
+     "total": -0.214834
+    },
+    {
+     "G": 8,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "k": 5,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      4,
+      2
+     ],
+     "A_E": 0.774597,
+     "total": -0.214834
+    },
+    {
+     "G": 8,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "k": 5,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      5,
+      2
+     ],
+     "A_E": 0.774597,
+     "total": -0.214834
+    }
+   ]
+  },
+  "SPA-RL|G=8|gamma=0.95": {
+   "cells": 9216,
+   "mixed_cells": 9144,
+   "homogeneous_cells": 72,
+   "counter_verdict_events": 26432,
+   "witnesses": [
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "k": 5,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      3,
+      2
+     ],
+     "A_E": 0.774597,
+     "total": -0.214834
+    },
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "k": 5,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      4,
+      2
+     ],
+     "A_E": 0.774597,
+     "total": -0.214834
+    },
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "k": 5,
+     "theta": {
+      "profile": "front"
+     },
+     "step": [
+      5,
+      2
+     ],
+     "A_E": 0.774597,
+     "total": -0.214834
+    }
+   ]
+  },
+  "VICT|G=4|gamma=1.0": {
+   "cells": 28672,
+   "mixed_cells": 25088,
+   "homogeneous_cells": 3584,
+   "counter_verdict_events": 28288,
+   "witnesses": [
+    {
+     "G": 4,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 2.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      0
+     ],
+     "A_E": -0.57735,
+     "total": 0.17265
+    },
+    {
+     "G": 4,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 2.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      1
+     ],
+     "A_E": -0.57735,
+     "total": 0.17265
+    },
+    {
+     "G": 4,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 2.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      2
+     ],
+     "A_E": -0.57735,
+     "total": 0.17265
+    }
+   ]
+  },
+  "VICT|G=4|gamma=0.95": {
+   "cells": 28672,
+   "mixed_cells": 25088,
+   "homogeneous_cells": 3584,
+   "counter_verdict_events": 28288,
+   "witnesses": [
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 2.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      0
+     ],
+     "A_E": -0.57735,
+     "total": 0.17265
+    },
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 2.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      1
+     ],
+     "A_E": -0.57735,
+     "total": 0.17265
+    },
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 2.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      2
+     ],
+     "A_E": -0.57735,
+     "total": 0.17265
+    }
+   ]
+  },
+  "VICT|G=8|gamma=1.0": {
+   "cells": 344064,
+   "mixed_cells": 341376,
+   "homogeneous_cells": 2688,
+   "counter_verdict_events": 937728,
+   "witnesses": [
+    {
+     "G": 8,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 1.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      0
+     ],
+     "A_E": -0.377964,
+     "total": 0.122036
+    },
+    {
+     "G": 8,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 1.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      1
+     ],
+     "A_E": -0.377964,
+     "total": 0.122036
+    },
+    {
+     "G": 8,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 1.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      2
+     ],
+     "A_E": -0.377964,
+     "total": 0.122036
+    }
+   ]
+  },
+  "VICT|G=8|gamma=0.95": {
+   "cells": 344064,
+   "mixed_cells": 341376,
+   "homogeneous_cells": 2688,
+   "counter_verdict_events": 937728,
+   "witnesses": [
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 1.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      0
+     ],
+     "A_E": -0.377964,
+     "total": 0.122036
+    },
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 1.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      1
+     ],
+     "A_E": -0.377964,
+     "total": 0.122036
+    },
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "lam": 0.5,
+      "c": 1.0,
+      "corr": 1.5
+     },
+     "step": [
+      0,
+      2
+     ],
+     "A_E": -0.377964,
+     "total": 0.122036
+    }
+   ]
+  },
+  "CVT-RL|G=4|gamma=1.0": {
+   "cells": 15360,
+   "mixed_cells": 13440,
+   "homogeneous_cells": 1920,
+   "counter_verdict_events": 35568,
+   "witnesses": [
+    {
+     "G": 4,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      0
+     ],
+     "A_E": -0.57735,
+     "total": 0.02265
+    },
+    {
+     "G": 4,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      1
+     ],
+     "A_E": -0.57735,
+     "total": 0.02265
+    },
+    {
+     "G": 4,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      2
+     ],
+     "A_E": -0.57735,
+     "total": 0.02265
+    }
+   ]
+  },
+  "CVT-RL|G=4|gamma=0.95": {
+   "cells": 15360,
+   "mixed_cells": 13440,
+   "homogeneous_cells": 1920,
+   "counter_verdict_events": 35568,
+   "witnesses": [
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      0
+     ],
+     "A_E": -0.57735,
+     "total": 0.02265
+    },
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      1
+     ],
+     "A_E": -0.57735,
+     "total": 0.02265
+    },
+    {
+     "G": 4,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      2
+     ],
+     "A_E": -0.57735,
+     "total": 0.02265
+    }
+   ]
+  },
+  "CVT-RL|G=8|gamma=1.0": {
+   "cells": 184320,
+   "mixed_cells": 182880,
+   "homogeneous_cells": 1440,
+   "counter_verdict_events": 1005312,
+   "witnesses": [
+    {
+     "G": 8,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      0
+     ],
+     "A_E": -0.377964,
+     "total": 0.222036
+    },
+    {
+     "G": 8,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      1
+     ],
+     "A_E": -0.377964,
+     "total": 0.222036
+    },
+    {
+     "G": 8,
+     "gamma": 1.0,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      2
+     ],
+     "A_E": -0.377964,
+     "total": 0.222036
+    }
+   ]
+  },
+  "CVT-RL|G=8|gamma=0.95": {
+   "cells": 184320,
+   "mixed_cells": 182880,
+   "homogeneous_cells": 1440,
+   "counter_verdict_events": 1005312,
+   "witnesses": [
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      0
+     ],
+     "A_E": -0.377964,
+     "total": 0.222036
+    },
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      1
+     ],
+     "A_E": -0.377964,
+     "total": 0.222036
+    },
+    {
+     "G": 8,
+     "gamma": 0.95,
+     "T": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "partition": "singleton",
+     "R": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "k": 1,
+     "theta": {
+      "a": 0.3,
+      "b": 0.0,
+      "Delta": 2.0,
+      "hack": 0.0
+     },
+     "step": [
+      0,
+      2
+     ],
+     "A_E": -0.377964,
+     "total": 0.222036
+    }
+   ]
+  }
+ },
+ "closed_form_threshold": {
+  "formula": "theta*(k,G) = min( sqrt((G-k)/k), sqrt(k/(G-k)) );  an additive map escapes iff its term ceiling exceeds it",
+  "all_rows_match": true,
+  "rows": [
+   {
+    "G": 4,
+    "k": 1,
+    "A_E_success": 1.732051,
+    "A_E_failure": -0.57735,
+    "theta_star": 0.57735,
+    "closed_form_matches_zscore": true
+   },
+   {
+    "G": 4,
+    "k": 2,
+    "A_E_success": 1.0,
+    "A_E_failure": -1.0,
+    "theta_star": 1.0,
+    "closed_form_matches_zscore": true
+   },
+   {
+    "G": 4,
+    "k": 3,
+    "A_E_success": 0.57735,
+    "A_E_failure": -1.732051,
+    "theta_star": 0.57735,
+    "closed_form_matches_zscore": true
+   },
+   {
+    "G": 8,
+    "k": 1,
+    "A_E_success": 2.645751,
+    "A_E_failure": -0.377964,
+    "theta_star": 0.377964,
+    "closed_form_matches_zscore": true
+   },
+   {
+    "G": 8,
+    "k": 2,
+    "A_E_success": 1.732051,
+    "A_E_failure": -0.57735,
+    "theta_star": 0.57735,
+    "closed_form_matches_zscore": true
+   },
+   {
+    "G": 8,
+    "k": 3,
+    "A_E_success": 1.290994,
+    "A_E_failure": -0.774597,
+    "theta_star": 0.774597,
+    "closed_form_matches_zscore": true
+   },
+   {
+    "G": 8,
+    "k": 4,
+    "A_E_success": 1.0,
+    "A_E_failure": -1.0,
+    "theta_star": 1.0,
+    "closed_form_matches_zscore": true
+   },
+   {
+    "G": 8,
+    "k": 5,
+    "A_E_success": 0.774597,
+    "A_E_failure": -1.290994,
+    "theta_star": 0.774597,
+    "closed_form_matches_zscore": true
+   },
+   {
+    "G": 8,
+    "k": 6,
+    "A_E_success": 0.57735,
+    "A_E_failure": -1.732051,
+    "theta_star": 0.57735,
+    "closed_form_matches_zscore": true
+   },
+   {
+    "G": 8,
+    "k": 7,
+    "A_E_success": 0.377964,
+    "A_E_failure": -2.645751,
+    "theta_star": 0.377964,
+    "closed_form_matches_zscore": true
+   }
+  ]
+ },
+ "threshold_vs_enumeration": {
+  "checked": 350,
+  "mismatches": 0,
+  "examples": []
+ },
+ "certificate_table": {
+  "GRPO": {
+   "total_cells": 6656,
+   "total_events": 0,
+   "events_at_gamma_1": 0,
+   "verdict": "LOCKED (all coefficients enumerated)"
+  },
+  "IAPO": {
+   "total_cells": 46592,
+   "total_events": 0,
+   "events_at_gamma_1": 0,
+   "verdict": "LOCKED (all coefficients enumerated)"
+  },
+  "GiGPO": {
+   "total_cells": 59904,
+   "total_events": 1573,
+   "events_at_gamma_1": 0,
+   "verdict": "LOCKED at gamma=1.0, escapes only at gamma<1"
+  },
+  "SPA-RL": {
+   "total_cells": 19968,
+   "total_events": 54968,
+   "events_at_gamma_1": 27484,
+   "verdict": "ESCAPES"
+  },
+  "VICT": {
+   "total_cells": 745472,
+   "total_events": 1932032,
+   "events_at_gamma_1": 966016,
+   "verdict": "ESCAPES"
+  },
+  "CVT-RL": {
+   "total_cells": 399360,
+   "total_events": 2081760,
+   "events_at_gamma_1": 1040880,
+   "verdict": "ESCAPES"
+  }
+ }
+}

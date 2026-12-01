@@ -1,0 +1,64 @@
+  arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 'last-writer provenance over terminal artifact' failed: The read operation timed out
+    arxiv 'verifier readout resolution ladder' failed: The read operation timed out
+    arxiv 'fidelity audit of agentic credit rules' failed: The read operation timed out
+    arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 429 (rate-limited), backing off 8s (attempt 2/4)
+    arxiv 429 (rate-limited), backing off 16s (attempt 3/4)
+    arxiv 'non-restorable state-mutating RL environments' failed: The read operation timed out
+    arxiv: 8 in-window across 5 queries -> 8 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/arxiv_collision.json with 8 unique papers
+  openalex: 125 BM25 hits across 5 queries -> 122 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/openalex_collision.json with 122 unique papers
+  semanticscholar 'artifact-deletion step contribution ground truth' failed: HTTP Error 429: 
+    semanticscholar 'fidelity audit of agentic credit rules' failed: HTTP Error 429: 
+    semanticscholar: 102 hits across 5 queries -> 102 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/semanticscholar_collision.json with 102 unique papers
+  openreview: ICLR.cc/2027/Conference not yet open — falling back to ICLR.cc/2026/Conference
+    openreview: NeurIPS.cc/2026/Conference not yet open — falling back to NeurIPS.cc/2025/Conference
+    openreview: ICML.cc/2027/Conference not yet open — falling back to ICML.cc/2026/Conference
+    openreview: widening window 10mo -> 18mo to cover fallback venues
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/openreview_collision.json with 161 unique papers
+  arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 'axiomatic shapley value coalition attribution' failed: The read operation timed out
+    arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 429 (rate-limited), backing off 8s (attempt 2/4)
+    arxiv 'rosenbaum bounds e-value sensitivity analysis' failed: The read operation timed out
+    arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 'negative control outcome placebo test' failed: The read operation timed out
+    arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 429 (rate-limited), backing off 8s (attempt 2/4)
+    arxiv 429 (rate-limited), backing off 16s (attempt 3/4)
+    arxiv 429 (rate-limited), backing off 32s (attempt 4/4)
+    arxiv 'saliency map sanity checks randomization' failed: HTTP Error 429: Unknown Error
+    arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 'simulation based calibration planted effects' failed: The read operation timed out
+    arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 'effective sample size overlap diagnostics' failed: The read operation timed out
+    arxiv 'semi-mdp option value decomposition' failed: The read operation timed out
+    arxiv 'delta debugging failure-inducing change isolation' failed: The read operation timed out
+    arxiv 429 (rate-limited), backing off 4s (attempt 1/4)
+    arxiv 429 (rate-limited), backing off 8s (attempt 2/4)
+    arxiv 'dynamic program slicing patch provenance' failed: The read operation timed out
+    arxiv 'mutation testing suite sensitivity analysis' failed: The read operation timed out
+    arxiv 'controlled direct effect causal mediation' failed: The read operation timed out
+    arxiv 'concurrent validity of surrogate endpoint' failed: The read operation timed out
+    arxiv: 0 in-window across 12 queries -> 0 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/arxiv_alias_collision.json with 0 unique papers
+  openalex: 300 BM25 hits across 12 queries -> 296 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/openalex_alias_collision.json with 296 unique papers
+  semanticscholar 'effective sample size overlap diagnostics' failed: HTTP Error 429: 
+    semanticscholar 'semi-mdp option value decomposition' failed: HTTP Error 429: 
+    semanticscholar 'mutation testing suite sensitivity analysis' failed: HTTP Error 429: 
+    semanticscholar 'controlled direct effect causal mediation' failed: HTTP Error 429: 
+    semanticscholar 'concurrent validity of surrogate endpoint' failed: HTTP Error 429: 
+    semanticscholar: 271 hits across 12 queries -> 270 kept (round-robin)
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/semanticscholar_alias_collision.json with 270 unique papers
+  openreview: ICLR.cc/2027/Conference not yet open — falling back to ICLR.cc/2026/Conference
+    openreview: NeurIPS.cc/2026/Conference not yet open — falling back to NeurIPS.cc/2025/Conference
+    openreview: ICML.cc/2027/Conference not yet open — falling back to ICML.cc/2026/Conference
+  wrote <run_root>/agentic-rl-credit-assignment/phase3_collision/openreview_alias_collision.json with 306 unique papers
+  channels: signature=389 hits (10mo), alias=+827 unique hits (48mo)
+  truncation[signature]: kept 117/389 (dropped 28 zero-relevance + 244 below adaptive floor + 0 over cap 120; min kept score 3)
+  truncation[alias]: kept 120/827 (dropped 29 zero-relevance + 126 below adaptive floor + 552 over cap 120; min kept score 8)
+✅ Phase 3.1 collision retrieval complete. collision_hits.json has 237 hits. retrieved at: 2026-09-02T04:02:35.780304+00:00

@@ -1,0 +1,218 @@
+{
+  "gap_closure_reject_check": {
+    "entries": [
+      {
+        "gap": "(additive) No retrieved leaf gives a practitioner training in an environment that cannot be restored and re-executed any way to tell whether the per-step values it is updating on track those steps' effect on the terminal verdict, or are an artifact of the routing structure and the policy's own likelihood",
+        "main_pattern": "assumption_audit_and_pivot",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_failure_mode_quoted": "\"The recurring failure is a successful relocation that is demonstrated but not adversarially closed: the paper shows its new-locus attack or defense beats a fixed, non-adaptive baseline, yet never stress-tests against an informed adversary who also operates at the new locus.\" A second shape is \"a novelty-boundary collapse - the 'new' locus turns out to be one a prior paper already used ... and the work fails to quantify what is genuinely different.\"",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "Claiming a relocated signal is 'stealthier' or 'harder to remove' without defeating an adaptive defender who searches the same new locus leaves the central claim unverified.",
+            "candidate_match": "borderline",
+            "reasoning": "The candidate does field an informed same-locus competitor (family F5, `|footprint(t)|` normalized within trajectory, spending zero verifier calls), which is the right instinct - but blocking finding 3's executed naive shows the actually-cheapest same-locus instrument (plain write log + pass-fraction readout) is neither in the competitor set nor beaten, and reproduces the mechanism's own R1 values to 1e-12 on shared steps.",
+            "candidate_field": "core_mechanism STAGE C family list and falsification_prediction's cheap-alternative competitor clause"
+          },
+          {
+            "lesson_quoted": "Relocating to a locus already exploited by published work - normalization statistics, activation-similarity losses, semantic concept triggers - collapses the novelty boundary unless the difference is made explicit and measured.",
+            "candidate_match": "borderline",
+            "reasoning": "`core_mechanism_reasoning` BLOCK 2's standard-tool follow-up explicitly names delta debugging, difference rewards and LOO attribution and gives three domain-specific structures that distinguish them, so the difference is made EXPLICIT - but it is nowhere MEASURED (no `differentiation_from_lit` entry and no experimental arm for a ddmin-style subset-deletion instrument over patch hunks, the exact published operation at this locus surfaced by the alias channel).",
+            "candidate_field": "differentiation_from_lit, core_mechanism_reasoning BLOCK 2"
+          },
+          {
+            "lesson_quoted": "A defense whose relocation silently depends on a clean reference model or a known anomaly distribution reintroduces precisely the strong assumption the move was supposed to eliminate.",
+            "candidate_match": "no",
+            "reasoning": "The relocation depends only on premise P1 (verifier purity) and a logged write stream; the concurrent-validity oracle that DOES require re-execution is confined to a pinned tau-bench subset and is declared as a test of premise P5, not as the instrument's operating requirement."
+          },
+          {
+            "lesson_quoted": "Demonstrating the new locus only on fixed, non-adaptive or outdated baselines while omitting any account of why it works reads as a stacked pipeline of existing components rather than a principled shift.",
+            "candidate_match": "no",
+            "reasoning": "A mechanistic account IS supplied (P1: in both target environments the reward is a function of the terminal artifact alone, which is why an artifact edit is a well-formed verifier input), satisfying C01 Step 5."
+          },
+          {
+            "lesson_quoted": "Wiring off-the-shelf generators or tools into a new attack setting without a structural reason for the locus change gets judged as engineering integration, not insight.",
+            "candidate_match": "no",
+            "reasoning": "The locus change has a stated structural reason (non-restorability of SWE-bench containers and a stochastic tau-bench user simulator defeats the assumed decision-point locus), not a tool-integration motivation."
+          }
+        ],
+        "verdict": "borderline"
+      },
+      {
+        "gap": "(subtractive) No retrieved paper tests whether a step's credit must be defined against the trajectory's own terminal verdict at all",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "\"Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions.\" A second shape is circularity - \"the diagnostic is validated against the same definition, assumption, or system population it was built to interrogate\".",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "borderline",
+            "reasoning": "The headline rank-stability flip would be genuinely new if it were measurable - but blocking finding 1 shows the statistic that carries it is undefined (0/0 under all three declared tie conventions) on exactly the failed-rollout class the claim is about, so what the instrument would actually surface at R0 is the already-known fact that a binary verdict ties every step of an unrecoverable failure.",
+            "candidate_field": "core_mechanism_steps step 7 (RANK-STABILITY table), hook"
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "The instrument runs on real SWE-bench Verified / SWE-Gym and tau-bench rollouts with the unmodified shipped verifiers; nothing is synthetic, and planted synthetic effects are explicitly rejected in the regression-flag disposition (c5)."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "borderline",
+            "reasoning": "The definition (contribution = artifact-mediated direct effect `Delta_t`, explicitly not the policy counterfactual `A_replay`) IS contested and IS acknowledged as premise P5's bet, and the candidate correctly builds an independent check for it - but blocking finding 1's last clause shows that check is itself degenerate on the modal class, since the anchor's own 69.5%-zero replay contrast makes `A_replay` a constant vector there, so the one arm that could independently confirm the definition cannot fire where it matters.",
+            "candidate_field": "core_mechanism_steps step 8 (concurrent-validity oracle)"
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "The oracle is a programmatic verifier's execution outcome, never a model judging a model; the only LLM in a scoring role is family F2's frozen annotator, which is an audited object rather than the ground truth."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "no",
+            "reasoning": "Two environments, two policy families and five credit constructions is not a single-task instrument, and the claims are scoped to state-mutating verified environments throughout."
+          }
+        ],
+        "verdict": "borderline"
+      },
+      {
+        "gap": "(additive) No retrieved leaf establishes whether the audited negative result transfers to the credit families that are actually being shipped",
+        "main_pattern": "controlled_diagnostic_design",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_failure_mode_quoted": "\"Papers attempting this tactic fail most often when the constructed instrument isolates the confound only inside an artificial regime and never demonstrates that the isolated signal transfers to real deployment conditions.\" Circularity - validating the diagnostic against the population it was built to interrogate - is the second recurring shape.",
+        "reject_lessons_evaluated": [
+          {
+            "lesson_quoted": "A diagnostic that only re-confirms a shortcut already known in advance, surfacing no previously unmeasurable failure, is read as confirmatory rather than as a contribution.",
+            "candidate_match": "no",
+            "reasoning": "Whether the anchor's fluency-echo null transfers to VICT, IAPO and GiGPO is genuinely unknown - the anchor states GiGPO is outside its audited set and the other two postdate it - so a verdict either way is new information."
+          },
+          {
+            "lesson_quoted": "Validating a synthetic-ground-truth instrument only on synthetic data, without demonstrating that the controlled finding transfers to real-world instances, leaves ecological validity unestablished and undermines the central claim.",
+            "candidate_match": "no",
+            "reasoning": "Families are scored on the identical real already-collected rollouts with published rules; no synthetic regime is involved."
+          },
+          {
+            "lesson_quoted": "Building the instrument around one contested definition of the target property means it cannot independently confirm that the definition is correct, and reviewers flag the resulting circularity.",
+            "candidate_match": "borderline",
+            "reasoning": "The five families are graded against `Delta^(r)`, so a family-level null is a null RELATIVE TO the candidate's own contested estimand; the intended escape (the `A_replay` oracle) is the same one blocking finding 1 shows is undefined on the modal class.",
+            "candidate_field": "core_mechanism STAGE C, core_mechanism_reasoning ESTIMAND"
+          },
+          {
+            "lesson_quoted": "Resting an unsupervised evaluation on the unverified premise that the systems under test can reliably judge one another stakes the entire method on an assumption that collapses under scrutiny.",
+            "candidate_match": "no",
+            "reasoning": "No family judges another; each is scored independently against the ledger and gated by its own marginal-preserving shuffled control."
+          },
+          {
+            "lesson_quoted": "Pairing a single-task or small-sample instrument with broad capability claims triggers a scope-mismatch rejection, and assembling retrieval or engineering blocks without an isolating scientific insight reads as application rather than research.",
+            "candidate_match": "borderline",
+            "reasoning": "Reimplementation fidelity for F1 (a rebuilt verifier interface accepted under VICT's own conformance tolerance) and F2 (a frozen Qwen3-4B annotator) is acknowledged in premise P6 with abstention logging, but a null on either family will still carry a corpus-wide reading it cannot support from two environments and one reimplementation."
+          }
+        ],
+        "verdict": "borderline"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "No entry reaches `triggered`, so the hard floor does not fire here. The aggregate is driven by gap 1 (assumption_audit_and_pivot / C01), where the lesson \"Claiming a relocated signal is 'stealthier' or 'harder to remove' without defeating an adaptive defender who searches the same new locus leaves the central claim unverified\" is borderline-not-clear because blocking finding 3's independently constructed naive - the cheapest instrument AT THE SAME NEW LOCUS - reproduces the mechanism's R1 values exactly and was never in the competitor set. Gaps 2 and 3 (C02) both sit at borderline on \"A diagnostic that only re-confirms a shortcut already known in advance\" and on the circularity lesson, for the same underlying reason: the statistic and the oracle that would carry the new finding are both degenerate on the failed-rollout class the finding is about."
+  },
+
+  "recipe_application_check": {
+    "entries": [
+      {
+        "gap": "(additive) No retrieved leaf gives a practitioner training in an environment that cannot be restored and re-executed any way to tell whether the per-step values it is updating on track those steps' effect on the terminal verdict",
+        "sub_pattern": "C01 (Audit and Pivot an Assumption)",
+        "tactical_pattern_quoted": "\"The audited assumption is always about the representational locus at which a ... property is presumed to be enforced - and the tactical move is to relocate the attack or defense to a different locus the field treated as irrelevant or invariant.\" The unifying verbs are \"relocate the signal,\" \"re-anchor enforcement,\" and \"demonstrate exploitability/robustness at the new locus.\"",
+        "instantiation_in_core_mechanism": "STAGE A performs the cluster's abstract move cleanly and the thin-corpus declaration is honored: the named assumed locus is the DECISION POINT ('a step's counterfactual outcome can only be obtained by re-running the system from a restored decision point'), the alternative locus is the TERMINAL ARTIFACT the verifier reads, the structural argument for why the signal must live there is premise P1 (verifier purity), the mechanism at the new locus is the LAST-WRITER PROVENANCE MAP plus one call to the unmodified verifier, and Step 5's mechanistic account is supplied. What is NOT delivered is Step 4's 'validate against the strongest adversary that actually knows the new locus': family F5 is an informed same-locus competitor, but blocking finding 3 executed a strictly cheaper same-locus instrument (all-writes footprint + pass fraction) that the design does not carry as a baseline and whose values coincide with the mechanism's R1 to 1e-12 on shared steps, so the strongest same-locus competitor is absent rather than beaten.",
+        "verdict": "borderline"
+      },
+      {
+        "gap": "(subtractive) No retrieved paper tests whether a step's credit must be defined against the trajectory's own terminal verdict at all",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "\"Construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied, then report the divergence between apparent and de-confounded performance as the primary result rather than an aggregate leaderboard score.\" Step 2 adds: \"Keep all other axes constant so any measured difference is attributable to the confound alone.\"",
+        "instantiation_in_core_mechanism": "STAGE B performs the distinctive move on its face and is a textbook instance of the cluster's own Oral lesson about treating the scoring function as an active independent variable: the deletion, trajectories, estimator and environment are held fixed while the readout is varied over R0-R3, and the divergence between apparent measurability at R0 and de-confounded measurability at the finer rungs is declared the primary result. The signature operation's DEFINING constraint, however, is not achieved: blocking finding 1's executed instance shows the trajectory population entering the median-across-trajectories statistic is itself a function of the varied axis (the same trajectory contributes nothing at R0 and contributes opposite-signed values at R1 versus R2), which is precisely the 'uncontrolled co-variation' C02 Step 2 names as the most common reason the isolation claim fails. The move is attempted at the right locus with the wrong statistic.",
+        "verdict": "borderline"
+      },
+      {
+        "gap": "(additive) No retrieved leaf establishes whether the audited negative result transfers to the credit families that are actually being shipped",
+        "sub_pattern": "C02 (Design a Confound-Isolating Diagnostic)",
+        "tactical_pattern_quoted": "\"Construct a controlled set of evaluation instances in which exactly one named confound is either structurally blocked or independently varied\" ... with \"ground truth that is independent of the system under evaluation\" and \"the load-bearing artifact is always the controlled instance set paired with an oracle independent of the system under test.\"",
+        "instantiation_in_core_mechanism": "STAGE C instantiates the move directly: rollout set, policy checkpoint, environment and optimizer are held fixed and ONLY the credit rule varies across F1-F5, the named confound (training dose, which the anchor measured) is blocked by matched optimizer-step counts, and the oracle - a programmatic verifier's execution outcome on an edited artifact - is independent of every evaluand. This is the cluster's signature operation, not the parent's generic gist.",
+        "verdict": "applied"
+      }
+    ],
+    "verdict": "borderline",
+    "reasoning": "Entry 2 (C02, readout-as-independent-variable) drives the aggregate: core_mechanism performs the 'vary one axis' half of the signature move but violates its inseparable 'hold every other axis constant' half, because the executed evidence shows the averaged trajectory population co-varies with the rung. Entry 1 is borderline because C01's Step-4 same-locus competitor requirement is met only by F5 and not by the cheaper pass-fraction instrument that was shown to reproduce the mechanism."
+  },
+
+  "anti_pattern_check": {
+    "composition_set": ["assumption_audit_and_pivot", "controlled_diagnostic_design"],
+    "matched_pattern_id": null,
+    "required_mitigation_quoted": null,
+    "mitigation_substantively_delivered": "n/a",
+    "reasoning": "All three documented reject-favored compositions require `heterogeneous_decomposition` as one component; the candidate's composition set across all `gap_closure[]` main_patterns and companion_patterns is exactly {`assumption_audit_and_pivot`, `controlled_diagnostic_design`}, which contains no `heterogeneous_decomposition`, so no 2-way subset matches."
+  },
+
+  "paper_pointed_threat": {
+    "threat_paper_id": "openalex:W7160271972",
+    "threat_source": "collision_hits",
+    "threat_channel": "alias",
+    "subsumption_argument": "This is the alias channel's renamed-ancestor hit for the candidate's own measurement primitive: delta debugging (ddmin and its 2022-2026 descendants, including openalex:W7171902975, semanticscholar:3ae153958ab149c80fdc5d522a219b8d1fcc7bfd, semanticscholar:f96831d864de1e9dfacf7a557a6ade6c78ea5a3c and semanticscholar:c7996a38692f325c525e77a49cb3da42e14eb8f2) is exactly 'delete a subset of change units from a patch, re-run the test suite, attribute the outcome delta to the deleted units', which is Stage A minus the last-writer indexing. It does not subsume the candidate's CLAIM - delta debugging isolates a minimal failure-inducing change set for debugging, not a per-step credit signal for a policy-gradient update, and its unit set is the diff rather than a step-indexed footprint - so the candidate stands against it on target quantity. It does, however, subsume two of the three structures BLOCK 2 offers as what makes this 'not already solved by leave-one-out': structure-aware and monotonicity-aware delta debugging already handle coupled, non-independent removal units and already price the censoring produced when a reduced patch fails to apply, which is the candidate's structure (3). The threat is therefore a novelty-boundary threat against the framing 'those three are the contribution's content', and it is sharpened by blocking finding 3, which shows the increment over the cheapest same-locus instrument is one abstention on one fully-superseded step. What survives the collision is narrow and real: the STEP-INDEXED last-writer map (delta debugging has no notion of which agent step owns a surviving unit) and the RL-credit-fidelity target.",
+    "addressable_via": "Add a `differentiation_from_lit` entry for the structure-aware delta-debugging family and demote BLOCK 2's structure (3) from a novelty claim to an acknowledged inheritance, keeping only structure (1), the step-indexed overwrite-aware unit recovery, as the differentiating claim.",
+    "parametric_family_concern": "Two older named families the pool did not surface and that a scoop-check should query before any investment: (i) SPECTRUM-BASED FAULT LOCALIZATION / CHANGE IMPACT ANALYSIS - query 'spectrum-based fault localization suspiciousness score' and 'change impact analysis test coverage attribution'; the candidate's R3 rung (exception type plus normalized failing-frame locus) and the coherence gate's suggested reachability-from-failing-stack contrast are both squarely inside it. (ii) SURROGATE ENDPOINT VALIDATION - query 'Prentice criterion surrogate endpoint validation' and 'meta-analytic surrogate threshold effect'; the candidate's concurrent-validity design (grade a cheap instrument against an expensive executed-replay ground truth and argue the cheap one may substitute) is the standard shape of that literature, and the alias channel returned only its clinical-trial noise rather than its methodology core."
+  },
+
+  "falsification_structure_check": {
+    "minimal_experiment_named": "yes",
+    "outcome_metric_named": "yes",
+    "load_bearing_variable": "Delta_t^(R2), the artifact-deletion contribution at the execution-ordinal rung",
+    "negative_control_target": "outcome_metric",
+    "numeric_bar_provenance": "measured",
+    "verdict": "borderline",
+    "reasoning": "Formally every requirement for `sound` is met: a concrete minimal experiment, two named downstream metrics with an INCREASE direction, one quoted load-bearing variable, a provenance-permutation control whose predicted effect is on SWE-bench Verified resolve rate and tau-bench pass^1 rather than on the variable itself, and the only numeric content is either explicitly tagged to arxiv:2608.19760 (69.5%, factor-of-two) or is exempt experiment design (3 and 2 seeds, N_oracle = 60, K_oracle = 4), with the paragraph stating outright that no numeric bar is asserted for its own metrics. It is held at borderline rather than sound on an across-check finding: blocking finding 2 shows by one-line arithmetic that the within-trajectory centring makes arms A, D and P numerically identical on any trajectory whose `Delta` is constant across identified steps, so the load-bearing discriminator has provably no support on the trajectory class the claim is about - a structurally well-formed control that is inert exactly where it is needed."
+  },
+
+  "blocking_findings_disposition": [
+    {
+      "finding_ref": "The audit's per-trajectory fidelity statistic is UNDEFINED (0/0) under all three declared tie conventions",
+      "status": "upheld",
+      "basis": "I attempted refutation on all three admissible grounds and found none. (a) Formalization vs quoted text: step 7 quoted verbatim does aggregate as a median across trajectories gated on the COUNT of identified steps, and the candidate's own DEFINITIONS PINNED paragraph defines `identified` on the ledger status vocabulary {effectful, unmeasurable, censored, pooled}, never on non-zero or non-constant `Delta`, so the constructed trajectory legitimately enters the statistic at n = 5 >= n_min = 4. (b) Arithmetic: average-rank Spearman on a constant argument has zero rank deviation; Kendall tau-b on 5 items has n0 = 10 and ty = 10, giving denominator sqrt((10-tx)(10-10)) = 0; Goodman-Kruskal gamma has C = D = 0. All three are 0/0 identically, not numerically, and I recomputed each by hand. (c) Illegal instance: the verifier model (f1 never reaches g = 3) is a legal instance of a failed rollout no single deletion restores, and the finding explicitly disclaims the stronger identity claim. The finding is also marked `reading_robust` and each tie convention was executed separately, so refuting one reading would not suffice. Implication for the verdict: the candidate's headline object - the RANK-STABILITY table, and the hook's prediction that a family clears its shuffled control at R2 while overlapping it at R0 - is confounded by a trajectory population that is a function of the very axis being varied, which is the C02 signature move's defining constraint. The verdict is capped below advance."
+    },
+    {
+      "finding_ref": "The consequence-training term in step 9 is identically ZERO on any trajectory whose Delta^(r*) is constant",
+      "status": "upheld",
+      "basis": "Not refutable. The arithmetic is the identity 'centring a constant vector at its own mean yields the zero vector', which holds for any constant and any omega, and step 9 is quoted verbatim as `omega * (Delta_t^(r*) - mean over identified steps of Delta^(r*))`. The only reading that escapes it - centring across trajectories - contradicts 'mean over identified steps' in the quoted text, and the finding is marked `reading_robust` on exactly that point. The three consequences follow without further computation and I verified each: arm D's per-token advantage equals arm A's on such trajectories; permuting a constant vector within a trajectory returns that same constant vector, so arm P equals arm D there; and the matched-dose protocol matches on the FRACTION OF NON-ZERO step values, which does not control the count of trajectories with non-zero within-trajectory VARIANCE. I note this finding is logically independent of finding 1 rather than a restatement: `Delta_t` can be non-zero, well-measured and perfectly informative as a level and still contribute exactly nothing. Implication: the falsification design's load-bearing discriminator has no support on the failure class the candidate exists for, so the falsification structure is formally sound but empirically inert where it matters."
+    },
+    {
+      "finding_ref": "T5 NAIVE-BASELINE: the candidate declares branch (i), that the naive version rests on a premise false in this setting",
+      "status": "upheld",
+      "basis": "This is the finding I pressed hardest on and it survives. The obvious refutation - that reading per-test outcomes out of the report JSON is itself part of the candidate's ladder contribution, so the constructed naive is not really naive - fails on the candidate's own text: premise P3 states that the same harness call already writes per-test outcomes into its evaluation report at zero additional execution cost, so a pass-fraction readout relaxes no constraint and costs nothing, and the naive is a STRICT SUBSET of the mechanism (no provenance recovery, no ordinal rungs, no run-log parser). No arithmetic flaw: the naive's non-zero contrasts on 3 of 6 measured steps of an all-fail rollout follow directly from the stated verifier model, and the R1-vs-naive identity on the five commonly-measured steps is structural, since the all-writes and last-writer footprints coincide for every step that is not entirely superseded. The instance is legal and the finding was run under the reading LESS favourable to itself. What this leaves standing is genuinely narrow: the last-writer map's one behavioural effect is to move fully-superseded steps from 'measured' to 'unmeasurable' (correctly refusing the naive's spurious +0.2 on s1), which is a real increment but is an increment over the naive rather than the confrontation of a declared obstacle. The candidate's stated obstacle - that the readout cannot move under a single deletion - is dissolved by rung R1, and rung R1 is the naive."
+    }
+  ],
+
+  "verdict": "abandon",
+  "verdict_layer": "soft_judgment",
+  "verdict_rationale": "All three blocking findings are upheld, so `advance` is forbidden, and the question is only whether the confrontation is a field-level rework of `core_mechanism` (revise) or a redesign of what the mechanism IS (abandon). It is the latter, and the three findings converge on one structural hole from three directions: the candidate's per-step ground truth has no non-degenerate WITHIN-TRAJECTORY SPREAD on failed rollouts, which is the class the whole contribution is for. Finding 1 kills the headline statistic (the rank-stability table is 0/0 at R0 on the modal class under all three declared tie conventions, so any ladder flip is confounded with a change in the averaged population); finding 2 kills the training arm's discriminator by the same degeneracy through the centring rather than the readout; and finding 3 shows the mechanism's R1 is numerically the naive, so the declared obstacle is dissolved by a free pass-fraction readout and what remains over a plain write log is one abstention on fully-superseded steps. Every legal Phase 3.3 route is closed: `recipe_application_check.entries[1].verdict = borderline` because the C02 signature move's 'hold all other axes constant' constraint is violated by the estimand itself, not by a field's wording, and the repair the gate's own structural requirement names - a rung-invariant estimand, or a set-valued profile contrast replacing the scalar mean-of-ordinals V_2 as `r*` - changes what the audit measures, which is outside `tactical` field edits and outside `sub_pattern` swaps, while the `falsification` scope is barred from touching the experiment, the metric or the claim, and the hook's rank-stability prediction is exactly the claim that must go. The paper-pointed threat is independently addressable (`openalex:W7160271972`, alias channel, structure-aware delta debugging) and does not fire the hard floor, and `anti_pattern_check.matched_pattern_id` is null, so this abandon is soft judgment, not a mechanical floor. On the retry framing: the audit shape is a legitimate move and the relocation is sound, but it is not enough that a retry be more honest than its predecessor - this one's headline instrument is undefined on its own target class, and passing it forward would be the reviewer tiring, not the candidate surviving.",
+
+  "carry_forward_for_internal_retry": {
+    "positive_directive": "The obstacle to carry forward as a POSITIVE requirement, not as a scoped-around premise: any instrument at this bottleneck must produce a per-step contrast that SEPARATES the steps of a rollout that failed for a reason no single step can undo. Non-zero is not enough - a rank statistic consumes only the ordering, so a constant non-zero vector is exactly as silent as a zero one - and the pre-registered naive to beat is fixed: same deletion, same single verifier call, pass fraction only, plain write log.",
+    "salvage": [
+      "The overwrite-aware LAST-WRITER PROVENANCE MAP: correct as specified, cheap, unoccupied in the corpus, and the one component the executed dry run confirmed does real work (it refuses to score a fully-superseded step that a plain write log scores at +0.2). This plus the artifact-deletion locus is the strongest carryable object.",
+      "The artifact-deletion locus itself - editing the object the verifier reads rather than restoring the world - which is sound, needs no re-execution, and is what makes the whole thing runnable in non-restorable environments.",
+      "The explicit unmeasurable / censored / pooled accounting with no imputation, which is more honest than every imputation-based instrument in the corpus.",
+      "The pilot-before-training discipline of step 2, with its reported statistic changed from the unmeasurable FRACTION to the within-trajectory VARIANCE of the contrast.",
+      "The provenance-permutation negative control, reported conditional on the trajectory class where it has support and with its power computed on that class."
+    ],
+    "discard": [
+      "The scalar mean-of-ordinals V_2 as the headline readout r* - executed evidence shows it can CANCEL a step that the coarser R1 resolves (a deletion moving one test 1->2 and another 3->2 has Delta^(R2) exactly zero).",
+      "The four-rung ladder framed as nested and as the headline independent variable - R0 subset R1 holds but the signed contrasts are not nested, and the ladder as the primary axis is what makes the averaged population rung-dependent.",
+      "The median-across-trajectories rank-correlation-plus-shuffled-control statistic as the audit's output shape.",
+      "The claim that matching 'the fraction of non-zero step values' across arms controls the training-dose confound.",
+      "BLOCK 2's branch (i) framing, and BLOCK 2's structure (3) as a novelty claim (structure-aware delta debugging already prices coupled removal units and apply-failure censoring)."
+    ],
+    "available_and_unexploited": [
+      "The per-test ordinal PROFILE as a vector rather than the scalar mean - same zero execution cost, retains the information the mean cancels; R3 already exists in the candidate as a set-valued rung but is deliberately restricted to a measurability indicator.",
+      "Joint / small-subset (coalition) deletions, correctly priced as a multiplier on V_max rather than as an impossibility - a failure no single step can undo may be undone by a pair, and the pooled fallback is already a degenerate one-cell version of this.",
+      "Contrasts that do not read the graded test suite at all - e.g. reachability of the deleted lines from the failing test's stack, for which the harness run log already carries a locus; this costs a parser, not a verifier call.",
+      "A narrower and more defensible paper shape than a five-family audit across a ladder: the demonstration that overwrite-aware step-indexed attribution changes per-step measurements a plain write log gets wrong, measured against the pass fraction as the pre-registered naive."
+    ]
+  },
+
+  "revision_targets": []
+}
